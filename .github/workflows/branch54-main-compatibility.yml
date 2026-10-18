@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: old-app
     env:
-      OLD_APP_REF: d296de56022d37ac791f1e44162bff86f1363613
+      OLD_APP_REF: cd6b406ac2db510a1a5a06ea398a73c02d97bf7b
       SUPABASE_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
