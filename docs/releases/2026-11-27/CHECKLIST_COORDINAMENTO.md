@@ -1,5 +1,8 @@
 # Aggiornamento operativo — 29 novembre 2026
 
+## Prosecuzione locale dalla HEAD PR99 verificata `3506cb24`
+Creazione atomica birthday/fifty, UI in cinque lingue e accessi isolati ai cinque moduli salvati in `020767b3` / `484c3c7b` sul branch `codex/celebrations-continue-20261129`. 79 test mirati e 48 verifiche SQL sintetiche PASS; quattro suite condivise (48 test) PASS. **INCOMPLETO**: nessun PASS browser o stack Supabase completo; concorrenza fra schede e navigazione interna dei moduli da completare prima di attivazione. Build Turbopack bloccata dalla junction locale; stato Webpack separato nel checkpoint. Nessun cambiamento Production. Dettagli: `docs/eventi/celebrazioni/RIPRESA_LOCALE_20261129.md`. Le attestazioni storiche seguenti restano nel perimetro originale.
+
 Questa sezione integra i checkpoint del28/11 conservati sotto. Branch feature/celebrations-20261129, PR99, codice1d7eeff1b304c79499a65bc0b52f7e31fce95015.
 
 | Evento | Area | Stato | Ambiente | Evidenza | Limiti / prossimo passo |

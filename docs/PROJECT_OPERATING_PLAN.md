@@ -1,5 +1,8 @@
 # Piano operativo unico — 28 novembre 2026
 
+## Ripresa locale corrente — 29 novembre 2026
+PR99 HEAD remoto verificato `3506cb24`; prosecuzione isolata su `codex/celebrations-continue-20261129`, commit implementazione `020767b3` e `484c3c7b`. Creazione atomica e percorsi dedicati ai moduli condivisi implementati, non attivati. Evidenze, limiti e prossime azioni in `docs/eventi/celebrazioni/RIPRESA_LOCALE_20261129.md`. Flusso completo ancora INCOMPLETO: priorità schema completo temporaneo, evento atteso nelle mutazioni condivise e QA browser multi-evento. PASS storici conservati.
+
 ## Autorizzazione e continuità
 Coordinamento dell’intero progetto: sviluppo, integrazione, grafica, contenuti, traduzioni e QA su branch separati e ambienti isolati. Nessun servizio a pagamento. Nessun merge, migrazione, DML o deploy Production senza autorizzazione sul checkpoint concreto. Nessun ampliamento del pubblico delle anteprime o del coordinamento. Segreti e dati reali esclusi da codice, log, documenti e risposte.
 
