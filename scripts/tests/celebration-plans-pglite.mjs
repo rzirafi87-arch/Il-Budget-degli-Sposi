@@ -1,0 +1,67 @@
+/** Reproducible SQL drill using synthetic data in a disposable in-memory PostgreSQL
+ * WASM instance. Run with CELEBRATION_PGLITE_MODULE pointing to an installed
+ * @electric-sql/pglite 0.6.1 dist/index.js (installed in scratch, not app dependencies). No network/database credentials are used.
+ * This is not Supabase schema parity, pgTAP or multi-connection concurrency QA.
+ */
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+if (!process.env.CELEBRATION_PGLITE_MODULE) throw Error('Set CELEBRATION_PGLITE_MODULE to the scratch PGlite module');
+const { PGlite } = await import(pathToFileURL(process.env.CELEBRATION_PGLITE_MODULE).href);
+const db = new PGlite();
+const a='11111111-1111-1111-1111-111111111111', b='22222222-2222-2222-2222-222222222222', c='33333333-3333-3333-3333-333333333333';
+const actor='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', stranger='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+const plan={version:1,eventType:'birthday',role:'celebrant',scenario:'home',celebrantName:'Synthetic',age:null,eventDate:'2027-03-01',startTime:'18:00',venue:'',address:'',replyBy:null,replyContact:'',theme:'',privateNotes:'synthetic note',programme:[],completed:{}};
+const fn= 'public.save_celebration_party_plan(uuid,uuid,integer,jsonb)';
+async function save(id,who,revision,p){ return (await db.query('select public.save_celebration_party_plan($1,$2,$3,$4::jsonb) as rev',[id,who,revision,JSON.stringify(p)])).rows[0].rev; }
+async function rejected(call,expected){await assert.rejects(call,e=>e.message.includes(expected));}
+let checks=0;
+try {
+ await db.exec(`create role anon; create role authenticated; create role service_role;
+ create schema private;
+ create table public.events(id uuid primary key,event_type text,event_date date,owner_id uuid);
+ create table public.event_members(event_id uuid,user_id uuid,status text);
+ create table public.expenses(event_id uuid,paid_amount numeric,committed_amount numeric);
+ create function private.event_access_role_for_actor(eid uuid,actor uuid) returns text language sql as 'select case when exists(select 1 from public.events where id=eid and owner_id=actor) then ''owner'' when exists(select 1 from public.event_members where event_id=eid and user_id=actor and status=''active'') then ''partner'' else null end';`);
+ await db.query('insert into public.events values ($1,\'birthday\',null,$4),($2,\'fifty\',null,$4),($3,\'wedding\',null,$4)',[a,b,c,actor]);
+ await db.query('insert into public.expenses values ($1,25,100),($2,50,200)',[a,b]);
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261129084925_celebration_party_plans.sql',import.meta.url),'utf8'));
+ for(const role of ['anon','authenticated']){
+  assert.equal((await db.query('select has_function_privilege($1,$2,\'EXECUTE\') ok',[role,fn])).rows[0].ok,false);
+  assert.equal((await db.query('select has_table_privilege($1,\'public.celebration_party_plans\',\'SELECT\') ok',[role])).rows[0].ok,false);checks+=2;
+ }
+ assert.equal((await db.query('select has_function_privilege(\'service_role\',$1,\'EXECUTE\') ok',[fn])).rows[0].ok,true);checks++;
+ assert.equal((await db.query("select relrowsecurity ok from pg_class where oid='public.celebration_party_plans'::regclass")).rows[0].ok,true);checks++;
+ assert.equal(await save(a,actor,0,plan),1);checks++;
+ assert.equal(await save(a,actor,0,plan),1);checks++;
+ await rejected(()=>save(a,actor,0,{...plan,theme:'stale'}),'CELEBRATION_PLAN_CONFLICT');checks++;
+ await rejected(()=>save(a,stranger,1,plan),'EVENT_UNAVAILABLE');checks++;
+ await rejected(()=>save(c,actor,0,plan),'EVENT_UNAVAILABLE');checks++;
+ await rejected(()=>save(b,actor,0,plan),'EVENT_UNAVAILABLE');checks++;
+ for(const bad of [{...plan,eventDate:'2027-02-30'},{...plan,replyBy:'2027-03-02'},{...plan,actorId:actor},{...plan,age:0.5},{...plan,programme:[{id:'x',title:'test',at:'2027-03-01T18:00'},{id:'x',title:'test',at:'2027-03-01T19:00'}]},{...plan,completed:{unknown:true}},{...plan,programme:[{id:'x',title:'test',at:'2027-02-28T18:00'}]}]){await rejected(()=>save(a,actor,1,bad),'INVALID_CELEBRATION_PLAN');checks++;}
+ assert.equal(await save(b,actor,0,{...plan,eventType:'fifty',age:50}),1);checks++;
+ assert.equal(await save(a,actor,1,{...plan,eventDate:'2027-03-02',completed:{prepare:true}}),2);checks++;
+ const rows=(await db.query('select event_id,paid_amount,committed_amount from public.expenses order by event_id')).rows;
+ assert.deepEqual(rows.map(r=>[r.event_id,Number(r.paid_amount),Number(r.committed_amount)]),[[a,25,100],[b,50,200]]);checks++;
+ assert.equal((await db.query('select event_date::text d from public.events where id=$1',[a])).rows[0].d,'2027-03-02');checks++;
+ assert.equal((await db.query('select revision r from public.celebration_party_plans where event_id=$1',[b])).rows[0].r,1);checks++;
+ await db.query('insert into public.event_members values ($1,$2,\'active\')',[a,stranger]);
+ assert.equal(await save(a,stranger,2,{...plan,eventDate:'2027-03-03'}),3);checks++;
+ await db.query('update public.event_members set status=\'revoked\' where user_id=$1',[stranger]);
+ await rejected(()=>save(a,stranger,3,plan),'EVENT_UNAVAILABLE');checks++;
+ // A failure in the event-date update rolls back the earlier plan/revision write.
+ await db.exec("alter table public.events add constraint synthetic_date_guard check (event_date is distinct from date '2027-04-01')");
+ await rejected(()=>save(a,actor,3,{...plan,eventDate:'2027-04-01'}),'synthetic_date_guard');checks++;
+ assert.equal((await db.query('select revision r from public.celebration_party_plans where event_id=$1',[a])).rows[0].r,3);checks++;
+ assert.equal((await db.query('select event_date::text d from public.events where id=$1',[a])).rows[0].d,'2027-03-03');checks++;
+ // Legacy aliases normalize to the same supported type; an explicit draft date is nullable.
+ await db.query('update public.events set event_type=\'FIFTY\' where id=$1',[b]);
+ assert.equal(await save(b,actor,1,{...plan,eventType:'fifty',age:50,eventDate:null}),2);checks++;
+ assert.equal((await db.query('select event_date d from public.events where id=$1',[b])).rows[0].d,null);checks++;
+ await db.query('update public.events set event_type=\'BIRTHDAY\' where id=$1',[a]);
+ assert.equal(await save(a,actor,3,plan),4);checks++;
+ // Parent cascade must remove only the target plan; no revision trigger touches deleted parents.
+ await db.query('delete from public.events where id=$1',[a]);
+ assert.equal((await db.query('select count(*)::integer n from public.celebration_party_plans')).rows[0].n,1);checks++;
+ console.log(JSON.stringify({checks,status:'PASS_SYNTHETIC_POSTGRES_WASM',limits:['not_supabase_schema_parity','not_multiconnection_concurrency','not_remote_or_production_apply']}));
+}catch(error){console.error(JSON.stringify({status:'FAIL',message:error.message,code:error.code,position:error.position}));process.exitCode=1;}finally{await db.close();}

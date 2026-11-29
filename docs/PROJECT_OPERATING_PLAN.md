@@ -32,3 +32,6 @@ Il progetto completo resta INCOMPLETO. Prima di un’altra fase impegnativa: per
 
 ## Ripresa corrente
 Il secondo gruppo è persistito nella PR98 a6846f85. Per esiti finali e prossima implementazione prevale docs/WORK_CHECKPOINT_20261128.md, senza cancellare i checkpoint precedenti.
+
+## Ripresa del 29 novembre
+Stato remoto PR98 verificato5e7ea20; riepilogo versione6 letto. Aperto branch feature/celebrations-20261129/PR99; dominio salvato remoto7d803c0 con24 test PASS. Modello/UI/API nuovi senza alterare capacità pubbliche, route e API default404 dietro CELEBRATION_PREVIEW. Test SQL su runtime isolato separati dal mock API. Nessuna operazione Production autorizzata. Prossimo checkpoint: docs/eventi/celebrazioni/CHECKPOINT_20261129.md.

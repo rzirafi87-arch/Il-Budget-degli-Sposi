@@ -1,0 +1,36 @@
+name: Celebrations isolated checks
+on:
+  pull_request:
+    branches: [integration/project-completion-20261128]
+    paths:
+      - 'src/features/events/celebrations/**'
+      - 'src/app/api/my/celebration-plan/**'
+      - 'src/app/**/anteprima/feste/**'
+      - 'src/app/__tests__/celebration-preview-gate.test.tsx'
+      - 'supabase/migrations/*celebration*'
+      - 'scripts/tests/celebration-plans-pglite.mjs'
+      - '.github/workflows/celebrations-isolated.yml'
+permissions:
+  contents: read
+concurrency:
+  group: celebrations-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
+      - run: npm run typecheck
+      - name: Install isolated PostgreSQL WASM runtime
+        run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1
+      - name: Synthetic SQL drill without external databases or credentials
+        run: CELEBRATION_PGLITE_MODULE="$RUNNER_TEMP/celebration-sql/node_modules/@electric-sql/pglite/dist/index.js" node scripts/tests/celebration-plans-pglite.mjs
