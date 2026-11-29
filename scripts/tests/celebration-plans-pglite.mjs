@@ -63,5 +63,28 @@ try {
  // Parent cascade must remove only the target plan; no revision trigger touches deleted parents.
  await db.query('delete from public.events where id=$1',[a]);
  assert.equal((await db.query('select count(*)::integer n from public.celebration_party_plans')).rows[0].n,1);checks++;
+ // Creation is a separate transaction: retries must not duplicate or overwrite.
+ await db.exec('alter table public.events add column public_id text unique, add column name text, add column language text');
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261129120000_create_celebration.sql',import.meta.url),'utf8'));
+ const created='44444444-4444-4444-8444-444444444444';
+ const createFn='public.create_celebration(uuid,uuid,text,text,text,jsonb)';
+ const create=async(who=actor,p=plan,name='Synthetic birthday')=>(await db.query('select public.create_celebration($1,$2,$3,$4,$5,$6::jsonb) id',[created,who,'synthetic-public-id',name,'it',JSON.stringify(p)])).rows[0].id;
+ for(const role of ['anon','authenticated']){assert.equal((await db.query("select has_function_privilege($1,$2,'EXECUTE') ok",[role,createFn])).rows[0].ok,false);checks++;}
+ assert.equal(await create(),created);checks++;
+ assert.equal(await create(),created);checks++;
+ assert.equal((await db.query('select count(*)::integer n from public.events where id=$1',[created])).rows[0].n,1);checks++;
+ assert.deepEqual((await db.query('select revision,plan from public.celebration_party_plans where event_id=$1',[created])).rows[0],{revision:1,plan});checks++;
+ await rejected(()=>create(stranger),'EVENT_UNAVAILABLE');checks++;
+ await rejected(()=>create(actor,{...plan,theme:'retry changed'}),'CELEBRATION_CREATE_CONFLICT');checks++;
+ await rejected(()=>create(actor,plan,'Changed name'),'CELEBRATION_CREATE_CONFLICT');checks++;
+ // An error after the event INSERT must leave neither event nor plan behind.
+ await db.exec("create function public.synthetic_create_guard() returns trigger language plpgsql as $$begin if new.plan->>'theme'='reject-after-insert' then raise exception 'SYNTHETIC_CREATE_FAILURE';end if;return new;end $$; create trigger synthetic_create_guard before insert on public.celebration_party_plans for each row execute function public.synthetic_create_guard()");
+ const failed='55555555-5555-4555-8555-555555555555';
+ await rejected(()=>db.query('select public.create_celebration($1,$2,$3,$4,$5,$6::jsonb)',[failed,actor,'synthetic-failure','Synthetic failure','it',JSON.stringify({...plan,theme:'reject-after-insert'})]),'SYNTHETIC_CREATE_FAILURE');checks++;
+ assert.equal((await db.query('select count(*)::integer n from public.events where id=$1',[failed])).rows[0].n,0);checks++;
+ assert.equal((await db.query('select count(*)::integer n from public.celebration_party_plans where event_id=$1',[failed])).rows[0].n,0);checks++;
+ assert.equal(await save(created,actor,1,{...plan,theme:'edited after creation'}),2);checks++;
+ await rejected(()=>create(),'CELEBRATION_CREATE_CONFLICT');checks++;
+ assert.equal((await db.query('select revision r from public.celebration_party_plans where event_id=$1',[b])).rows[0].r,2);checks++;
  console.log(JSON.stringify({checks,status:'PASS_SYNTHETIC_POSTGRES_WASM',limits:['not_supabase_schema_parity','not_multiconnection_concurrency','not_remote_or_production_apply']}));
 }catch(error){console.error(JSON.stringify({status:'FAIL',message:error.message,code:error.code,position:error.position}));process.exitCode=1;}finally{await db.close();}
