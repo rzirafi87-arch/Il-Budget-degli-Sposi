@@ -1,6 +1,9 @@
 # Piano operativo unico — 28 novembre 2026
 
 ## Ripresa locale corrente — 29 novembre 2026
+Aggiornamento corrente: codice `4b586317`, preceduto da `c1e2e006`, pubblicato sul branch isolato. 175 test, TypeScript, build canonica, 52 verifiche SQL con riapertura e 18 gate HTTP locali PASS nei rispettivi perimetri. Il blocco build locale precedente è superato dall'installazione isolata dal lockfile e dalla separazione degli import client/server. Prossima azione: transazione dedicata acconti/saldi birthday/fifty, poi dettagli catalogo e stack completo temporaneo. Evidenza corrente `docs/eventi/celebrazioni/CHECKPOINT_ISOLAMENTO_20261129.md`. Nessun PASS complessivo dei nuovi eventi; gli altri settori del progetto restano nei rispettivi stati della checklist canonica.
+
+Stato alla ripresa precedente:
 PR99 HEAD remoto verificato `3506cb24`; prosecuzione isolata su `codex/celebrations-continue-20261129`, commit implementazione `020767b3` e `484c3c7b`. Creazione atomica e percorsi dedicati ai moduli condivisi implementati, non attivati. Evidenze, limiti e prossime azioni in `docs/eventi/celebrazioni/RIPRESA_LOCALE_20261129.md`. Flusso completo ancora INCOMPLETO: priorità schema completo temporaneo, evento atteso nelle mutazioni condivise e QA browser multi-evento. PASS storici conservati.
 
 ## Autorizzazione e continuità

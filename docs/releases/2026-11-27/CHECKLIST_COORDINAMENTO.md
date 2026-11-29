@@ -1,5 +1,8 @@
 # Aggiornamento operativo — 29 novembre 2026
 
+## Checkpoint corrente isolamento e build — codice `4b586317`
+Branch isolato `codex/celebrations-continue-20261129`. **PASS nel perimetro locale:** 175 test/21 suite, TypeScript, build canonica Next16.3.8 dal lockfile, 52 verifiche SQL sintetiche con chiusura/riapertura da disco e 18 controlli HTTP default404 in cinque lingue. Introdotto confronto dell'evento mostrato nelle richieste dei moduli; creazione/approvazione spesa birthday/fifty non completano automaticamente il pagato. **INCOMPLETO:** registrazione dedicata acconti/saldi, link dettagli catalogo, schema Supabase completo e browser autenticato multi-evento. Evidenze e limiti: `docs/eventi/celebrazioni/CHECKPOINT_ISOLAMENTO_20261129.md`. Backup configurazioni resta STOP; PASS storici conservati; nessuna operazione Production.
+
 ## Prosecuzione locale dalla HEAD PR99 verificata `3506cb24`
 Creazione atomica birthday/fifty, UI in cinque lingue e accessi isolati ai cinque moduli salvati in `020767b3` / `484c3c7b` sul branch `codex/celebrations-continue-20261129`. 79 test mirati e 48 verifiche SQL sintetiche PASS; quattro suite condivise (48 test) PASS. **INCOMPLETO**: nessun PASS browser o stack Supabase completo; concorrenza fra schede e navigazione interna dei moduli da completare prima di attivazione. Build Turbopack bloccata dalla junction locale; stato Webpack separato nel checkpoint. Nessun cambiamento Production. Dettagli: `docs/eventi/celebrazioni/RIPRESA_LOCALE_20261129.md`. Le attestazioni storiche seguenti restano nel perimetro originale.
 
