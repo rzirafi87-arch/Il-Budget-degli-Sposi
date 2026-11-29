@@ -1,3 +1,18 @@
+# Aggiornamento operativo — 29 novembre 2026
+
+Questa sezione integra i checkpoint del28/11 conservati sotto. Branch feature/celebrations-20261129, PR99, codice1d7eeff1b304c79499a65bc0b52f7e31fce95015.
+
+| Evento | Area | Stato | Ambiente | Evidenza | Limiti / prossimo passo |
+|---|---|---|---|---|---|
+| Compleanno/50 | Modello/UI/API | Completato nel perimetro, integrazione in corso | Locale |55 test in5 suite, TypeScript/build PASS29/11 | Non è QA completo dei due eventi; creazione e moduli condivisi da integrare |
+| Compleanno/50 | Persistenza | Completato drill sintetico | PostgreSQL WASM isolato |33 verifiche SQL PASS, migrazione locale20261129084925 | Non parità schema Supabase o concorrenza multi-connessione; verificare stack completo |
+| Compleanno/50 | Pubblicazione | Non attivato | Ambienti condivisi invariati | Flag CELEBRATION_PREVIEW non impostato, default404 | Nessun nuovo evento pubblico; nessuna migrazione remota |
+| Tutti | Gate precedenti | PASS/STOP conservati nel perimetro storico | QA/Production invariati | Main/PR95/PR97 remoti invariati alla ripresa | Backup configurazioni Auth/Vercel ancora STOP; Safari/iOS non certificato |
+
+Checkpoint specifico docs/eventi/celebrazioni/CHECKPOINT_20261129.md. Prossima azione: stack isolato completo e creazione evento, poi budget/pagamenti/invitati, senza usare API legacy.
+
+---
+
 # Aggiornamento operativo — 28 novembre 2026
 
 Questa sezione è corrente; le sezioni datate seguenti sono storico. Non estendere i PASS oltre SHA, ambiente e perimetro indicati. Nessuna operazione Production autorizzata.

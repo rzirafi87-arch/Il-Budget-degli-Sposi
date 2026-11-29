@@ -1,0 +1,120 @@
+/** Editorial implementation proposal: no approval or public activation implied.
+ * Birthday references: docs/events/birthday/Compleanno_{Revisione.docx,Testi_e_budget.xlsx}.
+ * Fifty references: docs/events/fifty/Festa_dei_50_anni.html.
+ * Data belongs to one authoritative event; this module never selects or persists events.
+ */
+export const celebrationEditorialStatus = 'proposal_pending_review' as const;
+export type CelebrationType = 'birthday' | 'fifty';
+export type CelebrationLocale = 'it' | 'en' | 'fr' | 'es' | 'de';
+export type CelebrationPlan = {
+  version: 1;
+  eventType: CelebrationType;
+  role: 'celebrant' | 'organizer';
+  scenario: 'home' | 'restaurant' | 'hall' | 'undecided';
+  celebrantName: string;
+  age: number | null;
+  eventDate: string | null;
+  startTime: string;
+  venue: string;
+  address: string;
+  replyBy: string | null;
+  replyContact: string;
+  theme: string;
+  privateNotes: string;
+  programme: { id: string; title: string; at: string }[];
+  completed: Record<string, boolean>;
+};
+export function emptyCelebrationPlan(eventType: CelebrationType): CelebrationPlan {
+  return { version: 1, eventType, role: 'celebrant', scenario: 'undecided', celebrantName: '',
+    age: eventType === 'fifty' ? 50 : null, eventDate: null, startTime: '', venue: '', address: '',
+    replyBy: null, replyContact: '', theme: '', privateNotes: '', programme: [], completed: {} };
+}
+export function validCelebrationDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T12:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+const validTime = (value: unknown): value is string => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+const taskDefinitions = [
+  ['prepare', -30], ['invite', -21], ['replies', -7], ['final', -2], ['party', 0], ['close', 1],
+] as const;
+export type CelebrationTaskId = typeof taskDefinitions[number][0];
+export function parseCelebrationPlan(value: unknown): { ok: true; plan: CelebrationPlan } | { ok: false; error: string } {
+  const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
+  if (!object(value)) return fail('PLAN_INVALID');
+  const keys = Object.keys(emptyCelebrationPlan('birthday'));
+  if (Object.keys(value).some(key => !keys.includes(key)) || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
+  if (value.version !== 1 || !['birthday', 'fifty'].includes(value.eventType as string)) return fail('EVENT_TYPE_INVALID');
+  if (!['celebrant', 'organizer'].includes(value.role as string)) return fail('ROLE_INVALID');
+  if (!['home', 'restaurant', 'hall', 'undecided'].includes(value.scenario as string)) return fail('SCENARIO_INVALID');
+  const limits = { celebrantName: 120, venue: 200, address: 300, replyContact: 200, theme: 120, privateNotes: 4000 };
+  for (const [key, limit] of Object.entries(limits)) {
+    const field = value[key];
+    if (typeof field !== 'string' || field.length > limit || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(field)) return fail('TEXT_INVALID');
+    if (key !== 'privateNotes' && /[\r\n]/.test(field)) return fail('TEXT_INVALID');
+  }
+  if (value.age !== null && (typeof value.age !== 'number' || !Number.isInteger(value.age) || value.age < 0 || value.age > 130)) return fail('AGE_INVALID');
+  if (value.eventType === 'fifty' && value.age !== 50) return fail('FIFTY_AGE_INVALID');
+  if (value.eventDate !== null && !validCelebrationDate(value.eventDate)) return fail('DATE_INVALID');
+  if (value.replyBy !== null && !validCelebrationDate(value.replyBy)) return fail('REPLY_DATE_INVALID');
+  if (typeof value.startTime !== 'string' || (value.startTime !== '' && !validTime(value.startTime))) return fail('TIME_INVALID');
+  if (typeof value.replyBy === 'string' && typeof value.eventDate === 'string' && value.replyBy > value.eventDate) return fail('REPLY_AFTER_EVENT');
+  if (!Array.isArray(value.programme) || value.programme.length > 40) return fail('PROGRAMME_INVALID');
+  const ids = new Set<string>();
+  for (const item of value.programme) {
+    if (!object(item) || Object.keys(item).sort().join(',') !== 'at,id,title') return fail('PROGRAMME_INVALID');
+    if (typeof item.id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(item.id) || ids.has(item.id)) return fail('PROGRAMME_ID_INVALID');
+    ids.add(item.id);
+    if (typeof item.title !== 'string' || !item.title.trim() || item.title.length > 160 || /[\r\n\u0000-\u001F\u007F]/.test(item.title)) return fail('PROGRAMME_TITLE_INVALID');
+    if (typeof item.at !== 'string' || item.at.length !== 16 || !validCelebrationDate(item.at.slice(0, 10)) || item.at[10] !== 'T' || !validTime(item.at.slice(11))) return fail('PROGRAMME_DATE_INVALID');
+    if (value.eventDate && item.at < `${value.eventDate}T${value.startTime || '00:00'}`) return fail('PROGRAMME_BEFORE_EVENT');
+  }
+  const completed = value.completed;
+  if (!object(completed) || Object.keys(completed).some(key => !taskDefinitions.some(([id]) => id === key) || typeof completed[key] !== 'boolean')) return fail('CHECKLIST_INVALID');
+  // Reconstruct nested containers; no shared references with caller input.
+  const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed } } as CelebrationPlan;
+  return { ok: true, plan };
+}
+export function celebrationDue(day: string | null, offset: number): string | null {
+  if (!validCelebrationDate(day) || !Number.isInteger(offset) || Math.abs(offset) > 36600) return null;
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  const result = date.toISOString().slice(0, 10);
+  return validCelebrationDate(result) ? result : null;
+}
+export function celebrationChecklist(plan: CelebrationPlan) {
+  return taskDefinitions.map(([id, offset]) => ({ id, offset, due: celebrationDue(plan.eventDate, offset),
+    titleKey: `${plan.eventType}.tasks.${id}${['prepare', 'final'].includes(id) && plan.scenario !== 'undecided' ? `.${plan.scenario}` : ''}`,
+    completed: plan.completed[id] === true }));
+}
+const wording = {
+  it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },
+  en: { birthday: ['Join me for my birthday!', 'Join us for the birthday of'], fifty: ['I’m turning 50 and would love to celebrate with you!', 'Join us for the 50th birthday of'], at: 'at', theme: 'Theme', reply: 'Please reply by' },
+  fr: { birthday: ['Je fête mon anniversaire !', 'Fêtons l’anniversaire de'], fifty: ['Je fête mes 50 ans et j’aimerais te retrouver !', 'Fêtons les 50 ans de'], at: 'à', theme: 'Thème', reply: 'Merci de répondre avant le' },
+  es: { birthday: ['¡Te invito a celebrar mi cumpleaños!', 'Celebremos el cumpleaños de'], fifty: ['¡Cumplo 50 años y me encantaría celebrarlo contigo!', 'Celebremos los 50 años de'], at: 'a las', theme: 'Tema', reply: 'Confirma antes del' },
+  de: { birthday: ['Feiere meinen Geburtstag mit mir!', 'Wir feiern Geburtstag mit'], fifty: ['Ich werde 50 und würde gern mit dir feiern!', 'Wir feiern den 50. Geburtstag mit'], at: 'um', theme: 'Motto', reply: 'Bitte antworte bis' },
+} as const;
+export function celebrationInvitation(input: CelebrationPlan, locale: CelebrationLocale = 'it'): { ready: boolean; text: string; missing: string[] } {
+  const parsed = parseCelebrationPlan(input);
+  if (!parsed.ok) return { ready: false, text: '', missing: [parsed.error] };
+  const plan = parsed.plan;
+  const missing = ['eventDate', 'startTime', 'venue', 'replyBy', 'replyContact'].filter(key => !plan[key as keyof CelebrationPlan]);
+  if (!plan.venue.trim() || !plan.replyContact.trim()) {
+    if (!plan.venue.trim() && !missing.includes('venue')) missing.push('venue');
+    if (!plan.replyContact.trim() && !missing.includes('replyContact')) missing.push('replyContact');
+  }
+  if (plan.role === 'organizer' && !plan.celebrantName.trim()) missing.push('celebrantName');
+  if (missing.length) return { ready: false, text: '', missing };
+  const lang = Object.hasOwn(wording, locale) ? locale : 'it';
+  const w = wording[lang];
+  const format = (day: string) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
+  // Explicit whitelist: programme, completed, privateNotes and future fields never enter the message.
+  return { ready: true, missing: [], text: [
+    plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
+    `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
+    [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),
+    plan.theme.trim() ? `${w.theme}: ${plan.theme.trim()}` : '',
+    `${w.reply} ${format(plan.replyBy!)} · ${plan.replyContact.trim()}`,
+  ].filter(Boolean).join('\n') };
+}
