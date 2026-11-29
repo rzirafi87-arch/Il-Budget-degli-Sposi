@@ -4,7 +4,7 @@ import { AppButton } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { getIntlLocale } from "@/i18n/localeFormat";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
-import { LOCATION_TYPES,PLACE_TYPES,SUPPLIER_TYPES } from "@/lib/catalogContributions";
+import { LOCATION_TYPES,PLACE_TYPES,SUPPLIER_TYPES } from "@/lib/catalogContributionTypes";
 import type { CatalogEntityType } from "@/lib/catalogSearch";
 import { useLocale,useTranslations } from "next-intl";
 type Submission={id:string;entity_type:CatalogEntityType;payload:{name:string;type:string};status:string;created_at:string};

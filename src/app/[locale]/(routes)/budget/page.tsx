@@ -1,4 +1,5 @@
 "use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { compareBudgetItems, type PlannedBudgetItem } from "@/lib/budgetComparison";
 import ExportPDFButton from "@/components/ExportPDFButton";
@@ -35,6 +36,7 @@ type Row = {
 };
 
 export default function BudgetPage() {
+  const eventFetch=useEventFetch();
   const country = getUserCountrySafe();
   const t = useTranslations();
   const locale = useLocale();
@@ -61,8 +63,8 @@ export default function BudgetPage() {
 
         // Fetch approved expenses and planned budget in parallel
         const [expensesRes, plannedRes] = await Promise.all([
-          fetch("/api/my/expenses", { headers }),
-          fetch(`/api/budget-items?country=${encodeURIComponent(country)}`, { headers }),
+          eventFetch("/api/my/expenses", { headers }),
+          eventFetch(`/api/budget-items?country=${encodeURIComponent(country)}`, { headers }),
         ]);
 
         if (!expensesRes.ok || !plannedRes.ok) throw new Error("BUDGET_READ_FAILED");

@@ -41,6 +41,11 @@ const resolved = (accessRole: "owner" | "partner" | "legacy", resolvedOwner = ow
 });
 
 describe("Branch 51 canonical API authorization", () => {
+  it('refuses a request rendered for another event even when both are accessible',async()=>{
+    mockedRequireUser.mockResolvedValue({userId:ownerId});mockedResolve.mockResolvedValue(resolved('owner'));
+    const req={headers:new Headers({'X-Expected-Event-Id':'another-event'})} as NextRequest;
+    await expect(requireEventAccess(req,'owner-or-partner')).rejects.toThrow('EVENT_CHANGED');
+  });
   beforeEach(() => {
     jest.resetAllMocks();
     mockedRequireUser.mockResolvedValue({ userId: ownerId });

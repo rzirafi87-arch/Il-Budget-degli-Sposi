@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import ExportButton from "@/components/ExportButton";
 import { fetchMyTables } from "@/lib/fetchMyTables";
@@ -59,6 +60,7 @@ type Table = {
 };
 
 export default function InvitatiPage() {
+  const eventFetch=useEventFetch();
   const t = useTranslations("guestsPage");
   const [activeTab, setActiveTab] = useState<"guests" | "tables">("guests");
   const [party, setParty] = useState(false);
@@ -89,7 +91,7 @@ export default function InvitatiPage() {
     setLoadingTables(true);
     setTablesError(false);
     try {
-      const res = await fetchMyTables();
+      const res = await fetchMyTables(eventFetch);
       if (!res.ok) throw new Error("TABLES_LOAD_FAILED");
       const json = await res.json();
       setTables((json.tables || []).map((t: Record<string, unknown>) => ({
@@ -113,7 +115,7 @@ export default function InvitatiPage() {
       const headers: HeadersInit = {};
       if (jwt) headers.Authorization = `Bearer ${jwt}`;
 
-      const res = await fetch("/api/my/guests", { headers });
+      const res = await eventFetch("/api/my/guests", { headers });
       if (!res.ok) throw new Error("GUESTS_LOAD_FAILED");
       const json = await res.json();
 
@@ -191,7 +193,7 @@ export default function InvitatiPage() {
         return;
       }
 
-      const res = await fetch("/api/my/guests", {
+      const res = await eventFetch("/api/my/guests", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -279,7 +281,7 @@ export default function InvitatiPage() {
         return;
       }
 
-      const res = await fetch("/api/my/guests", {
+      const res = await eventFetch("/api/my/guests", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

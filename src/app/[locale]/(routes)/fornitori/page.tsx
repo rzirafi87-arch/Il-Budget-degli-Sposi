@@ -1,4 +1,5 @@
 "use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { CatalogMap } from "@/components/catalog/CatalogMap";
 import ContributionPanel from "@/components/catalog/ContributionPanel";
@@ -18,6 +19,7 @@ type Pagination = { page:number; pageSize:number; total:number; totalPages:numbe
 const categories = ["Beauty & Benessere","Catering","Location & Catering","Sposa","Foto & Video","Fiori & Decor","Gioiellerie","Inviti & Stationery","Trasporti","Sposo","Musica & Intrattenimento","Viaggio di nozze","Ricevimento Location","Bomboniere & Regali","Fiorai","Musica Ricevimento","Fotografi","fiori"];
 
 export default function SuppliersPage() {
+  const eventFetch=useEventFetch();
   const t = useTranslations("catalogSearch");
   const ui = useTranslations("milestone8.suppliers");
   const planningT = useTranslations("branch49Planning");
@@ -37,7 +39,7 @@ export default function SuppliersPage() {
     if(q)p.set("q",q); if(category)p.set("category",category); if(verification)p.set("verification",verification);
     if(city)p.set("city",city); if(province)p.set("province",province); if(region)p.set("region",region);
     if(currentPosition){p.set("latitude",String(currentPosition.latitude));p.set("longitude",String(currentPosition.longitude));p.set("radius",radius);}
-    try { const response=await fetch(`/api/catalog/search?${p}`,{cache:"no-store"});
+    try { const response=await eventFetch(`/api/catalog/search?${p}`,{cache:"no-store"});
       const body=await response.json(); if(!response.ok) throw new Error(ui("loadError"));
       setItems(body.results||[]); setPagination(body.pagination||{page:next,pageSize:12,total:0,totalPages:1}); setPage(next);
       const shareable=new URLSearchParams(p); shareable.delete("latitude");shareable.delete("longitude");shareable.delete("radius");shareable.delete("entityType");shareable.delete("pageSize"); window.history.replaceState(null,"",`?${shareable}`);
@@ -47,17 +49,17 @@ export default function SuppliersPage() {
   useEffect(()=>{ async function initial(){
     const params=new URLSearchParams(window.location.search); setQ(params.get("q")||"");setCategory(params.get("category")||"");setCity(params.get("city")||"");setProvince(params.get("province")||"");setRegion(params.get("region")||"");setVerification(params.get("verification")||"");
     const initialParams=new URLSearchParams(params); initialParams.set("entityType","supplier"); initialParams.set("pageSize","12");
-    const publicRequest=fetch(`/api/catalog/search?${initialParams}`).then(r=>r.json());
+    const publicRequest=eventFetch(`/api/catalog/search?${initialParams}`).then(r=>r.json());
     const {data}=await getBrowserClient().auth.getSession(); const jwt=data.session?.access_token;
-    const privateRequest=jwt?fetch("/api/my/suppliers",{headers:{authorization:`Bearer ${jwt}`}}).then(r=>r.ok?r.json():null):Promise.resolve(null);
+    const privateRequest=jwt?eventFetch("/api/my/suppliers",{headers:{authorization:`Bearer ${jwt}`}}).then(r=>r.ok?r.json():null):Promise.resolve(null);
     const [catalog,privateData]=await Promise.all([publicRequest,privateRequest]);setItems(catalog.results||[]);setPagination(catalog.pagination||{page:1,pageSize:12,total:0,totalPages:1});setPage(Number(params.get("page"))||1);setSaved(privateData?.savedSuppliers||[]);setLoading(false);
   } void initial(); },[]);
 
   function submit(e:FormEvent){e.preventDefault();void load(1);}
   function located(next:CurrentPosition){setPosition(next);setSort("NEAREST");void load(1,next,"NEAREST");}
   const savedBy=(id:string)=>saved.find(s=>s.supplier_id===id);
-  async function toggle(id:string){setError(null);const current=savedBy(id);const {data}=await getBrowserClient().auth.getSession();const token=data.session?.access_token;if(!token){setError(ui("authRequired"));return;}const r=await fetch(current?`/api/my/suppliers?resource_id=${current.id}`:"/api/my/suppliers",{method:current?"DELETE":"POST",headers:{"content-type":"application/json",authorization:`Bearer ${token}`},body:current?undefined:JSON.stringify({supplier_id:id})});if(r.ok){if(current)setSaved(v=>v.filter(s=>s.id!==current.id));else{const j=await r.json();setSaved(v=>[...v,j.savedSupplier]);}}else setError(ui("saveError"));}
-  async function toggleSelection(id:string){const current=savedBy(id);if(!current)return;setPendingId(id);setError(null);try{const {data}=await getBrowserClient().auth.getSession();const token=data.session?.access_token;if(!token){setError(ui("authRequired"));return;}const status=current.status==="SELECTED"?"SAVED":"SELECTED";const response=await fetch("/api/my/suppliers",{method:"PATCH",headers:{"content-type":"application/json",authorization:`Bearer ${token}`},body:JSON.stringify({resource_id:current.id,status})});if(!response.ok){setError(planningT("supplier.updateError"));return;}const body=await response.json();setSaved(value=>value.map(item=>item.id===current.id?body.savedSupplier:item));}finally{setPendingId(null);}}
+  async function toggle(id:string){setError(null);const current=savedBy(id);const {data}=await getBrowserClient().auth.getSession();const token=data.session?.access_token;if(!token){setError(ui("authRequired"));return;}const r=await eventFetch(current?`/api/my/suppliers?resource_id=${current.id}`:"/api/my/suppliers",{method:current?"DELETE":"POST",headers:{"content-type":"application/json",authorization:`Bearer ${token}`},body:current?undefined:JSON.stringify({supplier_id:id})});if(r.ok){if(current)setSaved(v=>v.filter(s=>s.id!==current.id));else{const j=await r.json();setSaved(v=>[...v,j.savedSupplier]);}}else setError(ui("saveError"));}
+  async function toggleSelection(id:string){const current=savedBy(id);if(!current)return;setPendingId(id);setError(null);try{const {data}=await getBrowserClient().auth.getSession();const token=data.session?.access_token;if(!token){setError(ui("authRequired"));return;}const status=current.status==="SELECTED"?"SAVED":"SELECTED";const response=await eventFetch("/api/my/suppliers",{method:"PATCH",headers:{"content-type":"application/json",authorization:`Bearer ${token}`},body:JSON.stringify({resource_id:current.id,status})});if(!response.ok){setError(planningT("supplier.updateError"));return;}const body=await response.json();setSaved(value=>value.map(item=>item.id===current.id?body.savedSupplier:item));}finally{setPendingId(null);}}
   const selectedCount=saved.filter(item=>item.status==="SELECTED").length;
 
   return <section className="space-y-6"><PageHeader eyebrow={ui("eyebrow")} title={ui("title")} description={ui("description")} icon={<Store size={24} aria-hidden/>}/>

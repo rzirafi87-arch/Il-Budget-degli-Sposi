@@ -1,7 +1,7 @@
 import { authErrorResponse, getBearer, requireUser } from "@/lib/apiAuth";
 import { logger } from "@/lib/logger";
 import { getServiceClient } from "@/lib/supabaseServer";
-import { requireServerCurrentEvent } from "@/lib/currentEvent";
+import { requireServerCurrentEvent,currentEventErrorResponse } from "@/lib/currentEvent";
 import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     }
     const db = getServiceClient();
     const { userId } = await requireUser(req);
-    const {eventId, eventType} = await requireServerCurrentEvent(userId);
+    const {eventId, eventType} = await requireServerCurrentEvent(userId,req);
     const [eventResult, familiesResult, guestsResult, recipientsResult] = await Promise.all([
       db.from("events").select("default_rsvp_deadline").eq("id", eventId).single(),
       db.from("family_groups").select("*").eq("event_id", eventId).order("created_at", { ascending: true }),
@@ -49,6 +49,7 @@ export async function GET(req: NextRequest) {
       defaultRsvpDeadline: eventResult.data?.default_rsvp_deadline || "",
     });
   } catch (err: unknown) {
+    const eventError=currentEventErrorResponse(err);if(eventError)return fail(eventError.error,eventError.status);
     const authResponse = authErrorResponse(err);
     if (authResponse) return authResponse;
     const message = err instanceof Error ? err.message : "Internal error";
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
   try {
     const db = getServiceClient();
     const { userId } = await requireUser(req);
-    const eventId = (await requireServerCurrentEvent(userId)).eventId;
+    const eventId = (await requireServerCurrentEvent(userId,req)).eventId;
     const body = await req.json();
     if (!Array.isArray(body?.guests) || !Array.isArray(body?.familyGroups) || !Array.isArray(body?.nonInvitedRecipients)) {
       return fail("GUEST_SNAPSHOT_INVALID", 400);
@@ -83,6 +84,7 @@ export async function POST(req: NextRequest) {
     }
     return NextResponse.json(data || { success: true });
   } catch (err: unknown) {
+    const eventError=currentEventErrorResponse(err);if(eventError)return fail(eventError.error,eventError.status);
     const authResponse = authErrorResponse(err);
     if (authResponse) return authResponse;
     const message = err instanceof Error ? err.message : "Internal error";

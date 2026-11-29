@@ -1,4 +1,5 @@
 "use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { translator as baptismTranslator } from "@/features/events/baptism/model";
 import ImageCarousel from "@/components/ImageCarousel";
@@ -37,6 +38,7 @@ const VENUE_TYPES = ["villa", "castle", "hotel", "resort", "restaurant", "recept
 const LOCATION_ROLES: LocationRole[] = ["reception", "ceremony", "accommodation", "party", "other"];
 
 export default function LocationsPage() {
+  const eventFetch=useEventFetch();
   const locale = useLocale();
   const t = useTranslations("locationsCatalog");
   const planningT = useTranslations("branch49Planning");
@@ -70,7 +72,7 @@ export default function LocationsPage() {
   }, []);
 
   const loadSaved = useCallback(async (accessToken: string) => {
-    const response = await fetch("/api/my/locations", { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" });
+    const response = await eventFetch("/api/my/locations", { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" });
     if (!response.ok) return;
     const payload = (await response.json()) as { savedLocations?: SavedLocation[] };
     const map: Record<string, SavedLocation> = {};
@@ -95,7 +97,7 @@ export default function LocationsPage() {
     if (verification) params.set("verification", verification);
     if (position) { params.set("latitude", String(position.latitude)); params.set("longitude", String(position.longitude)); params.set("radius", "100"); params.set("sort", "NEAREST"); }
     try {
-      const response = await fetch(`/api/locations?${params}`, { cache: "no-store" });
+      const response = await eventFetch(`/api/locations?${params}`, { cache: "no-store" });
       const payload = (await response.json()) as { locations?: Location[]; pagination?: Pagination; error?: string };
       if (!response.ok) throw new Error(payload.error || t("loadError"));
       setLocations(payload.locations || []);
@@ -110,7 +112,7 @@ export default function LocationsPage() {
     if (!token) { showToast(t("authRequired"), "info"); return; }
     setPending((p) => ({ ...p, [location.id]: true }));
     try {
-      const response = await fetch("/api/my/locations", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ location_id: location.id, location_role: locationRole }) });
+      const response = await eventFetch("/api/my/locations", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ location_id: location.id, location_role: locationRole }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || t("saveError"));
       setSaved((current) => ({ ...current, [location.id]: payload.savedLocation as SavedLocation }));
@@ -123,7 +125,7 @@ export default function LocationsPage() {
     const item = saved[location.id]; if (!item || !token) return;
     setPending((p) => ({ ...p, [location.id]: true }));
     try {
-      const response = await fetch("/api/my/locations", { method: "PATCH", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id, ...updates }) });
+      const response = await eventFetch("/api/my/locations", { method: "PATCH", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id, ...updates }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || t("saveError"));
       setSaved((current) => ({ ...current, [location.id]: payload.savedLocation as SavedLocation }));
@@ -135,7 +137,7 @@ export default function LocationsPage() {
     const item = saved[location.id]; if (!item || !token) return;
     setPending((p) => ({ ...p, [location.id]: true }));
     try {
-      const response = await fetch(`/api/my/locations?id=${item.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      const response = await eventFetch(`/api/my/locations?id=${item.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
       if (!response.ok) throw new Error(t("removeError"));
       setSaved((current) => { const next = { ...current }; delete next[location.id]; return next; });
       showToast(t("removed"), "info");

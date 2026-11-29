@@ -1,4 +1,5 @@
 "use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { useToast } from "@/components/ToastProvider";
 import { WEDDING_BUDGET_CATEGORIES } from "@/constants/budgetCategories";
@@ -29,6 +30,7 @@ type Props = { onCreated?: () => void | Promise<void>; compact?: boolean };
 const CUSTOM = "__custom__";
 
 export function ExpenseForm({ onCreated, compact = false }: Props) {
+  const eventFetch=useEventFetch();
   const t = useTranslations();
   const { showToast } = useToast();
   const categories = useMemo(() => Object.keys(WEDDING_BUDGET_CATEGORIES), []);
@@ -49,7 +51,7 @@ export function ExpenseForm({ onCreated, compact = false }: Props) {
     void (async () => {
       const { data } = await getBrowserClient().auth.getSession();
       if (!data.session) return;
-      const response = await fetch("/api/my/suppliers", {
+      const response = await eventFetch("/api/my/suppliers", {
         headers: { Authorization: `Bearer ${data.session.access_token}` },
       });
       if (!response.ok) return;
@@ -81,7 +83,7 @@ export function ExpenseForm({ onCreated, compact = false }: Props) {
         notes: notes.trim(),
         fromDashboard: false,
       };
-      const response = await fetch("/api/my/expenses", {
+      const response = await eventFetch("/api/my/expenses", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
         body: JSON.stringify(record),

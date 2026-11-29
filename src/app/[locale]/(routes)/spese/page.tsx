@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { WEDDING_BUDGET_CATEGORIES } from "@/constants/budgetCategories";
 
@@ -39,6 +40,7 @@ const CATEGORIES_MAP = WEDDING_BUDGET_CATEGORIES;
 const ALL_CATEGORIES = Object.keys(CATEGORIES_MAP);
 
 export default function SpesePage() {
+  const eventFetch=useEventFetch();
   const t = useTranslations();
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const country = getUserCountrySafe();
@@ -80,7 +82,7 @@ export default function SpesePage() {
         headers.Authorization = `Bearer ${jwt}`;
       }
 
-      const r = await fetch("/api/my/expenses", { headers });
+      const r = await eventFetch("/api/my/expenses", { headers });
       const j = await r.json();
 
       setExpenses(j.expenses || []);
@@ -102,7 +104,7 @@ export default function SpesePage() {
         return;
       }
 
-      const r = await fetch(`/api/my/expenses/${id}`, {
+      const r = await eventFetch(`/api/my/expenses/${id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

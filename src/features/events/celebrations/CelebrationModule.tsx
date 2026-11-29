@@ -3,6 +3,7 @@ import {useEffect,useState,type ReactNode} from 'react';
 import {getBrowserClient} from '@/lib/supabaseBrowser';
 import {getCelebrationCopy} from './copy';
 import type {CelebrationType} from './model';
+import {EventRequestScope} from '@/lib/EventRequestScope';
 // Shared modules are mounted only after the displayed event is authorized.
 export default function CelebrationModule({eventId,eventType,locale,children}:{eventId:string;eventType:CelebrationType;locale:string;children:ReactNode}){
  const key=`${eventId}:${eventType}`,c=getCelebrationCopy(locale);
@@ -18,6 +19,6 @@ export default function CelebrationModule({eventId,eventType,locale,children}:{e
   })().catch(()=>{if(!controller.signal.aborted)setFailed(true);});
   return()=>controller.abort();
  },[eventId,eventType,key,attempt]);
- if(verified===key)return <>{children}</>;
+ if(verified===key)return <EventRequestScope eventId={eventId}>{children}</EventRequestScope>;
  return <div className="mx-auto max-w-xl p-4">{failed?<><p role="alert">{c.loadError}</p><button onClick={()=>setAttempt(n=>n+1)}>{c.retry}</button></>:<p role="status">{c.loading}</p>}</div>;
 }

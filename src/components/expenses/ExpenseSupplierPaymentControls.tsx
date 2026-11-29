@@ -1,4 +1,5 @@
 "use client";
+import {useEventFetch} from '@/lib/EventRequestScope';
 
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useTranslations } from "next-intl";
@@ -33,6 +34,7 @@ export function ExpenseSupplierPaymentControls({
   savedSupplierId,
   onChanged,
 }: Props) {
+  const eventFetch=useEventFetch();
   const t = useTranslations("branch50Financial");
   const panelId = useId();
   const [open, setOpen] = useState(false);
@@ -53,7 +55,7 @@ export function ExpenseSupplierPaymentControls({
   async function authenticatedFetch(input: RequestInfo | URL, init: RequestInit = {}) {
     const { data } = await getBrowserClient().auth.getSession();
     if (!data.session) throw new Error("AUTHENTICATION_REQUIRED");
-    return fetch(input, {
+    return eventFetch(input, {
       ...init,
       headers: {
         ...init.headers,

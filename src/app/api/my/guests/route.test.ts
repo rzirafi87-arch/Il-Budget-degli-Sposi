@@ -5,10 +5,11 @@ const mockGetUser = jest.fn();
 const mockFrom = jest.fn();
 const mockCurrentEvent = jest.fn();
 jest.mock("@/lib/supabaseServer", () => ({ getServiceClient: () => ({ auth: { getUser: mockGetUser }, from: mockFrom }) }));
-jest.mock("@/lib/currentEvent", () => ({ requireServerCurrentEvent: (...args: unknown[]) => mockCurrentEvent(...args) }));
+jest.mock("@/lib/currentEvent", () => ({...jest.requireActual('@/lib/currentEvent'), requireServerCurrentEvent: (...args: unknown[]) => mockCurrentEvent(...args) }));
 jest.mock("@/lib/logger", () => ({ logger: { error: jest.fn() } }));
 import type { NextRequest } from "next/server";
-import { GET } from "./route";
+import { GET,POST } from "./route";
+import {ExpectedEventError} from '@/lib/currentEvent';
 
 const request = { headers: new Headers({ authorization: "Bearer test-token" }) } as NextRequest;
 describe("guest read failure confidentiality", () => {
@@ -16,6 +17,13 @@ describe("guest read failure confidentiality", () => {
     jest.clearAllMocks();
     mockGetUser.mockResolvedValue({ data: { user: { id: "owner" } }, error: null });
     mockCurrentEvent.mockResolvedValue({ eventId: "event-a" });
+  });
+  it('rejects a changed event before reading or saving a guest snapshot',async()=>{
+    mockCurrentEvent.mockRejectedValue(new ExpectedEventError('EVENT_CHANGED'));
+    for(const method of [GET,POST]){
+      const result=await method(request);expect(result.status).toBe(409);expect(await result.json()).toEqual({error:'EVENT_CHANGED'});
+    }
+    expect(mockCurrentEvent).toHaveBeenCalledWith('owner',request);expect(mockFrom).not.toHaveBeenCalled();
   });
   it("does not expose event resolver exception details", async () => {
     mockCurrentEvent.mockRejectedValue(new Error("internal database host and private diagnostic"));

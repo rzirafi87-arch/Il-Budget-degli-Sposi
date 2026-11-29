@@ -1,4 +1,4 @@
-import { resolveCurrentEvent } from "@/lib/currentEvent";
+import { resolveCurrentEvent,requireCurrentEvent,requireServerCurrentEvent,currentEventErrorResponse } from "@/lib/currentEvent";
 import { getServiceClient } from "@/lib/supabaseServer";
 import type { NextRequest } from "next/server";
 
@@ -66,6 +66,22 @@ function request(cookie?: string): NextRequest {
 
 describe("authoritative current event resolver", () => {
   beforeEach(() => jest.clearAllMocks());
+  it('rejects a stale displayed event after another tab changes the cookie',async()=>{
+    arrange([eventA,eventB]);
+    const req={...request(eventB.id),headers:new Headers({'X-Expected-Event-Id':eventA.id})} as NextRequest;
+    let error:unknown;try{await requireCurrentEvent(req,owner);}catch(e){error=e;}
+    expect(currentEventErrorResponse(error)).toEqual({error:'EVENT_CHANGED',status:409});
+    await expect(requireServerCurrentEvent(owner,req)).rejects.toThrow('EVENT_CHANGED');
+  });
+  it('never uses the expected header to select an event or bypass a stale selection',async()=>{
+    arrange([eventA,eventB]);
+    await expect(requireCurrentEvent({...request(),headers:new Headers({'X-Expected-Event-Id':eventA.id})} as NextRequest,owner)).rejects.toThrow('SELECTION_REQUIRED');
+  });
+  it('accepts a matching displayed event and leaves unscoped requests compatible',async()=>{
+    arrange([eventA,eventB]);
+    await expect(requireCurrentEvent({...request(eventA.id),headers:new Headers({'X-Expected-Event-Id':eventA.id})} as NextRequest,owner)).resolves.toMatchObject({eventId:eventA.id});
+    await expect(requireCurrentEvent(request(eventB.id),owner)).resolves.toMatchObject({eventId:eventB.id});
+  });
 
   it("returns NO_EVENT for an account with zero accessible events", async () => {
     arrange([]);

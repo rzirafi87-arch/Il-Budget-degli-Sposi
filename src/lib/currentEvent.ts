@@ -156,14 +156,21 @@ export class CurrentEventError extends Error {
     super(status);
   }
 }
+export class ExpectedEventError extends Error {}
+export function assertExpectedEvent(req:NextRequest,eventId:string):void{
+ const expected=req.headers?.get('X-Expected-Event-Id');
+ if(expected!==null&&expected!==undefined&&expected!==eventId)throw new ExpectedEventError('EVENT_CHANGED');
+}
 
 export async function requireCurrentEvent(req: NextRequest, userId: string): Promise<CurrentEventContext> {
   const resolution = await resolveCurrentEvent(req, userId);
   if (resolution.status !== "RESOLVED") throw new CurrentEventError(resolution.status);
+  assertExpectedEvent(req,resolution.currentEvent.eventId);
   return resolution.currentEvent;
 }
 
-export async function requireServerCurrentEvent(userId: string): Promise<CurrentEventContext> {
+export async function requireServerCurrentEvent(userId: string, request?:NextRequest): Promise<CurrentEventContext> {
+  if(request)return requireCurrentEvent(request,userId);
   let cookieStore: Awaited<ReturnType<typeof cookies>> | null = null;
   try {
     cookieStore = await cookies();
@@ -177,6 +184,7 @@ export async function requireServerCurrentEvent(userId: string): Promise<Current
 }
 
 export function currentEventErrorResponse(error: unknown): { error: string; status: number } | null {
+  if(error instanceof ExpectedEventError)return {error:'EVENT_CHANGED',status:409};
   if (!(error instanceof CurrentEventError)) return null;
   return error.status === "NO_EVENT"
     ? { error: "NO_EVENT", status: 404 }

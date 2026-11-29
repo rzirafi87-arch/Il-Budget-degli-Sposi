@@ -1,6 +1,8 @@
 import { requireUser } from "@/lib/apiAuth";
 import {
   CurrentEventError,
+  ExpectedEventError,
+  assertExpectedEvent,
   resolveCurrentEvent,
   type CurrentEventContext,
 } from "@/lib/currentEvent";
@@ -53,6 +55,7 @@ export async function requireEventAccess(
   }
 
   const currentEvent = resolution.currentEvent;
+  assertExpectedEvent(req,currentEvent.eventId);
   if (mode === "owner-only" && currentEvent.ownerId !== userId) {
     throw new ApiSecurityError("OWNER_REQUIRED", 403);
   }
@@ -77,6 +80,7 @@ export async function requireEventResource(
 }
 
 export function apiSecurityErrorResponse(error: unknown, fallback = "OPERATION_FAILED"): NextResponse {
+  if(error instanceof ExpectedEventError)return NextResponse.json({error:'EVENT_CHANGED'},{status:409});
   if (error instanceof ApiSecurityError) {
     return NextResponse.json({ error: error.code }, { status: error.status });
   }
