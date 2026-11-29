@@ -1,14 +1,18 @@
-/** Reproducible SQL drill using synthetic data in a disposable in-memory PostgreSQL
+/** Reproducible SQL drill using synthetic data in a disposable disk-backed PostgreSQL
  * WASM instance. Run with CELEBRATION_PGLITE_MODULE pointing to an installed
  * @electric-sql/pglite 0.6.1 dist/index.js (installed in scratch, not app dependencies). No network/database credentials are used.
  * This is not Supabase schema parity, pgTAP or multi-connection concurrency QA.
  */
-import { readFile } from 'node:fs/promises';
+import { readFile,mkdtemp,rm } from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve,sep,basename} from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 if (!process.env.CELEBRATION_PGLITE_MODULE) throw Error('Set CELEBRATION_PGLITE_MODULE to the scratch PGlite module');
 const { PGlite } = await import(pathToFileURL(process.env.CELEBRATION_PGLITE_MODULE).href);
-const db = new PGlite();
+const temporaryRoot=resolve(tmpdir());
+const dataDir=await mkdtemp(join(temporaryRoot,'celebration-drill-'));
+let db = new PGlite(dataDir);
 const a='11111111-1111-1111-1111-111111111111', b='22222222-2222-2222-2222-222222222222', c='33333333-3333-3333-3333-333333333333';
 const actor='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', stranger='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 const plan={version:1,eventType:'birthday',role:'celebrant',scenario:'home',celebrantName:'Synthetic',age:null,eventDate:'2027-03-01',startTime:'18:00',venue:'',address:'',replyBy:null,replyContact:'',theme:'',privateNotes:'synthetic note',programme:[],completed:{}};
@@ -86,5 +90,15 @@ try {
  assert.equal(await save(created,actor,1,{...plan,theme:'edited after creation'}),2);checks++;
  await rejected(()=>create(),'CELEBRATION_CREATE_CONFLICT');checks++;
  assert.equal((await db.query('select revision r from public.celebration_party_plans where event_id=$1',[b])).rows[0].r,2);checks++;
+ // Close and reopen the disk-backed instance: an in-memory SELECT alone is not a restart test.
+ await db.close();db=new PGlite(dataDir);
+ assert.deepEqual((await db.query('select revision,plan from public.celebration_party_plans where event_id=$1',[created])).rows[0],{revision:2,plan:{...plan,theme:'edited after creation'}});checks++;
+ assert.equal((await db.query('select event_type t from public.events where id=$1',[created])).rows[0].t,'birthday');checks++;
+ assert.equal((await db.query('select revision r from public.celebration_party_plans where event_id=$1',[b])).rows[0].r,2);checks++;
+ assert.deepEqual((await db.query('select paid_amount,committed_amount from public.expenses order by event_id')).rows.map(r=>[Number(r.paid_amount),Number(r.committed_amount)]),[[25,100],[50,200]]);checks++;
  console.log(JSON.stringify({checks,status:'PASS_SYNTHETIC_POSTGRES_WASM',limits:['not_supabase_schema_parity','not_multiconnection_concurrency','not_remote_or_production_apply']}));
-}catch(error){console.error(JSON.stringify({status:'FAIL',message:error.message,code:error.code,position:error.position}));process.exitCode=1;}finally{await db.close();}
+}catch(error){console.error(JSON.stringify({status:'FAIL',message:error.message,code:error.code,position:error.position}));process.exitCode=1;}finally{
+ await db.close();
+ if(!resolve(dataDir).startsWith(temporaryRoot+sep)||!basename(dataDir).startsWith('celebration-drill-'))throw Error('Unsafe cleanup path');
+ await rm(dataDir,{recursive:true,force:true});
+}

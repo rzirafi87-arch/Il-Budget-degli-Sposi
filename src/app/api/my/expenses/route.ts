@@ -208,7 +208,7 @@ export async function POST(req: NextRequest) {
       description: expense.description,
       amount: expense.amount,
       committed_amount: expense.amount,
-      paid_amount: expense.status === "approved" ? expense.amount : 0,
+      paid_amount: expense.status === "approved" && currentEvent.eventType!=='birthday' && currentEvent.eventType!=='fifty' ? expense.amount : 0,
       spend_type: expense.spendType,
       status: expense.status,
       expense_date: expense.date,

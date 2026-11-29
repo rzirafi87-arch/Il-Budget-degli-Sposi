@@ -42,10 +42,11 @@ const ALL_CATEGORIES = Object.keys(CATEGORIES_MAP);
 export default function SpesePage() {
   const eventFetch=useEventFetch();
   const t = useTranslations();
-  const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
+  const [userEventType,setUserEventType]=useState('');
   const country = getUserCountrySafe();
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
+  const [readFailed,setReadFailed]=useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
 
@@ -73,6 +74,7 @@ export default function SpesePage() {
   }, []);
 
   const loadExpenses = async () => {
+    setReadFailed(false);
     try {
       const { data } = await supabase.auth.getSession();
       const jwt = data.session?.access_token;
@@ -83,12 +85,14 @@ export default function SpesePage() {
       }
 
       const r = await eventFetch("/api/my/expenses", { headers });
+      if(!r.ok)throw new Error('EXPENSES_READ_FAILED');
       const j = await r.json();
+      setUserEventType(typeof j.eventType==='string'?j.eventType:'');
 
       setExpenses(j.expenses || []);
     } catch (err) {
       console.error("Errore caricamento:", err);
-      setExpenses([]);
+      setReadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -117,7 +121,7 @@ export default function SpesePage() {
         setMessage(status === "approved" ? t("expensesPage.status.approved") : t("expensesPage.status.rejected"));
         loadExpenses();
         setTimeout(() => setMessage(null), 3000);
-      }
+      }else setMessage(t('expensesPage.messages.networkError'));
     } catch (err) {
       console.error("Errore:", err);
     }
@@ -152,6 +156,7 @@ export default function SpesePage() {
     return subsA.indexOf(a.subcategory) - subsB.indexOf(b.subcategory);
   });
 
+  if(readFailed)return <section className="mx-auto max-w-xl space-y-4 p-4"><p role="alert">{t('expensesPage.messages.networkError')}</p><button onClick={()=>void loadExpenses()}>{t('budgetPage.retry')}</button></section>;
   if (loading) {
     return (
       <section className="pt-6">

@@ -7,12 +7,23 @@ on:
       - 'src/app/api/my/celebration-plan/**'
       - 'src/app/api/my/celebration-create/**'
       - 'src/app/api/my/expenses/route.ts'
+      - 'src/app/api/my/expenses/**'
+      - 'src/app/api/my/guests/**'
+      - 'src/lib/currentEvent.ts'
+      - 'src/lib/apiSecurity.ts'
+      - 'src/lib/EventRequestScope.tsx'
+      - 'src/lib/catalogContributionTypes.ts'
+      - 'src/lib/catalogContributions.ts'
+      - 'src/lib/fetchMyTables.ts'
+      - 'src/components/expenses/**'
+      - 'src/components/catalog/ContributionPanel.tsx'
       - 'src/app/**/budget/page.tsx'
       - 'src/app/**/invitati/page.tsx'
       - 'src/app/**/anteprima/feste/**'
       - 'src/app/__tests__/celebration-preview-gate.test.tsx'
       - 'supabase/migrations/*celebration*'
       - 'scripts/tests/celebration-plans-pglite.mjs'
+      - 'scripts/tests/celebration-preview-http.mjs'
       - '.github/workflows/celebrations-isolated.yml'
 permissions:
   contents: read
@@ -33,8 +44,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/api/my/celebration-create/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
-      - run: npm test -- --runInBand src/app/__tests__/budget-approved-expenses.test.tsx src/lib/__tests__/branch50FinancialAuthorization.test.ts src/lib/__tests__/branch50FinancialLinking.test.ts src/lib/__tests__/branch49PlanningAuthorization.test.ts src/app/api/my/guests/route.test.ts
+      - run: npm test -- --runInBand src/app/__tests__/budget-approved-expenses.test.tsx src/lib/__tests__/branch50FinancialAuthorization.test.ts src/lib/__tests__/branch50FinancialLinking.test.ts src/lib/__tests__/branch49PlanningAuthorization.test.ts src/app/api/my/guests/route.test.ts src/app/api/my/expenses/route.test.ts src/lib/__tests__/currentEvent.test.ts src/lib/__tests__/EventRequestScope.test.tsx src/lib/__tests__/branch51ApiSecurity.test.ts src/lib/__tests__/branch44CatalogContributions.test.ts src/lib/__tests__/fetchMyTables.test.ts
+      - run: npm test -- --runInBand --runTestsByPath 'src/app/api/my/expenses/[id]/route.test.ts'
       - run: npm run typecheck
+      - run: npm run build
+      - run: node scripts/tests/celebration-preview-http.mjs
       - name: Install isolated PostgreSQL WASM runtime
         run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1
       - name: Synthetic SQL drill without external databases or credentials
