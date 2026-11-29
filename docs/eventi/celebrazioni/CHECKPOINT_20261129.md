@@ -17,3 +17,6 @@ Concludere test modello/API/UI e build; verificare migration e isolamento SQL se
 
 ## Esiti implementazione
 55 test mirati in5 suite PASS (24 dominio,7UI/copy,21API,3gate route), TypeScript e build PASS. Drill reale PostgreSQL WASM PGlite0.6.1 con dati sintetici:33 verifiche PASS, migrazione eseguita su fixture minima, revisioni/conflitti/idempotenza, autorizzazioni/ACL/RLS, alias e date nulle, rollback e acconti preesistenti invariati. Il primo errore di sintassi CASE rilevato dal drill è corretto; esito finale PASS. Non equivale a parità schema Supabase o concorrenza multi-connessione; nessuna applicazione remota. Runner scripts/tests/celebration-plans-pglite.mjs riproducibile; dipendenza installata solo scratch. Workflow dedicato isolato aggiunto, esito remoto da verificare dopo push.
+
+## Candidato remoto
+Codice1d7eeff1b304c79499a65bc0b52f7e31fce95015 persistito nella PR99. Run CI46244751691 avviato sullo stesso codice, non ancora classificato PASS al momento di questo checkpoint. Preview dpl_HHj3hgBubQCxmQg3eKxBxMFNm3iF in build; flag disattivato, nessuna Preview funzionale del planner dichiarata. Registrare il risultato terminale separatamente senza estendere il PASS sintetico al browser.
