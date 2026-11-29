@@ -137,7 +137,7 @@ export async function GET(req: NextRequest) {
       fromDashboard: expense.from_dashboard || false,
     }));
 
-    return NextResponse.json({ expenses });
+    return NextResponse.json({ expenses, eventId: currentEvent.eventId, eventType: currentEvent.eventType });
   } catch (error) {
     return financialErrorResponse(error);
   }

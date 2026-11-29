@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/features/events/celebrations/**'
       - 'src/app/api/my/celebration-plan/**'
+      - 'src/app/api/my/celebration-create/**'
       - 'src/app/**/anteprima/feste/**'
       - 'src/app/__tests__/celebration-preview-gate.test.tsx'
       - 'supabase/migrations/*celebration*'
@@ -28,7 +29,7 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
+      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/api/my/celebration-create/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
       - run: npm run typecheck
       - name: Install isolated PostgreSQL WASM runtime
         run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1

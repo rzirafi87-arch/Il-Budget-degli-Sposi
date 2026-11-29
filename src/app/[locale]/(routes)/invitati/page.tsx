@@ -117,7 +117,7 @@ export default function InvitatiPage() {
       if (!res.ok) throw new Error("GUESTS_LOAD_FAILED");
       const json = await res.json();
 
-      setParty(json.eventType === "eighteenth");
+      setParty(['eighteenth','birthday','fifty'].includes(json.eventType));
       setGuests(json.guests || []);
       setFamilyGroups(json.familyGroups || []);
       setNonInvitedRecipients(json.nonInvitedRecipients || []);

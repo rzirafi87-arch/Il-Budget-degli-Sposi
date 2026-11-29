@@ -38,8 +38,8 @@ export default function BudgetPage() {
   const country = getUserCountrySafe();
   const t = useTranslations();
   const locale = useLocale();
-  const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
-  const isSingleEvent = userEventType === "baptism" || userEventType === "graduation";
+  const [eventType, setEventType] = useState('');
+  const isSingleEvent = ['baptism','graduation','eighteenth','birthday','fifty'].includes(eventType);
   const [rows, setRows] = useState<Row[]>([]);
   const [totals, setTotals] = useState<Totals>({ total: 0, common: 0, bride: 0, groom: 0 });
   const [loading, setLoading] = useState(true);
@@ -68,6 +68,7 @@ export default function BudgetPage() {
         if (!expensesRes.ok || !plannedRes.ok) throw new Error("BUDGET_READ_FAILED");
 
         const expensesData = await expensesRes.json();
+        setEventType(typeof expensesData.eventType === 'string' ? expensesData.eventType : '');
         type ExpenseData = { status?: string; category?: string; subcategory?: string; supplier?: string; savedSupplierId?: string | null; spendType?: string; amount?: number; committed?: number; paid?: number; fromDashboard?: boolean };
         const includedExpenses = (expensesData.expenses || []).filter((exp: ExpenseData) => exp.status === "approved");
 
@@ -155,7 +156,7 @@ export default function BudgetPage() {
             [t("budgetPage.export.fromDashboard")]: r.fromDashboard ? "✓" : "",
             [t("budgetPage.table.difference")]: formatEuro(r.difference),
           }) )}
-          filename={`budget-${userEventType}`}
+          filename={`budget-${eventType || 'evento'}`}
           title={t("budgetPage.totals.title")}
           subtitle={t("budgetPage.description")}
           className={buttonClasses({ variant: "outline", size: "sm" })}
