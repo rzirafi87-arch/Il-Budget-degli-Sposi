@@ -1,14 +1,16 @@
 name: Celebrations isolated checks
 on:
   pull_request:
-    branches: [integration/project-completion-20261128]
+    branches: [integration/project-completion-20261128, feature/celebrations-20261129]
     paths:
       - 'src/features/events/celebrations/**'
       - 'src/app/api/my/celebration-plan/**'
+      - 'src/app/api/my/celebration-create/**'
       - 'src/app/**/anteprima/feste/**'
       - 'src/app/__tests__/celebration-preview-gate.test.tsx'
       - 'supabase/migrations/*celebration*'
       - 'scripts/tests/celebration-plans-pglite.mjs'
+      - 'database/tests/celebration_preview_create.sql'
       - '.github/workflows/celebrations-isolated.yml'
 permissions:
   contents: read
@@ -28,9 +30,42 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
+      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/api/my/celebration-create/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
       - run: npm run typecheck
       - name: Install isolated PostgreSQL WASM runtime
         run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1
       - name: Synthetic SQL drill without external databases or credentials
         run: CELEBRATION_PGLITE_MODULE="$RUNNER_TEMP/celebration-sql/node_modules/@electric-sql/pglite/dist/index.js" node scripts/tests/celebration-plans-pglite.mjs
+  full-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      LOCAL_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Start disposable Supabase stack without remote credentials
+        run: |
+          mkdir .supabase-celebrations
+          cd .supabase-celebrations
+          supabase init
+          supabase start
+      - name: Rebuild canonical schema and apply only isolated celebration migrations
+        run: |
+          bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261129084925_celebration_party_plans.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215153635_celebration_preview_create.sql
+      - name: Verify creation, authorization, retries and rollback on complete schema
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
+      - name: Destroy disposable stack
+        if: always()
+        run: |
+          if test -d .supabase-celebrations/supabase; then
+            cd .supabase-celebrations
+            supabase stop --no-backup
+          fi

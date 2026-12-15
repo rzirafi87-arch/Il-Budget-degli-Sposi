@@ -1,0 +1,59 @@
+import '@testing-library/jest-dom';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import CelebrationStart from './CelebrationStart';
+const mockSession = jest.fn(), mockReplace = jest.fn(), mockRefresh = jest.fn();
+jest.mock('next/navigation', () => ({ useRouter: () => ({ replace: mockReplace, refresh: mockRefresh }) }));
+jest.mock('@/lib/supabaseBrowser', () => ({ getBrowserClient: () => ({ auth: { getSession: mockSession } }) }));
+let mockFetch: jest.Mock;
+beforeEach(() => {
+  jest.clearAllMocks(); localStorage.clear();
+  mockSession.mockResolvedValue({ data: { session: { access_token: 'synthetic' } }, error: null });
+  mockFetch = jest.fn().mockImplementation(async (_url, options) => {
+    const body = JSON.parse(options.body); return { ok: true, status: 200, json: async () => ({ eventId: body.eventId, eventType: body.plan.eventType }) };
+  });
+  global.fetch = mockFetch;
+});
+it('creates an undecided-date fiftieth celebration before selecting it locally', async () => {
+  render(<CelebrationStart locale="it" initialType="fifty" />);
+  fireEvent.change(screen.getByLabelText('Chi organizza?'), { target: { value: 'organizer' } });
+  fireEvent.change(screen.getByLabelText('Nome di chi festeggia'), { target: { value: 'Persona' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+  expect(body).toMatchObject({ country: 'IT', locale: 'it', plan: { eventType: 'fifty', age: 50, eventDate: null, role: 'organizer', celebrantName: 'Persona' } });
+  expect(mockReplace).toHaveBeenCalledWith(`/it/anteprima/feste?eventId=${body.eventId}&type=fifty`);
+  expect(localStorage.getItem('eventType')).toBe('fifty');
+});
+it('asks for login without creating or changing the current event', async () => {
+  mockSession.mockResolvedValue({ data: { session: null } });
+  localStorage.setItem('eventType', 'wedding');
+  render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Accedi'); expect(mockFetch).not.toHaveBeenCalled();
+  expect(localStorage.getItem('eventType')).toBe('wedding'); expect(mockReplace).not.toHaveBeenCalled();
+});
+it('retries the same failed request with the same id and preserves the old selection until success', async () => {
+  mockFetch.mockRejectedValueOnce(new Error('lost response'));
+  localStorage.setItem('eventType', 'wedding');
+  render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await screen.findByRole('alert'); expect(localStorage.getItem('eventType')).toBe('wedding');
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  expect(mockFetch.mock.calls[0][1].body).toBe(mockFetch.mock.calls[1][1].body);
+});
+it('starts a new request identity after the user edits a failed creation', async () => {
+  mockFetch.mockRejectedValueOnce(new Error('offline'));
+  render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await screen.findByRole('alert');
+  fireEvent.change(screen.getByLabelText('Nome di chi festeggia'), { target: { value: 'Nuovo nome' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  expect(JSON.parse(mockFetch.mock.calls[0][1].body).eventId).not.toBe(JSON.parse(mockFetch.mock.calls[1][1].body).eventId);
+});
+it('rejects a response for another event without changing the selection', async () => {
+  mockFetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({ eventId: 'foreign', eventType: 'birthday' }) });
+  render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await screen.findByRole('alert'); expect(mockReplace).not.toHaveBeenCalled(); expect(localStorage.getItem('eventType')).toBeNull();
+});
+it.each(['en', 'fr', 'es', 'de'])('offers creation in %s without Italian action text', locale => {
+  render(<CelebrationStart locale={locale} />); expect(screen.queryByText('Crea la festa')).not.toBeInTheDocument(); expect(screen.getByRole('button')).toBeEnabled();
+});
