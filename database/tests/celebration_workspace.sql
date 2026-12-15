@@ -56,12 +56,12 @@ begin
   if (select count(*) from public.event_private_catalog_records where id=contact)<>1 then raise exception 'CONTACT_DUPLICATED';end if;
   catalog:=gen_random_uuid();
   insert into public.suppliers(id,name,category,region,province,city,country_code,source,external_id,verification_status)
-  values(catalog,'Synthetic supplier','catering','Lazio','RM','Roma','it','admin_import',catalog::text,'VERIFIED');
+  values(catalog,'Synthetic supplier '||type,'catering','Lazio','RM','Roma','it','admin_import',catalog::text,'VERIFIED');
   perform pg_temp.workspace_command(eid,actor,jsonb_build_object('kind','catalog','entityType','supplier','catalogId',catalog,'quote',300,'selected',true));
   if (select quote_amount from public.saved_suppliers where event_id=eid and supplier_id=catalog)<>300 then raise exception 'SUPPLIER_QUOTE_LOST';end if;
   catalog:=gen_random_uuid();
   insert into public.locations(id,name,region,province,city,country_code,source,external_id,verification_status)
-  values(catalog,'Synthetic venue','Lazio','RM','Roma','it','admin_import',catalog::text,'VERIFIED');
+  values(catalog,'Synthetic venue '||type,'Lazio','RM','Roma','it','admin_import',catalog::text,'VERIFIED');
   perform pg_temp.workspace_command(eid,actor,jsonb_build_object('kind','catalog','entityType','location','catalogId',catalog,'quote',500,'selected',true));
   if not (select selected from public.saved_locations where event_id=eid and location_id=catalog) then raise exception 'VENUE_SELECTION_LOST';end if;
   if jsonb_array_length(public.read_celebration_workspace(eid,actor)->'contacts')<>3 then raise exception 'CONTACT_PROJECTION_WRONG';end if;

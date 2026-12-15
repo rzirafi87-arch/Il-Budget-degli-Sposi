@@ -142,7 +142,9 @@ begin
    case when p_command->>'stage'='quote' then 'quote' else 'pending' end,'common',(p_command->>'savedSupplierId')::uuid)
   on conflict(id) do update set category=excluded.category,subcategory=excluded.subcategory,subcategory_id=excluded.subcategory_id,
    description=excluded.description,supplier=excluded.supplier,amount=excluded.amount,committed_amount=excluded.committed_amount,
-   saved_supplier_id=excluded.saved_supplier_id,status=case when p_command->>'stage'='quote' then 'quote' when paid>0 and paid=money_value then 'approved' else 'pending' end;
+   saved_supplier_id=excluded.saved_supplier_id,status=case when p_command->>'stage'='quote' then 'quote' when paid>0 and paid=money_value then 'approved' else 'pending' end
+   where expenses.event_id=p_event;
+  if not found then raise exception 'EXPENSE_UNAVAILABLE' using errcode='42501';end if;
  elsif kind='payment' then
   eid:=(p_command->>'expenseId')::uuid;
   if money_value<=0 or p_command->>'date' !~ '^\d{4}-\d{2}-\d{2}$' or (p_command->>'date')::date not between date '1900-01-01' and date '2200-12-31'
@@ -170,7 +172,9 @@ begin
   if exists(select 1 from public.guests where id=eid and event_id<>p_event) then raise exception 'GUEST_UNAVAILABLE' using errcode='42501';end if;
   insert into public.guests(id,event_id,name,guest_type,rsvp_received,attending,notes)
   values(eid,p_event,p_command->>'name','common',p_command->>'rsvp'<>'pending',p_command->>'rsvp'='yes',p_command->>'notes')
-  on conflict(id) do update set name=excluded.name,rsvp_received=excluded.rsvp_received,attending=excluded.attending,notes=excluded.notes;
+  on conflict(id) do update set name=excluded.name,rsvp_received=excluded.rsvp_received,attending=excluded.attending,notes=excluded.notes
+  where guests.event_id=p_event;
+  if not found then raise exception 'GUEST_UNAVAILABLE' using errcode='42501';end if;
  elsif kind='contact' then
   eid:=(p_command->>'id')::uuid;
   if p_command->>'entityType' not in ('supplier','location') or nullif(btrim(p_command->>'name'),'') is null or length(p_command->>'name')>200
@@ -182,7 +186,9 @@ begin
   record_data:=jsonb_build_object('name',p_command->>'name','address_line',p_command->>'address','phone',p_command->>'phone','email',p_command->>'email');
   insert into public.event_private_catalog_records(id,event_id,entity_type,client_key,snapshot_data,snapshot_fingerprint,created_by)
   values(eid,p_event,p_command->>'entityType',eid,record_data,repeat('0',64),p_actor)
-  on conflict(id) do update set override_data=record_data;
+  on conflict(id) do update set override_data=record_data
+  where event_private_catalog_records.event_id=p_event and event_private_catalog_records.entity_type=p_command->>'entityType';
+  if not found then raise exception 'CONTACT_UNAVAILABLE' using errcode='42501';end if;
  elsif kind='catalog' then
   eid:=(p_command->>'catalogId')::uuid;
   if p_command->>'entityType' not in ('supplier','location') or jsonb_typeof(p_command->'selected') is distinct from 'boolean'
