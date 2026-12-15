@@ -18,6 +18,26 @@ concurrency:
   group: celebrations-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
+  recovery-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check protected recovery input availability without reading or printing values
+        env:
+          AUTH_EXPORT_ACCESS: ${{ secrets.BACKUP_SUPABASE_ACCESS_TOKEN }}
+          RECOVERY_CONFIG: ${{ secrets.PRODUCTION_RECOVERY_CONFIG_BUNDLE }}
+        run: |
+          if test -n "$AUTH_EXPORT_ACCESS"; then
+            echo 'AUTH_EXPORT_ACCESS_CONFIGURED=yes' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'AUTH_EXPORT_ACCESS_CONFIGURED=no' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -n "$RECOVERY_CONFIG"; then
+            echo 'RECOVERY_CONFIG_BUNDLE_CONFIGURED=yes' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'RECOVERY_CONFIG_BUNDLE_CONFIGURED=no' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo 'PRESENCE_ONLY; NOT_CONFIG_COVERAGE_OR_RESTORE_PASS' | tee -a "$GITHUB_STEP_SUMMARY"
   synthetic:
     runs-on: ubuntu-latest
     timeout-minutes: 15

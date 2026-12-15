@@ -40,14 +40,19 @@ it('retries the same failed request with the same id and preserves the old selec
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
   expect(mockFetch.mock.calls[0][1].body).toBe(mockFetch.mock.calls[1][1].body);
 });
-it('starts a new request identity after the user edits a failed creation', async () => {
+it('blocks edits after an uncertain creation and retries only the restored original request', async () => {
   mockFetch.mockRejectedValueOnce(new Error('offline'));
   render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
   await screen.findByRole('alert');
   fireEvent.change(screen.getByLabelText('Nome di chi festeggia'), { target: { value: 'Nuovo nome' } });
   fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('esito incerto'));
+  expect(mockFetch).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Ripristina richiesta precedente' }));
+  expect(screen.getByLabelText('Nome di chi festeggia')).toHaveValue('');
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
-  expect(JSON.parse(mockFetch.mock.calls[0][1].body).eventId).not.toBe(JSON.parse(mockFetch.mock.calls[1][1].body).eventId);
+  expect(mockFetch.mock.calls[0][1].body).toBe(mockFetch.mock.calls[1][1].body);
 });
 it('rejects a response for another event without changing the selection', async () => {
   mockFetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({ eventId: 'foreign', eventType: 'birthday' }) });
