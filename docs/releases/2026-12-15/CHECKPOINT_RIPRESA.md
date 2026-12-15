@@ -75,3 +75,9 @@ Run49587852657: synthetic PASS (116 test/10 suite, TypeScript,49 PGlite). Full-s
 Revisione del codice: indurito ON CONFLICT per spese, invitati e contatti con predicato sull'evento e errore42501 se un UUID viene inserito contemporaneamente da un'altra festa. Aggiunta regressione multi-connessione che attende il vero lock sulla chiave univoca, poi verifica rifiuto e nessuna modifica esterna. Nessun impatto sulle fonti economiche esistenti. Browser locale nuova route:60 controlli anonimi 360/390px/cinque lingue PASS dopo modifica involucro, senza database remoto.
 
 Anteprima: ispezione read-only Vercel conferma protezioni SSO/password presenti, accessi invariati; build f0ace419 READY ma senza flag funzionale. Supabase espone solo QA condiviso ACTIVE_HEALTHY e nessuna sua branch isolata; altri progetti INACTIVE. Nessun nuovo progetto/servizio a pagamento creato, nessun accesso allargato. Non è ancora disponibile una destinazione persistente isolata per questa anteprima; lo stack effimero CI viene rimosso dopo il test. Il blocco hosting non autorizza migrazioni su QA condiviso o Production.
+
+## Checkpoint durante run49588697408 su b9f5b39
+
+GitHub job152699690943 riporta SUCCESS per ricostruzione/migrazioni, creazione, drill workspace completo e concorrenza multi-connessione. Il job complessivo è ancora IN PROGRESS (build/browser): nessun PASS percorso autenticato dedotto. Logs conclusivi da leggere dopo completamento. Concorrenza include replay e depositi concorrenti oltre alle tre collisioni UUID tra feste.
+
+Questo aggiornamento solo documentale usa skip CI per preservare il run del codice b9f5b39 ancora attivo; non certifica un nuovo codice. Modifiche UI locali successive non pubblicate: avviso prima di abbandonare una creazione con esito incerto, da collaudare prima di consegna.

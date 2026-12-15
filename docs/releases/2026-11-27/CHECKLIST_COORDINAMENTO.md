@@ -1,3 +1,9 @@
+# Checkpoint SQL e concorrenza — 15 dicembre 2026
+
+Codice b9f5b39cc1d36b8dcaac415617f76c1150ae17e5; run49588697408/job152699690943: step schema, creazione, workspace completo e concorrenza SUCCESS. Job ancora IN PROGRESS; build/browser in corso, logs finali da leggere. Nessun PASS autenticato anticipato.116 test/10 suite, TypeScript e49 PGlite remoti PASS. Anteprima persistente e completamento ancora STOP; accessi/Production invariati.
+
+---
+
 # QA workspace — checkpoint intermedio15/12
 
 Codice remoto f0ace419; run49587852657 synthetic PASS:116 test/10 suite, TypeScript e49 PGlite. Build locale e60 controlli anonimi Chromium PASS. Drill completo ancora STOP su fixture location duplicata nel secondo giro; fixture corrette. Revisione isolamento concorrente completata con predicati ON CONFLICT e regressione aggiunta, da certificare nel prossimo run. Percorso autenticato e anteprima persistente ancora STOP. QA condiviso/Production e protezioni accesso invariati.
