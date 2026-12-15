@@ -1,3 +1,23 @@
+# Aggiornamento operativo — 15 dicembre 2026
+
+Ripresa senza Lenovo da PR99@3506cb2, branch separato cloud/restart-20261215, PR100. Dettagli, vincoli e prossima azione: docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md. Le sezioni seguenti sono storico.
+
+| Area | Stato verificato | Evidenza | Limiti / azione residua |
+|---|---|---|---|
+| Production app | Build READY, nessuna modifica | Main cd6b406a; deployment dpl_54kfaRR3cR9Buvzfp77D82w7Ves7 | Database Production INACTIVE; nessun PASS salute applicativa dedotto |
+| QA condiviso | Riattivato, ACTIVE_HEALTHY | Progetto tnopiqxlcuakkavpwbrq, PostgreSQL17.12 | Nessuna migrazione celebrazioni applicata; schema da conservare |
+| Gate backup primi tre eventi | STOP | Inventario sette variabili Vercel ancora sensitive; job152669372691: entrambi gli input protetti assenti | Export Auth, originali Vercel, recupero isolato dei servizi mancanti; nessun rilascio autorizzato |
+| Matrimonio/Battesimo/Diciottesimo | PASS storici conservati | PR94/95 e restore DB28/11 | Non ripetuti i test già validi, nessuna estensione a Production attuale |
+| Compleanno/50: creazione privata | Implementata e verificata nel perimetro | PR100 codice2b9289e; run49581436723 SUCCESS;85 test/7 suite, TypeScript/build PASS;49 controlli PGlite PASS | Non equivale a completamento degli eventi; registro pubblico invariato |
+| Compleanno/50: schema completo | PASS isolato | Run49581436723/job152673636674: PASS_CELEBRATION_CREATION_FULL_SCHEMA, ROLLBACK, cleanup SUCCESS | Fixture sintetiche su stack Supabase completo; non concorrenza multi-connessione o QA browser autenticato |
+| Compleanno/50: percorso completo | INCOMPLETO | Creazione, piano, programma/checklist e inviti predisposti | Integrare budget/pagamenti/invitati/fornitori/location, rientro e cambio evento; poi mobile autenticato |
+| Compleanno/50: ingresso mobile | PASS locale anonimo |60 controlli Chromium,360/390px, cinque lingue; runner riproducibile | Nessun ciclo autenticato, nessun Safari/iOS reale |
+| Continuità Lenovo | Da riconciliare | Nessun accesso al PC; branch precedenti preservati | Confrontare le modifiche locali prima di sincronizzarle |
+
+Nessun servizio a pagamento attivato. Nessun merge, riattivazione, migrazione, DML o deploy Production.
+
+---
+
 # Aggiornamento operativo — 29 novembre 2026
 
 Questa sezione integra i checkpoint del28/11 conservati sotto. Branch feature/celebrations-20261129, PR99, codice1d7eeff1b304c79499a65bc0b52f7e31fce95015.

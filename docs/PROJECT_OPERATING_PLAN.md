@@ -1,3 +1,11 @@
+# Ripresa corrente — 15 dicembre 2026
+
+Prevale docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md e la sezione15/12 della checklist canonica. Branch cloud/restart-20261215, PR100, da PR99@3506cb2; preservare il lavoro eventualmente rimasto sul Lenovo. Main/Production invariati. Riattivato soltanto QA. Gate recupero configurazioni STOP: i due input protetti non sono disponibili al workflow. Creazione privata Compleanno/50 implementata; test isolati e mobile anonimo PASS nel perimetro documentato. Non è completamento dei nuovi eventi né autorizzazione al rilascio.
+
+Prossima fase: integrare i moduli canonici budget/pagamenti/invitati/fornitori/location e rientro/cambio evento, poi lifecycle autenticato su stack isolato; conservare i PASS validi. Per il rilascio dei tre eventi serve acquisizione autentica delle configurazioni e recupero isolato dei servizi, quindi un nuovo checkpoint Production. Nessuna password già acquisita da richiedere nuovamente. Nessun servizio a pagamento.
+
+---
+
 # Piano operativo unico — 28 novembre 2026
 
 ## Autorizzazione e continuità

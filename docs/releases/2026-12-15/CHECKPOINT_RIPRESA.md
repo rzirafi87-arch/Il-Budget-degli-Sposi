@@ -1,0 +1,49 @@
+# Ripresa cloud — 15 dicembre 2026
+
+## Autorizzazione e sorgente
+
+L'utente ha chiesto di procedere senza il Lenovo: prima checkpoint di rilascio dei tre eventi, poi sviluppo degli altri eventi. Nessun servizio a pagamento o modifica Production. Sorgente remota PR99@3506cb245c2c339dbcfe04ae203c7594badf0212. Nuovo branch cloud/restart-20261215, PR100, base feature/celebrations-20261129. Le eventuali modifiche non pubblicate del Lenovo non sono incluse e andranno confrontate prima di sincronizzarlo. Nessun branch precedente riscritto.
+
+## Punto 2 — checkpoint di rilascio: STOP documentato
+
+- Main remoto riconfermato cd6b406ac2db510a1a5a06ea398a73c02d97bf7b. Deployment Production dpl_54kfaRR3cR9Buvzfp77D82w7Ves7 READY sullo stesso SHA. READY della build non attesta salute del database.
+- Supabase Production vsguhivizuneylqhygfk è INACTIVE. Nessuna riattivazione, migrazione, scrittura o modifica configurazioni Production eseguita.
+- Supabase QA tnopiqxlcuakkavpwbrq era INACTIVE; riattivato soltanto questo progetto, ora ACTIVE_HEALTHY, PostgreSQL17.12.0.000. Il ledger conferma le tre migrazioni 20261125100634 / 20261125102641 / 20261125104656; assenti le due migrazioni celebrazioni. Non dedurre parità schema dal solo ledger.
+- Conservati i PASS storici PR94/95 e del restore database del28/11: non ripetuti i test applicativi già validi, né acquisito un nuovo dump Production.
+- Riletto inventario Vercel senza decifrare valori: i sette campi EMAIL_PROVIDER, EMAIL_FROM, EMAIL_FROM_NAME, BREVO_API_KEY, RESEND_API_KEY, SUPABASE_SECRET_KEY, SUPABASE_JWT_SECRET sono ancora presenti come sensitive. Non sono attestabili come non configurati sulla sola base dell'assenza del valore esportabile. Riletti anche singolarmente mediante get_project_env: tutte e sette le risposte hanno tipo sensitive e nessun valore restituito; nessuna modifica alle protezioni.
+- Run49580190450, job152669372691: AUTH_EXPORT_ACCESS_CONFIGURED=no e RECOVERY_CONFIG_BUNDLE_CONFIGURED=no. Controllo di sola presenza, senza leggere/stampare valori: i due input protetti già proposti non sono disponibili a questo job.
+- Mancano ancora export Auth completo, valori originali Vercel e recupero dei servizi in isolamento. Il gate rimane STOP. Non richiedere nuovamente la password PostgreSQL già acquisita. Non cambiare protezioni o rigenerare credenziali Production per aggirare l'export mancante.
+- Per chiudere il gate occorre rendere disponibile un export autentico completo in PRODUCTION_RECOVERY_CONFIG_BUNDLE; BACKUP_SUPABASE_ACCESS_TOKEN è il canale alternativo per la sola raccolta Auth. Nessun segreto va inserito in chat, codice o PR. Dopo l'acquisizione: cifratura, persistenza/recupero e restore isolato; soltanto poi checkpoint e autorizzazione al rilascio.
+- La sequenza proposta in docs/releases/2026-11-27/SEQUENZA_DA_AUTORIZZARE.md resta da rivalidare sul candidato finale e su backup aggiornato. Nessun nuovo PASS di preflight Production dichiarato.
+
+## Punto 3 — creazione privata Compleanno / 50 anni
+
+Codice ripreso e pubblicato nella PR100. Primo codice remoto f37cb00e2dc805eeae2fd5440e03af3feb481d24; correzione richieste incerte902bb1fe7a8a102b0156f28bc4da8f9cf9e81998. Il checkpoint finale degli esiti CI prevale sulle descrizioni intermedie.
+
+- Ingresso /[locale]/anteprima/feste senza eventId: scelta tipo, organizzatore/festeggiato, nome, scenario, nazione. Data e tema rimangono facoltativi. Cinque lingue.
+- API autenticata dedicata /api/my/celebration-create. Attore ricavato dalla sessione, input limitato e verificato; partecipante senza proprietà non può creare eventi tramite questa scorciatoia. Cookie dell'evento corrente aggiornato solo dopo successo della transazione.
+- RPC service-only create_celebration_preview: evento e piano iniziale atomici, lock per UUID della richiesta, replay identico senza duplicazione, conflitto su modifiche o piano già aggiornato, rollback senza orfani. Note private non incluse in errori o inviti.
+- Una richiesta con esito incerto conserva UUID e contenuti. Le modifiche successive non avviano una seconda creazione; l'interfaccia consente di ripristinare e ritentare la richiesta originale.
+- Route e API richiedono CELEBRATION_PREVIEW=1 e rifiutano VERCEL_ENV=production. Registro pubblico e API legacy invariati. Nessun flag abilitato, nessuna migrazione applicata a QA condiviso o Production.
+- Migrazione proposta generata con CLI: supabase/migrations/20261215153635_celebration_preview_create.sql, dopo20261129084925_celebration_party_plans.sql.
+
+## Verifiche e limiti
+
+Locale:85 test in7 suite PASS;49 controlli SQL PGlite0.6.1 PASS; TypeScript/build PASS. Verifiche della sola correzione richieste incerte:9 test UI PASS, nuova build PASS. Controllo segreti dei file tracciati PASS.
+
+PGlite usa fixture sintetica e non certifica schema Supabase completo né concorrenza multi-connessione. Aggiunto job full-schema con stack Supabase effimero, baseline/migrazioni canoniche, fixture sintetiche e cleanup; PASS sul codice902bb1f: run49580190450, job152669372777, log PASS_CELEBRATION_CREATION_FULL_SCHEMA e ROLLBACK; cleanup stack SUCCESS. Non è concorrenza multi-connessione né recupero dei servizi Production. Job sintetico sul codice902bb1f SUCCESS; job recovery-inputs SUCCESS attesta solo assenza degli input.
+
+Browser Chromium locale:60 controlli PASS sull’ingresso anonimo a360/390px nelle cinque lingue; compilazione reale Next, scelta tipo/ruolo/scenario, assenza overflow, login su /auth e nessun errore pagina. Rete esterna bloccata. Non certifica ciclo autenticato, scritture remote o Safari/iOS reale. Script riproducibile: scripts/tests/celebration-setup-browser.mjs. Nessuna anteprima funzionale dei nuovi eventi dichiarata. Una Preview build READY con flag disattivato non è un planner accessibile.
+
+## Esito remoto conclusivo della fase
+
+Run49580190450 SUCCESS sul codice902bb1f: synthetic, recovery-inputs e full-schema conclusi. La presenza dei secret è negativa, non un PASS backup. Correzione del collegamento login e runner browser pubblicati nel codice2b9289e6f8aa112b8234586b6b58bf95875a3026; run49581436723 SUCCESS su questo SHA, synthetic85 test/7 suite e49 controlli PGlite PASS, recovery-inputs SUCCESS con input assenti, full-schema/job152673636674 SUCCESS e cleanup completato. Preview dpl_WAj356WwZrTiew5F17TeHypy2j1x READY sullo stesso codice; flag disattivato, nessuna Preview funzionale dichiarata.
+
+## Lavoro residuo esatto
+
+1. Conservare il PASS full-schema49580190450 e aggiornare le evidenze sullo SHA finale della PR100; verificare il percorso autenticato prima di abilitare la Preview funzionale.
+2. Integrare budget/pagamenti/invitati/fornitori/location di birthday/fifty sul contesto evento autorevole; completare rientro e cambio evento. Non usare API legacy limit(1)/delete-then-insert, non duplicare le fonti canoniche di spese e acconti.
+3. QA autenticato e mobile isolato dei due eventi prima di pubblicare una Preview funzionale; poi Comunione, Laurea e Cresima dai materiali recuperati.
+4. Il blocco configurazioni del rilascio è separato dallo sviluppo: procedere con il codice indipendente, conservando STOP Production finché la recuperabilità dei servizi non è provata.
+
+Nessuna prosecuzione automatica promessa dopo la sessione. Nessuna percentuale di capacità residua inventata.
