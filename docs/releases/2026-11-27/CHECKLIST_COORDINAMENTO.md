@@ -1,3 +1,9 @@
+# Ripresa lifecycle — 15 dicembre 2026
+
+PR100@88ebc024 riconfermata; worktree cloud separato e copia precedente preservata. Compleanno/50 IN CORSO, nessun nuovo PASS funzionale dichiarato. Prossimo passo: integrazione moduli canonici e QA autenticato su stack isolato. Gate backup STOP; Production e accesso anteprime invariati. Dettaglio corrente nel checkpoint del15/12.
+
+---
+
 # Aggiornamento operativo — 15 dicembre 2026
 
 Ripresa senza Lenovo da PR99@3506cb2, branch separato cloud/restart-20261215, PR100. Dettagli, vincoli e prossima azione: docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md. Le sezioni seguenti sono storico.

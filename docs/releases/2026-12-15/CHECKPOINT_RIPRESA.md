@@ -47,3 +47,9 @@ Run49580190450 SUCCESS sul codice902bb1f: synthetic, recovery-inputs e full-sche
 4. Il blocco configurazioni del rilascio è separato dallo sviluppo: procedere con il codice indipendente, conservando STOP Production finché la recuperabilità dei servizi non è provata.
 
 Nessuna prosecuzione automatica promessa dopo la sessione. Nessuna percentuale di capacità residua inventata.
+
+## Ripresa lifecycle Compleanno / 50 — fase avviata
+
+Richiesta corrente: completare i due percorsi con fonti canoniche, cinque lingue e mobile autenticato. Remoto riconfermato PR100@88ebc0245148b5797a0e9720795337a0a4c4cd4c; main cd6b406a invariato. Copia cloud precedente pulita, tree d77e9843c8be279f0547ad2182c027c42e7d5666 identico al remoto, conservata integralmente. Nuovo worktree isolato; nessuna conoscenza delle modifiche Lenovo dedotta. Nessun AGENTS.md presente nel repository; applicate istruzioni utente, piano operativo e checklist canonica.
+
+Prossima azione: integrare una dashboard privata con dati canonici events/expenses/guests/saved_suppliers/saved_locations e transazioni idempotenti per spese e pagamenti. Rientro e cambio evento passano da current-event autorevole; nessuna abilitazione del registro pubblico. Verifiche previste su Supabase effimero con dati sintetici e browser autenticato Chromium 360/390px. Safari/iOS reale non disponibile né certificato. Gate backup e Production restano STOP.

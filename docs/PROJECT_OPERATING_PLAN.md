@@ -1,3 +1,9 @@
+# Fase corrente — lifecycle Compleanno / 50, 15 dicembre 2026
+
+Ripresa autorizzata dalla PR100@88ebc024; sorgente remota e copia cloud riconciliate senza riscrivere lavoro esistente. Completare dashboard, budget/spese/pagamenti canonici, invitati, fornitori/location, rientro e cambio evento; conservare creazione atomica e retry incerti. Poi collaudo Supabase isolato e browser autenticato nelle cinque lingue a360/390px. Non dedurre Safari/iOS dal viewport Chromium. Prima/dopo fasi salvare remoto e aggiornare checkpoint/checklist/riepilogo. Production e gate backup STOP invariati.
+
+---
+
 # Ripresa corrente — 15 dicembre 2026
 
 Prevale docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md e la sezione15/12 della checklist canonica. Branch cloud/restart-20261215, PR100, da PR99@3506cb2; preservare il lavoro eventualmente rimasto sul Lenovo. Main/Production invariati. Riattivato soltanto QA. Gate recupero configurazioni STOP: i due input protetti non sono disponibili al workflow. Creazione privata Compleanno/50 implementata; test isolati e mobile anonimo PASS nel perimetro documentato. Non è completamento dei nuovi eventi né autorizzazione al rilascio.
