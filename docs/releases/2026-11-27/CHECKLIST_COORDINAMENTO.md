@@ -1,3 +1,9 @@
+# Percorso autenticato — STOP intermedio15/12
+
+Codice33cbbdf, run49589747560: SQL completo/concorrenza/build PASS confermati dai log, browser installato. Primo caso in timeout180s,21 non eseguiti, cleanup SUCCESS. Nessuna certificazione autenticata. Predisposti probe Auth/API, attese limitate, verifica HTTP prima della navigazione e regressione tra due schede. Nuovo candidato da eseguire. Anteprima persistente in attesa della scelta organizzazione e verifica costo zero; Production/backup STOP invariati.
+
+---
+
 # Checkpoint SQL e concorrenza — 15 dicembre 2026
 
 Codice b9f5b39cc1d36b8dcaac415617f76c1150ae17e5; run49588697408/job152699690943: step schema, creazione, workspace completo e concorrenza SUCCESS. Job ancora IN PROGRESS; build/browser in corso, logs finali da leggere. Nessun PASS autenticato anticipato.116 test/10 suite, TypeScript e49 PGlite remoti PASS. Anteprima persistente e completamento ancora STOP; accessi/Production invariati.

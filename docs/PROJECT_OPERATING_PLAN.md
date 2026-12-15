@@ -1,3 +1,9 @@
+# Prossima azione corrente — QA autenticato
+
+I log33cbbdf confermano schema, transazioni, concorrenza e build PASS. Il primo caso browser è in timeout senza posizione: usare il nuovo probe Auth/REST e le attese limitate, correggere la causa reale prima di dichiarare completi birthday/fifty. Preservare i PASS e i checkpoint. Valutare un progetto persistente isolato solo dopo scelta esplicita dell'organizzazione e costo verificato zero; mai allargare accessi o usare Production.
+
+---
+
 # Prossima azione — verificare il candidato workspace
 
 Integrazione birthday/fifty implementata;113 test/9 suite e TypeScript locali PASS. Persistire codice/checkpoint prima della CI completa; leggere drill SQL, concorrenza e browser autenticato senza dedurre PASS da build READY. Correggere gli esiti e aggiornare SHA/evidenze. Anteprima privata funzionale e completamento eventi ancora STOP fino al collaudo. Non applicare le tre migrazioni celebrazioni a QA condiviso o Production.

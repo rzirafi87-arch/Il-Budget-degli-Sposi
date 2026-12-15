@@ -47,8 +47,9 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
     return () => { active = false; };
   }, [eventId, eventType, attempt, c.loadError]);
   useEffect(() => {
-    // A cookie is shared across tabs. Recheck before rendering writable content.
-    const change = (e: StorageEvent) => { if (e.key === 'currentEventChangedAt') { setReady(false); setError(c.conflict); } };
+    // Keep local drafts visible after another tab changes the shared cookie.
+    // Every write still checks the displayed ID against the server selection.
+    const change = (e: StorageEvent) => { if (e.key === 'currentEventChangedAt') setError(c.conflict); };
     const { data } = getBrowserClient().auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT' || !session) { setReady(false); setAuthenticated(false); setEvents([]); }
     });

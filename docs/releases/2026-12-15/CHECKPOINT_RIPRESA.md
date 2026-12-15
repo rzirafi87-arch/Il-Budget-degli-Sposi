@@ -87,3 +87,11 @@ Questo aggiornamento solo documentale usa skip CI per preservare il run del codi
 Log job152699690943 letto: PASS_CELEBRATION_CREATION_FULL_SCHEMA, PASS_CELEBRATION_WORKSPACE_FULL_SCHEMA, PASS_CELEBRATION_MULTICONNECTION, PASS_CELEBRATION_UUID_COLLISION_RACES e PASS_CELEBRATION_CONCURRENCY_CLEANUP. Build/TypeScript PASS. Browser NON ESEGUITO: Playwright1.56.1 rifiuta ubuntu26.04-x64 del nuovo ubuntu-latest. Cleanup Supabase SUCCESS. Runner full-schema fissato a ubuntu24.04, supportato dalla versione installata; nessun aggiornamento dipendenze o nuovo costo.
 
 Integrazione UI successiva: avviso prima di abbandonare una creazione con esito incerto, senza cambiare identità/replay PR100; fallback copia invito se Clipboard non disponibile. Dodici regressioni UI mirate PASS e TypeScript PASS sulla protezione creazione. RPC ricontrolla accesso dopo avere acquisito il lock della membership. Prossimo run deve certificare il candidato con queste variazioni; anteprima persistente e completamento ancora STOP.
+
+## Esito browser su33cbbdf — diagnostica mirata
+
+Run49589747560/job152703536403: schema, creazione, workspace, concorrenza e build PASS; browser installato sul runner24.04. Primo caso browser in timeout globale180s,21 casi non eseguiti. Report JSON scaricato: nessuno step o posizione utile, perciò nessun PASS autenticato dedotto. Artifact16904077695. Cleanup stack SUCCESS.
+
+Candidato successivo: attese browser limitate (15/20s), risposta della creazione verificata prima della navigazione, chiamate di amministrazione sintetica con timeout, probe Auth/REST e ricarica esplicita cache REST nello stack locale. Il report include il solo contesto testuale d'errore sintetico, senza trace/video/screenshot. Aggiunto controllo reale tra due schede: le modifiche locali rimangono visibili quando cambia il cookie, mentre l'API rifiuta il salvataggio sull'evento precedente. Mappa fonti e runner in MAPPA_WORKSPACE.md.
+
+Opzione anteprima persistente da valutare senza costi: l'organizzazione Supabase del progetto è Free. Il connettore di creazione richiede la scelta esplicita dell'organizzazione; domanda asincrona inviata. Non creare nulla prima della risposta e della verifica costo zero, né toccare QA condiviso/Production. Proseguire intanto tutto il collaudo indipendente.
