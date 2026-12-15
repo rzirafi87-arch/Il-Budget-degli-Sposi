@@ -29,6 +29,7 @@ it('asks for login without creating or changing the current event', async () => 
   localStorage.setItem('eventType', 'wedding');
   render(<CelebrationStart locale="it" />); fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Accedi'); expect(mockFetch).not.toHaveBeenCalled();
+  expect(screen.getByRole('link', { name: 'Accedi' })).toHaveAttribute('href', '/it/auth');
   expect(localStorage.getItem('eventType')).toBe('wedding'); expect(mockReplace).not.toHaveBeenCalled();
 });
 it('retries the same failed request with the same id and preserves the old selection until success', async () => {

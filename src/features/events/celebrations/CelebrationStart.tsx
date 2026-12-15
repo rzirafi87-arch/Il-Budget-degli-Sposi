@@ -61,5 +61,5 @@ export default function CelebrationStart({ locale, initialType = 'birthday' }: {
       <label className="grid gap-1">{c.scenario}<select className="min-h-11 rounded-lg border p-3" value={scenario} onChange={e => setScenario(e.target.value as typeof scenario)}>{(['undecided','home','restaurant','hall'] as const).map(value => <option key={value} value={value}>{c[value]}</option>)}</select></label>
       <label className="grid gap-1">{s.country}<select className="min-h-11 rounded-lg border p-3" value={country} onChange={e => setCountry(e.target.value)}>{COUNTRIES.filter(item => item.available).map(item => <option key={item.code} value={item.code.toUpperCase()}>{regions.of(item.code.toUpperCase()) || item.label}</option>)}</select></label>
       <button type="submit" className="app-button app-button--primary min-h-11">{s.create}</button>
-    </fieldset>{error && <p role="alert">{s[error]}{error === 'uncertain' && <> <button type="button" onClick={restorePrevious}>{s.restore}</button></>}{error === 'auth' && <> <a href={`/${lang}/login`}>{s.login}</a></>}</p>}</form></main>;
+    </fieldset>{error && <p role="alert">{s[error]}{error === 'uncertain' && <> <button type="button" onClick={restorePrevious}>{s.restore}</button></>}{error === 'auth' && <> <a href={`/${lang}/auth`}>{s.login}</a></>}</p>}</form></main>;
 }
