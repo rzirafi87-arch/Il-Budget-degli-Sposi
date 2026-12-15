@@ -16,11 +16,12 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
   const [events, setEvents] = useState<Event[] | null>(null), [authenticated, setAuthenticated] = useState(false), [ready, setReady] = useState(false), [error, setError] = useState('');
   const [busy, setBusy] = useState(false), [attempt, setAttempt] = useState(0), [refreshKey, setRefreshKey] = useState(0);
   const [email, setEmail] = useState(''), [password, setPassword] = useState('');
-  const dirty = useRef({ plan: false, workspace: false }), lock = useRef(false);
+  const dirty = useRef({ plan: false, workspace: false, create: false }), lock = useRef(false);
   const planDirty = useCallback((value: boolean) => { dirty.current.plan = value; }, []);
   const workspaceDirty = useCallback((value: boolean) => { dirty.current.workspace = value; }, []);
+  const creationDirty = useCallback((value: boolean) => { dirty.current.create = value; }, []);
   const planSaved = useCallback(() => setRefreshKey(n => n + 1), []);
-  const canLeave = () => !(dirty.current.plan || dirty.current.workspace) || window.confirm(c.discard);
+  const canLeave = () => !(dirty.current.plan || dirty.current.workspace || dirty.current.create) || window.confirm(c.discard);
   const destination = (e?: { eventId: string; eventType: string }, lang = locale) => e && ['birthday', 'fifty'].includes(e.eventType) ? `/${lang}/anteprima/feste?eventId=${encodeURIComponent(e.eventId)}&type=${e.eventType}` : e ? eventDestination(lang, e) : `/${lang}/anteprima/feste`;
   useEffect(() => {
     let active = true; setReady(false); setError('');
@@ -86,7 +87,7 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
     </nav>
     {error && <div role="alert" className="space-y-3 rounded-xl border p-4"><p>{error}</p>{authenticated && <button className="app-button app-button--outline" onClick={() => { if (canLeave()) setAttempt(n => n + 1); }}>{planCopy.retry}</button>}</div>}
     {!authenticated && events !== null && <form className="grid min-w-0 gap-4 rounded-2xl border p-4" onSubmit={e => { e.preventDefault(); void login(); }}><h2 className="text-xl font-semibold">{c.login}</h2><fieldset disabled={busy} className="grid min-w-0 gap-3"><label className="grid gap-1">{c.email}<input className="app-input min-h-11 min-w-0" type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label><label className="grid gap-1">{c.password}<input className="app-input min-h-11 min-w-0" type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label><button className="app-button app-button--primary min-h-11">{c.login}</button></fieldset></form>}
-    {!eventId && <CelebrationStart locale={locale} initialType={initialType} />}
+    {!eventId && <CelebrationStart locale={locale} initialType={initialType} onDirty={creationDirty} />}
     {eventId && eventType && ready && authenticated && <><CelebrationWorkspace key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={workspaceDirty} refreshKey={refreshKey} /><details className="rounded-2xl border p-3" open><summary className="min-h-11 cursor-pointer font-semibold">{c.details}</summary><CelebrationPlanner key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={planDirty} onSaved={planSaved} /></details></>}
     {eventId && events === null && !error && <p role="status">{planCopy.loading}</p>}
   </div>;

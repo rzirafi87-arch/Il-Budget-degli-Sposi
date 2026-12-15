@@ -86,9 +86,10 @@ declare prior public.celebration_workspace_requests%rowtype; rev integer; kind t
 begin
  -- Parent lock serializes this workspace with creation, plan saves and event deletion.
  perform 1 from public.events where id=p_event and event_type in ('birthday','fifty') for update;
- if not found or p_actor is null or private.event_access_role_for_actor(p_event,p_actor) is null then
+ if not found or p_actor is null then
   raise exception 'EVENT_UNAVAILABLE' using errcode='42501';end if;
  perform 1 from public.event_members where event_id=p_event and user_id=p_actor for share;
+ if private.event_access_role_for_actor(p_event,p_actor) is null then raise exception 'EVENT_UNAVAILABLE' using errcode='42501';end if;
  if p_request is null or p_revision is null or p_revision<0 or jsonb_typeof(p_command) is distinct from 'object' then
   raise exception 'INVALID_WORKSPACE_REQUEST' using errcode='22023';end if;
  select * into prior from public.celebration_workspace_requests where event_id=p_event and request_id=p_request;

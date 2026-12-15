@@ -62,7 +62,7 @@ jobs:
       - name: Synthetic SQL drill without external databases or credentials
         run: CELEBRATION_PGLITE_MODULE="$RUNNER_TEMP/celebration-sql/node_modules/@electric-sql/pglite/dist/index.js" node scripts/tests/celebration-plans-pglite.mjs
   full-schema:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       SUPABASE_TELEMETRY_DISABLED: '1'

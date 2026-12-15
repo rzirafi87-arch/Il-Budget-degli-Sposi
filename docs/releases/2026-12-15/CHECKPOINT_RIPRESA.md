@@ -81,3 +81,9 @@ Anteprima: ispezione read-only Vercel conferma protezioni SSO/password presenti,
 GitHub job152699690943 riporta SUCCESS per ricostruzione/migrazioni, creazione, drill workspace completo e concorrenza multi-connessione. Il job complessivo è ancora IN PROGRESS (build/browser): nessun PASS percorso autenticato dedotto. Logs conclusivi da leggere dopo completamento. Concorrenza include replay e depositi concorrenti oltre alle tre collisioni UUID tra feste.
 
 Questo aggiornamento solo documentale usa skip CI per preservare il run del codice b9f5b39 ancora attivo; non certifica un nuovo codice. Modifiche UI locali successive non pubblicate: avviso prima di abbandonare una creazione con esito incerto, da collaudare prima di consegna.
+
+## Esito conclusivo run49588697408 su b9f5b39
+
+Log job152699690943 letto: PASS_CELEBRATION_CREATION_FULL_SCHEMA, PASS_CELEBRATION_WORKSPACE_FULL_SCHEMA, PASS_CELEBRATION_MULTICONNECTION, PASS_CELEBRATION_UUID_COLLISION_RACES e PASS_CELEBRATION_CONCURRENCY_CLEANUP. Build/TypeScript PASS. Browser NON ESEGUITO: Playwright1.56.1 rifiuta ubuntu26.04-x64 del nuovo ubuntu-latest. Cleanup Supabase SUCCESS. Runner full-schema fissato a ubuntu24.04, supportato dalla versione installata; nessun aggiornamento dipendenze o nuovo costo.
+
+Integrazione UI successiva: avviso prima di abbandonare una creazione con esito incerto, senza cambiare identità/replay PR100; fallback copia invito se Clipboard non disponibile. Dodici regressioni UI mirate PASS e TypeScript PASS sulla protezione creazione. RPC ricontrolla accesso dopo avere acquisito il lock della membership. Prossimo run deve certificare il candidato con queste variazioni; anteprima persistente e completamento ancora STOP.

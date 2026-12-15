@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { COUNTRIES } from '@/lib/loadConfigs';
@@ -13,7 +13,7 @@ export const startCopy = {
   es: { title: 'Organizar una fiesta', type: '¿Qué fiesta?', country: 'País', create: 'Crear fiesta', error: 'No se pudo crear. Reintenta sin duplicar la solicitud anterior.', auth: 'Inicia sesión para crear tu fiesta.', login: 'Iniciar sesión', uncertain: 'La solicitud anterior tiene resultado incierto. Restaura sus datos y reintenta para evitar otra fiesta.', restore: 'Restaurar solicitud anterior' },
   de: { title: 'Eine Feier planen', type: 'Welche Feier?', country: 'Land', create: 'Feier erstellen', error: 'Erstellen fehlgeschlagen. Wiederholen erzeugt keine doppelte Anfrage.', auth: 'Melde dich an, um deine Feier zu erstellen.', login: 'Anmelden', uncertain: 'Die vorige Anfrage ist ungeklärt. Stelle ihre Angaben wieder her, um eine zweite Feier zu vermeiden.', restore: 'Vorige Anfrage wiederherstellen' },
 };
-export default function CelebrationStart({ locale, initialType = 'birthday' }: { locale: string; initialType?: CelebrationType }) {
+export default function CelebrationStart({ locale, initialType = 'birthday', onDirty }: { locale: string; initialType?: CelebrationType; onDirty?: (dirty: boolean) => void }) {
   const lang = Object.hasOwn(startCopy, locale) ? locale as keyof typeof startCopy : 'it';
   const c = getCelebrationCopy(lang), s = startCopy[lang], router = useRouter();
   const [type, setType] = useState<CelebrationType>(initialType);
@@ -22,6 +22,10 @@ export default function CelebrationStart({ locale, initialType = 'birthday' }: {
   const [name, setName] = useState(''), [country, setCountry] = useState('IT');
   const [busy, setBusy] = useState(false), [error, setError] = useState<'error' | 'auth' | 'uncertain' | ''>('');
   const request = useRef<{ id: string; body: string } | null>(null), locked = useRef(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const dirty = busy || unconfirmed || !!name || type !== initialType || role !== 'celebrant' || scenario !== 'undecided' || country !== 'IT';
+  useEffect(() => { onDirty?.(dirty); return () => onDirty?.(false); }, [dirty, onDirty]);
+  useEffect(() => { if (!dirty) return; const guard = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; }; window.addEventListener('beforeunload', guard); return () => window.removeEventListener('beforeunload', guard); }, [dirty]);
   async function create() {
     if (locked.current) return;
     locked.current = true; setBusy(true); setError('');
@@ -33,12 +37,14 @@ export default function CelebrationStart({ locale, initialType = 'birthday' }: {
       // A lost response may have committed. Never create a second identity after edits.
       if (request.current && request.current.body !== body) { setError('uncertain'); return; }
       request.current ??= { id: crypto.randomUUID(), body };
+      setUnconfirmed(true);
       const id = request.current.id;
       const response = await fetch('/api/my/celebration-create', { method: 'POST', headers: { Authorization: `Bearer ${data.session.access_token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ eventId: id, ...JSON.parse(body) }) });
       if (response.status === 401) { setError('auth'); return; }
       if (!response.ok) throw Error();
       const result = await response.json();
       if (result.eventId !== id || result.eventType !== type) throw Error();
+      setUnconfirmed(false); onDirty?.(false);
       // The server cookie has committed. Navigate even when browser storage is disabled.
       try { localStorage.setItem('eventType', type); localStorage.setItem('currentEventChangedAt', String(Date.now())); } catch { /* Optional cache. */ }
       router.replace(`/${lang}/anteprima/feste?eventId=${encodeURIComponent(id)}&type=${type}`);
