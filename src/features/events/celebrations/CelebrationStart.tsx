@@ -6,7 +6,7 @@ import { COUNTRIES } from '@/lib/loadConfigs';
 import { emptyCelebrationPlan, type CelebrationType } from './model';
 import { getCelebrationCopy } from './copy';
 
-const startCopy = {
+export const startCopy = {
   it: { title: 'Organizza una festa', type: 'Quale festa?', country: 'Nazione', create: 'Crea la festa', error: 'Creazione non riuscita. Riprova: la richiesta precedente non creerà duplicati.', auth: 'Accedi per creare la tua festa.', login: 'Accedi', uncertain: 'La richiesta precedente ha esito incerto. Ripristina i dati e riprova per evitare una seconda festa.', restore: 'Ripristina richiesta precedente' },
   en: { title: 'Plan a celebration', type: 'Which celebration?', country: 'Country', create: 'Create celebration', error: 'Could not create the celebration. Retry without duplicating the previous request.', auth: 'Sign in to create your celebration.', login: 'Sign in', uncertain: 'The previous request is uncertain. Restore its details and retry to avoid a second celebration.', restore: 'Restore previous request' },
   fr: { title: 'Organiser une fête', type: 'Quelle fête ?', country: 'Pays', create: 'Créer la fête', error: 'Création impossible. Réessayez sans dupliquer la demande précédente.', auth: 'Connectez-vous pour créer votre fête.', login: 'Se connecter', uncertain: 'Le résultat précédent est incertain. Rétablissez les données et réessayez pour éviter une seconde fête.', restore: 'Rétablir la demande précédente' },

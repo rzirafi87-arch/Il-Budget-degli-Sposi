@@ -1,3 +1,17 @@
+# Candidato workspace Compleanno / 50 — 15 dicembre 2026
+
+| Area | Stato | Evidenza / limite |
+|---|---|---|
+| Moduli canonici e UI cinque lingue | Implementati, QA IN CORSO | Dashboard, budget, preventivi/spese, pagamenti, conferme, fornitori/location, rientro e cambio evento |
+| Verifica locale | PASS nel perimetro |113 test/9 suite, TypeScript PASS |
+| Schema completo, concorrenza, browser autenticato | DA ESEGUIRE | Stack Supabase effimero e22 percorsi Chromium predisposti; nessun PASS anticipato |
+| Anteprima privata funzionale | STOP | Non ancora certificata; flag condivisi invariati |
+| Backup / Production | STOP invariato | Export Auth, sette originali sensitive e recupero servizi mancanti |
+
+Checkpoint dettagliato del15/12 autorevole. Copia Lenovo non disponibile, copia cloud precedente preservata.
+
+---
+
 # Ripresa lifecycle — 15 dicembre 2026
 
 PR100@88ebc024 riconfermata; worktree cloud separato e copia precedente preservata. Compleanno/50 IN CORSO, nessun nuovo PASS funzionale dichiarato. Prossimo passo: integrazione moduli canonici e QA autenticato su stack isolato. Gate backup STOP; Production e accesso anteprime invariati. Dettaglio corrente nel checkpoint del15/12.

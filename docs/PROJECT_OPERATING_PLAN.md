@@ -1,3 +1,9 @@
+# Prossima azione — verificare il candidato workspace
+
+Integrazione birthday/fifty implementata;113 test/9 suite e TypeScript locali PASS. Persistire codice/checkpoint prima della CI completa; leggere drill SQL, concorrenza e browser autenticato senza dedurre PASS da build READY. Correggere gli esiti e aggiornare SHA/evidenze. Anteprima privata funzionale e completamento eventi ancora STOP fino al collaudo. Non applicare le tre migrazioni celebrazioni a QA condiviso o Production.
+
+---
+
 # Fase corrente — lifecycle Compleanno / 50, 15 dicembre 2026
 
 Ripresa autorizzata dalla PR100@88ebc024; sorgente remota e copia cloud riconciliate senza riscrivere lavoro esistente. Completare dashboard, budget/spese/pagamenti canonici, invitati, fornitori/location, rientro e cambio evento; conservare creazione atomica e retry incerti. Poi collaudo Supabase isolato e browser autenticato nelle cinque lingue a360/390px. Non dedurre Safari/iOS dal viewport Chromium. Prima/dopo fasi salvare remoto e aggiornare checkpoint/checklist/riepilogo. Production e gate backup STOP invariati.

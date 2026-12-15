@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
-import CelebrationPlanner from '@/features/events/celebrations/CelebrationPlanner';
-import CelebrationStart from '@/features/events/celebrations/CelebrationStart';
+import CelebrationHub from '@/features/events/celebrations/CelebrationHub';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Anteprima feste', robots: { index: false, follow: false } };
@@ -15,9 +14,9 @@ export default async function CelebrationPreview({ params, searchParams }: {
   const { locale } = await params;
   const { eventId, type } = await searchParams;
   if (eventId === undefined && (type === undefined || type === 'birthday' || type === 'fifty')) {
-    return <CelebrationStart locale={locale} initialType={type} />;
+    return <CelebrationHub locale={locale} initialType={type} />;
   }
   if (!eventId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId)
     || (type !== 'birthday' && type !== 'fifty')) notFound();
-  return <CelebrationPlanner eventId={eventId} eventType={type} locale={locale} />;
+  return <CelebrationHub eventId={eventId} eventType={type} locale={locale} />;
 }
