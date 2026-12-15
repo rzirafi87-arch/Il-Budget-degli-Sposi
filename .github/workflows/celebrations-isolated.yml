@@ -117,7 +117,7 @@ jobs:
         if: always()
         with:
           name: celebration-isolated-results
-          path: .playwright-celebrations-results.json
+          path: celebration-isolated-results.json
           retention-days: 7
       - name: Destroy disposable stack
         if: always()

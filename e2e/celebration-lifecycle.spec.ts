@@ -81,8 +81,8 @@ test('authenticated API isolation, catalogue selections, uncertain retry and rev
     const envelope = { eventId, requestId: randomUUID(), revision: data.revision, command };
     expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200); expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200);
     expect((await db.from('expenses').select('id').eq('event_id', eventId)).data).toHaveLength(1);
-    expect((await db.from('suppliers').insert({ id: supplier, name: 'Synthetic catalogue supplier', category: 'catering', region: 'Lazio', province: 'RM', country_code: 'it', source: 'admin_import', external_id: supplier, verification_status: 'VERIFIED' })).error).toBeNull();
-    expect((await db.from('locations').insert({ id: venue, name: 'Synthetic catalogue venue', region: 'Lazio', province: 'RM', country_code: 'it', source: 'admin_import', external_id: venue, verification_status: 'VERIFIED' })).error).toBeNull();
+    expect((await db.from('suppliers').insert({ id: supplier, name: 'Synthetic catalogue supplier', category: 'catering', region: 'Lazio', province: 'RM', city: 'Roma', country_code: 'it', source: 'admin_import', external_id: supplier, verification_status: 'VERIFIED' })).error).toBeNull();
+    expect((await db.from('locations').insert({ id: venue, name: 'Synthetic catalogue venue', region: 'Lazio', province: 'RM', city: 'Roma', country_code: 'it', source: 'admin_import', external_id: venue, verification_status: 'VERIFIED' })).error).toBeNull();
     for (const [entityType, catalogId] of [['supplier', supplier], ['location', venue]]) { data = (await call(endpoint)).data; expect((await call('/api/my/celebration-workspace', 'POST', { eventId, requestId: randomUUID(), revision: data.revision, command: { kind: 'catalog', entityType, catalogId, quote: 50, selected: true } })).status).toBe(200); }
     data = (await call(endpoint)).data; expect(data.contacts).toHaveLength(2); expect(data.contacts.every((c: { selected: boolean }) => c.selected)).toBe(true);
     for (const eventType of ['wedding', 'baptism', 'eighteenth']) {
