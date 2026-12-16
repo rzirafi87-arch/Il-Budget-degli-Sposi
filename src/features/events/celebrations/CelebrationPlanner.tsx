@@ -3,17 +3,19 @@ import {useEffect,useRef,useState} from 'react';
 import {getBrowserClient} from '@/lib/supabaseBrowser';
 import {celebrationChecklist,celebrationInvitation,parseCelebrationPlan,type CelebrationPlan,type CelebrationType,type CelebrationLocale} from './model';
 import {getCelebrationCopy,celebrationTaskCopy} from './copy';
-type Props={eventId:string;eventType:CelebrationType;locale?:string};
+import {workspaceCopy} from './workspaceCopy';
+type Props={eventId:string;eventType:CelebrationType;locale?:string;onDirty?:(dirty:boolean)=>void;onSaved?:()=>void};
 type Snapshot={eventId:string;eventType:CelebrationType;revision:number;plan:CelebrationPlan};
 function snapshot(value:unknown,eventId:string,eventType:CelebrationType):Snapshot|null {
  if(!value||typeof value!=='object')return null;
  const data=value as Snapshot, parsed=parseCelebrationPlan(data.plan);
  return data.eventId===eventId && data.eventType===eventType && Number.isSafeInteger(data.revision)&&data.revision>=0&&parsed.ok&&parsed.plan.eventType===eventType ? {...data,plan:parsed.plan} : null;
 }
-export default function CelebrationPlanner({eventId,eventType,locale='it'}:Props){
+export default function CelebrationPlanner({eventId,eventType,locale='it',onDirty,onSaved}:Props){
  const c=getCelebrationCopy(locale), generation=useRef(0), currentKey=useRef('');
  const key=`${eventType}:${eventId}`;currentKey.current=key;
  const [loaded,setLoaded]=useState<{key:string;data:Snapshot}|null>(null),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
+ useEffect(()=>{onDirty?.(dirty);return()=>onDirty?.(false);},[dirty,onDirty]);
  useEffect(()=>{
   const ticket=++generation.current;let active=true;setLoaded(null);setDirty(false);setBusy(false);setError('');setNotice('');
   void (async()=>{
@@ -38,7 +40,7 @@ export default function CelebrationPlanner({eventId,eventType,locale='it'}:Props
    if(ticket!==generation.current||currentKey.current!==key)return;
    if(response.status===409){setError('conflict');return;}if(!response.ok)throw Error();
    const result=snapshot(await response.json(),eventId,eventType);if(!result||result.revision<=record.revision)throw Error();
-   if(ticket!==generation.current||currentKey.current!==key)return;setLoaded({key,data:result});setDirty(false);setNotice(c.saved);
+   if(ticket!==generation.current||currentKey.current!==key)return;setLoaded({key,data:result});setDirty(false);setNotice(c.saved);onSaved?.();
   }catch{if(ticket===generation.current&&currentKey.current===key)setError('saveError');}
   finally{if(ticket===generation.current&&currentKey.current===key)setBusy(false);}
  }
@@ -57,6 +59,6 @@ export default function CelebrationPlanner({eventId,eventType,locale='it'}:Props
  <label className="grid gap-1">{c.notes}<textarea rows={3} maxLength={4000} value={plan.privateNotes} onChange={e=>update({privateNotes:e.target.value})}/></label>
  <section className="grid gap-3"><h2>{c.programme}</h2>{plan.programme.map((item,index)=><div key={item.id} className="grid min-w-0 gap-2 rounded-xl border p-3"><label>{c.activity} {index+1}<input maxLength={160} value={item.title} onChange={e=>update({programme:plan.programme.map(p=>p.id===item.id?{...p,title:e.target.value}:p)})}/></label><label>{c.at} {index+1}<input type="datetime-local" value={item.at} onChange={e=>update({programme:plan.programme.map(p=>p.id===item.id?{...p,at:e.target.value}:p)})}/></label><button type="button" onClick={()=>update({programme:plan.programme.filter(p=>p.id!==item.id)})}>{c.remove} {index+1}</button></div>)}<button type="button" disabled={plan.programme.length>=40} onClick={()=>update({programme:[...plan.programme,{id:crypto.randomUUID(),title:'',at:plan.eventDate?`${plan.eventDate}T${plan.startTime||'12:00'}`:''}]})}>{c.add}</button></section>
  <section className="grid gap-3"><h2>{c.checklist}</h2>{celebrationChecklist(plan).map(task=><label key={task.id} className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={task.completed} onChange={e=>update({completed:{...plan.completed,[task.id]:e.target.checked}})}/><span>{celebrationTaskCopy(locale,task.id,plan.scenario)}<small className="block">{task.due??c.noDate}</small></span></label>)}</section>
- <section><h2>{c.invitation}</h2>{invite.ready?<pre className="whitespace-pre-wrap break-words rounded-xl border p-4">{invite.text}</pre>:<p>{c.incomplete}</p>}</section>
+ <section><h2>{c.invitation}</h2>{invite.ready?<><pre className="whitespace-pre-wrap break-words rounded-xl border p-4">{invite.text}</pre><button type="button" className="app-button app-button--outline min-h-11" onClick={()=>{if(!navigator.clipboard?.writeText){setNotice(workspaceCopy(locale).copyError);return;}void navigator.clipboard.writeText(invite.text).then(()=>setNotice(workspaceCopy(locale).copied),()=>setNotice(workspaceCopy(locale).copyError));}}>{workspaceCopy(locale).copy}</button></>:<p>{c.incomplete}</p>}</section>
  </fieldset>{error&&<p role="alert">{c[error as 'saveError'|'conflict'|'invalid']}</p>}{notice&&<p role="status">{notice}</p>}<div className="sticky bottom-3 rounded-xl border bg-white p-3 shadow-lg">{dirty&&<p>{c.unsaved}</p>}<button className="app-button app-button--primary w-full" disabled={busy||!dirty} type="submit">{c.save}</button></div></form></main>;
 }

@@ -1,0 +1,94 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { getBrowserClient } from '@/lib/supabaseBrowser';
+import { parseWorkspaceRequest, workspaceTotals, type Command, type Workspace, type Expense, type Contact } from './workspace';
+import { workspaceCopy } from './workspaceCopy';
+import { getCelebrationCopy } from './copy';
+
+export async function celebrationHeaders() {
+  const { data, error } = await getBrowserClient().auth.getSession();
+  if (error || !data.session?.access_token) throw new Error('AUTHENTICATION_REQUIRED');
+  return { Authorization: `Bearer ${data.session.access_token}`, 'Content-Type': 'application/json' };
+}
+type Props = { eventId: string; eventType: 'birthday' | 'fifty'; locale: string; onDirty: (dirty: boolean) => void; refreshKey: number };
+type Envelope = NonNullable<ReturnType<typeof parseWorkspaceRequest>>;
+type SearchResult = { id: string; name: string };
+export default function CelebrationWorkspace({ eventId, eventType, locale, onDirty, refreshKey }: Props) {
+  const c = workspaceCopy(locale), planCopy = getCelebrationCopy(locale);
+  const [data, setData] = useState<Workspace | null>(null), [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0);
+  const [draft, setDraft] = useState<Command | null>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [uncertain, setUncertain] = useState(false);
+  const [search, setSearch] = useState(''), [searchType, setSearchType] = useState<'supplier' | 'location'>('supplier'), [results, setResults] = useState<SearchResult[] | null>(null);
+  const request = useRef<Envelope | null>(null), saving = useRef(false), alive = useRef(true), searchTicket = useRef(0);
+  const endpoint = `/api/my/celebration-workspace?eventId=${encodeURIComponent(eventId)}`;
+  const read = useCallback(async () => {
+    const response = await fetch(endpoint, { headers: await celebrationHeaders(), cache: 'no-store' });
+    if (!response.ok) throw new Error();
+    const next = await response.json() as Workspace;
+    if (next.eventId !== eventId || next.eventType !== eventType || !Number.isSafeInteger(next.revision) || !Array.isArray(next.expenses) || !Array.isArray(next.guests) || !Array.isArray(next.contacts)) throw new Error();
+    if (alive.current) { setData(next); setFailed(false); }
+  }, [endpoint, eventId, eventType]);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  useEffect(() => { let active = true; void read().catch(() => { if (active) setFailed(true); }); return () => { active = false; }; }, [read, attempt, refreshKey]);
+  useEffect(() => { onDirty(Boolean(draft || uncertain)); return () => onDirty(false); }, [draft, uncertain, onDirty]);
+  useEffect(() => { if (!draft) return; const guard = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', guard); return () => window.removeEventListener('beforeunload', guard); }, [draft]);
+  function edit(command: Command) { if (busy || uncertain || (draft && !window.confirm(c.discard))) return; setDraft(command); setMessage(''); request.current = null; }
+  function reload() { if ((draft || uncertain) && !window.confirm(c.discard)) return; request.current = null; setUncertain(false); setDraft(null); setData(null); setFailed(false); setMessage(''); setAttempt(n => n + 1); }
+  async function save(command: Command) {
+    if (!data || saving.current) return;
+    const body = request.current ?? { eventId, revision: data.revision, requestId: crypto.randomUUID(), command };
+    if (!parseWorkspaceRequest(body)) { setMessage(planCopy.invalid); return; }
+    request.current = body; saving.current = true; setBusy(true); setMessage('');
+    try {
+      const response = await fetch('/api/my/celebration-workspace', { method: 'POST', headers: await celebrationHeaders(), body: JSON.stringify(body) });
+      if ([400, 401, 403, 409].includes(response.status)) { request.current = null; setUncertain(false); setMessage(response.status === 409 ? c.conflict : c.saveError); return; }
+      if (!response.ok) throw new Error();
+      const result = await response.json();
+      if (result.eventId !== eventId || result.requestId !== body.requestId || !Number.isSafeInteger(result.revision)) throw new Error();
+      request.current = null; setUncertain(false); setDraft(null); setData(null); setMessage(c.saved);
+      try { await read(); } catch { setFailed(true); }
+    } catch { setUncertain(true); setMessage(c.uncertain); }
+    finally { saving.current = false; if (alive.current) setBusy(false); }
+  }
+  async function find() {
+    const ticket = ++searchTicket.current; setMessage(''); setResults(null);
+    try {
+      const response = await fetch(`${endpoint}&kind=${searchType}&search=${encodeURIComponent(search)}`, { headers: await celebrationHeaders(), cache: 'no-store' });
+      if (!response.ok) throw new Error(); const result = await response.json();
+      if (ticket === searchTicket.current && result.eventId === eventId) setResults(result.results);
+    } catch { if (ticket === searchTicket.current) setMessage(c.loadError); }
+  }
+  if (!data) return <section className="space-y-3 rounded-2xl border p-4">{failed ? <><p role="alert">{c.loadError}</p><button className="app-button app-button--outline" onClick={reload}>{planCopy.retry}</button></> : <p role="status">{planCopy.loading}</p>}</section>;
+  const totals = workspaceTotals(data), money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: data.currency }).format(value);
+  const newExpense = (): Command => ({ kind: 'expense', id: crypto.randomUUID(), description: '', category: c.expenses, subcategory: c.description, supplier: '', amount: 0, stage: 'committed', savedSupplierId: null });
+  const editExpense = (e: Expense): Command => ({ kind: 'expense', id: e.id, category: e.category, subcategory: e.subcategory, description: e.description, supplier: e.supplier, amount: e.amount, stage: e.status === 'quote' ? 'quote' : 'committed', savedSupplierId: e.savedSupplierId });
+  const change = (key: string, value: unknown) => setDraft(previous => previous ? { ...previous, [key]: value } as Command : null);
+  const input = (key: string, label: string, type = 'text', required = false, maxLength = 200) => <label className="grid min-w-0 gap-1">{label}<input className="app-input min-h-11 w-full min-w-0" type={type} required={required} maxLength={maxLength} {...(type === 'number' ? { min: 0, max: 99999999.99, step: '0.01' } : {})} value={String((draft as unknown as Record<string, unknown>)[key] ?? '')} onChange={e => change(key, type === 'number' ? Number(e.target.value) : e.target.value)} /></label>;
+  const disabled = busy || uncertain || failed;
+  function contactEditor(kind: 'supplier' | 'location', contact?: Contact) { edit({ kind: 'contact', entityType: kind, id: contact?.id || crypto.randomUUID(), name: contact?.name || '', address: contact?.address || '', phone: contact?.phone || '', email: contact?.email || '' }); }
+  return <section className="min-w-0 space-y-6" aria-label={c.dashboard}>
+    <header className="rounded-2xl bg-sage-50 p-4"><h2 className="text-2xl font-serif">{c.dashboard}</h2><dl className="mt-4 grid grid-cols-2 gap-3">{[[c.budget, money(data.totalBudget)], [c.committed, money(totals.committed)], [c.paid, money(totals.paid)], [c.balance, money(totals.balance)], [c.available, money(totals.available)], [c.confirmed, `${totals.confirmed} / ${data.guests.length}`]].map(([label, value]) => <div key={label} className="min-w-0 rounded-xl border bg-white p-3"><dt className="text-sm">{label}</dt><dd className="break-words font-semibold">{value}</dd></div>)}</dl><button className="app-button app-button--outline mt-3" disabled={disabled} onClick={() => edit({ kind: 'budget', totalBudget: data.totalBudget, currency: data.currency })}>{c.edit} · {c.budget}</button></header>
+    {failed && <p role="alert">{c.loadError}</p>}
+    {message && <p role={message === c.saved ? 'status' : 'alert'}>{message}</p>}
+    <button className="app-button app-button--outline" disabled={busy} onClick={reload}>{planCopy.retry}</button>
+    {draft && <form className="grid min-w-0 gap-4 rounded-2xl border-2 border-sage-600 p-4" onSubmit={e => { e.preventDefault(); void save(draft); }} aria-label={c.edit}>
+      <fieldset disabled={disabled} className="grid min-w-0 gap-3"><legend className="mb-3 text-lg font-semibold">{draft.kind === 'budget' ? c.budget : draft.kind === 'expense' ? c.addExpense : draft.kind === 'payment' ? c.payment : draft.kind === 'guest' ? c.guests : draft.kind === 'contact' ? c.addContact : c.catalog}</legend>
+      {draft.kind === 'budget' && <>{input('totalBudget', c.budget, 'number', true)}<label className="grid gap-1">{c.currency}<select className="app-input min-h-11" disabled={data.expenses.length > 0} value={draft.currency} onChange={e => change('currency', e.target.value)}>{['EUR', 'GBP', 'USD', 'MXN', 'JPY', 'CNY', 'INR'].map(v => <option key={v}>{v}</option>)}</select></label><small>{c.currencyHint}</small></>}
+      {draft.kind === 'expense' && <>{input('description', c.description, 'text', true)}{input('category', c.category, 'text', true, 120)}{input('subcategory', c.subcategory, 'text', true, 120)}{input('amount', c.amount, 'number', true)}<label className="grid gap-1">{c.stage}<select className="app-input min-h-11" value={draft.stage} onChange={e => change('stage', e.target.value)}><option value="quote">{c.quote}</option><option value="committed">{c.commitment}</option></select></label>{input('supplier', c.supplier)}<label className="grid gap-1">{c.catalog}<select className="app-input min-h-11" value={draft.savedSupplierId || ''} onChange={e => { const contact = data.contacts.find(x => x.id === e.target.value); setDraft({ ...draft, savedSupplierId: contact?.id || null, supplier: contact?.name || draft.supplier }); }}><option value="">—</option>{data.contacts.filter(x => x.kind === 'supplier' && !x.private).map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label></>}
+      {draft.kind === 'payment' && <>{input('amount', c.amount, 'number', true)}{input('date', c.paymentDate, 'date', true)}{input('note', c.paymentNote, 'text', false, 500)}</>}
+      {draft.kind === 'guest' && <>{input('name', c.guestName, 'text', true)}<label className="grid gap-1">{c.rsvp}<select className="app-input min-h-11" value={draft.rsvp} onChange={e => change('rsvp', e.target.value)}>{(['pending', 'yes', 'no'] as const).map(v => <option key={v} value={v}>{c[v]}</option>)}</select></label>{input('notes', c.notes, 'text', false, 1000)}</>}
+      {draft.kind === 'contact' && <>{input('name', c.contactName, 'text', true)}{input('address', c.address, 'text', false, 300)}{input('phone', c.phone, 'tel', false, 100)}{input('email', c.email, 'email')}</>}
+      {draft.kind === 'catalog' && <><label className="grid gap-1">{c.quote}<input className="app-input min-h-11" type="number" min="0" max="99999999.99" step="0.01" value={draft.quote ?? ''} onChange={e => change('quote', e.target.value === '' ? null : Number(e.target.value))} /></label><label className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={draft.selected} onChange={e => change('selected', e.target.checked)} />{c.selected}</label></>}
+      <button className="app-button app-button--primary min-h-11" type="submit">{c.save}</button><button className="app-button app-button--outline min-h-11" type="button" onClick={() => { setDraft(null); setMessage(''); }}>{c.cancel}</button></fieldset>
+      {uncertain && <button className="app-button app-button--primary" type="button" disabled={busy} onClick={() => void save(request.current!.command)}>{c.retry}</button>}
+    </form>}
+    <section className="space-y-3" aria-label={c.expenses}><h2 className="text-xl font-semibold">{c.expenses}</h2><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(newExpense())}>{c.addExpense}</button>
+      {data.expenses.map(e => <article key={e.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{e.description}</h3><p className="break-words text-sm">{e.category} · {e.subcategory} · {e.supplier}</p><p>{e.status === 'quote' ? c.quote : c.commitment}: {money(e.amount)}</p><p>{c.paid}: {money(e.paid)} · {c.balance}: {money(e.amount - e.paid)}</p><div className="flex flex-wrap gap-2"><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(editExpense(e))}>{c.edit}</button>{e.status !== 'quote' && e.amount > e.paid && <button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'payment', id: crypto.randomUUID(), expenseId: e.id, amount: Number((e.amount - e.paid).toFixed(2)), date: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), note: '' })}>{c.payment}</button>}</div>{e.installments.length > 0 && <details><summary className="min-h-11 cursor-pointer">{c.history}</summary><ul className="space-y-2">{e.installments.map(p => <li className="break-words" key={p.id}>{p.date} · {money(p.amount)}{p.note && ` · ${p.note}`}</li>)}</ul></details>}</article>)}
+    </section>
+    <section className="space-y-3" aria-label={c.guests}><h2 className="text-xl font-semibold">{c.guests}</h2><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'guest', id: crypto.randomUUID(), name: '', rsvp: 'pending', notes: '' })}>{c.addGuest}</button>{data.guests.map(g => <article key={g.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{g.name}</h3><p>{c[g.rsvp]}</p><p className="break-words">{g.notes}</p><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'guest', ...g })}>{c.edit}</button></article>)}</section>
+    <section className="space-y-4" aria-label={c.catalog}><h2 className="text-xl font-semibold">{c.suppliers} / {c.locations}</h2><div className="flex flex-wrap gap-2">{(['supplier', 'location'] as const).map(kind => <button key={kind} className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => contactEditor(kind)}>{c.addContact} · {kind === 'supplier' ? c.suppliers : c.locations}</button>)}</div>
+      <form className="grid min-w-0 gap-3" onSubmit={e => { e.preventDefault(); void find(); }}><label className="grid gap-1">{c.stage}<select className="app-input min-h-11" value={searchType} onChange={e => { searchTicket.current++; setSearchType(e.target.value as typeof searchType); setResults(null); }}><option value="supplier">{c.suppliers}</option><option value="location">{c.locations}</option></select></label><label className="grid gap-1">{c.searchHint}<input className="app-input min-h-11 min-w-0" required minLength={2} maxLength={100} value={search} onChange={e => { searchTicket.current++; setSearch(e.target.value); setResults(null); }} /></label><button className="app-button app-button--outline min-h-11" disabled={disabled}>{c.search}</button></form>
+      {results?.length === 0 && <p>{c.noResults}</p>}{results?.map(r => <div className="min-w-0 rounded-xl border p-3" key={r.id}><p className="break-words">{r.name}</p><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => { const existing = data.contacts.find(x => !x.private && x.kind === searchType && x.catalogId === r.id); edit({ kind: 'catalog', entityType: searchType, catalogId: r.id, quote: existing?.quote ?? null, selected: existing?.selected ?? false }); }}>{c.save}</button></div>)}
+      {data.contacts.map(contact => <article key={contact.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{contact.name}</h3><p className="text-sm">{contact.kind === 'supplier' ? c.suppliers : c.locations} · {contact.private ? c.privateContact : c.catalog}{contact.selected && ` · ${c.selected}`}</p><p className="break-words">{contact.address}</p><p className="break-words">{contact.phone} {contact.email}</p>{contact.quote !== null && <p>{c.quote}: {money(contact.quote)}</p>}<button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => contact.private ? contactEditor(contact.kind, contact) : edit({ kind: 'catalog', entityType: contact.kind, catalogId: contact.catalogId!, quote: contact.quote, selected: contact.selected })}>{c.edit}</button></article>)}
+    </section>
+  </section>;
+}

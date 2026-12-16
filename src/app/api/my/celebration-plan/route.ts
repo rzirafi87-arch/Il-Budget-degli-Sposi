@@ -5,7 +5,7 @@ import { emptyCelebrationPlan, parseCelebrationPlan, type CelebrationType } from
 
 export const runtime = 'nodejs';
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-const enabled = () => process.env.CELEBRATION_PREVIEW === '1';
+const enabled = () => process.env.CELEBRATION_PREVIEW === '1' && process.env.VERCEL_ENV !== 'production';
 const supported = (type: string): type is CelebrationType => type === 'birthday' || type === 'fifty';
 
 export async function GET(req: NextRequest) {

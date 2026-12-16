@@ -1,3 +1,35 @@
+# Prossima azione — anteprima privata dopo QA PASS
+
+Codice7eff866, run49774061897:22 percorsi autenticati PASS, schema/concorrenza e build PASS. Non ripetere indiscriminatamente questi controlli. Completare il solo backend gratuito qrfvnvixmbqtezrzjpeu (baseline000–003 applicata), configurare la Preview con protezioni esistenti, verificare il collegamento reale e consegnare link. Conferma Supabase blocco004 scaduta, ledger da controllare prima di ritentare. Nessuna modifica a QA condiviso/Production, nessun costo nonzero. Aggiornare riepilogo persistente con questo stato e mantenere backup STOP.
+
+---
+
+# Prossima azione corrente — QA autenticato
+
+I log33cbbdf confermano schema, transazioni, concorrenza e build PASS. Il primo caso browser è in timeout senza posizione: usare il nuovo probe Auth/REST e le attese limitate, correggere la causa reale prima di dichiarare completi birthday/fifty. Preservare i PASS e i checkpoint. Valutare un progetto persistente isolato solo dopo scelta esplicita dell'organizzazione e costo verificato zero; mai allargare accessi o usare Production.
+
+---
+
+# Prossima azione — verificare il candidato workspace
+
+Integrazione birthday/fifty implementata;113 test/9 suite e TypeScript locali PASS. Persistire codice/checkpoint prima della CI completa; leggere drill SQL, concorrenza e browser autenticato senza dedurre PASS da build READY. Correggere gli esiti e aggiornare SHA/evidenze. Anteprima privata funzionale e completamento eventi ancora STOP fino al collaudo. Non applicare le tre migrazioni celebrazioni a QA condiviso o Production.
+
+---
+
+# Fase corrente — lifecycle Compleanno / 50, 15 dicembre 2026
+
+Ripresa autorizzata dalla PR100@88ebc024; sorgente remota e copia cloud riconciliate senza riscrivere lavoro esistente. Completare dashboard, budget/spese/pagamenti canonici, invitati, fornitori/location, rientro e cambio evento; conservare creazione atomica e retry incerti. Poi collaudo Supabase isolato e browser autenticato nelle cinque lingue a360/390px. Non dedurre Safari/iOS dal viewport Chromium. Prima/dopo fasi salvare remoto e aggiornare checkpoint/checklist/riepilogo. Production e gate backup STOP invariati.
+
+---
+
+# Ripresa corrente — 15 dicembre 2026
+
+Prevale docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md e la sezione15/12 della checklist canonica. Branch cloud/restart-20261215, PR100, da PR99@3506cb2; preservare il lavoro eventualmente rimasto sul Lenovo. Main/Production invariati. Riattivato soltanto QA. Gate recupero configurazioni STOP: i due input protetti non sono disponibili al workflow. Creazione privata Compleanno/50 implementata; test isolati e mobile anonimo PASS nel perimetro documentato. Non è completamento dei nuovi eventi né autorizzazione al rilascio.
+
+Prossima fase: integrare i moduli canonici budget/pagamenti/invitati/fornitori/location e rientro/cambio evento, poi lifecycle autenticato su stack isolato; conservare i PASS validi. Per il rilascio dei tre eventi serve acquisizione autentica delle configurazioni e recupero isolato dei servizi, quindi un nuovo checkpoint Production. Nessuna password già acquisita da richiedere nuovamente. Nessun servizio a pagamento.
+
+---
+
 # Piano operativo unico — 28 novembre 2026
 
 ## Autorizzazione e continuità
