@@ -1,3 +1,17 @@
+# Verifica funzionale16 dicembre2026
+
+| Area | Esito | Evidenza |
+|---|---|---|
+| Compleanno e50: percorso autenticato | PASS nello stack isolato | Codice7eff866; run49774061897;22/22 casi, cinque lingue,360/390px |
+| Budget, spese/preventivi, acconti/saldo, conferme, contatti, programma/checklist/inviti, rientro e cambio | PASS nel perimetro | Dati reali sintetici Supabase, salvataggio/reload/logout/login, isolamento e doppia scheda |
+| Schema/transazioni/concorrenza | PASS | Schema completo, replay, collisioni UUID, nessuna duplicazione, cleanup |
+| Unit/API/UI e build | PASS |116 test/10 suite, TypeScript,49 PGlite e build |
+| Safari/iOS reale | NON CERTIFICATO | Chromium mobile emulato, non dispositivo iOS |
+| Anteprima privata persistente | IN CORSO | Backend gratuito separato creato, schema parziale000–003,44 tabelle; collegamento e browser remoto residui |
+| Backup / Production | STOP invariato | Nessun merge, migrazione, scrittura o deploy Production; blocchi configurazioni conservati |
+
+---
+
 # Ripresa16 dicembre2026
 
 Run49592245569:116 test/10 suite, TypeScript,49 PGlite, schema, concorrenza, build e probe Auth/REST PASS. Browser login PASS, fermato su selettore test getByLabel exact; correzione per ruolo combobox predisposta. Percorso completo ancora STOP. Backend separato gratuito creato con autorizzazione esplicita: qrfvnvixmbqtezrzjpeu, ancora vuoto dopo tentativo baseline interrotto. Anteprima da collegare e verificare; audience e Production invariati; backup STOP.

@@ -1,3 +1,9 @@
+# Prossima azione — anteprima privata dopo QA PASS
+
+Codice7eff866, run49774061897:22 percorsi autenticati PASS, schema/concorrenza e build PASS. Non ripetere indiscriminatamente questi controlli. Completare il solo backend gratuito qrfvnvixmbqtezrzjpeu (baseline000–003 applicata), configurare la Preview con protezioni esistenti, verificare il collegamento reale e consegnare link. Conferma Supabase blocco004 scaduta, ledger da controllare prima di ritentare. Nessuna modifica a QA condiviso/Production, nessun costo nonzero. Aggiornare riepilogo persistente con questo stato e mantenere backup STOP.
+
+---
+
 # Prossima azione corrente — QA autenticato
 
 I log33cbbdf confermano schema, transazioni, concorrenza e build PASS. Il primo caso browser è in timeout senza posizione: usare il nuovo probe Auth/REST e le attese limitate, correggere la causa reale prima di dichiarare completi birthday/fifty. Preservare i PASS e i checkpoint. Valutare un progetto persistente isolato solo dopo scelta esplicita dell'organizzazione e costo verificato zero; mai allargare accessi o usare Production.

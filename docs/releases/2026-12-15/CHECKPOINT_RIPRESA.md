@@ -1,3 +1,13 @@
+# Stato verificato —16 dicembre2026
+
+Codice 7eff86627014b6ce64a42e85438b4e02e20913a9; PR100, cloud/restart-20261215. Run49774061897 SUCCESS. Log job153339926453 letto integralmente nel perimetro dei risultati:22/22 percorsi autenticati Chromium PASS (birthday/fifty, IT/EN/FR/ES/DE,360/390px), sicurezza/isolamento e doppia scheda PASS, cleanup fixture e stack SUCCESS. Unit/API/UI116 test/10 suite, TypeScript,49 PGlite e build PASS. Schema completo, creazione, workspace, concorrenza PostgreSQL e collisioni UUID PASS. Nessun Safari/iOS reale certificato.
+
+Il percorso funzionale dei due eventi è verificato sullo stack effimero. Anteprima persistente ancora IN CORSO, non dichiarata navigabile: progetto Supabase separato gratuito qrfvnvixmbqtezrzjpeu creato nell'organizzazione scelta dall'utente, costo verificato0/mese. Baseline installata soltanto nei blocchi000–003;44 tabelle, nessun utente/dato reale. Blocco004 restituisce conferma scaduta; non considerato applicato. Verificare ledger e completare lo schema prima di collegare la Preview. Le protezioni SSO/password Vercel sono conservate, flag condiviso ancora disattivato.
+
+Production, QA condiviso e Lenovo invariati. Backup complessivo STOP per export Auth completo, sette valori Vercel sensitive e recupero dei servizi. Nessuna nuova richiesta password DB, nessun servizio a pagamento. Prossima azione: completare schema del solo nuovo target, configurare le credenziali server tramite canale protetto e verificare la Preview privata su questo codice, senza allargare accessi.
+
+---
+
 # Ripresa cloud — 15 dicembre 2026
 
 ## Autorizzazione e sorgente
