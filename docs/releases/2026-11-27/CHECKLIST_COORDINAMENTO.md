@@ -1,3 +1,9 @@
+# Ripresa16 dicembre2026
+
+Run49592245569:116 test/10 suite, TypeScript,49 PGlite, schema, concorrenza, build e probe Auth/REST PASS. Browser login PASS, fermato su selettore test getByLabel exact; correzione per ruolo combobox predisposta. Percorso completo ancora STOP. Backend separato gratuito creato con autorizzazione esplicita: qrfvnvixmbqtezrzjpeu, ancora vuoto dopo tentativo baseline interrotto. Anteprima da collegare e verificare; audience e Production invariati; backup STOP.
+
+---
+
 # Percorso autenticato — STOP intermedio15/12
 
 Codice33cbbdf, run49589747560: SQL completo/concorrenza/build PASS confermati dai log, browser installato. Primo caso in timeout180s,21 non eseguiti, cleanup SUCCESS. Nessuna certificazione autenticata. Predisposti probe Auth/API, attese limitate, verifica HTTP prima della navigazione e regressione tra due schede. Nuovo candidato da eseguire. Anteprima persistente in attesa della scelta organizzazione e verifica costo zero; Production/backup STOP invariati.

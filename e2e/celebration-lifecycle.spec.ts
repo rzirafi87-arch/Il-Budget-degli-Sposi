@@ -29,7 +29,7 @@ const editor = (page: Page, locale: string) => page.getByRole('form', { name: wo
 async function saveEditor(page: Page, locale: string) { const form = editor(page, locale); await form.getByRole('button', { name: workspaceCopy(locale).save, exact: true }).click(); await expect(form).toHaveCount(0); await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible(); }
 async function createParty(page: Page, locale: CelebrationLocale, type: CelebrationType, name: string) {
   const p = getCelebrationCopy(locale), s = startCopy[locale];
-  await page.getByLabel(s.type, { exact: true }).selectOption(type); await page.getByLabel(p.role, { exact: true }).selectOption('organizer'); await page.getByLabel(p.scenario, { exact: true }).selectOption(type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByLabel(s.country, { exact: true }).selectOption('IT');
+  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption('organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
   await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
@@ -46,15 +46,15 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       console.info('CELEBRATION_STEP save budget'); await page.getByRole('button', { name: `${c.edit} · ${c.budget}`, exact: true }).click();
       await editor(page, locale).getByLabel(c.budget, { exact: true }).fill('2000'); await saveEditor(page, locale);
       await page.getByRole('button', { name: c.addExpense, exact: true }).click();
-      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByLabel(c.stage, { exact: true }).selectOption('quote'); await saveEditor(page, locale);
+      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
       let expense = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Synthetic menu', exact: true }) });
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
-      await expense.getByRole('button', { name: c.edit, exact: true }).click(); await editor(page, locale).getByLabel(c.stage, { exact: true }).selectOption('committed'); await saveEditor(page, locale);
+      await expense.getByRole('button', { name: c.edit, exact: true }).click(); await editor(page, locale).getByRole('combobox', { name: c.stage, exact: true }).selectOption('committed'); await saveEditor(page, locale);
       await expense.getByRole('button', { name: c.payment, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.amount, { exact: true }).fill('250'); await form.getByLabel(c.paymentDate, { exact: true }).fill('2030-01-15'); await form.getByLabel(c.paymentNote, { exact: true }).fill('PRIVATE_PAYMENT'); await saveEditor(page, locale);
       const db = admin(); let costs = await db.from('expenses').select('id,paid_amount,payment_installments').eq('event_id', eventId); expect(costs.error).toBeNull(); expect(costs.data).toHaveLength(1); expect(Number(costs.data![0].paid_amount)).toBe(250); expect(costs.data![0].payment_installments).toHaveLength(1);
       await expense.getByRole('button', { name: c.payment, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.amount, { exact: true }).fill('750'); await form.getByLabel(c.paymentDate, { exact: true }).fill('2030-01-16'); await saveEditor(page, locale);
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
-      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest'); await form.getByLabel(c.rsvp, { exact: true }).selectOption('yes'); await saveEditor(page, locale);
+      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest'); await form.getByRole('combobox', { name: c.rsvp, exact: true }).selectOption('yes'); await saveEditor(page, locale);
       for (const kind of ['suppliers', 'locations'] as const) {
         await page.getByRole('button', { name: `${c.addContact} · ${c[kind]}`, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.contactName, { exact: true }).fill(`Synthetic ${kind}`); await form.getByLabel(c.address, { exact: true }).fill('Synthetic address'); await saveEditor(page, locale);
       }
@@ -68,7 +68,7 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       await page.getByRole('button', { name: c.logout, exact: true }).click(); await login(page, who, locale); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
       await page.getByRole('button', { name: c.newEvent, exact: true }).click(); await page.waitForURL(/anteprima\/feste$/);
       const second = await createParty(page, locale, type === 'birthday' ? 'fifty' : 'birthday', 'Synthetic second'); expect(second).not.toBe(eventId); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toHaveCount(0); await expect(page.getByRole('heading', { name: 'Synthetic guest', exact: true })).toHaveCount(0);
-      await page.getByRole('navigation', { name: c.events, exact: true }).getByLabel(c.events, { exact: true }).selectOption(eventId); await page.waitForURL(partyUrl); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
+      await page.getByRole('navigation', { name: c.events, exact: true }).getByRole('combobox', { name: c.events, exact: true }).selectOption(eventId); await page.waitForURL(partyUrl); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
       costs = await db.from('expenses').select('id,paid_amount,payment_installments').eq('event_id', eventId); expect(costs.data).toHaveLength(1); expect(Number(costs.data![0].paid_amount)).toBe(1000); expect(costs.data![0].payment_installments).toHaveLength(2); expect(errors).toEqual([]);
       console.info(`PASS_AUTHENTICATED_CELEBRATION ${type} ${locale}; creation/save/reload/logout/login/switch/isolation; Chromium viewport only`);
     } finally { await cleanup(who.id); }
