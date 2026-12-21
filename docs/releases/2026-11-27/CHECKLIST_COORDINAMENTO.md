@@ -1,17 +1,20 @@
-# Ripresa verificata — 21 dicembre 2026
+# Anteprima privata verificata — 21 dicembre 2026
 
-| Area | Esito corrente | Evidenza |
+| Area | Stato corrente | Evidenza |
 | --- | --- | --- |
-| Codice e continuità | RECUPERATO | PR100 aperta/draft, HEAD 05023f062d87ad2e35c42bfdd4550e361c5ea4c4; copia cloud inizialmente pulita |
-| Collaudo Compleanno/50 del 16 dicembre | PASS CONSERVATO | Run 49774061897 ancora SUCCESS; log job 153339926453 riletto, 22 browser PASS e schema/concorrenza/cleanup PASS; nessuna ripetizione |
-| Backend dedicato gratuito | ACCESSO SQL BLOCCATO | qrfvnvixmbqtezrzjpeu ACTIVE_HEALTHY; list_migrations/execute_sql falliscono con 28P01. Schema e ledger attuali non verificati |
-| Pannello Supabase | ACCESSO NECESSARIO | Sessione assente; passaggio GitHub fallito con HTTP 503. Nessuna password cambiata |
-| Configurazione Preview | DA COMPLETARE | Zero override del branch, CELEBRATION_PREVIEW assente. SSO attivo; nessuna modifica a valori o accessi |
-| Ripartenza concreta | PREPARATA | docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md e inventario SQL di sola lettura; riconciliare prima di qualsiasi replay |
-| Anteprima persistente funzionale | BLOCCATA | Nessun nuovo link navigabile certificato |
-| Backup / Production | STOP INVARIATO | Nessun merge, migrazione, scrittura o deploy; nessun costo attivato |
+| Schema dedicato | PASS | qrfvnvixmbqtezrzjpeu; baseline completa + 63 migrazioni, 65 public/5 private; 68 digest verificati |
+| Persistenza e permessi | PASS | Drill SQL creazione/workspace con rollback; 4 RPC negate ad anon/authenticated e consentite a service_role |
+| Configurazione e deployment | PASS | Cinque override solo del branch Preview; Secret server, chiavi moderne; dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f |
+| Compleanno sulla Preview | PASS | Budget 1200, preventivo→spesa 180 senza duplicazione, acconto 50 + saldo 130, ospite, contatti, programma/checklist/invito |
+| 50 anni sulla Preview | PASS | Organizzatore per altra persona, ristorante, età 50; budget separato 500 e nessuna contaminazione dal Compleanno |
+| Persistenza e rientro | PASS | Reload, cambio evento e logout/login; dati privati nascosti dopo uscita |
+| Pulizia | PASS | Zero utenti/sessioni/eventi/spese/ospiti/contatti/piani/ricevute dopo logout e rimozione delle sole fixture |
+| Collaudi precedenti | PASS CONSERVATO | Codice invariato da 7eff866; run49774061897, 22 casi/cinque lingue/360-390px; nessuna nuova prova Safari/iOS reale |
+| Accesso personale del tester | PASSWORD DA SCEGLIERE | Nuovo backend separato, nessun utente reale importato; scelta della password nel browser condiviso |
+| Advisor | RIESAME RESIDUO | Nessun ERROR; 1 search_path WARN e 8 authenticated SECURITY DEFINER WARN canonici, 8 INFO service-only |
+| Backup / Production | STOP INVARIATO | Nessun merge, rilascio o modifica Production; nessun servizio a pagamento |
 
-I blocchi 000–003 e le 44 tabelle sono l'ultima evidenza storica 16/12, non un nuovo riscontro 21/12. Nessun replay 004 prima del ledger. I PASS storici non vengono estesi a Safari/iOS reale o a nuovi eventi.
+Rapporto: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Evidenze e manifest JSON nello stesso percorso. SSO e pubblico conservati, QA condiviso e Lenovo non modificati. I PASS valgono per i due percorsi e il perimetro descritto.
 
 ---
 

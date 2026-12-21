@@ -1,8 +1,12 @@
-# Ripresa corrente — 21 dicembre 2026
+# Stato corrente — anteprima privata collaudata, 21 dicembre 2026
 
-Recuperata PR100 @ 05023f062d87ad2e35c42bfdd4550e361c5ea4c4 dal remoto; copia cloud pulita. Riletti run 49774061897 e log job 153339926453: 22 browser PASS e PASS schema/concorrenza conservati. Il backend dedicato qrfvnvixmbqtezrzjpeu è ACTIVE_HEALTHY ma sia list_migrations sia execute_sql falliscono con 28P01. Ledger e schema attuali non verificati: 000–003/44 tabelle restano storico 16/12, nessun replay 004 alla cieca. Browser Supabase senza sessione; passaggio GitHub fallito con 503. Necessario accesso al pannello condiviso per continuare il backend. Nessuna password Production da richiedere o modificare.
+Completato il solo backend gratuito qrfvnvixmbqtezrzjpeu: baseline restante e 63 migrazioni canoniche, 65 tabelle public/5 private, 68 digest del ledger identici ai sorgenti. Drill SQL creazione/workspace PASS con rollback; quattro RPC riservate a service_role. Manifest ed evidenze in docs/releases/2026-12-21.
 
-Vercel SSO attivo, zero override del branch cloud/restart-20261215 e flag assente; nessuna modifica alle configurazioni o alle audience. Preparati inventario SQL di sola lettura e sequenza esatta in docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Completare il solo target gratuito, poi cinque override Preview del branch e prova reale prima di consegnare link. Anteprima funzionale BLOCCATA; Production/backup STOP invariati. Nessun nuovo test applicativo o migrazione eseguito.
+Configurati cinque override solo per cloud/restart-20261215/Preview, chiavi moderne e Secret server. Deployment dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f7ddf7952346601fa2ee8368264e496d0f, applicazione identica al candidato 7eff866 già PASS. SSO/audience conservati. Browser reale della Preview: login, creazione dei due eventi/ruoli, budget, preventivo→spesa, acconto/saldo, ospite, contatti, programma/checklist/invito senza note private, reload, cambio evento e logout/login PASS. Dati sintetici e identità rimossi; conteggi finali a zero.
+
+Link e stato autorevole: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Per la prova personale rimane la scelta della password di un nuovo account nel solo target dedicato. Conservare i 22 PASS storici nelle cinque lingue a 360/390px; nessuna nuova certificazione Safari/iOS reale. Advisor: nessun ERROR, avvisi canonici conservati per riesame. Backup/Production STOP invariati, nessun servizio a pagamento o modifica QA condiviso.
+
+Prossima azione: completare l'accesso personale alla Preview per la revisione; proseguire poi le fasi dei singoli eventi dai pacchetti approvati, verificando i branch concorrenti prima di integrarli. Non ripetere l'installazione su questo target e non estendere il PASS a nuovi eventi.
 
 ---
 

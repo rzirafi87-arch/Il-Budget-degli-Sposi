@@ -1,38 +1,63 @@
-# Ripresa dell'anteprima privata — 21 dicembre 2026
+# Anteprima privata Compleanno / 50 anni — 21 dicembre 2026
 
-## Stato verificato
+[Apri l'anteprima privata](https://il-budget-degli-sposi-c995hdd69-rzirafi87-archs-projects.vercel.app/it/anteprima/feste).
 
-- PR100 aperta/draft, branch `cloud/restart-20261215`, HEAD recuperato `05023f062d87ad2e35c42bfdd4550e361c5ea4c4`. Copia cloud ricreata dal remoto e inizialmente pulita. Nessun recupero delle modifiche non pubblicate del Lenovo.
-- Codice funzionale `7eff86627014b6ce64a42e85438b4e02e20913a9`. Run [49774061897](https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/actions/runs/49774061897) ancora SUCCESS. Riletti i log del job `153339926453`: creazione, workspace, concorrenza, collisioni UUID e pulizia PASS; browser `22 passed (2.3m)`. I test del 16 dicembre sono conservati, senza nuova esecuzione o estensione a Safari/iOS reale.
-- Progetto Supabase dedicato `qrfvnvixmbqtezrzjpeu`, organizzazione `odgibpuzxasngrsudukz`, nome **Il Budget degli Sposi - Feste PR100**, stato attuale `ACTIVE_HEALTHY`.
-- `list_migrations` ed `execute_sql` falliscono entrambi con `28P01: password authentication failed for user "postgres"`. Anche una lettura non modificante fallisce: il ledger e lo schema attuali NON sono verificati. L'applicazione dei blocchi baseline 000–003 e le 44 tabelle restano evidenze storiche del 16 dicembre; non dedurre lo stato attuale o ripetere il blocco 004 alla cieca.
-- Il pannello Supabase richiede accesso. Il tentativo con GitHub, indicato dal sito come metodo precedente, termina con HTTP 503 e `upstream connect error or disconnect/reset before headers. reset reason: remote refused stream reset`. Nessun login completato e nessuna password cambiata.
-- Vercel: team `team_hWisKJxYWrN5qyiY4Rq032ic`, progetto `prj_XpMUJPpAssfvcBqyKx2SPrsXhizT`. SSO attivo, `all_except_custom_domains`; passwordProtection disattivata. Nessuna modifica alle protezioni.
-- Inventario delle variabili letto senza decifrare valori: zero override per `cloud/restart-20261215`, `CELEBRATION_PREVIEW` assente, default Preview condivisi ancora presenti. Nessuna configurazione dedicata applicata. `DATABASE_URL` è definita per Production e Preview: non acquisirne il valore. La ricerca nel runtime `src` non mostra utilizzi di `DATABASE_URL` o `POSTGRES_*`; il planner usa i client Supabase.
+**Collegamento e collaudo funzionale completati.** La Preview usa il backend gratuito dedicato `qrfvnvixmbqtezrzjpeu`. L'account personale del tester richiede una nuova password su questo backend separato; nessun utente reale è stato importato. L'identità temporanea usata nei controlli è stata rimossa dopo il logout.
 
-**Anteprima persistente funzionale: BLOCCATA dall'accesso al backend.** Nessun nuovo PASS remoto dello schema o link navigabile dichiarato. Nessuna migrazione, scrittura dati, modifica Vercel, attivazione del flag, nuovo servizio o costo eseguiti durante questa ripresa. Backup e rilascio Production restano STOP.
+## Candidato e ambiente
 
-## Verifica dell'inventario preparato
+- PR100, branch `cloud/restart-20261215`; codice applicativo `7eff86627014b6ce64a42e85438b4e02e20913a9`.
+- Deployment `dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7`, READY su `9c4c71f7ddf7952346601fa2ee8368264e496d0f`, target Preview (nel risultato API `target: null`). Il confronto GitHub da `7eff866` a `9c4c71f` contiene soltanto file in `docs/`: il codice già collaudato non è cambiato.
+- Team Vercel `team_hWisKJxYWrN5qyiY4Rq032ic`, progetto `prj_XpMUJPpAssfvcBqyKx2SPrsXhizT`. SSO conservato, `all_except_custom_domains`; nessuna creazione di link con bypass.
+- Supabase **Il Budget degli Sposi - Feste PR100**, organizzazione scelta `odgibpuzxasngrsudukz`, piano Free. Nessun servizio a pagamento attivato. QA condiviso, Production e lavoro Lenovo non modificati.
 
-Eseguito il nuovo SQL in PGlite 0.6.1 con sole fixture sintetiche e transazioni READ ONLY. Tre scenari PASS: schema assente senza errori, oggetti presenti con RPC riservate al servizio, rilevazione di RLS disattivata e permesso EXECUTE concesso ad anon. Nessun collegamento al database ospitato durante questa verifica; non è un PASS dello schema remoto. Il collaudo applicativo del 16 dicembre non è stato ripetuto.
+## Installazione verificata
 
-## Ripartenza dopo il ripristino dell'accesso
+I quattro blocchi baseline 000–003 sono stati confrontati con il file canonico: contenuti identici. La ripresa è partita dal carattere 55390 e ha applicato soltanto il resto della baseline, poi le 60 migrazioni della sequenza `scripts/rebuild-local-supabase.sh` e le tre migrazioni celebrazioni. Il preflight delle sedute Branch53 è stato eseguito prima della relativa migrazione.
 
-1. Verificare nel pannello il nome e il ref del solo progetto dedicato; eseguire `INVENTARIO_ANTEPRIMA.sql`. Il file legge esclusivamente cataloghi PostgreSQL e permessi, senza dati applicativi o credenziali.
-2. Individuare il ledger dei blocchi già applicati, poi confrontare oggetti e definizioni con baseline e migrazioni canoniche del repository. L'inventario non certifica parità dello schema. Non usare `scripts/rebuild-local-supabase.sh` sul target parzialmente installato: è lo script di ricostruzione dello stack locale.
-3. Ricostruire il punto esatto di interruzione e completare solo gli SQL mancanti, in transazioni. La sequenza canonica è in `scripts/rebuild-local-supabase.sh`; le tre migrazioni celebrazioni, in ordine, sono `20261129084925`, `20261215153635`, `20261215175000`. Non avviare alcun replay prima della riconciliazione. Conservare file esatti, digest, transazioni, esiti e checkpoint dei blocchi per la prossima ripresa.
-4. Verificare le colonne richieste, RLS, permessi, le quattro RPC e il wrapper autorevole di accesso; confermare il completamento nel ledger. Controllare anche la visibilità delle RPC attraverso REST.
-5. Configurare il gruppo seguente esclusivamente come override del branch `cloud/restart-20261215`, target `preview`. Acquisire la credenziale server del nuovo progetto tramite canale protetto e inserirla come Secret, senza chat, repository o log. Non sostituire i default condivisi.
+Risultato: **65 tabelle public, 5 private, 68 voci di ledger**. I digest delle istruzioni conservate nel ledger coincidono con tutti i sorgenti locali attesi. Il manifest `INSTALLAZIONE_SUPABASE_PR100.json` conserva ordine, percorsi, intervalli della baseline, versioni applicate, MD5 osservati e SHA-256 dei sorgenti. Nessuna identità o dato reale trasferito.
 
-| Variabile | Valore / origine | Destinazione |
-| --- | --- | --- |
-| NEXT_PUBLIC_SUPABASE_URL | https://qrfvnvixmbqtezrzjpeu.supabase.co | Preview del solo branch |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | Chiave pubblica dello stesso progetto, compatibile con il client esistente | Preview del solo branch |
-| SUPABASE_EXPECTED_PROJECT_REF | qrfvnvixmbqtezrzjpeu | Preview del solo branch |
-| SUPABASE_SERVICE_ROLE_KEY | Credenziale server dello stesso progetto; Secret | Preview del solo branch |
-| CELEBRATION_PREVIEW | 1, soltanto dopo i controlli del backend e delle quattro variabili precedenti | Preview del solo branch |
+Le quattro RPC del planner sono presenti, eseguibili da service_role e negate ad anon/authenticated. I drill `database/tests/celebration_preview_create.sql` e `database/tests/celebration_workspace.sql` hanno eseguito tutte le asserzioni senza errori sul target dedicato, con rollback delle fixture. Il ledger è un riscontro di installazione, non sostituisce queste prove funzionali.
 
-6. Creare un deployment **Preview** del candidato verificato e conservare SSO/audience. Nessuna promozione o modifica di main. Verificare il collegamento reale su `/it/anteprima/feste`: login, creazione di entrambi gli eventi, budget, preventivo, acconto/saldo, invitati, contatti, ricaricamento, nuovo accesso e cambio evento. Usare fixture sintetiche nel solo target e rimuoverle al termine. Non rieseguire l'intera matrice storica senza una variazione che lo richieda.
-7. Consegnare il link solo dopo questa prova, con SHA/deployment/target/esito/limiti; aggiornare checklist, riepilogo persistente e PR100.
+## Configurazione effettiva
 
-Il passaggio richiesto all'utente è l'accesso al pannello Supabase nel browser condiviso. Non è richiesta la password del database Production. Il completamento dell'anteprima resta distinto dal gate di recupero configurazioni e dall'autorizzazione al rilascio pubblico.
+I cinque override sono limitati al **solo branch** `cloud/restart-20261215`, ambiente `preview`. I default condivisi e le variabili Production sono conservati.
+
+| Variabile | Configurazione |
+| --- | --- |
+| NEXT_PUBLIC_SUPABASE_URL | URL del solo progetto dedicato |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | Chiave publishable moderna dello stesso progetto |
+| SUPABASE_EXPECTED_PROJECT_REF | qrfvnvixmbqtezrzjpeu |
+| SUPABASE_SERVICE_ROLE_KEY | Chiave server moderna esistente, salvata come Secret tramite UI protetta |
+| CELEBRATION_PREVIEW | 1, soltanto su questo branch Preview |
+
+Nessun valore di credenziale è conservato nei documenti, nel repository o nei risultati di collaudo. Il nome storico delle due variabili delle chiavi è compatibile con le chiavi moderne utilizzate. Il collegamento è stato verificato con login reale, creazione e operazioni RPC, oltre alla build READY.
+
+## Collaudo sulla Preview pubblicata
+
+| Percorso | Esito osservato |
+| --- | --- |
+| Login sintetico e creazione Compleanno in prima persona | PASS; evento e piano creati insieme sul backend dedicato |
+| Budget e preventivo | PASS; budget 1200 EUR, preventivo 180 EUR escluso dall'impegnato fino alla conferma |
+| Conversione in spesa | PASS; stessa voce, una sola riga expenses verificata via SQL |
+| Acconto e saldo | PASS; 50 EUR più 130 EUR, pagato 180 EUR, residuo zero |
+| Invitati e contatti | PASS; un ospite confermato, un fornitore e una location personali salvati |
+| Programma e checklist | PASS; data e programma salvati, attività completata e scadenze relative conservate al reload |
+| Invito | PASS; copia negli appunti, note private escluse dal testo |
+| Festa dei 50 anni organizzata da altri | PASS; scenario ristorante, età canonica 50, budget separato 500 EUR |
+| Isolamento | PASS; nessuna spesa, ospite, contatto o nota del Compleanno nella festa dei 50 anni |
+| Reload e cambio evento | PASS per entrambi; ritorno al Compleanno con importi e programma conservati |
+| Logout e nuovo login | PASS; dati privati nascosti dopo uscita e recuperati al rientro |
+| Pulizia | PASS; logout verificato prima della rimozione dell'utente e delle fixture |
+
+Queste nuove prove sono state eseguite nel browser Chromium desktop in italiano. Rimangono validi, senza ripeterli, i 22 percorsi autenticati a 360/390px nelle cinque lingue del run `49774061897` sul medesimo codice applicativo: schema e concorrenza PostgreSQL, 116 test/10 suite, TypeScript, 49 controlli PGlite e build PASS. Safari/iOS reale non certificato.
+
+La pulizia è stata limitata alle due feste e all'identità sintetica note, con guardie su proprietario e inventario. Verifica finale: **0 utenti Auth, 0 sessioni, 0 eventi, 0 spese, 0 invitati, 0 contatti personali, 0 piani e 0 ricevute workspace**. Gli audit del provider non sono stati eliminati. Evidenza strutturata: `ESITO_ANTEPRIMA_PRIVATA.json`.
+
+## Limiti e prossima azione
+
+Gli advisor non hanno restituito ERROR. Restano 1 WARN sul search_path di `public.ensure_subcategory` e 8 WARN sulle funzioni SECURITY DEFINER invocabili da authenticated già nello schema canonico. Conservare il riesame prima del rilascio; questo checkpoint non dichiara una certificazione di sicurezza generale. Gli 8 INFO sulle tabelle con RLS senza policy includono tabelle riservate al servizio: non richiedono l'apertura dei dati ai client. Riferimenti: [search_path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable), [funzioni SECURITY DEFINER](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).
+
+Per la prova personale, completare l'account del tester nel solo backend dedicato scegliendo una password nel browser condiviso. Non riutilizzare o trasferire identità e credenziali Production. La registrazione pubblica degli eventi resta invariata.
+
+**Gate backup e rilascio Production: STOP invariato.** Restano export Auth completo, valori sensibili originali Vercel e recupero dei servizi in isolamento. Nessuna nuova richiesta della password DB già acquisita. Comunione, Laurea, Cresima e gli altri eventi richiedono le rispettive fasi; questo PASS non si estende automaticamente a essi. Il pannello Sites non è stato ripubblicato in questa fase.

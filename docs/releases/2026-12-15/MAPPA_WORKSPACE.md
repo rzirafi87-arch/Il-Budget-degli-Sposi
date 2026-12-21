@@ -30,4 +30,4 @@ Le ricevute workspace contengono i dati privati della richiesta per confrontare 
 
 ## Vincoli di continuità
 
-Nessun servizio a pagamento, merge o modifica Production. Tre migrazioni celebrazioni solo proposte e applicate esclusivamente al test effimero. QA condiviso e audience anteprime conservati. Backup configurazioni ancora STOP; password DB non richiesta nuovamente. Le modifiche locali Lenovo restano da riconciliare separatamente.
+Nessun servizio a pagamento, merge o modifica Production. Le tre migrazioni celebrazioni e i prerequisiti canonici sono stati applicati anche al solo target gratuito dedicato qrfvnvixmbqtezrzjpeu il 21 dicembre, dopo riconciliazione dei blocchi. Preview collegata e collaudata: prevale docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. QA condiviso e audience conservati. Backup configurazioni ancora STOP; password DB non richiesta nuovamente. Le modifiche locali Lenovo restano da riconciliare separatamente.

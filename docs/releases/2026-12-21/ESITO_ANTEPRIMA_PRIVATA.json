@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "scope": "Private birthday/fifty Preview; Production and shared QA not changed",
+  "deployment": {
+    "id": "dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7",
+    "url": "https://il-budget-degli-sposi-c995hdd69-rzirafi87-archs-projects.vercel.app/it/anteprima/feste",
+    "target": "preview",
+    "api_target": null,
+    "state": "READY",
+    "sha": "9c4c71f7ddf7952346601fa2ee8368264e496d0f",
+    "branch": "cloud/restart-20261215"
+  },
+  "backend": {
+    "ref": "qrfvnvixmbqtezrzjpeu",
+    "public_tables": 65,
+    "private_tables": 5,
+    "installed_source_digests_verified": 68
+  },
+  "configuration": {
+    "branch_only": true,
+    "env_target": "preview",
+    "keys": [
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "SUPABASE_EXPECTED_PROJECT_REF",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "CELEBRATION_PREVIEW"
+    ],
+    "server_key_type": "Secret",
+    "modern_publishable_and_secret_keys": true,
+    "sso_protection": "all_except_custom_domains",
+    "protection_changes": false
+  },
+  "new_checks": {
+    "creation_sql": "PASS; database/tests/celebration_preview_create.sql, assertions executed with rollback",
+    "workspace_sql": "PASS; database/tests/celebration_workspace.sql, assertions executed with rollback",
+    "four_rpcs": {
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_role_execute": true
+    },
+    "browser": {
+      "engine": "Chromium",
+      "locale": "it",
+      "viewport": "default desktop; no new mobile matrix",
+      "login": "PASS",
+      "birthday_self_creation": "PASS",
+      "birthday_budget_eur": 1200,
+      "quote_then_confirmed_expense_eur": 180,
+      "expense_rows_after_conversion": 1,
+      "deposit_eur": 50,
+      "settlement_eur": 130,
+      "paid_eur": 180,
+      "outstanding_eur": 0,
+      "confirmed_guests": 1,
+      "private_contacts": 2,
+      "programme_and_checklist": "PASS; reload preserved programme and completed task",
+      "invitation_copy": "PASS; private notes excluded",
+      "fifty_organizer_creation": "PASS",
+      "fifty_scenario": "restaurant",
+      "fifty_age": 50,
+      "fifty_budget_eur": 500,
+      "fifty_expenses": 0,
+      "cross_event_isolation": "PASS; birthday details absent from fifty",
+      "reload": "PASS for both events",
+      "switch_back": "PASS",
+      "logout": "PASS; private data hidden",
+      "login_again": "PASS; birthday, payment and programme recovered"
+    }
+  },
+  "historical_checks_preserved": {
+    "sha": "7eff86627014b6ce64a42e85438b4e02e20913a9",
+    "run_id": 49774061897,
+    "full_schema_job_id": 153339926453,
+    "authenticated_browser_cases": 22,
+    "locales": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "viewport_widths": [
+      360,
+      390
+    ],
+    "unit_api_ui_tests": 116,
+    "pglite_checks": 49,
+    "types_and_build": "PASS",
+    "safari_ios_real": "NOT_CERTIFIED"
+  },
+  "cleanup": {
+    "auth_users": 0,
+    "auth_sessions": 0,
+    "events": 0,
+    "expenses": 0,
+    "guests": 0,
+    "private_contacts": 0,
+    "plans": 0,
+    "workspace_requests": 0
+  },
+  "security_advisor_snapshot": {
+    "errors": 0,
+    "warnings": [
+      {
+        "name": "function_search_path_mutable",
+        "count": 1,
+        "object": "public.ensure_subcategory"
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "count": 8
+      }
+    ],
+    "info": [
+      {
+        "name": "rls_enabled_no_policy",
+        "count": 8
+      }
+    ],
+    "note": "Canonical-schema findings retained for review; no blanket security certification."
+  },
+  "remaining": {
+    "personal_tester_account": "User chooses a password for a new account in the isolated backend; no real user imported",
+    "production_release": "STOP; prior backup/configuration/recovery gate unchanged",
+    "other_events": "Not certified by this Preview phase"
+  },
+  "cost_scope": "Existing Free Supabase project and Hobby Vercel project; no paid services enabled"
+}
