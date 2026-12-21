@@ -2,7 +2,7 @@
 
 [Apri l'anteprima privata](https://il-budget-degli-sposi-c995hdd69-rzirafi87-archs-projects.vercel.app/it/anteprima/feste).
 
-**Collegamento e collaudo funzionale completati.** La Preview usa il backend gratuito dedicato `qrfvnvixmbqtezrzjpeu`. L'account personale del tester richiede una nuova password su questo backend separato; nessun utente reale è stato importato. L'identità temporanea usata nei controlli è stata rimossa dopo il logout.
+**Collegamento, collaudo funzionale e accesso personale completati.** La Preview usa il backend gratuito dedicato `qrfvnvixmbqtezrzjpeu`. L'utente ha creato il proprio account e completato il login: verificati nella Preview Le tue feste, Nuova festa ed Esci. Nessun utente reale è stato importato. L'identità temporanea usata nei controlli è stata rimossa dopo il logout; l'account personale successivo va conservato.
 
 ## Candidato e ambiente
 
@@ -54,10 +54,12 @@ Queste nuove prove sono state eseguite nel browser Chromium desktop in italiano.
 
 La pulizia è stata limitata alle due feste e all'identità sintetica note, con guardie su proprietario e inventario. Verifica finale: **0 utenti Auth, 0 sessioni, 0 eventi, 0 spese, 0 invitati, 0 contatti personali, 0 piani e 0 ricevute workspace**. Gli audit del provider non sono stati eliminati. Evidenza strutturata: `ESITO_ANTEPRIMA_PRIVATA.json`.
 
+Questi conteggi si riferiscono alla fine del collaudo sintetico, prima della creazione dell'account personale. Il successivo accesso dell'utente è PASS e non richiede una nuova pulizia: conservare account, sessione e dati inseriti nella revisione personale. Nessuna festa personale è stata creata automaticamente dall'agente.
+
 ## Limiti e prossima azione
 
 Gli advisor non hanno restituito ERROR. Restano 1 WARN sul search_path di `public.ensure_subcategory` e 8 WARN sulle funzioni SECURITY DEFINER invocabili da authenticated già nello schema canonico. Conservare il riesame prima del rilascio; questo checkpoint non dichiara una certificazione di sicurezza generale. Gli 8 INFO sulle tabelle con RLS senza policy includono tabelle riservate al servizio: non richiedono l'apertura dei dati ai client. Riferimenti: [search_path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable), [funzioni SECURITY DEFINER](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).
 
-Per la prova personale, completare l'account del tester nel solo backend dedicato scegliendo una password nel browser condiviso. Non riutilizzare o trasferire identità e credenziali Production. La registrazione pubblica degli eventi resta invariata.
+La prova personale può iniziare da Nuova festa scegliendo Compleanno o Festa dei 50 anni. La scelta della password e il primo login sono stati completati direttamente dall'utente; nessuna credenziale è stata acquisita dall'agente. La registrazione pubblica degli eventi resta invariata.
 
 **Gate backup e rilascio Production: STOP invariato.** Restano export Auth completo, valori sensibili originali Vercel e recupero dei servizi in isolamento. Nessuna nuova richiesta della password DB già acquisita. Comunione, Laurea, Cresima e gli altri eventi richiedono le rispettive fasi; questo PASS non si estende automaticamente a essi. Il pannello Sites non è stato ripubblicato in questa fase.

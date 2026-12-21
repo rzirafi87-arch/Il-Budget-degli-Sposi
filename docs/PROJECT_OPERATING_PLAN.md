@@ -4,9 +4,9 @@ Completato il solo backend gratuito qrfvnvixmbqtezrzjpeu: baseline restante e 63
 
 Configurati cinque override solo per cloud/restart-20261215/Preview, chiavi moderne e Secret server. Deployment dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f7ddf7952346601fa2ee8368264e496d0f, applicazione identica al candidato 7eff866 già PASS. SSO/audience conservati. Browser reale della Preview: login, creazione dei due eventi/ruoli, budget, preventivo→spesa, acconto/saldo, ospite, contatti, programma/checklist/invito senza note private, reload, cambio evento e logout/login PASS. Dati sintetici e identità rimossi; conteggi finali a zero.
 
-Link e stato autorevole: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Per la prova personale rimane la scelta della password di un nuovo account nel solo target dedicato. Conservare i 22 PASS storici nelle cinque lingue a 360/390px; nessuna nuova certificazione Safari/iOS reale. Advisor: nessun ERROR, avvisi canonici conservati per riesame. Backup/Production STOP invariati, nessun servizio a pagamento o modifica QA condiviso.
+Link e stato autorevole: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Accesso personale completato dall'utente e verificato nella Preview: visibili Le tue feste, Nuova festa ed Esci. L'account personale va conservato; i conteggi zero sopra documentano la precedente pulizia delle fixture. Conservare i 22 PASS storici nelle cinque lingue a 360/390px; nessuna nuova certificazione Safari/iOS reale. Advisor: nessun ERROR, avvisi canonici conservati per riesame. Backup/Production STOP invariati, nessun servizio a pagamento o modifica QA condiviso.
 
-Prossima azione: completare l'accesso personale alla Preview per la revisione; proseguire poi le fasi dei singoli eventi dai pacchetti approvati, verificando i branch concorrenti prima di integrarli. Non ripetere l'installazione su questo target e non estendere il PASS a nuovi eventi.
+Prossima azione: revisione personale dei percorsi Compleanno e 50 anni nella Preview già accessibile; proseguire poi le fasi dei singoli eventi dai pacchetti approvati, verificando i branch concorrenti prima di integrarli. Non ripetere l'installazione su questo target e non estendere il PASS a nuovi eventi.
 
 ---
 

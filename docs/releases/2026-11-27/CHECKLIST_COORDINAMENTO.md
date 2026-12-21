@@ -10,7 +10,7 @@
 | Persistenza e rientro | PASS | Reload, cambio evento e logout/login; dati privati nascosti dopo uscita |
 | Pulizia | PASS | Zero utenti/sessioni/eventi/spese/ospiti/contatti/piani/ricevute dopo logout e rimozione delle sole fixture |
 | Collaudi precedenti | PASS CONSERVATO | Codice invariato da 7eff866; run49774061897, 22 casi/cinque lingue/360-390px; nessuna nuova prova Safari/iOS reale |
-| Accesso personale del tester | PASSWORD DA SCEGLIERE | Nuovo backend separato, nessun utente reale importato; scelta della password nel browser condiviso |
+| Accesso personale del tester | PASS | Account creato dall'utente e login verificato nella Preview: Le tue feste, Nuova festa ed Esci; conservare account e dati personali |
 | Advisor | RIESAME RESIDUO | Nessun ERROR; 1 search_path WARN e 8 authenticated SECURITY DEFINER WARN canonici, 8 INFO service-only |
 | Backup / Production | STOP INVARIATO | Nessun merge, rilascio o modifica Production; nessun servizio a pagamento |
 

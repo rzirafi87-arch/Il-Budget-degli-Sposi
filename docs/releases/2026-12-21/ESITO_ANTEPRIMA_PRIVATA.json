@@ -121,8 +121,15 @@
     ],
     "note": "Canonical-schema findings retained for review; no blanket security certification."
   },
+  "personal_access": {
+    "date": "2026-12-21",
+    "status": "PASS",
+    "evidence": "User created their own account and signed in; live Preview shows Le tue feste, Nuova festa and Esci",
+    "credential_handling": "Password chosen and entered by the user; no credential acquired by the agent",
+    "retention": "Keep the personal account and any personal review data; zero cleanup counts above precede its creation"
+  },
   "remaining": {
-    "personal_tester_account": "User chooses a password for a new account in the isolated backend; no real user imported",
+    "personal_review": "Compleanno and Festa dei 50 anni are available for the user's review",
     "production_release": "STOP; prior backup/configuration/recovery gate unchanged",
     "other_events": "Not certified by this Preview phase"
   },

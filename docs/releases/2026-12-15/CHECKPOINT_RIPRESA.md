@@ -2,7 +2,7 @@
 
 Prevale docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Il target gratuito qrfvnvixmbqtezrzjpeu è completo: 65 tabelle public/5 private, 68 sorgenti del ledger verificati e drill SQL PASS. Cinque override Preview del solo branch, Secret server e chiavi moderne configurati. Deployment dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f, codice applicativo identico a 7eff866.
 
-Collaudo autenticato sulla Preview pubblicata PASS: due eventi/ruoli, budget, preventivo/spesa, acconto/saldo, ospiti, contatti, programma/checklist/invito senza note private, reload, cambio e logout/login. Fixture e identità rimosse dopo logout: conteggi finali zero. Accesso personale richiede la nuova password del tester sul target isolato. PASS storici conservati, Safari/iOS reale non certificato, advisor canonici da riesaminare. Backup/Production STOP invariati; nessun costo o modifica QA condiviso.
+Collaudo autenticato sulla Preview pubblicata PASS: due eventi/ruoli, budget, preventivo/spesa, acconto/saldo, ospiti, contatti, programma/checklist/invito senza note private, reload, cambio e logout/login. Fixture e identità rimosse dopo logout: conteggi finali zero. Successivamente l'utente ha creato l'account personale e completato il login; verificati Le tue feste, Nuova festa ed Esci sulla Preview. Conservare questo account, che non è una fixture. PASS storici conservati, Safari/iOS reale non certificato, advisor canonici da riesaminare. Backup/Production STOP invariati; nessun costo o modifica QA condiviso.
 
 ---
 
