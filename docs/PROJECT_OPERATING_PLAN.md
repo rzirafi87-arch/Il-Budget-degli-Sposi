@@ -1,3 +1,11 @@
+# Ripresa corrente — 21 dicembre 2026
+
+Recuperata PR100 @ 05023f062d87ad2e35c42bfdd4550e361c5ea4c4 dal remoto; copia cloud pulita. Riletti run 49774061897 e log job 153339926453: 22 browser PASS e PASS schema/concorrenza conservati. Il backend dedicato qrfvnvixmbqtezrzjpeu è ACTIVE_HEALTHY ma sia list_migrations sia execute_sql falliscono con 28P01. Ledger e schema attuali non verificati: 000–003/44 tabelle restano storico 16/12, nessun replay 004 alla cieca. Browser Supabase senza sessione; passaggio GitHub fallito con 503. Necessario accesso al pannello condiviso per continuare il backend. Nessuna password Production da richiedere o modificare.
+
+Vercel SSO attivo, zero override del branch cloud/restart-20261215 e flag assente; nessuna modifica alle configurazioni o alle audience. Preparati inventario SQL di sola lettura e sequenza esatta in docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Completare il solo target gratuito, poi cinque override Preview del branch e prova reale prima di consegnare link. Anteprima funzionale BLOCCATA; Production/backup STOP invariati. Nessun nuovo test applicativo o migrazione eseguito.
+
+---
+
 # Prossima azione — anteprima privata dopo QA PASS
 
 Codice7eff866, run49774061897:22 percorsi autenticati PASS, schema/concorrenza e build PASS. Non ripetere indiscriminatamente questi controlli. Completare il solo backend gratuito qrfvnvixmbqtezrzjpeu (baseline000–003 applicata), configurare la Preview con protezioni esistenti, verificare il collegamento reale e consegnare link. Conferma Supabase blocco004 scaduta, ledger da controllare prima di ritentare. Nessuna modifica a QA condiviso/Production, nessun costo nonzero. Aggiornare riepilogo persistente con questo stato e mantenere backup STOP.

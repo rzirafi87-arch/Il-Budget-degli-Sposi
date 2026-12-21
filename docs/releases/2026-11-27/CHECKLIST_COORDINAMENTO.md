@@ -1,3 +1,20 @@
+# Ripresa verificata — 21 dicembre 2026
+
+| Area | Esito corrente | Evidenza |
+| --- | --- | --- |
+| Codice e continuità | RECUPERATO | PR100 aperta/draft, HEAD 05023f062d87ad2e35c42bfdd4550e361c5ea4c4; copia cloud inizialmente pulita |
+| Collaudo Compleanno/50 del 16 dicembre | PASS CONSERVATO | Run 49774061897 ancora SUCCESS; log job 153339926453 riletto, 22 browser PASS e schema/concorrenza/cleanup PASS; nessuna ripetizione |
+| Backend dedicato gratuito | ACCESSO SQL BLOCCATO | qrfvnvixmbqtezrzjpeu ACTIVE_HEALTHY; list_migrations/execute_sql falliscono con 28P01. Schema e ledger attuali non verificati |
+| Pannello Supabase | ACCESSO NECESSARIO | Sessione assente; passaggio GitHub fallito con HTTP 503. Nessuna password cambiata |
+| Configurazione Preview | DA COMPLETARE | Zero override del branch, CELEBRATION_PREVIEW assente. SSO attivo; nessuna modifica a valori o accessi |
+| Ripartenza concreta | PREPARATA | docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md e inventario SQL di sola lettura; riconciliare prima di qualsiasi replay |
+| Anteprima persistente funzionale | BLOCCATA | Nessun nuovo link navigabile certificato |
+| Backup / Production | STOP INVARIATO | Nessun merge, migrazione, scrittura o deploy; nessun costo attivato |
+
+I blocchi 000–003 e le 44 tabelle sono l'ultima evidenza storica 16/12, non un nuovo riscontro 21/12. Nessun replay 004 prima del ledger. I PASS storici non vengono estesi a Safari/iOS reale o a nuovi eventi.
+
+---
+
 # Verifica funzionale16 dicembre2026
 
 | Area | Esito | Evidenza |
