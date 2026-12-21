@@ -1,7 +1,7 @@
 name: Celebrations isolated checks
 on:
   pull_request:
-    branches: [integration/project-completion-20261128, feature/celebrations-20261129]
+    branches: [integration/project-completion-20261128, feature/celebrations-20261129, cloud/restart-20261215]
     paths:
       - 'src/features/events/celebrations/**'
       - 'src/app/api/my/celebration-plan/**'
@@ -13,6 +13,7 @@ on:
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
+      - 'database/tests/prewedding_celebrations.sql'
       - 'scripts/tests/celebration-workspace-concurrency.mjs'
       - 'scripts/tests/celebration-stack-probe.mjs'
       - 'e2e/celebration-lifecycle.spec.ts'
@@ -104,10 +105,13 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261129084925_celebration_party_plans.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215153635_celebration_preview_create.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215175000_celebration_workspace.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221090000_prewedding_celebration_support.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_workspace.sql
+      - name: Verify pre-wedding canonical lifecycle and isolation
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/prewedding_celebrations.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

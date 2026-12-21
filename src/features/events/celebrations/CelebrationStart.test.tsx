@@ -63,3 +63,13 @@ it('rejects a response for another event without changing the selection', async 
 it.each(['en', 'fr', 'es', 'de'])('offers creation in %s without Italian action text', locale => {
   render(<CelebrationStart locale={locale} />); expect(screen.queryByText('Crea la festa')).not.toBeInTheDocument(); expect(screen.getByRole('button')).toBeEnabled();
 });
+it.each(['bachelor-party', 'bachelorette-party'] as const)('creates %s for friends/witnesses with a weekend scenario', async initialType => {
+  render(<CelebrationStart locale="it" initialType={initialType} />);
+  expect(screen.getByRole('option', { name: 'Organizzo come amico, testimone o futuro coniuge' })).toBeInTheDocument();
+  expect(screen.getByRole('option', { name: 'Sono uno dei futuri sposi e festeggio' })).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Chi organizza?'), { target: { value: 'organizer' } });
+  fireEvent.change(screen.getByLabelText('Che programma preferite?'), { target: { value: 'weekend' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ eventType: initialType, role: 'organizer', scenario: 'weekend', age: null });
+});

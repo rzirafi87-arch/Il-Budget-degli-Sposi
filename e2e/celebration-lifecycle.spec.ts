@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { getCelebrationCopy } from '../src/features/events/celebrations/copy';
 import { workspaceCopy } from '../src/features/events/celebrations/workspaceCopy';
-import { emptyCelebrationPlan, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
+import { emptyCelebrationPlan, isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
 import { startCopy } from '../src/features/events/celebrations/CelebrationStart';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -28,17 +28,17 @@ async function login(page: Page, who: { email: string; password: string }, local
 const editor = (page: Page, locale: string) => page.getByRole('form', { name: workspaceCopy(locale).edit, exact: true });
 async function saveEditor(page: Page, locale: string) { const form = editor(page, locale); await form.getByRole('button', { name: workspaceCopy(locale).save, exact: true }).click(); await expect(form).toHaveCount(0); await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible(); }
 async function createParty(page: Page, locale: CelebrationLocale, type: CelebrationType, name: string) {
-  const p = getCelebrationCopy(locale), s = startCopy[locale];
-  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption('organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
+  const p = getCelebrationCopy(locale, type), s = startCopy[locale];
+  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
   await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
   await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible();
   return new URL(page.url()).searchParams.get('eventId')!;
 }
-for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty'] as const) {
+for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'] as const) {
   test(`${type} authenticated lifecycle ${locale}`, async ({ page }) => {
-    const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale);
+    const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale, type);
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
     try {
       console.info('CELEBRATION_STEP open private route'); await page.goto(`/${locale}/anteprima/feste`); await login(page, who, locale);
@@ -60,7 +60,7 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       }
       console.info('CELEBRATION_STEP save programme, checklist and private invitation'); const plan = page.getByRole('button', { name: p.save, exact: true }).locator('xpath=ancestor::form');
       await plan.getByLabel(p.date, { exact: false }).first().fill('2030-05-18'); await plan.getByLabel(p.time, { exact: true }).fill('18:00'); await plan.getByLabel(p.venue, { exact: true }).fill('Synthetic venue'); await plan.getByLabel(p.replyBy, { exact: true }).fill('2030-05-10'); await plan.getByLabel(p.replyContact, { exact: true }).fill('Synthetic organizer'); await plan.getByLabel(p.notes, { exact: true }).fill('PRIVATE_PLAN');
-      await plan.getByRole('button', { name: p.add, exact: true }).click(); await plan.getByLabel(`${p.activity} 1`, { exact: true }).fill('Synthetic cake'); await plan.getByRole('checkbox').first().check();
+      await plan.getByRole('button', { name: p.add, exact: true }).click(); await plan.getByLabel(`${p.activity} 1`, { exact: true }).fill('Synthetic cake'); if (isPreweddingType(type)) await plan.getByLabel(`${p.at} 1`, { exact: true }).fill('2030-05-20T16:30'); await plan.getByRole('checkbox').first().check();
       await plan.getByRole('button', { name: p.save, exact: true }).click(); await expect(plan.getByRole('status')).toHaveText(p.saved);
       await expect(plan.locator('pre')).not.toContainText('PRIVATE_PLAN'); await expect(plan.locator('pre')).not.toContainText('PRIVATE_PAYMENT');
       await page.reload(); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Synthetic guest', exact: true })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Synthetic suppliers', exact: true })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Synthetic locations', exact: true })).toBeVisible(); await expect(page.getByLabel(`${p.activity} 1`, { exact: true })).toHaveValue('Synthetic cake');

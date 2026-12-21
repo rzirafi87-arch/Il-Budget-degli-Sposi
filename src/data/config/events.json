@@ -124,5 +124,19 @@
     "emoji": "🎗️",
     "group": "professionale",
     "available": false
+  },
+  {
+    "slug": "bachelor-party",
+    "label": "Addio al celibato",
+    "emoji": "🎉",
+    "group": "personale",
+    "available": false
+  },
+  {
+    "slug": "bachelorette-party",
+    "label": "Addio al nubilato",
+    "emoji": "🎉",
+    "group": "personale",
+    "available": false
   }
 ]

@@ -1,4 +1,5 @@
 'use client';
+import type { CelebrationType } from './model';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { parseWorkspaceRequest, workspaceTotals, type Command, type Workspace, type Expense, type Contact } from './workspace';
@@ -10,7 +11,7 @@ export async function celebrationHeaders() {
   if (error || !data.session?.access_token) throw new Error('AUTHENTICATION_REQUIRED');
   return { Authorization: `Bearer ${data.session.access_token}`, 'Content-Type': 'application/json' };
 }
-type Props = { eventId: string; eventType: 'birthday' | 'fifty'; locale: string; onDirty: (dirty: boolean) => void; refreshKey: number };
+type Props = { eventId: string; eventType: CelebrationType; locale: string; onDirty: (dirty: boolean) => void; refreshKey: number };
 type Envelope = NonNullable<ReturnType<typeof parseWorkspaceRequest>>;
 type SearchResult = { id: string; name: string };
 export default function CelebrationWorkspace({ eventId, eventType, locale, onDirty, refreshKey }: Props) {

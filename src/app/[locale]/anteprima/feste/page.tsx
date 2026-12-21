@@ -1,3 +1,4 @@
+import { isCelebrationType } from '@/features/events/celebrations/model';
 import { notFound } from 'next/navigation';
 import CelebrationHub from '@/features/events/celebrations/CelebrationHub';
 
@@ -13,10 +14,10 @@ export default async function CelebrationPreview({ params, searchParams }: {
   if (process.env.CELEBRATION_PREVIEW !== '1' || process.env.VERCEL_ENV === 'production') notFound();
   const { locale } = await params;
   const { eventId, type } = await searchParams;
-  if (eventId === undefined && (type === undefined || type === 'birthday' || type === 'fifty')) {
+  if (eventId === undefined && (type === undefined || isCelebrationType(type))) {
     return <CelebrationHub locale={locale} initialType={type} />;
   }
   if (!eventId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId)
-    || (type !== 'birthday' && type !== 'fifty')) notFound();
+    || !isCelebrationType(type)) notFound();
   return <CelebrationHub eventId={eventId} eventType={type} locale={locale} />;
 }

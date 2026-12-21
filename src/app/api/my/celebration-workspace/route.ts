@@ -1,3 +1,4 @@
+import { isCelebrationType } from '@/features/events/celebrations/model';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireFinancialAccess, financialErrorResponse } from '@/lib/financialAuthorization';
 import { getServiceClient } from '@/lib/supabaseServer';
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
   if (!enabled()) return json({ error: 'NOT_FOUND' }, 404);
   try {
     const { userId, currentEvent } = await requireFinancialAccess(req, 'read');
-    if (!['birthday', 'fifty'].includes(currentEvent.eventType) || req.nextUrl.searchParams.get('eventId') !== currentEvent.eventId) return json({ error: 'EVENT_CHANGED' }, 409);
+    if (!isCelebrationType(currentEvent.eventType) || req.nextUrl.searchParams.get('eventId') !== currentEvent.eventId) return json({ error: 'EVENT_CHANGED' }, 409);
     const db = getServiceClient();
     const kind = req.nextUrl.searchParams.get('kind');
     if (kind !== null) {
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
   if (!enabled()) return json({ error: 'NOT_FOUND' }, 404);
   try {
     const { userId, currentEvent } = await requireFinancialAccess(req, 'mutate');
-    if (!['birthday', 'fifty'].includes(currentEvent.eventType)) return json({ error: 'EVENT_TYPE_MISMATCH' }, 409);
+    if (!isCelebrationType(currentEvent.eventType)) return json({ error: 'EVENT_TYPE_MISMATCH' }, 409);
     const raw = await req.text();
     if (new TextEncoder().encode(raw).length > 12000) return json({ error: 'PAYLOAD_TOO_LARGE' }, 413);
     let body: unknown; try { body = JSON.parse(raw); } catch { return json({ error: 'INVALID_REQUEST' }, 400); }

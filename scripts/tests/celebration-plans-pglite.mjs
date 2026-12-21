@@ -92,5 +92,22 @@ try {
  assert.equal((await db.query('select count(*)::integer n from public.celebration_party_plans where event_id=$1',[rolledBack])).rows[0].n,0);checks++;
  // Existing deposits remain identical after creating an unrelated party.
  assert.deepEqual((await db.query('select paid_amount,committed_amount from public.expenses order by event_id')).rows.map(r=>[Number(r.paid_amount),Number(r.committed_amount)]),[[25,100],[50,200]]);checks++;
+ // Extend the same disposable fixture after the original birthday/fifty assertions.
+ await db.exec("create table public.celebration_workspace_requests(event_id uuid,request_id uuid,actor_id uuid,revision integer,command jsonb,result jsonb)");
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261221090000_prewedding_celebration_support.sql',import.meta.url),'utf8'));
+ for (const [index,kind] of ['bachelor-party','bachelorette-party'].entries()) {
+  const id=`99210000-0000-4000-8000-00000000000${index+1}`;
+  const p={...plan,eventType:kind,role:'organizer',scenario:'weekend',programme:[{id:'return',title:'Rientro',at:'2027-03-03T16:30'}]};
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await save(id,actor,1,{...p,role:'celebrant'}),2);checks++;
+  await rejected(()=>save(id,stranger,2,p),'EVENT_UNAVAILABLE');checks++;
+  await rejected(()=>save(id,actor,2,{...p,age:30}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,scenario:'home'}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,eventType:kind==='bachelor-party'?'bachelorette-party':'bachelor-party'}),'EVENT_UNAVAILABLE');checks++;
+  assert.equal((await db.query('select revision from public.celebration_party_plans where event_id=$1',[id])).rows[0].revision,2);checks++;
+ }
+ assert.equal(await save(created,actor,1,{...plan,theme:'still birthday'}),2);checks++;
+ assert.equal(await save(b,actor,2,{...plan,eventType:'fifty',age:50}),3);checks++;
  console.log(JSON.stringify({checks,status:'PASS_SYNTHETIC_POSTGRES_WASM',limits:['not_supabase_schema_parity','not_multiconnection_concurrency','not_remote_or_production_apply']}));
 }catch(error){console.error(JSON.stringify({status:'FAIL',message:error.message,code:error.code,position:error.position}));process.exitCode=1;}finally{await db.close();}

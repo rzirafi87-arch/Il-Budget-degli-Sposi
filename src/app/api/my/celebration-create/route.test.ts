@@ -38,7 +38,7 @@ it.each([
 ])('does not let a partner create another event through preview', async resolution => {
   mockResolve.mockResolvedValue(resolution); expect((await POST(req())).status).toBe(403); expect(mockRpc).not.toHaveBeenCalled();
 });
-it.each(['birthday', 'fifty'] as const)('creates %s atomically and selects it only after success', async eventType => {
+it.each(['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'] as const)('creates %s atomically and selects it only after success', async eventType => {
   const input = { ...body(), plan: emptyCelebrationPlan(eventType) };
   const result = await POST(req(input)); expect(result.status).toBe(200);
   expect(mockRpc).toHaveBeenCalledWith('create_celebration_preview', expect.objectContaining({ p_actor_id: 'authenticated-actor', p_event_id: id, p_plan: input.plan, p_country: 'IT', p_language: 'it' }));

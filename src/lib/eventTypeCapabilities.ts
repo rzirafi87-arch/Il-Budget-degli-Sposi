@@ -136,6 +136,8 @@ export const EVENT_TYPE_CAPABILITIES: Record<string, EventTypeCapability> = {
   communion: comingSoon("communion"),
   anniversary: comingSoon("anniversary"),
   birthday: comingSoon("birthday"),
+  "bachelor-party": comingSoon("bachelor-party"),
+  "bachelorette-party": comingSoon("bachelorette-party"),
   fifty: comingSoon("fifty"),
   "gender-reveal": comingSoon("gender-reveal"),
   retirement: comingSoon("retirement"),

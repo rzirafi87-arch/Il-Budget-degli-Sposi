@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { COUNTRIES } from '@/lib/loadConfigs';
-import { emptyCelebrationPlan, type CelebrationType } from './model';
+import { emptyCelebrationPlan, celebrationTypes, celebrationScenarios, type CelebrationPlan, type CelebrationType } from './model';
 import { getCelebrationCopy } from './copy';
 
 export const startCopy = {
@@ -15,10 +15,11 @@ export const startCopy = {
 };
 export default function CelebrationStart({ locale, initialType = 'birthday', onDirty }: { locale: string; initialType?: CelebrationType; onDirty?: (dirty: boolean) => void }) {
   const lang = Object.hasOwn(startCopy, locale) ? locale as keyof typeof startCopy : 'it';
-  const c = getCelebrationCopy(lang), s = startCopy[lang], router = useRouter();
+  const s = startCopy[lang], router = useRouter();
   const [type, setType] = useState<CelebrationType>(initialType);
+  const c = getCelebrationCopy(lang, type);
   const [role, setRole] = useState<'celebrant' | 'organizer'>('celebrant');
-  const [scenario, setScenario] = useState<'home' | 'restaurant' | 'hall' | 'undecided'>('undecided');
+  const [scenario, setScenario] = useState<CelebrationPlan['scenario']>('undecided');
   const [name, setName] = useState(''), [country, setCountry] = useState('IT');
   const [busy, setBusy] = useState(false), [error, setError] = useState<'error' | 'auth' | 'uncertain' | ''>('');
   const request = useRef<{ id: string; body: string } | null>(null), locked = useRef(false);
@@ -61,10 +62,10 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
   const regions = new Intl.DisplayNames([lang], { type: 'region' });
   return <main className="mx-auto max-w-xl space-y-6 p-4"><h1 className="text-3xl font-serif">{s.title}</h1><p>{c.intro}</p>
     <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void create(); }}><fieldset disabled={busy} className="grid min-w-0 gap-4">
-      <label className="grid gap-1">{s.type}<select className="min-h-11 rounded-lg border p-3" value={type} onChange={e => setType(e.target.value as CelebrationType)}><option value="birthday">{c.birthday}</option><option value="fifty">{c.fifty}</option></select></label>
+      <label className="grid gap-1">{s.type}<select className="min-h-11 rounded-lg border p-3" value={type} onChange={e => { const next = e.target.value as CelebrationType; setType(next); if (!celebrationScenarios(next).includes(scenario)) setScenario('undecided'); }}>{celebrationTypes.map(value => <option key={value} value={value}>{c[value]}</option>)}</select></label>
       <label className="grid gap-1">{c.role}<select className="min-h-11 rounded-lg border p-3" value={role} onChange={e => setRole(e.target.value as typeof role)}><option value="celebrant">{c.celebrant}</option><option value="organizer">{c.organizer}</option></select></label>
       <label className="grid gap-1">{c.name}<input className="min-h-11 rounded-lg border p-3" maxLength={120} value={name} onChange={e => setName(e.target.value)} /></label>
-      <label className="grid gap-1">{c.scenario}<select className="min-h-11 rounded-lg border p-3" value={scenario} onChange={e => setScenario(e.target.value as typeof scenario)}>{(['undecided','home','restaurant','hall'] as const).map(value => <option key={value} value={value}>{c[value]}</option>)}</select></label>
+      <label className="grid gap-1">{c.scenario}<select className="min-h-11 rounded-lg border p-3" value={scenario} onChange={e => setScenario(e.target.value as typeof scenario)}>{celebrationScenarios(type).map(value => <option key={value} value={value}>{c[value]}</option>)}</select></label>
       <label className="grid gap-1">{s.country}<select className="min-h-11 rounded-lg border p-3" value={country} onChange={e => setCountry(e.target.value)}>{COUNTRIES.filter(item => item.available).map(item => <option key={item.code} value={item.code.toUpperCase()}>{regions.of(item.code.toUpperCase()) || item.label}</option>)}</select></label>
       <button type="submit" className="app-button app-button--primary min-h-11">{s.create}</button>
     </fieldset>{error && <p role="alert">{s[error]}{error === 'uncertain' && <> <button type="button" onClick={restorePrevious}>{s.restore}</button></>}{error === 'auth' && <> <a href={`/${lang}/auth`}>{s.login}</a></>}</p>}</form></main>;
