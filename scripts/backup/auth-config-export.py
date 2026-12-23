@@ -36,6 +36,9 @@ def get(path, token):
             return r.status, json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         return e.code, None
+    except (urllib.error.URLError, ValueError, OSError) as e:
+        # No exception text: it can contain the token.
+        return 'ERRORE_' + type(e).__name__, None
 
 
 PLACEHOLDER_MARKERS = ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO', 'INSERISCI', 'VALORE', 'CHANGEME', '...', '\u2026')
@@ -101,11 +104,16 @@ def main():
     if not token:
         print('AUTH_EXPORT=STOP_TOKEN_MISSING (secret BACKUP_SUPABASE_ACCESS_TOKEN)')
         report['auth_export'] = 'STOP_TOKEN_MISSING'
+    elif token.startswith('{') or any(c.isspace() for c in token) or not re.fullmatch(r'sbp_[A-Za-z0-9_]+', token):
+        # Shape check only; the value is never printed.
+        kind = 'CONTIENE_JSON' if token.startswith('{') else 'FORMATO_NON_VALIDO'
+        print('AUTH_EXPORT=STOP_TOKEN_' + kind + ' (secret BACKUP_SUPABASE_ACCESS_TOKEN)')
+        report['auth_export'] = 'STOP_TOKEN_' + kind
     else:
         for name, path in {**REQUIRED, **OPTIONAL}.items():
             status, body = get(path, token)
             report['endpoints'][name] = status
-            print('ENDPOINT_' + name.upper() + '=HTTP_' + str(status))
+            print('ENDPOINT_' + name.upper() + '=' + (('HTTP_' + str(status)) if isinstance(status, int) else status))
             if status == 200 and body is not None:
                 members[name] = body
         missing = [n for n in REQUIRED if n not in members]
