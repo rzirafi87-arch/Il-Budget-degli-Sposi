@@ -1,6 +1,6 @@
 -- Branch 25 post-migration structural assertions.
 -- Run only against an isolated database after applying the canonical baseline
--- and 20260829110059_consolidate_security_and_indexes.sql.
+-- and 20260829153556_consolidate_security_and_indexes.sql.
 
 do $$
 declare

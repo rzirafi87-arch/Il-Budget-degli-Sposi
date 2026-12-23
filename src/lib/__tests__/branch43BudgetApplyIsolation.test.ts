@@ -7,7 +7,7 @@ describe("Branch 43 budget apply isolation", () => {
     "utf8",
   );
   const migration = fs.readFileSync(
-    path.join(process.cwd(), "supabase/migrations/20260910203000_branch_43_budget_item_origin.sql"),
+    path.join(process.cwd(), "supabase/migrations/20260910201047_branch_43_budget_item_origin.sql"),
     "utf8",
   );
 

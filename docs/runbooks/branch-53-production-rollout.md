@@ -9,7 +9,7 @@ database that has not yet received the seating changes.
 
 The certified manifest now contains 13 entries. The first 12 hashes are unchanged
 and certify Git blobs (Windows CRLF working copies are not the certified bytes).
-Migration 13 is `20261017101208_branch_53_document_download_hardening.sql` and only
+Migration 13 is `20261017104931_branch_53_document_download_hardening.sql` and only
 drops `event_documents_storage_select`; it changes no data or seating objects.
 
 Require complete unit/route/lifecycle, pgTAP/rebuild/red-team, old-main compatibility,
