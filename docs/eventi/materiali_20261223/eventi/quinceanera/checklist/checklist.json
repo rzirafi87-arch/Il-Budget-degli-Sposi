@@ -1,0 +1,114 @@
+[
+  {
+    "id": "quinceanera.task.01",
+    "anchor": "party",
+    "offset_days": -90,
+    "label": {
+      "it": "Scegli quali tradizioni includere nella festa.",
+      "en": "Choose which traditions to include in the celebration.",
+      "fr": "Choisissez les traditions à inclure dans la fête.",
+      "es": "Elige qué tradiciones incluir en la fiesta.",
+      "de": "Wähle, welche Traditionen Teil der Feier sein sollen."
+    },
+    "condition": "Nessuna selezione obbligatoria.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.02",
+    "anchor": "manual",
+    "offset_days": null,
+    "label": {
+      "it": "Concorda l’eventuale celebrazione con la comunità.",
+      "en": "Agree on any ceremony with the community.",
+      "fr": "Convenez de l’éventuelle cérémonie avec la communauté.",
+      "es": "Acuerda la celebración opcional con la comunidad.",
+      "de": "Vereinbare gegebenenfalls die Zeremonie mit der Gemeinde."
+    },
+    "condition": "Solo se selezionata; data effettiva.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.03",
+    "anchor": "party",
+    "offset_days": -45,
+    "label": {
+      "it": "Conferma luogo, menù e musica desiderata.",
+      "en": "Confirm the venue, menu and chosen music.",
+      "fr": "Confirmez le lieu, le menu et la musique choisie.",
+      "es": "Confirma el lugar, el menú y la música elegida.",
+      "de": "Bestätige Ort, Menü und gewünschte Musik."
+    },
+    "condition": "Secondo programma.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.04",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Prova solo i momenti che avete scelto.",
+      "en": "Rehearse only the moments you have chosen.",
+      "fr": "Répétez uniquement les moments que vous avez choisis.",
+      "es": "Ensaya solo los momentos que habéis elegido.",
+      "de": "Probt nur die von euch gewählten Programmpunkte."
+    },
+    "condition": "Vals e corte solo se attivati.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "quinceanera.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

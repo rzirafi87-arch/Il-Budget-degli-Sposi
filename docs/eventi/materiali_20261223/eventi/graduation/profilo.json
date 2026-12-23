@@ -1,0 +1,681 @@
+{
+  "slug": "graduation",
+  "registry_key": "graduation",
+  "title": {
+    "it": "Laurea",
+    "en": "Graduation",
+    "fr": "Remise de diplôme",
+    "es": "Graduación",
+    "de": "Studienabschluss"
+  },
+  "subtitle": {
+    "it": "Tieni distinti proclamazione e festa.",
+    "en": "Keep the ceremony and party separate.",
+    "fr": "Distinguez la remise du diplôme et la fête.",
+    "es": "Separa la ceremonia y la fiesta.",
+    "de": "Plane Abschlussfeier und Party getrennt."
+  },
+  "name_label": {
+    "it": "Nome di chi si laurea",
+    "en": "Name of the graduate",
+    "fr": "Prénom de la personne diplômée",
+    "es": "Nombre de quien se gradúa",
+    "de": "Name der Person mit Studienabschluss"
+  },
+  "purpose": "Conservare nome Laurea, invito in prima persona per chi festeggia e apertura fotografica del brindisi vicino all’università.",
+  "setup": [
+    "Per me oppure per un’altra persona.",
+    "Nome per gli inviti e scenario.",
+    "Giorno della proclamazione con ora anche in attesa.",
+    "Giorno della festa: stesso o diverso; dopo proclamazione oppure ora autonoma.",
+    "Numero partecipanti, budget, Paese e valuta facoltativi dove possibile.",
+    "Corona, foto, torta e musica sono aggiunte facoltative inizialmente disattivate."
+  ],
+  "dashboard": [
+    "Due appuntamenti: proclamazione e festa.",
+    "Attività in attesa dell’annuncio universitario.",
+    "Conferme indipendenti per i due momenti.",
+    "Budget della festa, includendo chi si laurea.",
+    "Messaggi iniziali o aggiornamenti solo per il momento cambiato."
+  ],
+  "tasks": [
+    {
+      "id": "graduation.task.01",
+      "anchor": "ceremony",
+      "offset_days": -21,
+      "label": {
+        "it": "Verifica posti e ingresso per la proclamazione.",
+        "en": "Check seats and access for the graduation ceremony.",
+        "fr": "Vérifiez les places et l’accès à la cérémonie.",
+        "es": "Comprueba las plazas y el acceso a la ceremonia.",
+        "de": "Prüfe Plätze und Zugang zur Abschlusszeremonie."
+      },
+      "condition": "Solo chi invita alla proclamazione.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Concorda luogo e formula della festa.",
+        "en": "Agree on the party venue and format.",
+        "fr": "Convenez du lieu et du format de la fête.",
+        "es": "Acuerda el lugar y el formato de la fiesta.",
+        "de": "Vereinbare Ort und Format der Feier."
+      },
+      "condition": "Tutti gli scenari.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.03",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Salva e comunica l’orario quando l’università lo annuncia.",
+        "en": "Save and share the time when the university announces it.",
+        "fr": "Enregistrez et communiquez l’horaire annoncé par l’université.",
+        "es": "Guarda y comunica la hora cuando la anuncie la universidad.",
+        "de": "Speichere und teile die Uhrzeit nach der Bekanntgabe der Universität."
+      },
+      "condition": "Attesa senza scadenza fittizia; non modifica le conferme della festa.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.04",
+      "anchor": "party",
+      "offset_days": -3,
+      "label": {
+        "it": "Conferma il numero definitivo al locale.",
+        "en": "Confirm final numbers with the venue.",
+        "fr": "Confirmez le nombre définitif au lieu d’accueil.",
+        "es": "Confirma el número definitivo con el local.",
+        "de": "Bestätige die endgültige Personenzahl mit der Location."
+      },
+      "condition": "Termine effettivo del fornitore modificabile.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "graduation.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "toast",
+      "label": {
+        "it": "Brindisi vicino all’università",
+        "en": "Toast near the university",
+        "fr": "Verre près de l’université",
+        "es": "Brindis cerca de la universidad",
+        "de": "Anstoßen nahe der Universität"
+      },
+      "detail": "Ora relativa alla proclamazione finché il ritrovo non è confermato.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 300,
+        "participants": 12,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 12,
+            "unit_amount": 15,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "laurel",
+            "quantity": 1,
+            "unit_amount": 35,
+            "paid": 0,
+            "note": "",
+            "planned": 35,
+            "due": 35,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 235,
+        "paid": 50,
+        "due": 185,
+        "overpaid": 0,
+        "margin": 65
+      },
+      "program_example": [
+        {
+          "stage": "ceremony",
+          "time": "Da confermare",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "Dopo la proclamazione",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "Dopo la proclamazione",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "Da concordare con il locale",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": {
+        "it": "Cena con familiari e amici",
+        "en": "Dinner with family and friends",
+        "fr": "Dîner avec les proches",
+        "es": "Cena con familiares y amigos",
+        "de": "Essen mit Familie und Freunden"
+      },
+      "detail": "Data e orario possono essere indipendenti dalla proclamazione.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1250,
+        "participants": 22,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 22,
+            "unit_amount": 42,
+            "paid": 200,
+            "note": "",
+            "planned": 924,
+            "due": 724,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 50,
+            "paid": 50,
+            "note": "",
+            "planned": 50,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "laurel",
+            "quantity": 1,
+            "unit_amount": 35,
+            "paid": 0,
+            "note": "",
+            "planned": 35,
+            "due": 35,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 40,
+            "note": "",
+            "planned": 80,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1089,
+        "paid": 290,
+        "due": 799,
+        "overpaid": 0,
+        "margin": 161
+      },
+      "program_example": [
+        {
+          "stage": "ceremony",
+          "time": "Da confermare",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "welcome",
+          "time": "20:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venue",
+      "label": {
+        "it": "Festa in locale",
+        "en": "Party at a venue",
+        "fr": "Fête dans un établissement",
+        "es": "Fiesta en un local",
+        "de": "Feier in einer Location"
+      },
+      "detail": "Capienza, buffet e musica facoltativa.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 2500,
+        "participants": 45,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 45,
+            "unit_amount": 33,
+            "paid": 350,
+            "note": "",
+            "planned": 1485,
+            "due": 1135,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 450,
+            "paid": 200,
+            "note": "",
+            "planned": 450,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 100,
+            "note": "",
+            "planned": 300,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 0,
+            "note": "",
+            "planned": 150,
+            "due": 150,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 2385,
+        "paid": 650,
+        "due": 1735,
+        "overpaid": 0,
+        "margin": 115
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "20:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "21:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "dance",
+          "time": "22:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Musica e ballo facoltativi",
+            "en": "Optional music and dancing",
+            "fr": "Musique et danse facultatives",
+            "es": "Música y baile opcionales",
+            "de": "Optionale Musik und Tanz"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Festeggio la mia laurea e mi farebbe piacere averti con me!",
+      "en": "I’m celebrating my graduation and I’d love you to join me!",
+      "fr": "Je fête mon diplôme et j’aimerais beaucoup vous avoir à mes côtés !",
+      "es": "¡Celebro mi graduación y me encantaría que me acompañaras!",
+      "de": "Ich feiere meinen Studienabschluss und würde mich freuen, wenn du dabei bist!"
+    },
+    {
+      "it": "Festeggiamo la laurea di {name} e ci farebbe piacere averti con noi.",
+      "en": "We’re celebrating {name}’s graduation and would love you to join us.",
+      "fr": "Nous fêtons le diplôme de {name} et serions heureux de vous accueillir.",
+      "es": "Celebramos la graduación de {name} y nos gustaría que nos acompañaras.",
+      "de": "Wir feiern den Studienabschluss von {name} und freuen uns, wenn du dabei bist."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "graduation-1",
+      "scene": "Brindisi",
+      "alt": {
+        "it": "Amici alzano i calici vicino all’università.",
+        "en": "Friends raise their glasses near the university.",
+        "fr": "Des amis lèvent leur verre près de l’université.",
+        "es": "Amigos brindan cerca de la universidad.",
+        "de": "Freunde stoßen nahe der Universität an."
+      },
+      "brief": "Tavolino e gesto centrali, università sfocata; immagine di apertura approvata.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "graduation-2",
+      "scene": "Cena",
+      "alt": {
+        "it": "Familiari e amici a cena intorno a una tavola apparecchiata.",
+        "en": "Family and friends at dinner around a set table.",
+        "fr": "Des proches dînent autour d’une table dressée.",
+        "es": "Familiares y amigos cenan alrededor de una mesa preparada.",
+        "de": "Familie und Freunde essen an einem gedeckten Tisch."
+      },
+      "brief": "Luce calda, gruppo di età diverse, nessun testo nella foto.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "graduation-3",
+      "scene": "Locale",
+      "alt": {
+        "it": "Amici conversano accanto al buffet in un locale.",
+        "en": "Friends talk beside a buffet at a venue.",
+        "fr": "Des amis discutent près d’un buffet dans un établissement.",
+        "es": "Amigos conversan junto al bufé en un local.",
+        "de": "Freunde unterhalten sich neben einem Buffet."
+      },
+      "brief": "Gruppo e parte del buffet leggibili nel taglio verticale.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Due date e due risposte per invitato, senza duplicare la persona.",
+    "Con ora in attesa si prepara un avviso con sola data, non un promemoria completo.",
+    "Cambiare la proclamazione non sposta automaticamente la cena."
+  ],
+  "example": "Sofia organizza la propria cena per 22 persone con limite 1.250 euro. La proclamazione ha una data ma non ancora un’ora. Invia la cena con orario confermato. Il previsto è 1.089 euro e il pagato 290. Quando arriva l’orario universitario aggiorna solo gli otto invitati alla proclamazione; i partecipanti della cena restano confermati.",
+  "approval": "Scelte pregresse conservate; nuove parti da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/graduation.ts",
+    "api": "src/app/api/my/graduation-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "1ed8b842e7e6b1b92519b882af046ef9ad4e3a3b",
+    "api_sha": "abbaaad45e7d8b91d752dbd73ae41229cfc40c45",
+    "pages_present": [
+      "src/app/[locale]/(routes)/laurea/page.tsx"
+    ],
+    "assets": [
+      "public/images/carousels/graduation-1.jpg",
+      "public/images/carousels/graduation-2.jpg",
+      "public/images/carousels/graduation-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.graduation",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

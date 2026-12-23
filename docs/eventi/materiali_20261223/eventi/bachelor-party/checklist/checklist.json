@@ -1,0 +1,86 @@
+[
+  {
+    "id": "bachelor-party.task.prepare",
+    "anchor": "party",
+    "offset_days": -30,
+    "label": {
+      "it": "Concorda preferenze, partecipanti e budget con il gruppo",
+      "en": "Agree on preferences, participants and budget with the group",
+      "fr": "Convenir des préférences, participants et budget avec le groupe",
+      "es": "Acordar preferencias, participantes y presupuesto con el grupo",
+      "de": "Wünsche, Teilnehmende und Budget mit der Gruppe abstimmen"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  },
+  {
+    "id": "bachelor-party.task.invite",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Prepara e condividi gli inviti",
+      "en": "Prepare and share invitations",
+      "fr": "Préparer et partager les invitations",
+      "es": "Preparar y compartir las invitaciones",
+      "de": "Einladungen vorbereiten und teilen"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  },
+  {
+    "id": "bachelor-party.task.replies",
+    "anchor": "party",
+    "offset_days": -7,
+    "label": {
+      "it": "Raccogli disponibilità e conferme",
+      "en": "Collect availability and confirmations",
+      "fr": "Recueillir les disponibilités et confirmations",
+      "es": "Recoger disponibilidad y confirmaciones",
+      "de": "Verfügbarkeit und Zusagen sammeln"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  },
+  {
+    "id": "bachelor-party.task.final",
+    "anchor": "party",
+    "offset_days": -2,
+    "label": {
+      "it": "Ricontrolla orari, spostamenti e recapiti",
+      "en": "Recheck times, travel and contacts",
+      "fr": "Vérifier horaires, déplacements et contacts",
+      "es": "Revisar horarios, desplazamientos y contactos",
+      "de": "Zeiten, Fahrten und Kontakte prüfen"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  },
+  {
+    "id": "bachelor-party.task.party",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Segui il programma concordato",
+      "en": "Follow the agreed programme",
+      "fr": "Suivre le programme convenu",
+      "es": "Seguir el programa acordado",
+      "de": "Dem vereinbarten Programm folgen"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  },
+  {
+    "id": "bachelor-party.task.close",
+    "anchor": "party",
+    "offset_days": 1,
+    "label": {
+      "it": "Verifica i saldi e ringrazia il gruppo",
+      "en": "Check final payments and thank the group",
+      "fr": "Vérifier les soldes et remercier le groupe",
+      "es": "Revisar los pagos finales y agradecer al grupo",
+      "de": "Schlusszahlungen prüfen und der Gruppe danken"
+    },
+    "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+    "manual_date_preserved": false
+  }
+]

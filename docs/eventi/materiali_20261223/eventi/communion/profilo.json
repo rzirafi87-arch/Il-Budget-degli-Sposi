@@ -1,0 +1,718 @@
+{
+  "slug": "communion",
+  "registry_key": "communion",
+  "title": {
+    "it": "Prima Comunione",
+    "en": "First Communion",
+    "fr": "Première communion",
+    "es": "Primera Comunión",
+    "de": "Erstkommunion"
+  },
+  "subtitle": {
+    "it": "Organizza celebrazione e pranzo, anche con due famiglie.",
+    "en": "Plan the ceremony and lunch, including a shared celebration.",
+    "fr": "Organisez la célébration et le repas, y compris avec deux familles.",
+    "es": "Organiza la celebración y la comida, también entre dos familias.",
+    "de": "Plane Feier und Essen, auch gemeinsam mit einer zweiten Familie."
+  },
+  "name_label": {
+    "it": "Nome di chi fa la Prima Comunione",
+    "en": "Name of the person receiving First Communion",
+    "fr": "Prénom de la personne qui fait sa première communion",
+    "es": "Nombre de quien recibe la Primera Comunión",
+    "de": "Name der Person, die zur Erstkommunion geht"
+  },
+  "purpose": "Conservare nome, tono solenne e apertura con l’ingresso della chiesa già approvati. Distinguere chi partecipa alla celebrazione da chi resta a pranzo.",
+  "setup": [
+    "Scegli casa, ristorante o festa con due famiglie.",
+    "Nome facoltativo; nel condiviso un nome e un referente per famiglia.",
+    "Data anche da confermare, Paese e valuta.",
+    "Numero previsto di adulti e bambini al pranzo, anche da definire.",
+    "Budget facoltativo; nel condiviso tetti separati delle due famiglie.",
+    "Nel Programma inserisci chiesa, pranzo, ritrovi, tragitti e accessi."
+  ],
+  "dashboard": [
+    "Programma con celebrazione, foto e pranzo.",
+    "Prossima attività e dettaglio mancante.",
+    "Confermati per momento, menù e tavoli.",
+    "Previsto, pagato, residuo e quote familiari.",
+    "Invito e promemoria per il gruppo corretto."
+  ],
+  "tasks": [
+    {
+      "id": "communion.task.01",
+      "anchor": "ceremony",
+      "offset_days": -56,
+      "label": {
+        "it": "Conferma data e ritrovo con la comunità.",
+        "en": "Confirm the date and meeting point with the community.",
+        "fr": "Confirmez la date et le rendez-vous avec la communauté.",
+        "es": "Confirma la fecha y el punto de encuentro con la comunidad.",
+        "de": "Bestätige Datum und Treffpunkt mit der Gemeinde."
+      },
+      "condition": "Tutti; con data ignota resta attività all’avvio.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.02",
+      "anchor": "party",
+      "offset_days": -42,
+      "label": {
+        "it": "Concorda luogo e riparto delle spese.",
+        "en": "Agree on the venue and cost split.",
+        "fr": "Convenez du lieu et de la répartition des frais.",
+        "es": "Acordad el lugar y el reparto de gastos.",
+        "de": "Vereinbart Ort und Kostenaufteilung."
+      },
+      "condition": "Riparto solo nello scenario condiviso.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.03",
+      "anchor": "party",
+      "offset_days": -28,
+      "label": {
+        "it": "Prepara gli inviti per celebrazione e pranzo.",
+        "en": "Prepare invitations for the ceremony and lunch.",
+        "fr": "Préparez les invitations à la cérémonie et au repas.",
+        "es": "Prepara las invitaciones para la ceremonia y la comida.",
+        "de": "Bereite Einladungen für Zeremonie und Essen vor."
+      },
+      "condition": "Due blocchi indipendenti, senza note private.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.04",
+      "anchor": "party",
+      "offset_days": -7,
+      "label": {
+        "it": "Conferma pasti e posti con chi ospita il pranzo.",
+        "en": "Confirm meals and seating with the lunch host.",
+        "fr": "Confirmez les repas et les places avec le lieu d’accueil.",
+        "es": "Confirma los menús y las plazas con el anfitrión.",
+        "de": "Bestätige Mahlzeiten und Plätze mit dem Gastgeber."
+      },
+      "condition": "Il termine concordato con il fornitore prevale.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "communion.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "home",
+      "label": {
+        "it": "Pranzo a casa",
+        "en": "Lunch at home",
+        "fr": "Repas à la maison",
+        "es": "Comida en casa",
+        "de": "Essen zu Hause"
+      },
+      "detail": "Un referente organizza la celebrazione e il pranzo domestico.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 700,
+        "participants": 24,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 17,
+            "unit_amount": 18,
+            "paid": 60,
+            "note": "",
+            "planned": 306,
+            "due": 246,
+            "overpaid": 0
+          },
+          {
+            "category": "childMeal",
+            "quantity": 7,
+            "unit_amount": 9,
+            "paid": 0,
+            "note": "",
+            "planned": 63,
+            "due": 63,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 110,
+            "paid": 30,
+            "note": "",
+            "planned": 110,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 75,
+            "paid": 20,
+            "note": "",
+            "planned": 75,
+            "due": 55,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 45,
+            "paid": 0,
+            "note": "",
+            "planned": 45,
+            "due": 45,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 599,
+        "paid": 110,
+        "due": 489,
+        "overpaid": 0,
+        "margin": 101
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "10:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "10:30",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "11:20",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "11:35",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "12:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "restaurant",
+      "label": {
+        "it": "Pranzo al ristorante",
+        "en": "Restaurant lunch",
+        "fr": "Repas au restaurant",
+        "es": "Comida en restaurante",
+        "de": "Essen im Restaurant"
+      },
+      "detail": "Pasti adulti e bambini, termine coperti e tavoli.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 2000,
+        "participants": 36,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 28,
+            "unit_amount": 42,
+            "paid": 300,
+            "note": "",
+            "planned": 1176,
+            "due": 876,
+            "overpaid": 0
+          },
+          {
+            "category": "childMeal",
+            "quantity": 8,
+            "unit_amount": 20,
+            "paid": 40,
+            "note": "",
+            "planned": 160,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 220,
+            "paid": 100,
+            "note": "",
+            "planned": 220,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 40,
+            "note": "",
+            "planned": 120,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "gifts",
+            "quantity": 1,
+            "unit_amount": 84,
+            "paid": 14,
+            "note": "",
+            "planned": 84,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1760,
+        "paid": 494,
+        "due": 1266,
+        "overpaid": 0,
+        "margin": 240
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "10:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "10:45",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "11:40",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "12:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "12:45",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "label": {
+        "it": "Festa con due famiglie",
+        "en": "Two-family celebration",
+        "fr": "Fête avec deux familles",
+        "es": "Fiesta entre dos familias",
+        "de": "Gemeinsame Feier zweier Familien"
+      },
+      "detail": "Spese uniche, quote e rimborsi distinti dalle somme versate ai fornitori.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 3300,
+        "participants": 58,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 44,
+            "unit_amount": 38,
+            "paid": 260,
+            "note": "",
+            "planned": 1672,
+            "due": 1412,
+            "overpaid": 0
+          },
+          {
+            "category": "childMeal",
+            "quantity": 14,
+            "unit_amount": 18,
+            "paid": 40,
+            "note": "",
+            "planned": 252,
+            "due": 212,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 660,
+            "paid": 400,
+            "note": "",
+            "planned": 660,
+            "due": 260,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 400,
+            "paid": 200,
+            "note": "",
+            "planned": 400,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 2984,
+        "paid": 900,
+        "due": 2084,
+        "overpaid": 0,
+        "margin": 316
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "09:45",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "10:15",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "11:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "11:40",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "12:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Con gioia vi invitiamo alla Prima Comunione di {name}.",
+      "en": "We warmly invite you to celebrate the First Communion of {name}.",
+      "fr": "Nous avons la joie de vous inviter à la première communion de {name}.",
+      "es": "Con alegría os invitamos a la Primera Comunión de {name}.",
+      "de": "Wir laden euch herzlich zur Erstkommunion von {name} ein."
+    },
+    {
+      "it": "Con gioia vi invitiamo alla Prima Comunione di {name}.",
+      "en": "We warmly invite you to celebrate the First Communion of {name}.",
+      "fr": "Nous avons la joie de vous inviter à la première communion de {name}.",
+      "es": "Con alegría os invitamos a la Primera Comunión de {name}.",
+      "de": "Wir laden euch herzlich zur Erstkommunion von {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "communion-1",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Ingresso di una chiesa con porta aperta e luce del mattino.",
+        "en": "A church entrance with an open door in morning light.",
+        "fr": "Entrée d’une église, porte ouverte dans la lumière du matin.",
+        "es": "Entrada de una iglesia con la puerta abierta y luz de la mañana.",
+        "de": "Kircheneingang mit offener Tür im Morgenlicht."
+      },
+      "brief": "Porta e soglia centrali; nessuna scritta incorporata.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "communion-2",
+      "scene": "Pranzo a casa",
+      "alt": {
+        "it": "Tavola di casa con fiori chiari e piatti per bambini.",
+        "en": "A table at home with pale flowers and children’s plates.",
+        "fr": "Table à la maison avec des fleurs claires et des assiettes pour enfants.",
+        "es": "Mesa en casa con flores claras y platos infantiles.",
+        "de": "Gedeckter Tisch zu Hause mit hellen Blumen und Kindertellern."
+      },
+      "brief": "Coperto bambino e profondità della tavola visibili nel 4:5.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "communion-3",
+      "scene": "Festa condivisa",
+      "alt": {
+        "it": "Due tavolate nella stessa sala con un tavolo per la torta.",
+        "en": "Two long tables in one room with a cake table.",
+        "fr": "Deux grandes tables dans une salle avec une table pour le gâteau.",
+        "es": "Dos mesas largas en un salón con una mesa para la tarta.",
+        "de": "Zwei Tafeln in einem Raum mit einem Tisch für die Torte."
+      },
+      "brief": "Ripresa obliqua che conservi entrambe le tavolate nel mobile.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Una persona può confermare celebrazione, pranzo o entrambi.",
+    "Ogni spesa ha un solo ID: quote A/B e rimborsi non diventano nuove spese.",
+    "L’eventuale festa condivisa richiede un modello dati dedicato, ancora da integrare."
+  ],
+  "example": "Anna sceglie la festa condivisa, imposta tetti di 1.700 e 1.600 euro e raccoglie 58 conferme. Registra una sola sala, un solo fotografo e 58 pasti. Il previsto è 2.984 euro, il pagato 900 e il residuo 2.084. Al rientro ritrova programma e quote. Cambiare la data ricalcola solo le scadenze automatiche aperte, senza toccare gli acconti.",
+  "approval": "Scelte pregresse conservate; nuove parti da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/communion.ts",
+    "api": "src/app/api/my/communion-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "ef7317bd8ea93e8bc496e44fdf3099b78fba8eba",
+    "api_sha": "6033efb6a53e9c1b0294b80d7e6e8a1e3db3a930",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/communion-1.jpg",
+      "public/images/carousels/communion-2.jpg",
+      "public/images/carousels/communion-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.communion",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

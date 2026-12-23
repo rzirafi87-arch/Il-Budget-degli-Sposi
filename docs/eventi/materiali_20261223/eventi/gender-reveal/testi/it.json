@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.gender-reveal.title": "Gender reveal",
+  "eventEditorialV2.events.gender-reveal.subtitle": "Organizza un annuncio raccolto e condividi solo i dettagli scelti.",
+  "eventEditorialV2.events.gender-reveal.setup.name": "Nomi da mostrare nell’invito",
+  "eventEditorialV2.events.gender-reveal.invite.self": "Ci piacerebbe averti con noi per condividere una notizia speciale.",
+  "eventEditorialV2.events.gender-reveal.invite.other": "Ti invitiamo a condividere un momento speciale con {name}.",
+  "eventEditorialV2.events.gender-reveal.scenario.home": "Annuncio a casa",
+  "eventEditorialV2.events.gender-reveal.scenario.garden": "Merenda in giardino",
+  "eventEditorialV2.events.gender-reveal.scenario.venue": "Incontro in un locale",
+  "eventEditorialV2.events.gender-reveal.task.01": "Concorda cosa condividere e con chi.",
+  "eventEditorialV2.events.gender-reveal.task.02": "Scegli il gesto dell’annuncio e il referente.",
+  "eventEditorialV2.events.gender-reveal.task.03": "Conferma luogo e alternativa al coperto.",
+  "eventEditorialV2.events.gender-reveal.task.04": "Verifica che i messaggi non anticipino l’annuncio.",
+  "eventEditorialV2.events.gender-reveal.image.1.alt": "Una busta chiusa su un tavolo con piccoli dolci.",
+  "eventEditorialV2.events.gender-reveal.image.2.alt": "Un tavolo da merenda in un giardino.",
+  "eventEditorialV2.events.gender-reveal.image.3.alt": "Un piccolo gruppo attorno a una torta ancora intera."
+}

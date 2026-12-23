@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "gender-reveal-1",
+      "event": "gender-reveal",
+      "scene": "Casa",
+      "alt": {
+        "it": "Una busta chiusa su un tavolo con piccoli dolci.",
+        "en": "A sealed envelope on a table with small cakes.",
+        "fr": "Une enveloppe fermée sur une table avec des petits gâteaux.",
+        "es": "Un sobre cerrado en una mesa con pequeños dulces.",
+        "de": "Ein verschlossener Umschlag auf einem Tisch mit kleinen Kuchen."
+      },
+      "brief": "Avorio e salvia, contenuto non visibile.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/gender-reveal/gender-reveal-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 173176,
+          "sha256": "b9e330c0c31233cadd850e629682bd9376a14a7a1dcabf0bc9eeb94010e2d01b",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-1-wide-v2.png",
+            "sha256": "37540daed8393de2f250349980d1f9edeaf0cc55099dc5d656eec7449d653883",
+            "revision": 2
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/gender-reveal/gender-reveal-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 220954,
+          "sha256": "cae30909997bff0fd708f4f50928b8e80c83b9cd218cab6c0639e95c0131bc5f",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-1-mobile-v1.png",
+            "sha256": "69312997c5ac6220bb49ff131d2954f761ee6027b349c7e772064ff18b1302c2",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "gender-reveal-2",
+      "event": "gender-reveal",
+      "scene": "Giardino",
+      "alt": {
+        "it": "Un tavolo da merenda in un giardino.",
+        "en": "A snack table in a garden.",
+        "fr": "Une table de goûter dans un jardin.",
+        "es": "Una mesa de merienda en un jardín.",
+        "de": "Ein Tisch mit Gebäck in einem Garten."
+      },
+      "brief": "Nessuna esplosione o fumo nella scena; dettagli della tavola.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/gender-reveal/gender-reveal-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 394978,
+          "sha256": "f9cefdd57e4d86647327c9d5762c48ff9a1473aec189b189f92b771ac9965793",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-2-wide-v1.png",
+            "sha256": "cb87e64310d673425c89db2b3b4824bf06785e7926cf84a3a83863ba1cbe5766",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/gender-reveal/gender-reveal-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 498346,
+          "sha256": "316caf9bb1f4382b3a11ede00ce48f10be169f234b3b7938baedfcb4ff1234b5",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-2-mobile-v1.png",
+            "sha256": "392383334d3f5411684556d6b699229fefaf2b9fe3bf10e86b82fc4523c1d744",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "gender-reveal-3",
+      "event": "gender-reveal",
+      "scene": "Locale",
+      "alt": {
+        "it": "Un piccolo gruppo attorno a una torta ancora intera.",
+        "en": "A small group around an uncut cake.",
+        "fr": "Un petit groupe autour d’un gâteau entier.",
+        "es": "Un pequeño grupo alrededor de una tarta sin cortar.",
+        "de": "Eine kleine Gruppe um eine noch unangeschnittene Torte."
+      },
+      "brief": "Torta integra e gesti naturali, senza codici rosa/azzurro obbligatori.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/gender-reveal/gender-reveal-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 233856,
+          "sha256": "35739ed34f68a8c51a92e148348eab8d10f3dddfbc9edadfd92e4ad5b0b17818",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-3-wide-v2.png",
+            "sha256": "3e2410aa66a3f951c08306312f8e2be3f3e85a413d55bfa0060f2cc7f36a53ae",
+            "revision": 2
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/gender-reveal/gender-reveal-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 309132,
+          "sha256": "bce95f7c4e2e2b5e98612523e0c59265ba8cc3355f44aa730ce18afecfc54c29",
+          "original": {
+            "path": "originali/gender-reveal/gender-reveal-3-mobile-v1.png",
+            "sha256": "a15a7a34e39f9751bd141e7bbd30f922475e07dca345cebf33592dafe06e31b6",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

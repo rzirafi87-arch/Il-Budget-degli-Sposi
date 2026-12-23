@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.events.proposal.title": "Marriage proposal",
+  "eventEditorialV2.events.proposal.subtitle": "Plan a private moment with the details that matter to you.",
+  "eventEditorialV2.events.proposal.setup.name": "Private project title",
+  "eventEditorialV2.events.proposal.invite.self": "I would like your confidential help with a moment I’m planning.",
+  "eventEditorialV2.events.proposal.invite.other": "Private message for helpers working on {name}’s plan.",
+  "eventEditorialV2.events.proposal.scenario.private": "Private moment",
+  "eventEditorialV2.events.proposal.scenario.dinner": "Dinner at a chosen venue",
+  "eventEditorialV2.events.proposal.scenario.gathering": "Proposal and later gathering",
+  "eventEditorialV2.events.proposal.task.01": "Choose a setting that suits the couple’s preferences.",
+  "eventEditorialV2.events.proposal.task.02": "Check the venue and alternative privately.",
+  "eventEditorialV2.events.proposal.task.03": "Confirm any authorised helpers.",
+  "eventEditorialV2.events.proposal.task.04": "Agree on when to stop or postpone the plan.",
+  "eventEditorialV2.events.proposal.task.guests": "Privately check arrangements with helpers.",
+  "eventEditorialV2.events.proposal.task.reminder": "Privately check arrangements with helpers.",
+  "eventEditorialV2.events.proposal.image.1.alt": "Two people walk in a quiet place.",
+  "eventEditorialV2.events.proposal.image.2.alt": "A table for two with warm light and a few flowers.",
+  "eventEditorialV2.events.proposal.image.3.alt": "A table ready for a small group."
+}

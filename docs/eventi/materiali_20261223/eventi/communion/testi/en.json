@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.communion.title": "First Communion",
+  "eventEditorialV2.events.communion.subtitle": "Plan the ceremony and lunch, including a shared celebration.",
+  "eventEditorialV2.events.communion.setup.name": "Name of the person receiving First Communion",
+  "eventEditorialV2.events.communion.invite.self": "We warmly invite you to celebrate the First Communion of {name}.",
+  "eventEditorialV2.events.communion.invite.other": "We warmly invite you to celebrate the First Communion of {name}.",
+  "eventEditorialV2.events.communion.scenario.home": "Lunch at home",
+  "eventEditorialV2.events.communion.scenario.restaurant": "Restaurant lunch",
+  "eventEditorialV2.events.communion.scenario.shared": "Two-family celebration",
+  "eventEditorialV2.events.communion.task.01": "Confirm the date and meeting point with the community.",
+  "eventEditorialV2.events.communion.task.02": "Agree on the venue and cost split.",
+  "eventEditorialV2.events.communion.task.03": "Prepare invitations for the ceremony and lunch.",
+  "eventEditorialV2.events.communion.task.04": "Confirm meals and seating with the lunch host.",
+  "eventEditorialV2.events.communion.image.1.alt": "A church entrance with an open door in morning light.",
+  "eventEditorialV2.events.communion.image.2.alt": "A table at home with pale flowers and children’s plates.",
+  "eventEditorialV2.events.communion.image.3.alt": "Two long tables in one room with a cake table."
+}

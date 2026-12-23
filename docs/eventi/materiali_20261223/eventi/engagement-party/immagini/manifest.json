@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "engagement-party-1",
+      "event": "engagement-party",
+      "scene": "Casa",
+      "alt": {
+        "it": "Una coppia e alcuni amici intorno a un tavolo di casa.",
+        "en": "A couple and friends around a table at home.",
+        "fr": "Un couple et des amis autour d’une table à la maison.",
+        "es": "Una pareja y amigos alrededor de una mesa en casa.",
+        "de": "Ein Paar und Freunde an einem Tisch zu Hause."
+      },
+      "brief": "Gesti naturali, spazio domestico.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/engagement-party/engagement-party-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 206364,
+          "sha256": "4cff3a674efc522857b170bd021b8024de6d6577e58854e6551b9733b76d3286",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-1-wide-v1.png",
+            "sha256": "fbb7dfb5db9e030ff62678ae900618ee002804ff8bbd6ac5974baac00e26fe69",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/engagement-party/engagement-party-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 230768,
+          "sha256": "1ba185e30a17ca8683adadbc62a138e4ac5c5c0e35dff6924746ab2a2b96e2ad",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-1-mobile-v1.png",
+            "sha256": "248f697544a25b975f60c4a6f1e1fa94833fa476a7f1dab28cda92996ab93de4",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "engagement-party-2",
+      "event": "engagement-party",
+      "scene": "Famiglie",
+      "alt": {
+        "it": "Due gruppi familiari conversano durante una cena.",
+        "en": "Two family groups talk during dinner.",
+        "fr": "Deux familles discutent pendant un dîner.",
+        "es": "Dos grupos familiares conversan durante una cena.",
+        "de": "Zwei Familien unterhalten sich beim Essen."
+      },
+      "brief": "Inquadratura raccolta, nessuna posa cerimoniale imposta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/engagement-party/engagement-party-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 380460,
+          "sha256": "52db91dc290606ae2e20f48448356b2fe90363f00f3968c06fb1d3872673043b",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-2-wide-v1.png",
+            "sha256": "5f18ba5bb43188302dba4bb2c6bcbce92aa54e5fe5d6b7f3aeeeb3b6c82802a2",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/engagement-party/engagement-party-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 385360,
+          "sha256": "f9b67b8b0eff7591680c608b79a0d09a408f76b2413ceeceb2246881b452daf4",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-2-mobile-v1.png",
+            "sha256": "ce955fe80cbd3619cd1ba7c131044510ab65a302f229da17da30ebfd2870cf00",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "engagement-party-3",
+      "event": "engagement-party",
+      "scene": "Festa",
+      "alt": {
+        "it": "Una coppia brinda con amici in un locale.",
+        "en": "A couple toast with friends at a venue.",
+        "fr": "Un couple trinque avec des amis dans un établissement.",
+        "es": "Una pareja brinda con amigos en un local.",
+        "de": "Ein Paar stößt mit Freunden in einer Location an."
+      },
+      "brief": "Toni caldi, sfondo reale, nessuna scritta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/engagement-party/engagement-party-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 367916,
+          "sha256": "dc8e00719d1b11bb32bd89ed99b46e4b140959bf91dd4c0ebfbec54cd080bfdf",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-3-wide-v1.png",
+            "sha256": "39a8bbe22a3fc20a9d6107a8abf13c39ce528183733986b4590545a508a6c118",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/engagement-party/engagement-party-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 422602,
+          "sha256": "ab42580f2dc026285a795909a0866951f2e3931deb8778e9592c8e3c0d553ede",
+          "original": {
+            "path": "originali/engagement-party/engagement-party-3-mobile-v1.png",
+            "sha256": "e08cf565ba99ac827b9d1e3c94ceb1f0a64052e75adef70cb16ba9c70ab32053",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

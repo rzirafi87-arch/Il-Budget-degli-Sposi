@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Serata di gala",
+    "en": "Gala evening",
+    "fr": "Soirée de gala",
+    "es": "Noche de gala",
+    "de": "Galaabend"
+  },
+  "currency": "EUR",
+  "budget_cap": 10000,
+  "participants": 120,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 120,
+      "unit_amount": 48,
+      "paid": 1500,
+      "note": "",
+      "planned": 5760,
+      "due": 4260,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 1200,
+      "paid": 300,
+      "note": "",
+      "planned": 1200,
+      "due": 900,
+      "overpaid": 0
+    },
+    {
+      "category": "program",
+      "quantity": 1,
+      "unit_amount": 900,
+      "paid": 200,
+      "note": "",
+      "planned": 900,
+      "due": 700,
+      "overpaid": 0
+    },
+    {
+      "category": "audio",
+      "quantity": 1,
+      "unit_amount": 600,
+      "paid": 100,
+      "note": "",
+      "planned": 600,
+      "due": 500,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 450,
+      "paid": 100,
+      "note": "",
+      "planned": 450,
+      "due": 350,
+      "overpaid": 0
+    },
+    {
+      "category": "staff",
+      "quantity": 1,
+      "unit_amount": 500,
+      "paid": 100,
+      "note": "",
+      "planned": 500,
+      "due": 400,
+      "overpaid": 0
+    }
+  ],
+  "planned": 9410,
+  "paid": 2300,
+  "due": 7110,
+  "overpaid": 0,
+  "margin": 590
+}

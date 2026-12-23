@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "quinceanera-1",
+      "event": "quinceanera",
+      "scene": "Famiglia",
+      "alt": {
+        "it": "Una famiglia riunita intorno alla torta di una festa.",
+        "en": "A family gathered around a celebration cake.",
+        "fr": "Une famille réunie autour d’un gâteau de fête.",
+        "es": "Una familia reunida alrededor de una tarta de fiesta.",
+        "de": "Eine Familie steht um eine Geburtstagstorte."
+      },
+      "brief": "Festeggiata e dettagli scelti con il referente, senza look obbligato.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/quinceanera/quinceanera-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 211862,
+          "sha256": "f2bfcbaf9fbe4cfcffce9a1bd702eed60b77c49f4dd8d22d52b03e9a66701d34",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-1-wide-v1.png",
+            "sha256": "ad32715f5ac9b42024c416bf3b9564b5326484bd1ec48d883712457963353e3a",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/quinceanera/quinceanera-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 270822,
+          "sha256": "c1208c59a636f6d4ee2a82852bf76639f05945a3ab47773a96f5fafa487d6d9f",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-1-mobile-v1.png",
+            "sha256": "b3a2c77dee4ab2e84d8770ecaa8a4bd89a6bd389d0cfcc515d678b45079f5019",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "quinceanera-2",
+      "event": "quinceanera",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Ingresso di una chiesa pronto per accogliere una famiglia.",
+        "en": "A church entrance ready to welcome a family.",
+        "fr": "Entrée d’une église prête à accueillir une famille.",
+        "es": "Entrada de una iglesia preparada para recibir a una familia.",
+        "de": "Kircheneingang zum Empfang einer Familie."
+      },
+      "brief": "Non rappresentare riti specifici non concordati.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/quinceanera/quinceanera-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 386642,
+          "sha256": "a3e896738353873f13261728d1adf36c310c02429de2430dad591634e3c03240",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-2-wide-v1.png",
+            "sha256": "57807c6c3a33ef6d1c742aabd934427c6df5a65efd932561b8337f6d5d2bd0ea",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/quinceanera/quinceanera-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 460210,
+          "sha256": "cbd16eef680da7ae5d2fa2eb39a538e10d3e4f952661a7f683a283070c30d2fb",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-2-mobile-v1.png",
+            "sha256": "9f7aa3faf3024e3bbbe03ebce5e1caba7909326bcd69e36045718ee28ea9284d",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "quinceanera-3",
+      "event": "quinceanera",
+      "scene": "Ballo",
+      "alt": {
+        "it": "Un piccolo gruppo balla in una sala decorata.",
+        "en": "A small group dance in a decorated hall.",
+        "fr": "Un petit groupe danse dans une salle décorée.",
+        "es": "Un pequeño grupo baila en un salón decorado.",
+        "de": "Eine kleine Gruppe tanzt in einem geschmückten Saal."
+      },
+      "brief": "Movimento naturale, composizione centrale, nessuna corte imposta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/quinceanera/quinceanera-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 182052,
+          "sha256": "a7dcfc7338f219ed08ced09314658e00e3b73a05af7d3e39c5df2ea6093fc187",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-3-wide-v1.png",
+            "sha256": "56c0c2801265fb12b93e9606207f07c2f52def3df94fbd6ec59a9468dfacf07e",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/quinceanera/quinceanera-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 223584,
+          "sha256": "ef7aa571306bbb1d120e26a196730c56a8e30fc6f84cc1ca5e8482194d6450fa",
+          "original": {
+            "path": "originali/quinceanera/quinceanera-3-mobile-v1.png",
+            "sha256": "c6a8c6fe56098ce016812ca9d1d03a62631a08da64a25805e6affa489033959a",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

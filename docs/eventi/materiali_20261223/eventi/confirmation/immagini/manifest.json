@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "confirmation-1",
+      "event": "confirmation",
+      "scene": "Cerimonia",
+      "alt": {
+        "it": "Una persona adulta con chi la accompagna all’ingresso di una chiesa.",
+        "en": "An adult with a companion at a church entrance.",
+        "fr": "Une personne adulte et son accompagnant à l’entrée d’une église.",
+        "es": "Una persona adulta con su acompañante a la entrada de una iglesia.",
+        "de": "Eine erwachsene Person mit Begleitung am Eingang einer Kirche."
+      },
+      "brief": "Due soggetti centrali, luce naturale, apertura già scelta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/confirmation/confirmation-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 436586,
+          "sha256": "d5de157a91d9a6c0be3cdcb0a8d4815ede78a8b05092bda4998152fa47bd27ca",
+          "original": {
+            "path": "originali/confirmation/confirmation-1-wide-v1.png",
+            "sha256": "e3a3c53a6ee13eb320134279b7b663be05eb752141efc6341906690ea2491062",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/confirmation/confirmation-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 522256,
+          "sha256": "33441acaaba17ed319c24d5ae93ab8d8412b6c52acd51944a93305cb3afb80b9",
+          "original": {
+            "path": "originali/confirmation/confirmation-1-mobile-v1.png",
+            "sha256": "6775db5e8e26edc83c17826596efa3f8dd81cc31b3f2190c23e0b50858511b0f",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "confirmation-2",
+      "event": "confirmation",
+      "scene": "Pranzo",
+      "alt": {
+        "it": "Tavola da pranzo con piatti chiari e rami d’ulivo.",
+        "en": "A lunch table with pale plates and olive branches.",
+        "fr": "Table de déjeuner avec des assiettes claires et des rameaux d’olivier.",
+        "es": "Mesa para comer con platos claros y ramas de olivo.",
+        "de": "Gedeckter Mittagstisch mit hellen Tellern und Olivenzweigen."
+      },
+      "brief": "Due coperti centrali riconoscibili nel taglio mobile.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/confirmation/confirmation-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 357754,
+          "sha256": "c36d2243c0932d719d578fef8bc97d86c8d2922e05811e836dfb0c1e963baba3",
+          "original": {
+            "path": "originali/confirmation/confirmation-2-wide-v1.png",
+            "sha256": "6b87664aaa550451f86ae55e29a97c7ee1271469684b648af71c8d973a58eec9",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/confirmation/confirmation-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 550864,
+          "sha256": "283f173209c4067b4b00fabcb33c1ba9a735b910ee8e96177e37dfa242729229",
+          "original": {
+            "path": "originali/confirmation/confirmation-2-mobile-v1.png",
+            "sha256": "dc19ac9db891051da12eec4f236c4b02f1dee65d0a85067c6d62e1fae53e4798",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "confirmation-3",
+      "event": "confirmation",
+      "scene": "Aperitivo",
+      "alt": {
+        "it": "Tavolo in cortile con stuzzichini, caraffe e bicchieri.",
+        "en": "A courtyard table with snacks, jugs and glasses.",
+        "fr": "Table dans une cour avec amuse-bouches, carafes et verres.",
+        "es": "Mesa en un patio con aperitivos, jarras y vasos.",
+        "de": "Tisch im Hof mit Häppchen, Krügen und Gläsern."
+      },
+      "brief": "Vassoio e caraffe centrali; verde oliva e crema.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/confirmation/confirmation-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 282094,
+          "sha256": "d3589c4d190f87afbf8508c1ef6176247e63d522481a9df92e50f658b53f76c2",
+          "original": {
+            "path": "originali/confirmation/confirmation-3-wide-v1.png",
+            "sha256": "81d7fb4d0c6d294dde09383889a98df794ea40e0f7d04fc1c6e01bbab090d3b8",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/confirmation/confirmation-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 416610,
+          "sha256": "a1a78e29d56410187a728148948fa4c1a138056e9a2d399f139861bc613942ec",
+          "original": {
+            "path": "originali/confirmation/confirmation-3-mobile-v1.png",
+            "sha256": "10b4b84352fab75c2a13f56d832767beee9fd1b87679aa6b923711b34e32e0ab",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

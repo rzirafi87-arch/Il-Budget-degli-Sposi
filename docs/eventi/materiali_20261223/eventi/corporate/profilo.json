@@ -1,0 +1,692 @@
+{
+  "slug": "corporate",
+  "registry_key": "corporate",
+  "title": {
+    "it": "Evento aziendale",
+    "en": "Corporate event",
+    "fr": "Événement d’entreprise",
+    "es": "Evento de empresa",
+    "de": "Firmenveranstaltung"
+  },
+  "subtitle": {
+    "it": "Obiettivi, partecipanti e programma in un unico piano.",
+    "en": "Goals, participants and schedule in one plan.",
+    "fr": "Objectifs, participants et programme dans un même plan.",
+    "es": "Objetivos, participantes y programa en un solo plan.",
+    "de": "Ziele, Teilnehmende und Ablauf in einem Plan."
+  },
+  "name_label": {
+    "it": "Titolo dell’evento",
+    "en": "Event title",
+    "fr": "Titre de l’événement",
+    "es": "Título del evento",
+    "de": "Veranstaltungstitel"
+  },
+  "purpose": "Organizzare un evento di impresa con obiettivi e approvazioni chiare. Il pacchetto descrive i flussi desiderati, senza promettere strumenti di videoconferenza o biglietteria già integrati.",
+  "setup": [
+    "Titolo, organizzatore e gruppo di lavoro.",
+    "Obiettivo: incontro, formazione o celebrazione.",
+    "Data, durata, Paese, valuta e modalità di partecipazione.",
+    "Partecipanti attesi e referente per le conferme.",
+    "Budget e persona che può approvare le spese.",
+    "Agenda, relatori e collegamento riservato se già disponibile."
+  ],
+  "dashboard": [
+    "Obiettivo e agenda.",
+    "Attività assegnate ai referenti.",
+    "Conferme e capienza.",
+    "Budget previsto, spese approvate e pagamenti.",
+    "Relatori, materiali e prossima comunicazione."
+  ],
+  "tasks": [
+    {
+      "id": "corporate.task.01",
+      "anchor": "party",
+      "offset_days": -45,
+      "label": {
+        "it": "Definisci obiettivo, referente e budget da approvare.",
+        "en": "Define the goal, contact person and budget for approval.",
+        "fr": "Définissez l’objectif, le référent et le budget à approuver.",
+        "es": "Define el objetivo, el referente y el presupuesto por aprobar.",
+        "de": "Lege Ziel, Kontaktperson und freizugebendes Budget fest."
+      },
+      "condition": "All’avvio; approvatore facoltativo ma esplicito.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.02",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Conferma sede o collegamento e capienza.",
+        "en": "Confirm the venue or connection and capacity.",
+        "fr": "Confirmez le lieu ou la connexion et la capacité.",
+        "es": "Confirma la sede o la conexión y el aforo.",
+        "de": "Bestätige Veranstaltungsort oder Verbindung und Kapazität."
+      },
+      "condition": "Modalità scelta, senza servizi attivati automaticamente.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Chiudi agenda e interventi con i referenti.",
+        "en": "Finalise the agenda and contributions with contacts.",
+        "fr": "Finalisez le programme et les interventions avec les référents.",
+        "es": "Cierra la agenda y las intervenciones con los referentes.",
+        "de": "Stimme Agenda und Beiträge mit den Verantwortlichen ab."
+      },
+      "condition": "Relatori autorizzati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.04",
+      "anchor": "party",
+      "offset_days": -2,
+      "label": {
+        "it": "Prova audio, materiali e accesso dei partecipanti.",
+        "en": "Test audio, materials and participant access.",
+        "fr": "Testez l’audio, les supports et l’accès des participants.",
+        "es": "Prueba el audio, los materiales y el acceso de participantes.",
+        "de": "Teste Ton, Materialien und Zugang für Teilnehmende."
+      },
+      "condition": "Solo strumenti previsti nel programma.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "corporate.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "team",
+      "label": {
+        "it": "Incontro del team",
+        "en": "Team gathering",
+        "fr": "Rencontre d’équipe",
+        "es": "Encuentro de equipo",
+        "de": "Teamtreffen"
+      },
+      "detail": "Obiettivo e durata definiti; dati aziendali riservati esclusi dagli inviti.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1200,
+        "participants": 20,
+        "rows": [
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "food",
+            "quantity": 20,
+            "unit_amount": 25,
+            "paid": 100,
+            "note": "",
+            "planned": 500,
+            "due": 400,
+            "overpaid": 0
+          },
+          {
+            "category": "activities",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 40,
+            "note": "",
+            "planned": 180,
+            "due": 140,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 0,
+            "note": "",
+            "planned": 80,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 30,
+            "paid": 0,
+            "note": "",
+            "planned": 30,
+            "due": 30,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 0,
+            "note": "",
+            "planned": 100,
+            "due": 100,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1070,
+        "paid": 190,
+        "due": 880,
+        "overpaid": 0,
+        "margin": 130
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "09:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "10:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "activities",
+          "time": "10:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività facoltative",
+            "en": "Optional activities",
+            "fr": "Activités facultatives",
+            "es": "Actividades opcionales",
+            "de": "Optionale Aktivitäten"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "12:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "label": {
+        "it": "Meeting o formazione",
+        "en": "Meeting or training",
+        "fr": "Réunion ou formation",
+        "es": "Reunión o formación",
+        "de": "Meeting oder Schulung"
+      },
+      "detail": "Agenda, relatori e materiali; in presenza, remoto o ibrido come scelta esplicita.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 4000,
+        "participants": 50,
+        "rows": [
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 650,
+            "paid": 200,
+            "note": "",
+            "planned": 650,
+            "due": 450,
+            "overpaid": 0
+          },
+          {
+            "category": "food",
+            "quantity": 50,
+            "unit_amount": 30,
+            "paid": 400,
+            "note": "",
+            "planned": 1500,
+            "due": 1100,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 550,
+            "paid": 150,
+            "note": "",
+            "planned": 550,
+            "due": 400,
+            "overpaid": 0
+          },
+          {
+            "category": "speakers",
+            "quantity": 1,
+            "unit_amount": 500,
+            "paid": 100,
+            "note": "",
+            "planned": 500,
+            "due": 400,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 0,
+            "note": "",
+            "planned": 120,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 0,
+            "note": "",
+            "planned": 250,
+            "due": 250,
+            "overpaid": 0
+          }
+        ],
+        "planned": 3570,
+        "paid": 850,
+        "due": 2720,
+        "overpaid": 0,
+        "margin": 430
+      },
+      "program_example": [
+        {
+          "stage": "tech",
+          "time": "08:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Prova tecnica",
+            "en": "Technical check",
+            "fr": "Essai technique",
+            "es": "Prueba técnica",
+            "de": "Technikprobe"
+          }
+        },
+        {
+          "stage": "welcome",
+          "time": "09:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "09:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "celebration",
+      "label": {
+        "it": "Celebrazione aziendale",
+        "en": "Company celebration",
+        "fr": "Fête d’entreprise",
+        "es": "Celebración de empresa",
+        "de": "Betriebsfeier"
+      },
+      "detail": "Ospiti e servizio; interventi e premiazioni facoltativi.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 6500,
+        "participants": 100,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 100,
+            "unit_amount": 42,
+            "paid": 1000,
+            "note": "",
+            "planned": 4200,
+            "due": 3200,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 700,
+            "paid": 200,
+            "note": "",
+            "planned": 700,
+            "due": 500,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 350,
+            "paid": 100,
+            "note": "",
+            "planned": 350,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 400,
+            "paid": 100,
+            "note": "",
+            "planned": 400,
+            "due": 300,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 50,
+            "note": "",
+            "planned": 300,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 0,
+            "note": "",
+            "planned": 250,
+            "due": 250,
+            "overpaid": 0
+          }
+        ],
+        "planned": 6200,
+        "paid": 1450,
+        "due": 4750,
+        "overpaid": 0,
+        "margin": 300
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "21:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ti invitiamo a {eventTitle}, un incontro dedicato a {purpose}.",
+      "en": "You’re invited to {eventTitle}, a gathering focused on {purpose}.",
+      "fr": "Nous vous invitons à {eventTitle}, une rencontre consacrée à {purpose}.",
+      "es": "Te invitamos a {eventTitle}, un encuentro dedicado a {purpose}.",
+      "de": "Wir laden dich zu {eventTitle} ein, einem Treffen zum Thema {purpose}."
+    },
+    {
+      "it": "Il gruppo di {name} ti invita a {eventTitle}.",
+      "en": "The team at {name} invites you to {eventTitle}.",
+      "fr": "L’équipe de {name} vous invite à {eventTitle}.",
+      "es": "El equipo de {name} te invita a {eventTitle}.",
+      "de": "Das Team von {name} lädt dich zu {eventTitle} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "corporate-1",
+      "scene": "Team",
+      "alt": {
+        "it": "Un piccolo team lavora intorno a un tavolo.",
+        "en": "A small team works around a table.",
+        "fr": "Une petite équipe travaille autour d’une table.",
+        "es": "Un pequeño equipo trabaja alrededor de una mesa.",
+        "de": "Ein kleines Team arbeitet an einem Tisch."
+      },
+      "brief": "Schermi e documenti senza dati leggibili; fotografia reale.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "corporate-2",
+      "scene": "Meeting",
+      "alt": {
+        "it": "Sala meeting con posti e schermo pronti per un incontro.",
+        "en": "A meeting room with seating and a screen ready for a session.",
+        "fr": "Salle de réunion avec sièges et écran prêts pour une rencontre.",
+        "es": "Sala de reuniones con asientos y pantalla preparados.",
+        "de": "Besprechungsraum mit Sitzplätzen und vorbereitetem Bildschirm."
+      },
+      "brief": "Visibile anche nel mobile, nessun logo inventato.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "corporate-3",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Colleghi conversano durante un incontro aziendale.",
+        "en": "Colleagues talk during a company gathering.",
+        "fr": "Des collègues discutent lors d’un événement d’entreprise.",
+        "es": "Compañeros conversan durante un encuentro de empresa.",
+        "de": "Kollegen unterhalten sich bei einer Firmenveranstaltung."
+      },
+      "brief": "Persone diverse, tono professionale senza posa da stock eccessiva.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Ruoli organizzativi e approvazioni sono specifiche da implementare, non permessi già disponibili.",
+    "Un link esterno resta un collegamento inserito dal referente, senza attivazione di servizi.",
+    "Preventivi, note interne e listini non compaiono negli inviti."
+  ],
+  "example": "Un referente prepara una formazione per 50 persone. Definisce obiettivo e agenda, assegna la prova tecnica e registra le conferme. Con limite 4.000 euro il previsto è 3.570 e il pagato 850. Un preventivo resta da approvare prima di diventare una spesa impegnata. I partecipanti ricevono solo agenda, luogo e indicazioni pubbliche.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/corporate.ts",
+    "api": "src/app/api/my/corporate-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "c117e9cf9334f85a0596a5837e26cffd8198340b",
+    "api_sha": "72e833a65a0e1d6c6d41d33a75d6e5719544c09e",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/corporate-1.jpg",
+      "public/images/carousels/corporate-2.jpg",
+      "public/images/carousels/corporate-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.corporate",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

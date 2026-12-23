@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Al ristorante",
+    "en": "At a restaurant",
+    "fr": "Au restaurant",
+    "es": "En un restaurante",
+    "de": "Im Restaurant"
+  },
+  "currency": "EUR",
+  "budget_cap": 650,
+  "participants": 8,
+  "rows": [
+    {
+      "category": "meal",
+      "quantity": 8,
+      "unit_amount": 40,
+      "paid": 80,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 320,
+      "due": 240,
+      "overpaid": 0
+    },
+    {
+      "category": "transport",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 20,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 80,
+      "due": 60,
+      "overpaid": 0
+    },
+    {
+      "category": "activity",
+      "quantity": 8,
+      "unit_amount": 15,
+      "paid": 0,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 120,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "accommodation",
+      "quantity": 0,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "extras",
+      "quantity": 1,
+      "unit_amount": 30,
+      "paid": 10,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 30,
+      "due": 20,
+      "overpaid": 0
+    },
+    {
+      "category": "materials",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 550,
+  "paid": 110,
+  "due": 440,
+  "overpaid": 0,
+  "margin": 100
+}

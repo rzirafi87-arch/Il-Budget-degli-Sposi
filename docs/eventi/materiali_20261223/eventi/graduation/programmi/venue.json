@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Festa in locale",
+    "en": "Party at a venue",
+    "fr": "Fête dans un établissement",
+    "es": "Fiesta en un local",
+    "de": "Feier in einer Location"
+  },
+  "detail": "Capienza, buffet e musica facoltativa.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "20:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "21:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    },
+    {
+      "stage": "dance",
+      "time": "22:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Musica e ballo facoltativi",
+        "en": "Optional music and dancing",
+        "fr": "Musique et danse facultatives",
+        "es": "Música y baile opcionales",
+        "de": "Optionale Musik und Tanz"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "23:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

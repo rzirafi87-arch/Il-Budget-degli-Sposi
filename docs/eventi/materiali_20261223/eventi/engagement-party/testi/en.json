@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.engagement-party.title": "Engagement party",
+  "eventEditorialV2.events.engagement-party.subtitle": "Celebrate your engagement in your own way.",
+  "eventEditorialV2.events.engagement-party.setup.name": "Couple’s names",
+  "eventEditorialV2.events.engagement-party.invite.self": "We’re engaged and would love to celebrate with you.",
+  "eventEditorialV2.events.engagement-party.invite.other": "You’re invited to celebrate the engagement of {name}.",
+  "eventEditorialV2.events.engagement-party.scenario.home": "Gathering at home",
+  "eventEditorialV2.events.engagement-party.scenario.dinner": "Dinner with the families",
+  "eventEditorialV2.events.engagement-party.scenario.party": "Party with friends",
+  "eventEditorialV2.events.engagement-party.task.01": "Agree on the party and announcement with the couple.",
+  "eventEditorialV2.events.engagement-party.task.02": "Confirm venue, table and format.",
+  "eventEditorialV2.events.engagement-party.task.03": "Prepare the invitation without requiring a wedding date.",
+  "eventEditorialV2.events.engagement-party.task.04": "Agree on any speeches and photos.",
+  "eventEditorialV2.events.engagement-party.image.1.alt": "A couple and friends around a table at home.",
+  "eventEditorialV2.events.engagement-party.image.2.alt": "Two family groups talk during dinner.",
+  "eventEditorialV2.events.engagement-party.image.3.alt": "A couple toast with friends at a venue."
+}

@@ -1,0 +1,679 @@
+{
+  "slug": "bar-mitzvah",
+  "registry_key": "bar-mitzvah",
+  "title": {
+    "it": "Bar/Bat Mitzvah",
+    "en": "Bar/Bat Mitzvah",
+    "fr": "Bar/Bat Mitzvah",
+    "es": "Bar/Bat Mitzvá",
+    "de": "Bar/Bat Mizwa"
+  },
+  "subtitle": {
+    "it": "Pianifica con la famiglia e la comunità, secondo gli accordi scelti.",
+    "en": "Plan with the family and community according to your arrangements.",
+    "fr": "Organisez avec la famille et la communauté selon les accords retenus.",
+    "es": "Planifica con la familia y la comunidad según lo acordado.",
+    "de": "Plane mit Familie und Gemeinde nach euren Vereinbarungen."
+  },
+  "name_label": {
+    "it": "Nome della persona festeggiata",
+    "en": "Name of the person celebrating",
+    "fr": "Prénom de la personne fêtée",
+    "es": "Nombre de la persona homenajeada",
+    "de": "Name der gefeierten Person"
+  },
+  "purpose": "Conservare lo slug tecnico bar-mitzvah e rendere modificabile la denominazione mostrata: Bar Mitzvah, Bat Mitzvah o la forma scelta dalla famiglia e dalla comunità.",
+  "setup": [
+    "Chi organizza e nome da mostrare.",
+    "Denominazione preferita della celebrazione.",
+    "Data e programma concordati con la comunità; nessuna età preimpostata.",
+    "Solo celebrazione, pranzo o festa.",
+    "Esigenze alimentari e indicazioni per il servizio concordate, non dedotte dal Paese.",
+    "Partecipanti per momento, budget, valuta e referenti."
+  ],
+  "dashboard": [
+    "Programma concordato con la comunità.",
+    "Incontri e preparazione inseriti manualmente.",
+    "Presenze distinte per celebrazione e ricevimento.",
+    "Budget delle voci effettivamente scelte.",
+    "Indicazioni pubbliche separate dalle note familiari."
+  ],
+  "tasks": [
+    {
+      "id": "bar-mitzvah.task.01",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Concorda denominazione, data e programma con la comunità.",
+        "en": "Agree on the name, date and programme with the community.",
+        "fr": "Convenez du nom, de la date et du programme avec la communauté.",
+        "es": "Acuerda el nombre, la fecha y el programa con la comunidad.",
+        "de": "Vereinbare Bezeichnung, Datum und Ablauf mit der Gemeinde."
+      },
+      "condition": "Data effettiva, senza calendario religioso automatico.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.02",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Registra gli incontri e le indicazioni ricevute.",
+        "en": "Record meetings and the guidance received.",
+        "fr": "Notez les rencontres et les indications reçues.",
+        "es": "Registra los encuentros y las indicaciones recibidas.",
+        "de": "Erfasse Treffen und erhaltene Hinweise."
+      },
+      "condition": "Solo impegni concordati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.03",
+      "anchor": "party",
+      "offset_days": -45,
+      "label": {
+        "it": "Concorda il servizio dei pasti e i requisiti richiesti.",
+        "en": "Agree on meal service and requested requirements.",
+        "fr": "Convenez du service des repas et des exigences demandées.",
+        "es": "Acuerda el servicio de comidas y los requisitos solicitados.",
+        "de": "Vereinbare Essensservice und gewünschte Anforderungen."
+      },
+      "condition": "Nessun livello di osservanza presunto.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.04",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Prepara le indicazioni per ciascun momento.",
+        "en": "Prepare details for each part of the celebration.",
+        "fr": "Préparez les informations pour chaque moment.",
+        "es": "Prepara las indicaciones para cada momento.",
+        "de": "Bereite Hinweise für jeden Teil der Feier vor."
+      },
+      "condition": "Verificare foto, accessi e orari con il referente.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "bar-mitzvah.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ceremony",
+      "label": {
+        "it": "Celebrazione con la comunità",
+        "en": "Community celebration",
+        "fr": "Célébration avec la communauté",
+        "es": "Celebración con la comunidad",
+        "de": "Feier mit der Gemeinde"
+      },
+      "detail": "Nome e programma concordati con la comunità.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 500,
+        "participants": 15,
+        "rows": [
+          {
+            "category": "ceremony",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 50,
+            "note": "",
+            "planned": 150,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 0,
+            "note": "",
+            "planned": 60,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 30,
+            "note": "",
+            "planned": 100,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "gifts",
+            "quantity": 1,
+            "unit_amount": 40,
+            "paid": 0,
+            "note": "",
+            "planned": 40,
+            "due": 40,
+            "overpaid": 0
+          }
+        ],
+        "planned": 370,
+        "paid": 80,
+        "due": 290,
+        "overpaid": 0,
+        "margin": 130
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "Da concordare",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "Con la comunità",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "Solo se concordate",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "Da concordare",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meal",
+      "label": {
+        "it": "Celebrazione e pranzo",
+        "en": "Celebration and meal",
+        "fr": "Célébration et repas",
+        "es": "Celebración y comida",
+        "de": "Feier mit Essen"
+      },
+      "detail": "Presenze distinte e richieste alimentari concordate.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 2500,
+        "participants": 35,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 35,
+            "unit_amount": 45,
+            "paid": 400,
+            "note": "",
+            "planned": 1575,
+            "due": 1175,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 80,
+            "note": "",
+            "planned": 250,
+            "due": 170,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 70,
+            "note": "",
+            "planned": 250,
+            "due": 180,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 50,
+            "note": "",
+            "planned": 150,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 0,
+            "note": "",
+            "planned": 60,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 0,
+            "note": "",
+            "planned": 80,
+            "due": 80,
+            "overpaid": 0
+          }
+        ],
+        "planned": 2365,
+        "paid": 600,
+        "due": 1765,
+        "overpaid": 0,
+        "margin": 135
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "Con la comunità",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "Con la comunità",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "Da concordare",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "13:00, esempio",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "label": {
+        "it": "Celebrazione e festa",
+        "en": "Celebration and party",
+        "fr": "Célébration et fête",
+        "es": "Celebración y fiesta",
+        "de": "Feier mit anschließendem Fest"
+      },
+      "detail": "Luoghi e giorni anche distinti.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 4500,
+        "participants": 60,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 60,
+            "unit_amount": 48,
+            "paid": 600,
+            "note": "",
+            "planned": 2880,
+            "due": 2280,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 450,
+            "paid": 100,
+            "note": "",
+            "planned": 450,
+            "due": 350,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 100,
+            "note": "",
+            "planned": 300,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 100,
+            "note": "",
+            "planned": 300,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 90,
+            "paid": 0,
+            "note": "",
+            "planned": 90,
+            "due": 90,
+            "overpaid": 0
+          }
+        ],
+        "planned": 4200,
+        "paid": 950,
+        "due": 3250,
+        "overpaid": 0,
+        "margin": 300
+      },
+      "program_example": [
+        {
+          "stage": "ceremony",
+          "time": "Con la comunità, anche in altro giorno",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "22:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Mi farebbe piacere averti con me per {celebrationName}.",
+      "en": "I would love you to join me for {celebrationName}.",
+      "fr": "Je serais heureux de vous accueillir pour {celebrationName}.",
+      "es": "Me gustaría que me acompañaras en {celebrationName}.",
+      "de": "Ich freue mich, wenn du bei {celebrationName} dabei bist."
+    },
+    {
+      "it": "La nostra famiglia ti invita a {celebrationName} di {name}.",
+      "en": "Our family invites you to {name}’s {celebrationName}.",
+      "fr": "Notre famille vous invite à {celebrationName} de {name}.",
+      "es": "Nuestra familia te invita a {celebrationName} de {name}.",
+      "de": "Unsere Familie lädt dich zu {celebrationName} von {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bar-mitzvah-1",
+      "scene": "Comunità",
+      "alt": {
+        "it": "Una famiglia all’ingresso di uno spazio comunitario.",
+        "en": "A family at the entrance to a community space.",
+        "fr": "Une famille à l’entrée d’un lieu communautaire.",
+        "es": "Una familia a la entrada de un espacio comunitario.",
+        "de": "Eine Familie am Eingang eines Gemeinderaums."
+      },
+      "brief": "Ambientazione e simboli da concordare; nessun rituale inventato.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "bar-mitzvah-2",
+      "scene": "Pranzo",
+      "alt": {
+        "it": "Tavola apparecchiata per un pranzo familiare.",
+        "en": "A table set for a family meal.",
+        "fr": "Table dressée pour un repas familial.",
+        "es": "Mesa preparada para una comida familiar.",
+        "de": "Gedeckter Tisch für ein Familienessen."
+      },
+      "brief": "Scena neutra; nessuna pretesa visiva di certificazione alimentare.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "bar-mitzvah-3",
+      "scene": "Festa",
+      "alt": {
+        "it": "Familiari e amici riuniti in una sala per festeggiare.",
+        "en": "Family and friends gathered in a hall to celebrate.",
+        "fr": "Des proches réunis dans une salle pour faire la fête.",
+        "es": "Familiares y amigos reunidos en un salón para celebrar.",
+        "de": "Familie und Freunde feiern gemeinsam in einem Saal."
+      },
+      "brief": "Partecipanti e momento scelti con il referente, non stereotipati.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "L’app registra accordi organizzativi e non prescrive riti, età o requisiti comunitari.",
+    "Le indicazioni alimentari sono concordate con il fornitore e restano descrizioni dell’organizzatore.",
+    "Partecipazione, preparazione e foto possono avere regole diverse tra comunità."
+  ],
+  "example": "Una famiglia sceglie la denominazione Bat Mitzvah e registra gli incontri ricevuti dalla propria comunità. Pianifica un pranzo per 35 persone, distinto dalla celebrazione. Il previsto è 2.365 euro, il pagato 600 e il limite 2.500. L’invito riporta solo gli accordi pubblici e i due gruppi mantengono risposte separate.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/bar-mitzvah.ts",
+    "api": "src/app/api/my/bar-mitzvah-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "e3b19a6d7f04c9ca400edc9cf119fabaf674fa35",
+    "api_sha": "56f87bdbe79961b00b2e53000bd87ccdcb74031e",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/bar-mitzvah-1.jpg",
+      "public/images/carousels/bar-mitzvah-2.jpg",
+      "public/images/carousels/bar-mitzvah-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.bar-mitzvah",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Sola cerimonia",
+    "en": "Ceremony only",
+    "fr": "Cérémonie seule",
+    "es": "Solo ceremonia",
+    "de": "Nur Zeremonie"
+  },
+  "currency": "EUR",
+  "budget_cap": 220,
+  "participants": 10,
+  "rows": [
+    {
+      "category": "outfit",
+      "quantity": 1,
+      "unit_amount": 100,
+      "paid": 50,
+      "note": "",
+      "planned": 100,
+      "due": 50,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 60,
+      "paid": 20,
+      "note": "",
+      "planned": 60,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "ceremony",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "transport",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "gifts",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 160,
+  "paid": 70,
+  "due": 90,
+  "overpaid": 0,
+  "margin": 60
+}

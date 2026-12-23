@@ -1,0 +1,78 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Festa con due famiglie",
+    "en": "Two-family celebration",
+    "fr": "Fête avec deux familles",
+    "es": "Fiesta entre dos familias",
+    "de": "Gemeinsame Feier zweier Familien"
+  },
+  "detail": "Spese uniche, quote e rimborsi distinti dalle somme versate ai fornitori.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "09:45",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "10:15",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "photos",
+      "time": "11:15",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Fotografie facoltative",
+        "en": "Optional photos",
+        "fr": "Photos facultatives",
+        "es": "Fotografías opcionales",
+        "de": "Optionale Fotos"
+      }
+    },
+    {
+      "stage": "transfer",
+      "time": "11:40",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Spostamento",
+        "en": "Transfer",
+        "fr": "Déplacement",
+        "es": "Desplazamiento",
+        "de": "Ortswechsel"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "12:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    }
+  ]
+}

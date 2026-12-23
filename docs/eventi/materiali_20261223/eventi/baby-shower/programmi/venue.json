@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Incontro in sala",
+    "en": "Gathering in a hall",
+    "fr": "Rencontre en salle",
+    "es": "Encuentro en una sala",
+    "de": "Treffen in einem Saal"
+  },
+  "detail": "Spazio e numero partecipanti modificabili.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "16:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "activities",
+      "time": "16:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Attività facoltative",
+        "en": "Optional activities",
+        "fr": "Activités facultatives",
+        "es": "Actividades opcionales",
+        "de": "Optionale Aktivitäten"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "17:15",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "18:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

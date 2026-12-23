@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.corporate.title": "Corporate event",
+  "eventEditorialV2.events.corporate.subtitle": "Goals, participants and schedule in one plan.",
+  "eventEditorialV2.events.corporate.setup.name": "Event title",
+  "eventEditorialV2.events.corporate.invite.self": "You’re invited to {eventTitle}, a gathering focused on {purpose}.",
+  "eventEditorialV2.events.corporate.invite.other": "The team at {name} invites you to {eventTitle}.",
+  "eventEditorialV2.events.corporate.scenario.team": "Team gathering",
+  "eventEditorialV2.events.corporate.scenario.meeting": "Meeting or training",
+  "eventEditorialV2.events.corporate.scenario.celebration": "Company celebration",
+  "eventEditorialV2.events.corporate.task.01": "Define the goal, contact person and budget for approval.",
+  "eventEditorialV2.events.corporate.task.02": "Confirm the venue or connection and capacity.",
+  "eventEditorialV2.events.corporate.task.03": "Finalise the agenda and contributions with contacts.",
+  "eventEditorialV2.events.corporate.task.04": "Test audio, materials and participant access.",
+  "eventEditorialV2.events.corporate.image.1.alt": "A small team works around a table.",
+  "eventEditorialV2.events.corporate.image.2.alt": "A meeting room with seating and a screen ready for a session.",
+  "eventEditorialV2.events.corporate.image.3.alt": "Colleagues talk during a company gathering."
+}

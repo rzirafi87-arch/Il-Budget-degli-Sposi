@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Festa con la famiglia",
+    "en": "Family celebration",
+    "fr": "Fête en famille",
+    "es": "Fiesta familiar",
+    "de": "Familienfeier"
+  },
+  "detail": "Pranzo o cena con invitati e ricordi facoltativi.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "12:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "13:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "15:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "16:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

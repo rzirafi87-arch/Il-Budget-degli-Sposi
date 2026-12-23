@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-23",
+  "events": 15,
+  "scenarios": 45,
+  "copy_keys": 317,
+  "localized_strings": 1585,
+  "placeholder_parity": "PASS",
+  "checklist_tasks": 116,
+  "photographs": 90,
+  "native_decoding_and_dimensions": "PASS",
+  "sha256": "PASS",
+  "budgets": [
+    {
+      "scenario": "communion.home",
+      "planned": 599.0,
+      "paid": 110.0,
+      "due": 489.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "communion.restaurant",
+      "planned": 1760.0,
+      "paid": 494.0,
+      "due": 1266.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "communion.shared",
+      "planned": 2984.0,
+      "paid": 900.0,
+      "due": 2084.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "graduation.toast",
+      "planned": 235.0,
+      "paid": 50.0,
+      "due": 185.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "graduation.dinner",
+      "planned": 1089.0,
+      "paid": 290.0,
+      "due": 799.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "graduation.venue",
+      "planned": 2385.0,
+      "paid": 650.0,
+      "due": 1735.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "confirmation.ceremony",
+      "planned": 160.0,
+      "paid": 70.0,
+      "due": 90.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "confirmation.lunch",
+      "planned": 1530.0,
+      "paid": 490.0,
+      "due": 1040.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "confirmation.aperitif",
+      "planned": 664.0,
+      "paid": 170.0,
+      "due": 494.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "anniversary.dinner",
+      "planned": 225.0,
+      "paid": 30.0,
+      "due": 195.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "anniversary.family",
+      "planned": 1400.0,
+      "paid": 270.0,
+      "due": 1130.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "anniversary.vows",
+      "planned": 2760.0,
+      "paid": 650.0,
+      "due": 2110.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "gender-reveal.home",
+      "planned": 200.0,
+      "paid": 40.0,
+      "due": 160.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "gender-reveal.garden",
+      "planned": 445.0,
+      "paid": 100.0,
+      "due": 345.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "gender-reveal.venue",
+      "planned": 825.0,
+      "paid": 200.0,
+      "due": 625.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "retirement.work",
+      "planned": 335.0,
+      "paid": 80.0,
+      "due": 255.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "retirement.dinner",
+      "planned": 1580.0,
+      "paid": 350.0,
+      "due": 1230.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "retirement.family",
+      "planned": 860.0,
+      "paid": 150.0,
+      "due": 710.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "baby-shower.home",
+      "planned": 285.0,
+      "paid": 55.0,
+      "due": 230.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "baby-shower.brunch",
+      "planned": 630.0,
+      "paid": 150.0,
+      "due": 480.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "baby-shower.venue",
+      "planned": 1190.0,
+      "paid": 290.0,
+      "due": 900.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "engagement-party.home",
+      "planned": 371.0,
+      "paid": 80.0,
+      "due": 291.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "engagement-party.dinner",
+      "planned": 1220.0,
+      "paid": 295.0,
+      "due": 925.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "engagement-party.party",
+      "planned": 2280.0,
+      "paid": 480.0,
+      "due": 1800.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "proposal.private",
+      "planned": 140.0,
+      "paid": 20.0,
+      "due": 120.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "proposal.dinner",
+      "planned": 650.0,
+      "paid": 150.0,
+      "due": 500.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "proposal.gathering",
+      "planned": 970.0,
+      "paid": 220.0,
+      "due": 750.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bar-mitzvah.ceremony",
+      "planned": 370.0,
+      "paid": 80.0,
+      "due": 290.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bar-mitzvah.meal",
+      "planned": 2365.0,
+      "paid": 600.0,
+      "due": 1765.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bar-mitzvah.party",
+      "planned": 4200.0,
+      "paid": 950.0,
+      "due": 3250.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "quinceanera.family",
+      "planned": 1525.0,
+      "paid": 400.0,
+      "due": 1125.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "quinceanera.ceremony",
+      "planned": 3500.0,
+      "paid": 850.0,
+      "due": 2650.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "quinceanera.dance",
+      "planned": 5430.0,
+      "paid": 1250.0,
+      "due": 4180.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "corporate.team",
+      "planned": 1070.0,
+      "paid": 190.0,
+      "due": 880.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "corporate.meeting",
+      "planned": 3570.0,
+      "paid": 850.0,
+      "due": 2720.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "corporate.celebration",
+      "planned": 6200.0,
+      "paid": 1450.0,
+      "due": 4750.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "charity-gala.culture",
+      "planned": 1570.0,
+      "paid": 320.0,
+      "due": 1250.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "charity-gala.charity",
+      "planned": 4100.0,
+      "paid": 930.0,
+      "due": 3170.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "charity-gala.gala",
+      "planned": 9410.0,
+      "paid": 2300.0,
+      "due": 7110.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelor-party.restaurant",
+      "planned": 550.0,
+      "paid": 110.0,
+      "due": 440.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelor-party.day-out",
+      "planned": 670.0,
+      "paid": 170.0,
+      "due": 500.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelor-party.weekend",
+      "planned": 1940.0,
+      "paid": 500.0,
+      "due": 1440.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelorette-party.restaurant",
+      "planned": 550.0,
+      "paid": 110.0,
+      "due": 440.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelorette-party.day-out",
+      "planned": 670.0,
+      "paid": 170.0,
+      "due": 500.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    },
+    {
+      "scenario": "bachelorette-party.weekend",
+      "planned": 1940.0,
+      "paid": 500.0,
+      "due": 1440.0,
+      "overpaid": 0.0,
+      "result": "PASS"
+    }
+  ],
+  "public_release": false
+}

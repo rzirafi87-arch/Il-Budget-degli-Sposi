@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "communion-1",
+      "event": "communion",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Ingresso di una chiesa con porta aperta e luce del mattino.",
+        "en": "A church entrance with an open door in morning light.",
+        "fr": "Entrée d’une église, porte ouverte dans la lumière du matin.",
+        "es": "Entrada de una iglesia con la puerta abierta y luz de la mañana.",
+        "de": "Kircheneingang mit offener Tür im Morgenlicht."
+      },
+      "brief": "Porta e soglia centrali; nessuna scritta incorporata.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/communion/communion-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 512778,
+          "sha256": "1eacf3f0f8aa9a40d4ba2b173f1579476e578bb5dab48001c4c35e1a47f9b6ed",
+          "original": {
+            "path": "originali/communion/communion-1-wide-v1.png",
+            "sha256": "5762c6d17d6481e7bca63bcf099a2219b766433c6685aaf18f2bd4900bc745b8",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/communion/communion-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 520786,
+          "sha256": "ff0aa3c28fc784c3dc8b850aba44a297eed8cfe77a91a07776eb14e7e5f48075",
+          "original": {
+            "path": "originali/communion/communion-1-mobile-v1.png",
+            "sha256": "70b8b2d24ed13043a3b6446d2ef65f53bfb27ae0aa0c0abbd1768c4dcf53f59a",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "communion-2",
+      "event": "communion",
+      "scene": "Pranzo a casa",
+      "alt": {
+        "it": "Tavola di casa con fiori chiari e piatti per bambini.",
+        "en": "A table at home with pale flowers and children’s plates.",
+        "fr": "Table à la maison avec des fleurs claires et des assiettes pour enfants.",
+        "es": "Mesa en casa con flores claras y platos infantiles.",
+        "de": "Gedeckter Tisch zu Hause mit hellen Blumen und Kindertellern."
+      },
+      "brief": "Coperto bambino e profondità della tavola visibili nel 4:5.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/communion/communion-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 175900,
+          "sha256": "5eee5fc87c18a4df870d4b70880b26b6247fdb8df4e902370b992caf15031810",
+          "original": {
+            "path": "originali/communion/communion-2-wide-v1.png",
+            "sha256": "f8550c8fb60f6acd09d89c93c5a562098e7df96b20bab84946c6c44938005712",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/communion/communion-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 210084,
+          "sha256": "d9a28fbbcc1e345c45feb5a67b9f1b9a26fc8e7299ca36cb763efe1df8f3684b",
+          "original": {
+            "path": "originali/communion/communion-2-mobile-v1.png",
+            "sha256": "64e4dc5c0e4eb000127f4152dce706e307b1ba7bd655fcd722aa1574b77591b4",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "communion-3",
+      "event": "communion",
+      "scene": "Festa condivisa",
+      "alt": {
+        "it": "Due tavolate nella stessa sala con un tavolo per la torta.",
+        "en": "Two long tables in one room with a cake table.",
+        "fr": "Deux grandes tables dans une salle avec une table pour le gâteau.",
+        "es": "Dos mesas largas en un salón con una mesa para la tarta.",
+        "de": "Zwei Tafeln in einem Raum mit einem Tisch für die Torte."
+      },
+      "brief": "Ripresa obliqua che conservi entrambe le tavolate nel mobile.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/communion/communion-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 218394,
+          "sha256": "0cab1b4f69bbfaadb58dd7d1d0aa39ed01e217e8e4a8b21dda5ed72771e34eae",
+          "original": {
+            "path": "originali/communion/communion-3-wide-v1.png",
+            "sha256": "3bb388882740082ae60d745a96c094b3a1a0476b86a40ccbf5937b2a0cccd4fe",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/communion/communion-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 290314,
+          "sha256": "1d10b7e6b56b27602eaaf55d8c7641be507e2916a1c8fa91272b58dbe64d8e40",
+          "original": {
+            "path": "originali/communion/communion-3-mobile-v1.png",
+            "sha256": "59dc310835ded09c9234102d22c366400425128787d79486240023eca3bc703e",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

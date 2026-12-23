@@ -1,0 +1,52 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Momento privato",
+    "en": "Private moment",
+    "fr": "Moment privé",
+    "es": "Momento privado",
+    "de": "Privater Moment"
+  },
+  "detail": "Solo le persone interessate; nessun invito ospiti automatico.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "17:00",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "Da scegliere sul momento",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "Senza durata imposta",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

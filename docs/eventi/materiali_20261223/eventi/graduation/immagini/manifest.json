@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "graduation-1",
+      "event": "graduation",
+      "scene": "Brindisi",
+      "alt": {
+        "it": "Amici alzano i calici vicino all’università.",
+        "en": "Friends raise their glasses near the university.",
+        "fr": "Des amis lèvent leur verre près de l’université.",
+        "es": "Amigos brindan cerca de la universidad.",
+        "de": "Freunde stoßen nahe der Universität an."
+      },
+      "brief": "Tavolino e gesto centrali, università sfocata; immagine di apertura approvata.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/graduation/graduation-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 176104,
+          "sha256": "aa1c662780fbdc687197bcc83c7eaf598c06d1e0401dd2b932e98d6bfd31fa75",
+          "original": {
+            "path": "originali/graduation/graduation-1-wide-v1.png",
+            "sha256": "1bfc5a97c1f23f1d83a587f37b8280b9bc6bc7df6898e6ecc2dc694a802f6e7c",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/graduation/graduation-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 251994,
+          "sha256": "d88f0c333fd06c9057a791ba360cdbf58ff08f103c5011c33fbfab84b92c5ce5",
+          "original": {
+            "path": "originali/graduation/graduation-1-mobile-v1.png",
+            "sha256": "e92140274b3cdcdc9196c19d0225a139deab56d677c58eb04ad9ac0408d5a34c",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "graduation-2",
+      "event": "graduation",
+      "scene": "Cena",
+      "alt": {
+        "it": "Familiari e amici a cena intorno a una tavola apparecchiata.",
+        "en": "Family and friends at dinner around a set table.",
+        "fr": "Des proches dînent autour d’une table dressée.",
+        "es": "Familiares y amigos cenan alrededor de una mesa preparada.",
+        "de": "Familie und Freunde essen an einem gedeckten Tisch."
+      },
+      "brief": "Luce calda, gruppo di età diverse, nessun testo nella foto.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/graduation/graduation-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 297556,
+          "sha256": "c4e07786bbae870bd08bcd3e2a9dcdffe6f23bbf8675256d7bae95e5ece98bec",
+          "original": {
+            "path": "originali/graduation/graduation-2-wide-v1.png",
+            "sha256": "e4fc915e3b2ea0b292be497b2e5006cf57db1e744d8cd7b76dbe1f40b9e99551",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/graduation/graduation-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 419228,
+          "sha256": "dab1b8285eb97f2a135d1d222e01a0f25ca88e3799a25c989d095e3239da4e09",
+          "original": {
+            "path": "originali/graduation/graduation-2-mobile-v1.png",
+            "sha256": "50994e46f9e56e83f490afeb5bc362660cc8be69b27efc61c1fad05011f0b5b3",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "graduation-3",
+      "event": "graduation",
+      "scene": "Locale",
+      "alt": {
+        "it": "Amici conversano accanto al buffet in un locale.",
+        "en": "Friends talk beside a buffet at a venue.",
+        "fr": "Des amis discutent près d’un buffet dans un établissement.",
+        "es": "Amigos conversan junto al bufé en un local.",
+        "de": "Freunde unterhalten sich neben einem Buffet."
+      },
+      "brief": "Gruppo e parte del buffet leggibili nel taglio verticale.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/graduation/graduation-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 283034,
+          "sha256": "636a1457553d921b331d1263f0980198fb4414a2d8bd597b1bf329ac7cf17099",
+          "original": {
+            "path": "originali/graduation/graduation-3-wide-v1.png",
+            "sha256": "e16f12a77dbe7bcb859f15629e8a94fed4882167b2679ed5e24ec34b93d409ec",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/graduation/graduation-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 371234,
+          "sha256": "b986ba5d6b6b02671c7b56f6d2de0c6f3d91654b823914e30a90ba714f6b54d7",
+          "original": {
+            "path": "originali/graduation/graduation-3-mobile-v1.png",
+            "sha256": "1b97f5627d1b94805a14e5306a22b69d96d094be30ac42c2f0458fc712ff2dc7",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

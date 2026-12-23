@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Proposta e ritrovo successivo",
+    "en": "Proposal and later gathering",
+    "fr": "Demande et rencontre ensuite",
+    "es": "Propuesta y encuentro posterior",
+    "de": "Antrag mit anschließendem Treffen"
+  },
+  "detail": "Il ritrovo si conferma solo dopo una decisione esplicita.",
+  "moments": [
+    {
+      "stage": "moment",
+      "time": "Da scegliere sul momento",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "welcome",
+      "time": "Solo dopo conferma esplicita",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "Solo se il ritrovo viene confermato",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "Da concordare",
+      "anchor": "party",
+      "visibility": "private",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

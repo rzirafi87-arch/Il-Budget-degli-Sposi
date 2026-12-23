@@ -1,0 +1,28 @@
+{
+  "audience": "Invitati selezionati",
+  "openings": {
+    "self": "Wir feiern unseren Hochzeitstag und freuen uns, wenn du dabei bist.",
+    "organizer": "Wir laden dich zum Hochzeitstag von {name} ein."
+  },
+  "date_time": "Am {eventDate} um {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Bitte antworte bis zum {rsvpDate}.",
+    "eventEditorialV2.common.where": "Wir treffen uns hier: {venue}, {address}."
+  },
+  "reminder": "Zur Erinnerung: {eventTitle} am {eventDate} um {startTime}, hier: {venue}. {publicDetails}",
+  "date_only": "Merke dir den Termin: {eventDate}. Uhrzeit und Ort folgen.",
+  "common_text_file": "../../../dati/testi_comuni/de.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

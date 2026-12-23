@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23",
+  "script_syntax": "PASS",
+  "embedded_events": 15,
+  "scenes": 45,
+  "unique_local_asset_paths": 90,
+  "languages": 5,
+  "missing_assets": 0,
+  "browser_execution": "NOT_RUN: installed Chromium launcher has no browser binary",
+  "layout_validation": "Static CSS review only; browser viewport tests not certified"
+}

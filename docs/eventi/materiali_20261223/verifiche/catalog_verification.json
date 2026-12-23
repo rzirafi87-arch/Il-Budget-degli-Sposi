@@ -1,0 +1,28 @@
+{
+  "path": "/workspace/scratch/d5a3578f2a63/outputs/eventi_completi_20261223/Eventi_Residui_Catalogo_Fotografico_20261223.pdf",
+  "pages": 15,
+  "images": 90,
+  "images_per_page": 6,
+  "offpage_text": [],
+  "native_geometry_preserved_in_jpeg_export": true,
+  "bytes": 40530847,
+  "sha256": "4b249a1ee1afe2d874c3c09b8b71ef95221dccaef117c1faea62f11ecbe61c87",
+  "visual_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "visual_result": "PASS"
+}

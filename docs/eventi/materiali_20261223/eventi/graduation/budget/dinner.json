@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena con familiari e amici",
+    "en": "Dinner with family and friends",
+    "fr": "Dîner avec les proches",
+    "es": "Cena con familiares y amigos",
+    "de": "Essen mit Familie und Freunden"
+  },
+  "currency": "EUR",
+  "budget_cap": 1250,
+  "participants": 22,
+  "rows": [
+    {
+      "category": "adultMeal",
+      "quantity": 22,
+      "unit_amount": 42,
+      "paid": 200,
+      "note": "",
+      "planned": 924,
+      "due": 724,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 50,
+      "paid": 50,
+      "note": "",
+      "planned": 50,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "laurel",
+      "quantity": 1,
+      "unit_amount": 35,
+      "paid": 0,
+      "note": "",
+      "planned": 35,
+      "due": 35,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 40,
+      "note": "",
+      "planned": 80,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1089,
+  "paid": 290,
+  "due": 799,
+  "overpaid": 0,
+  "margin": 161
+}

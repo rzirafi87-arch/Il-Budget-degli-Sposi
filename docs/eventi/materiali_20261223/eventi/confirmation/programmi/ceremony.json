@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Sola cerimonia",
+    "en": "Ceremony only",
+    "fr": "Cérémonie seule",
+    "es": "Solo ceremonia",
+    "de": "Nur Zeremonie"
+  },
+  "detail": "Ritrovo e indicazioni per l’accesso.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "10:40",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "11:00",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "photos",
+      "time": "Dopo la cerimonia",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Fotografie facoltative",
+        "en": "Optional photos",
+        "fr": "Photos facultatives",
+        "es": "Fotografías opcionales",
+        "de": "Optionale Fotos"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "Da concordare",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

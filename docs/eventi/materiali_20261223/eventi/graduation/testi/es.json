@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.graduation.title": "Graduación",
+  "eventEditorialV2.events.graduation.subtitle": "Separa la ceremonia y la fiesta.",
+  "eventEditorialV2.events.graduation.setup.name": "Nombre de quien se gradúa",
+  "eventEditorialV2.events.graduation.invite.self": "¡Celebro mi graduación y me encantaría que me acompañaras!",
+  "eventEditorialV2.events.graduation.invite.other": "Celebramos la graduación de {name} y nos gustaría que nos acompañaras.",
+  "eventEditorialV2.events.graduation.scenario.toast": "Brindis cerca de la universidad",
+  "eventEditorialV2.events.graduation.scenario.dinner": "Cena con familiares y amigos",
+  "eventEditorialV2.events.graduation.scenario.venue": "Fiesta en un local",
+  "eventEditorialV2.events.graduation.task.01": "Comprueba las plazas y el acceso a la ceremonia.",
+  "eventEditorialV2.events.graduation.task.02": "Acuerda el lugar y el formato de la fiesta.",
+  "eventEditorialV2.events.graduation.task.03": "Guarda y comunica la hora cuando la anuncie la universidad.",
+  "eventEditorialV2.events.graduation.task.04": "Confirma el número definitivo con el local.",
+  "eventEditorialV2.events.graduation.image.1.alt": "Amigos brindan cerca de la universidad.",
+  "eventEditorialV2.events.graduation.image.2.alt": "Familiares y amigos cenan alrededor de una mesa preparada.",
+  "eventEditorialV2.events.graduation.image.3.alt": "Amigos conversan junto al bufé en un local."
+}

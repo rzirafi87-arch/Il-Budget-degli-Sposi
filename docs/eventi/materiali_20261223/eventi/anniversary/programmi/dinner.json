@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena intima",
+    "en": "Intimate dinner",
+    "fr": "Dîner intime",
+    "es": "Cena íntima",
+    "de": "Essen im kleinen Kreis"
+  },
+  "detail": "Coppia o piccolo gruppo, senza cerimonia obbligatoria.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "19:45",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "dinner",
+      "time": "20:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Cena",
+        "en": "Dinner",
+        "fr": "Dîner",
+        "es": "Cena",
+        "de": "Abendessen"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "21:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "22:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

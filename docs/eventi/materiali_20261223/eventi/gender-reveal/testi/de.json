@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.gender-reveal.title": "Gender Reveal",
+  "eventEditorialV2.events.gender-reveal.subtitle": "Plane ein Treffen und teile nur die gewünschten Angaben.",
+  "eventEditorialV2.events.gender-reveal.setup.name": "Namen auf der Einladung",
+  "eventEditorialV2.events.gender-reveal.invite.self": "Wir möchten eine besondere Nachricht mit dir teilen.",
+  "eventEditorialV2.events.gender-reveal.invite.other": "Wir laden dich zu einem besonderen Moment mit {name} ein.",
+  "eventEditorialV2.events.gender-reveal.scenario.home": "Bekanntgabe zu Hause",
+  "eventEditorialV2.events.gender-reveal.scenario.garden": "Treffen im Garten",
+  "eventEditorialV2.events.gender-reveal.scenario.venue": "Treffen in einer Location",
+  "eventEditorialV2.events.gender-reveal.task.01": "Vereinbare, welche Angaben mit wem geteilt werden.",
+  "eventEditorialV2.events.gender-reveal.task.02": "Wähle die Form der Bekanntgabe und die Kontaktperson.",
+  "eventEditorialV2.events.gender-reveal.task.03": "Bestätige Ort und überdachte Alternative.",
+  "eventEditorialV2.events.gender-reveal.task.04": "Prüfe, dass Nachrichten die Bekanntgabe nicht vorwegnehmen.",
+  "eventEditorialV2.events.gender-reveal.image.1.alt": "Ein verschlossener Umschlag auf einem Tisch mit kleinen Kuchen.",
+  "eventEditorialV2.events.gender-reveal.image.2.alt": "Ein Tisch mit Gebäck in einem Garten.",
+  "eventEditorialV2.events.gender-reveal.image.3.alt": "Eine kleine Gruppe um eine noch unangeschnittene Torte."
+}
