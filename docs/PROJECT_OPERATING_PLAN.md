@@ -1,3 +1,9 @@
+# Prossimo lotto definito — 23 dicembre 2026
+
+Primo riscontro personale positivo dell'utente dopo l'accesso verificato. Piano: docs/releases/2026-12-23/PROSSIMA_FASE.md. Priorità: ingresso e navigazione coerenti dei cinque eventi, candidato per tester privati, poi integrazione progressiva degli altri eventi. Il piano non equivale a codice già implementato o rilascio autorizzato. PR94/95/97/100 rilette: HEAD invariati; backup configurazioni ancora STOP.
+
+---
+
 # Stato corrente — anteprima privata collaudata, 21 dicembre 2026
 
 Completato il solo backend gratuito qrfvnvixmbqtezrzjpeu: baseline restante e 63 migrazioni canoniche, 65 tabelle public/5 private, 68 digest del ledger identici ai sorgenti. Drill SQL creazione/workspace PASS con rollback; quattro RPC riservate a service_role. Manifest ed evidenze in docs/releases/2026-12-21.

@@ -1,3 +1,17 @@
+# Prossimo lotto — 23 dicembre 2026
+
+| Attività | Stato | Criterio di completamento |
+| --- | --- | --- |
+| Revisione personale Compleanno / 50 anni | PRIMO RISCONTRO POSITIVO | L'utente riferisce che sembra funzionare; revisione completa distinta dai PASS tecnici già documentati |
+| Ingresso e navigazione dei cinque eventi | DA IMPLEMENTARE | Selezione server coerente, percorso chiaro da mobile, salvataggi e rientro verificati sul nuovo candidato |
+| Candidato per tester privati | SUCCESSIVO AL LOTTO | Link e commit identificati, accessi privati e scenari riproducibili; nessun invito inviato in questa fase |
+| Altri eventi | FASI DEDICATE | Laurea, Prima Comunione, Cresima, addio al celibato/nubilato; versioni e scelte dei pacchetti da verificare prima di integrarli |
+| Gate backup / rilascio pubblico | STOP INVARIATO | PR97 e29e4c9: export Auth, valori originali Vercel e recupero dei servizi |
+
+Piano e riscontri del codice: docs/releases/2026-12-23/PROSSIMA_FASE.md. PR94/95/97/100 ricontrollate il 23 dicembre, HEAD invariati. Conservare account e dati della revisione personale; i conteggi zero sotto documentano la precedente pulizia delle fixture.
+
+---
+
 # Anteprima privata verificata — 21 dicembre 2026
 
 | Area | Stato corrente | Evidenza |
