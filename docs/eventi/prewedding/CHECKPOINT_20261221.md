@@ -2,7 +2,7 @@
 
 Chi festeggia oppure amici, testimoni o futuro coniuge possono organizzare cena, giornata insieme o weekend. Programma anche su più giorni, checklist e inviti nelle cinque lingue; età non applicabile. Eventi, budget, spese, preventivi/pagamenti, invitati e contatti usano le tabelle canoniche e il contesto evento autorevole. Le note private sono escluse dagli inviti.
 
-Codice applicativo verificato: 2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3, tree 91f34fda69ffd6be5537475a6d2770ac39df66e0. PR101, branch feature/prewedding-events-20261221, base iniziale 05023f062d87ad2e35c42bfdd4550e361c5ea4c4 della PR100. Gli aggiornamenti successivi sono soltanto materiali e documentazione; i PASS applicativi restano riferiti a questo SHA.
+Codice applicativo verificato: 2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3, tree 91f34fda69ffd6be5537475a6d2770ac39df66e0. PR101, branch feature/prewedding-events-20261221, base iniziale 05023f062d87ad2e35c42bfdd4550e361c5ea4c4 della PR100. Il successivo pacchetto materiali ab13cf26f6ad8c8c08ef48c466f8bc30625b63b9 non modifica quel codice. I PASS di questa sezione restano riferiti allo SHA storico. Il nuovo allineamento con la navigazione PR100 è descritto in ALLINEAMENTO_20261223.md, con verifiche separate sul candidato ab592c2e332763a517121f3f88c746f97ad96a31.
 
 Verifiche locali: 126 test in 11 suite, TypeScript, build e 67 controlli PGlite PASS. Run 50786849917, job 156726964528: log letti, schema completo, lifecycle canonico dei nuovi tipi, transazioni/concorrenza/collisioni UUID, Auth e cleanup PASS. 42 casi autenticati nelle cinque lingue, Chromium a 360/390 px PASS, inclusi creazione, salvataggi, reload, logout/login, cambio evento e isolamento. Safari/iOS reale non certificato.
 
