@@ -65,8 +65,10 @@ def bundle_status(raw):
         return 'MANCANTE', {k: 'MANCANTE' for k in VERCEL_SENSITIVE}, None
     try:
         bundle = json.loads(raw)
-    except ValueError:
-        return 'JSON_NON_VALIDO', {k: 'MANCANTE' for k in VERCEL_SENSITIVE}, None
+    except json.JSONDecodeError as e:
+        # Only the parser's message and position: never the text around it.
+        return ('JSON_NON_VALIDO: ' + e.msg + ' (riga ' + str(e.lineno) + ', colonna ' + str(e.colno) + ')',
+                {k: 'MANCANTE' for k in VERCEL_SENSITIVE}, None)
     vercel = bundle.get('vercel_production') if isinstance(bundle, dict) else None
     vercel = vercel if isinstance(vercel, dict) else {}
     result = {}
@@ -128,6 +130,14 @@ def main():
     if bundle is not None:
         members['production_recovery_config_bundle'] = bundle
 
+    if state.startswith('JSON_NON_VALIDO'):
+        # Punctuation skeleton per line: any run of other characters becomes one 'x',
+        # so neither values nor their lengths are shown; odd quotes show as '?'.
+        def skeleton(line):
+            out = re.sub(r'[^{}\[\]:,"\u201c\u201d\u2018\u2019\s]+', 'x', line.strip())
+            return re.sub(r'\s+', ' ', re.sub('[\u201c\u201d\u2018\u2019]', '?', out))[:60]
+        report['vercel_sensitive']['struttura_righe'] = [
+            skeleton(l) for l in os.environ.get('RECOVERY_CONFIG', '').splitlines()]
     complete = report.get('auth_export') == 'PASS' and state == 'COMPLETO'
     report['status'] = 'PASS_CONFIG_COVERAGE' if complete else 'STOP'
 
