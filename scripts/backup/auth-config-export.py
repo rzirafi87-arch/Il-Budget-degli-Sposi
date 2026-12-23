@@ -128,6 +128,10 @@ def main():
     if summary:
         with open(summary, 'a') as f:
             f.write('```json\n' + json.dumps(report, indent=2, sort_keys=True) + '\n```\n')
+    # Annotation with counts and statuses only (no values), readable from the check run.
+    notice = {k: report.get(k) for k in ('auth_export', 'endpoints', 'auth_key_count', 'auth_families',
+                                         'api_keys', 'legacy_jwt_secret_in_auth_config', 'vercel_sensitive', 'status')}
+    print('::notice title=Config export ' + report['status'] + '::' + json.dumps(notice, sort_keys=True))
     print('FINAL=' + report['status'])
     raise SystemExit(0 if complete else 1)
 
