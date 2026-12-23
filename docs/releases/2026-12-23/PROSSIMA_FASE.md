@@ -13,7 +13,7 @@ L'utente ha completato l'accesso e riferisce che l'anteprima sembra funzionare. 
 
 Le quattro PR sono state rilette il 23 dicembre: HEAD invariati. I riferimenti non certificano nuovamente tutti i flussi sul medesimo candidato. Account, sessione e dati della revisione personale vanno conservati.
 
-## Primo lotto di sviluppo: ingresso e navigazione coerenti
+## Primo lotto completato: ingresso e navigazione coerenti
 
 Obiettivo: l'utente riconosce l'evento attivo, ritrova le proprie feste e raggiunge budget, spese, invitati, contatti e programma con indicazioni coerenti da smartphone. Il primo candidato deve collegare i cinque eventi già sviluppati mantenendo il perimetro privato.
 
@@ -44,4 +44,4 @@ Prima di ciascuna integrazione: verificare branch concorrenti e versione attuale
 
 Completare il gate di recupero della PR97, riesaminare gli avvisi di sicurezza già registrati e presentare un checkpoint completo prima del rilascio pubblico. Restano invariati i vincoli su costi, ambienti condivisi e Production.
 
-Il lavoro dell'assistente segue sviluppo, esperienza utente, contenuti e verifiche del progetto. Ogni decisione parte da un percorso concreto e da evidenze del codice. Questo checkpoint salva analisi e piano: i lotti descritti sopra devono ancora essere implementati.
+Il lavoro dell'assistente segue sviluppo, esperienza utente, contenuti e verifiche del progetto. Ogni decisione parte da un percorso concreto e da evidenze del codice. Il primo lotto di ingresso e navigazione è ora implementato e verificato sul codice aae9beb: rapporto NAVIGAZIONE_CINQUE_EVENTI.md, run51337497269 SUCCESS, nuova Preview READY. Restano rifiniture e consegna ai tester, integrazioni successive e gate per il rilascio pubblico. Per gli addii verificare prima il branch separato feature/prewedding-events-20261221 già osservato in sviluppo.

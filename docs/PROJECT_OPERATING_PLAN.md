@@ -1,3 +1,11 @@
+# Navigazione dei cinque eventi verificata — 23 dicembre 2026
+
+Codice aae9beb4b906e96503ccaff0eead3a123f5c719a, PR100. Ingresso, selezione e ritorno tra i cinque eventi PASS nelle cinque lingue a 360/390px; nuovi collegamenti alle sezioni delle celebrazioni, dati non salvati conservati durante i salti. Run51337497269 SUCCESS: 1151 test/166 suite, TypeScript/build, 49 PGlite, schema/concorrenza e 24 prove browser PASS; cleanup completato. Nuova Preview READY dpl_CuAGEJqp8HpK9tRy4cKvu52FALfB sullo stesso codice. Rapporto e link: docs/releases/2026-12-23/NAVIGAZIONE_CINQUE_EVENTI.md.
+
+Account e dati personali preservati, nessuna migrazione o modifica Production/QA condiviso. Il solo flag Diciottesimo è aggiunto al branch Preview dedicato; SSO e cinque override precedenti conservati. Safari/iOS reale non certificato. Gate backup/configurazioni ancora STOP, input protetti assenti. Prima di integrare gli eventi successivi, verificare anche il branch concorrente feature/prewedding-events-20261221 osservato READY; non duplicarne il lavoro. Prossime attività: rifinitura dell'esperienza/categorie guidate e preparazione della consegna ai tester privati, quindi integrazioni dai pacchetti aggiornati.
+
+---
+
 # Prossimo lotto definito — 23 dicembre 2026
 
 Ingresso e navigazione dei cinque eventi implementati, candidato in QA: docs/releases/2026-12-23/NAVIGAZIONE_CINQUE_EVENTI.md. Conservare i dati della revisione personale. Occorrono esito del nuovo ciclo browser e deployment Preview sul codice candidato prima di sostituire il link consegnato.
