@@ -1,0 +1,169 @@
+name: Branch 54 app + current Production schema
+
+# Runs the Branch 54 app (this ref) against an isolated Supabase rebuilt with the
+# exact migration sequence registered in Production on 2026-12-23:
+#   repo migrations through B54, then B57, then five migrations that are in
+#   Production but not on main (atomic budget idea, atomic event update,
+#   baptism family plans/validation/grants), taken from a pinned commit.
+# Never connects to Production.
+
+on:
+  pull_request:
+    branches: [main, integration/b54-main-sync-20261115]
+    paths:
+      - "supabase/**"
+      - "scripts/rebuild-local-supabase.sh"
+      - "scripts/rollout/schema-fingerprint.sql"
+      - "src/**"
+      - "e2e/**"
+      - "playwright*.config.ts"
+      - ".github/workflows/branch54-production-schema-compatibility.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branch54-production-schema-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    name: NEW APP B54 + PRODUCTION SCHEMA 2026-12-23
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SUPABASE_TELEMETRY_DISABLED: "1"
+      # Commit holding the five Production-only migrations (identical bytes on
+      # backup/production-access-20261127, cloud/restart-20261215, feature/battesimo-completo).
+      PRODUCTION_EXTRA_MIGRATIONS_REF: e29e4c9b62eb125e6a3bb95ac32c33a40aef7d7c
+      # Read-only fingerprint of Production taken on 2026-12-23 with scripts/rollout/schema-fingerprint.sql.
+      PRODUCTION_FINGERPRINT: |
+        ALL|1560|697bae773c44d5ddc222fa827fced24f
+        acl|72|42603db6cbb8e493e9dc46777388c9e3
+        bucket|1|8dff5506ca99f169b22ac9ecd5e5a178
+        col|925|46f02aa50ac65e3381624d63b19d8004
+        fn|76|1f228b3e1d7417abe1b464f843c34bfb
+        idx|309|762ea44e027889cda31501f1338cdaf6
+        pol|115|69332839baa317008053b9ea0b81225d
+        trg|62|df59c5da04bb17cb18abad80bd00b4b0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCTION_EXTRA_MIGRATIONS_REF }}
+          path: production-extra
+          sparse-checkout: supabase/migrations
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm }
+      - uses: supabase/setup-cli@v1
+        with: { version: 2.116.0 }
+      - name: Start ephemeral Supabase
+        run: |
+          mkdir .supabase-prodschema
+          cd .supabase-prodschema
+          supabase init
+          supabase start
+          supabase status -o env > status.env
+          set -a
+          source status.env
+          set +a
+          case "$API_URL|$DB_URL" in
+            *127.0.0.1*|*localhost*) ;;
+            *) echo "Refusing non-local Supabase endpoint" >&2; exit 1 ;;
+          esac
+          for value in "$API_URL" "$ANON_KEY" "$SERVICE_ROLE_KEY" "$DB_URL" "$INBUCKET_URL"; do echo "::add-mask::$value"; done
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "PLAYWRIGHT_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "PLAYWRIGHT_SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE=$SERVICE_ROLE_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "PLAYWRIGHT_SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "LOCAL_DATABASE_URL=$DB_URL"
+            echo "PLAYWRIGHT_INBUCKET_URL=$INBUCKET_URL"
+          } >> "$GITHUB_ENV"
+      - name: Rebuild Production migration sequence
+        run: |
+          set -Eeuo pipefail
+          bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          apply() { echo "APPLY $1"; psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$1"; }
+          apply supabase/migrations/20261018190000_branch_57_private_rls_hardening.sql
+          for m in \
+            20261117183002_atomic_budget_idea_apply.sql \
+            20261118070000_atomic_event_update.sql \
+            20261118230000_baptism_family_plans.sql \
+            20261119090102_baptism_family_validation.sql \
+            20261122150000_baptism_restore_client_rpc_grants.sql
+          do
+            apply "production-extra/supabase/migrations/$m"
+          done
+          echo "PRODUCTION_SEQUENCE_APPLIED=YES"
+      - name: Compare schema fingerprint with Production (informational)
+        run: |
+          set -Eeuo pipefail
+          psql "$LOCAL_DATABASE_URL" -At -F '|' -f scripts/rollout/schema-fingerprint.sql > local-fingerprint.txt
+          printf '%s' "$PRODUCTION_FINGERPRINT" | sed '/^$/d' > production-fingerprint.txt
+          {
+            echo "## Schema fingerprint: isolated rebuild vs Production (2026-12-23)"
+            echo '```'
+            diff production-fingerprint.txt local-fingerprint.txt && echo "IDENTICAL"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+          cat local-fingerprint.txt
+          # Full item list so differences can be located item by item.
+          psql "$LOCAL_DATABASE_URL" -At -c "$(sed -e '/^select split_part/,$d' scripts/rollout/schema-fingerprint.sql | sed '/^--/d') select left(md5(item), 10) || ' ' || item from allitems order by item" > local-fingerprint-items.txt
+          wc -l local-fingerprint-items.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-schema-fingerprint-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: |
+            local-fingerprint.txt
+            local-fingerprint-items.txt
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build Branch 54 app against isolated Supabase
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+          SITE_URL: http://127.0.0.1:3000
+          PLAYWRIGHT_LOCAL_SUPABASE: "1"
+      - name: Minimal real onboarding diagnostic
+        run: npx playwright test --config=playwright.m8.config.ts --project=m8-diagnostic
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+          SITE_URL: http://127.0.0.1:3000
+          PLAYWRIGHT_LOCAL_SUPABASE: "1"
+          PLAYWRIGHT_QA_EMAIL_DOMAIN: qa.local
+      - name: Real browser journeys (including B54 journey) without skips
+        run: npx playwright test --config=playwright.m8.config.ts --project=m8-320 --project=m8-390 --project=m8-430
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+          SITE_URL: http://127.0.0.1:3000
+          PLAYWRIGHT_LOCAL_SUPABASE: "1"
+          PLAYWRIGHT_QA_EMAIL_DOMAIN: qa.local
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "- APP_SHA: ${{ github.event.pull_request.head.sha || github.sha }}"
+            echo "- PRODUCTION_EXTRA_MIGRATIONS_REF: $PRODUCTION_EXTRA_MIGRATIONS_REF"
+            echo "- PRODUCTION_CONNECTION: NONE"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: branch54-production-schema-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 7
+          path: |
+            ${{ github.workspace }}/playwright-report-m8/**
+            ${{ github.workspace }}/.playwright-results-m8/**
+      - name: Destroy ephemeral Supabase
+        if: always()
+        run: |
+          if test -d .supabase-prodschema/supabase; then cd .supabase-prodschema && supabase stop --no-backup; fi
