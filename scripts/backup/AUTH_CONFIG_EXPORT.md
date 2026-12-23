@@ -23,6 +23,11 @@ del 28/11 verificato con restore isolato.
    variabili Vercel sensitive (dal gestore password o dalla fonte, mai da
    Vercel, che non li rende leggibili). Per una variabile che in Production non
    è configurata, scrivere `{"non_configurato": true}`; i segnaposto sono rifiutati.
+   Se l'originale non è recuperabile (tipicamente `BREVO_API_KEY` o `RESEND_API_KEY`),
+   creare una chiave aggiuntiva nel pannello del provider, senza eliminare quella in uso,
+   e scrivere `{"valore": "...", "nuova_chiave_ripristino": true}`. Il rapporto la
+   registra come `NUOVA_CHIAVE_RIPRISTINO`: è utilizzabile per il ripristino ma non
+   è il valore originale di Vercel.
 
 ```json
 {

@@ -39,7 +39,8 @@ def get(path, token):
 
 
 def bundle_status(raw):
-    """Each of the 7 variables must hold the original value or an explicit
+    """Each of the 7 variables must hold the original value, a new recovery key
+    {"valore": "...", "nuova_chiave_ripristino": true}, or an explicit
     {"non_configurato": true} attestation. Placeholders are not accepted."""
     if not raw:
         return 'MANCANTE', {k: 'MANCANTE' for k in VERCEL_SENSITIVE}, None
@@ -54,6 +55,10 @@ def bundle_status(raw):
         v = vercel.get(k)
         if isinstance(v, dict) and v.get('non_configurato') is True:
             result[k] = 'ATTESTATO_NON_CONFIGURATO'
+        elif (isinstance(v, dict) and v.get('nuova_chiave_ripristino') is True and isinstance(v.get('valore'), str)
+              and v['valore'].strip() and not any(p in v['valore'].upper() for p in ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO'))):
+            # A new provider key created for recovery: usable, but not the original Vercel value.
+            result[k] = 'NUOVA_CHIAVE_RIPRISTINO'
         elif isinstance(v, str) and v.strip() and not any(p in v.upper() for p in ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO')):
             result[k] = 'VALORE_PRESENTE'
         else:
