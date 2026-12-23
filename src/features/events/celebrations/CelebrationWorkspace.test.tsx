@@ -29,3 +29,34 @@ it('never offers an empty writable budget after a failed private read', async ()
   fetcher.mockResolvedValue(response({}, 503)); render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
   expect(await screen.findByRole('alert')).toHaveTextContent('Caricamento non riuscito'); expect(screen.queryByRole('button', { name: 'Modifica · Budget totale' })).not.toBeInTheDocument();
 });
+it('guides new expenses with event categories and fills the item from the description', async () => {
+  render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
+  expect(await screen.findByText(/Nessuna spesa ancora/)).toBeInTheDocument();
+  expect(screen.getByText(/Imposta il budget totale/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Aggiungi spesa o preventivo' }));
+  const category = screen.getByRole('combobox', { name: 'Categoria' });
+  expect(category).toHaveValue(''); expect(screen.getByRole('option', { name: 'Torta e dolci' })).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Descrizione'), { target: { value: 'Torta a tre piani' } });
+  fireEvent.change(category, { target: { value: 'cake' } });
+  fireEvent.change(screen.getByLabelText('Importo'), { target: { value: '120' } });
+  fetcher.mockResolvedValueOnce(response({ eventId: id, requestId: 'pending', revision: 2 }));
+  fireEvent.click(screen.getByRole('button', { name: 'Salva' }));
+  await waitFor(() => expect(fetcher.mock.calls.some(([, options]) => options?.method === 'POST')).toBe(true));
+  const command = JSON.parse(fetcher.mock.calls.find(([, options]) => options?.method === 'POST')![1].body).command;
+  expect(command).toMatchObject({ kind: 'expense', category: 'cake', subcategory: 'Torta a tre piani', description: 'Torta a tre piani', amount: 120 });
+});
+it('lets the user type a custom category and shows saved spending by category', async () => {
+  fetcher.mockResolvedValue(response({ ...state, totalBudget: 100, expenses: [
+    { id: '99160000-0000-4000-8000-000000000002', category: 'cake', subcategory: 'Torta', description: 'Torta', supplier: '', amount: 150, paid: 20, status: 'committed', savedSupplierId: null, installments: [] },
+    { id: '99160000-0000-4000-8000-000000000003', category: 'Animazione bimbi', subcategory: 'Mago', description: 'Spettacolo', supplier: 'Mago Zeta', amount: 80, paid: 0, status: 'quote', savedSupplierId: null, installments: [] },
+  ] }));
+  render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
+  expect(await screen.findByText('Spese per categoria')).toBeInTheDocument();
+  expect(screen.getByRole('alert')).toHaveTextContent('Hai superato il budget di');
+  expect(screen.getByText('Torta e dolci', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getByText('Animazione bimbi', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getByText('Animazione bimbi · Mago · Mago Zeta')).toBeInTheDocument();
+  fireEvent.click(screen.getAllByRole('button', { name: 'Modifica' })[1]);
+  expect(screen.getByRole('combobox', { name: 'Categoria' })).toHaveValue('other');
+  expect(screen.getByLabelText('Nome della categoria')).toHaveValue('Animazione bimbi');
+});

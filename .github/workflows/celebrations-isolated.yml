@@ -1,7 +1,7 @@
 name: Celebrations isolated checks
 on:
   pull_request:
-    branches: [integration/project-completion-20261128, feature/celebrations-20261129, cloud/restart-20261215]
+    branches: [integration/project-completion-20261128, feature/celebrations-20261129, cloud/restart-20261215, feature/prewedding-events-20261221]
     paths:
       - 'src/features/events/celebrations/**'
       - 'src/lib/eventDestination.ts'

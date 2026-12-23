@@ -52,7 +52,7 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       await expect(editor(page, locale).getByLabel(c.budget, { exact: true })).toHaveValue('2000');
       await saveEditor(page, locale);
       await page.getByRole('button', { name: c.addExpense, exact: true }).click();
-      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
+      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByRole('combobox', { name: c.category, exact: true }).selectOption(isPreweddingType(type) ? 'meal' : 'food'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
       const expense = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Synthetic menu', exact: true }) });
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
       await expense.getByRole('button', { name: c.edit, exact: true }).click(); await editor(page, locale).getByRole('combobox', { name: c.stage, exact: true }).selectOption('committed'); await saveEditor(page, locale);
