@@ -5,13 +5,16 @@ import { isPreweddingType, type CelebrationLocale, type CelebrationType } from '
  * Expenses store the stable key (for example "venue"); expenses saved before
  * this list existed keep their free-text category and are shown unchanged.
  * Pre-wedding keys follow docs/eventi/materiali_20261223 (budget rows of
- * bachelor-party and bachelorette-party); party keys follow the birthday and
- * fifty budget references. "other" lets the user type a custom category.
+ * bachelor-party and bachelorette-party), as do graduation, communion and
+ * confirmation keys; party keys follow the birthday and fifty budget references. "other" lets the user type a custom category.
  */
 export const OTHER_CATEGORY = 'other';
 const partyCategories = ['venue', 'food', 'drinks', 'cake', 'decor', 'music', 'photo', 'invites', 'favors', 'outfit', OTHER_CATEGORY] as const;
 const preweddingCategories = ['meal', 'activity', 'transport', 'accommodation', 'materials', 'extras', OTHER_CATEGORY] as const;
-type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number];
+const graduationCategories = ['venue', 'food', 'adultMeal', 'drinks', 'cake', 'laurel', 'photo', 'music', 'invites', OTHER_CATEGORY] as const;
+const communionCategories = ['venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'gifts', 'outfit', 'invites', OTHER_CATEGORY] as const;
+const confirmationCategories = ['ceremony', 'outfit', 'venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'transport', 'gifts', 'invites', OTHER_CATEGORY] as const;
+type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number];
 
 const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   venue: { it: 'Location', en: 'Venue', fr: 'Lieu', es: 'Lugar', de: 'Veranstaltungsort' },
@@ -30,10 +33,18 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   accommodation: { it: 'Alloggio', en: 'Accommodation', fr: 'Hébergement', es: 'Alojamiento', de: 'Unterkunft' },
   materials: { it: 'Gadget e materiali', en: 'Props and materials', fr: 'Accessoires et matériel', es: 'Accesorios y materiales', de: 'Accessoires und Material' },
   extras: { it: 'Extra', en: 'Extras', fr: 'Extras', es: 'Extras', de: 'Extras' },
+  adultMeal: { it: 'Pasti adulti', en: 'Adult meals', fr: 'Repas adultes', es: 'Menús de adultos', de: 'Essen für Erwachsene' },
+  childMeal: { it: 'Pasti bambini', en: 'Children’s meals', fr: 'Repas enfants', es: 'Menús infantiles', de: 'Kinderessen' },
+  laurel: { it: 'Corona d’alloro', en: 'Laurel wreath', fr: 'Couronne de laurier', es: 'Corona de laurel', de: 'Lorbeerkranz' },
+  ceremony: { it: 'Cerimonia e offerta', en: 'Ceremony and offering', fr: 'Cérémonie et offrande', es: 'Ceremonia y donativo', de: 'Zeremonie und Spende' },
+  gifts: { it: 'Bomboniere e ricordi', en: 'Keepsakes and favours', fr: 'Dragées et souvenirs', es: 'Recordatorios y detalles', de: 'Gastgeschenke und Andenken' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
 
 export function expenseCategories(type: CelebrationType): readonly CategoryKey[] {
+  if (type === 'graduation') return graduationCategories;
+  if (type === 'communion') return communionCategories;
+  if (type === 'confirmation') return confirmationCategories;
   return isPreweddingType(type) ? preweddingCategories : partyCategories;
 }
 export function isGuidedCategory(type: CelebrationType, value: string): boolean {

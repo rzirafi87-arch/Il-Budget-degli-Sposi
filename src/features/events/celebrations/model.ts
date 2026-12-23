@@ -4,7 +4,8 @@
  * Data belongs to one authoritative event; this module never selects or persists events.
  */
 export const celebrationEditorialStatus = 'proposal_pending_review' as const;
-export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'] as const;
+import { getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
+export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation'] as const;
 export type CelebrationType = typeof celebrationTypes[number];
 export function isCelebrationType(value: unknown): value is CelebrationType {
   return typeof value === 'string' && (celebrationTypes as readonly string[]).includes(value);
@@ -17,7 +18,7 @@ export type CelebrationPlan = {
   version: 1;
   eventType: CelebrationType;
   role: 'celebrant' | 'organizer';
-  scenario: 'home' | 'restaurant' | 'hall' | 'day-out' | 'weekend' | 'undecided';
+  scenario: 'home' | 'restaurant' | 'hall' | 'day-out' | 'weekend' | 'toast' | 'dinner' | 'ceremony' | 'lunch' | 'aperitif' | 'undecided';
   celebrantName: string;
   age: number | null;
   eventDate: string | null;
@@ -32,6 +33,9 @@ export type CelebrationPlan = {
   completed: Record<string, boolean>;
 };
 export function celebrationScenarios(type: CelebrationType): readonly CelebrationPlan['scenario'][] {
+  if (type === 'graduation') return ['undecided', 'toast', 'dinner', 'hall'];
+  if (type === 'communion') return ['undecided', 'home', 'restaurant'];
+  if (type === 'confirmation') return ['undecided', 'ceremony', 'lunch', 'aperitif'];
   return isPreweddingType(type) ? ['undecided', 'restaurant', 'day-out', 'weekend'] : ['undecided', 'home', 'restaurant', 'hall'];
 }
 export function emptyCelebrationPlan(eventType: CelebrationType): CelebrationPlan {
@@ -66,7 +70,7 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   }
   if (value.age !== null && (typeof value.age !== 'number' || !Number.isInteger(value.age) || value.age < 0 || value.age > 130)) return fail('AGE_INVALID');
   if (value.eventType === 'fifty' && value.age !== 50) return fail('FIFTY_AGE_INVALID');
-  if (isPreweddingType(value.eventType) && value.age !== null) return fail('AGE_NOT_APPLICABLE');
+  if ((isPreweddingType(value.eventType) || isCeremonyType(value.eventType)) && value.age !== null) return fail('AGE_NOT_APPLICABLE');
   if (value.eventDate !== null && !validCelebrationDate(value.eventDate)) return fail('DATE_INVALID');
   if (value.replyBy !== null && !validCelebrationDate(value.replyBy)) return fail('REPLY_DATE_INVALID');
   if (typeof value.startTime !== 'string' || (value.startTime !== '' && !validTime(value.startTime))) return fail('TIME_INVALID');
@@ -115,14 +119,16 @@ export function celebrationInvitation(input: CelebrationPlan, locale: Celebratio
     if (!plan.venue.trim() && !missing.includes('venue')) missing.push('venue');
     if (!plan.replyContact.trim() && !missing.includes('replyContact')) missing.push('replyContact');
   }
-  if (plan.role === 'organizer' && !plan.celebrantName.trim()) missing.push('celebrantName');
+  if ((plan.role === 'organizer' || plan.eventType === 'communion') && !plan.celebrantName.trim()) missing.push('celebrantName');
   if (missing.length) return { ready: false, text: '', missing };
   const lang = Object.hasOwn(wording, locale) ? locale : 'it';
   const w = wording[lang];
   const format = (day: string) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
   // Explicit whitelist: programme, completed, privateNotes and future fields never enter the message.
   return { ready: true, missing: [], text: [
-    plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
+    isCeremonyType(plan.eventType)
+      ? getCeremonyCopy(lang)[plan.eventType].invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
+      : plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
     `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
     [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),
     plan.theme.trim() ? `${w.theme}: ${plan.theme.trim()}` : '',

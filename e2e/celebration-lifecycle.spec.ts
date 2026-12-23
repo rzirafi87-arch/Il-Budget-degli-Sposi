@@ -3,9 +3,10 @@ import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { getCelebrationCopy } from '../src/features/events/celebrations/copy';
 import { workspaceCopy } from '../src/features/events/celebrations/workspaceCopy';
-import { isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
+import { isCelebrationType, isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
 import { startCopy } from '../src/features/events/celebrations/CelebrationStart';
 import { navigationCopy } from '../src/features/events/celebrations/navigationCopy';
+import { expenseCategories } from '../src/features/events/celebrations/categories';
 import { blankPlan } from '../src/features/events/baptism/model';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -31,14 +32,14 @@ const editor = (page: Page, locale: string) => page.getByRole('form', { name: wo
 async function saveEditor(page: Page, locale: string) { const form = editor(page, locale); await form.getByRole('button', { name: workspaceCopy(locale).save, exact: true }).click(); await expect(form).toHaveCount(0); await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible(); }
 async function createParty(page: Page, locale: CelebrationLocale, type: CelebrationType, name: string) {
   const p = getCelebrationCopy(locale, type), s = startCopy[locale];
-  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
+  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : ({ birthday: 'home', graduation: 'dinner', communion: 'restaurant', confirmation: 'lunch' } as Record<string, string>)[type] ?? 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
   await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
   await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible();
   return new URL(page.url()).searchParams.get('eventId')!;
 }
-for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'] as const) {
+for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation'] as const) {
   test(`${type} authenticated lifecycle ${locale}`, async ({ page }) => {
     const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale, type);
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
@@ -52,7 +53,7 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       await expect(editor(page, locale).getByLabel(c.budget, { exact: true })).toHaveValue('2000');
       await saveEditor(page, locale);
       await page.getByRole('button', { name: c.addExpense, exact: true }).click();
-      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByRole('combobox', { name: c.category, exact: true }).selectOption(isPreweddingType(type) ? 'meal' : 'food'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
+      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByRole('combobox', { name: c.category, exact: true }).selectOption(expenseCategories(type)[0]); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
       const expense = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Synthetic menu', exact: true }) });
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
       await expense.getByRole('button', { name: c.edit, exact: true }).click(); await editor(page, locale).getByRole('combobox', { name: c.stage, exact: true }).selectOption('committed'); await saveEditor(page, locale);
@@ -85,8 +86,8 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
     } finally { await cleanup(who.id); }
   });
 }
-test('private seven-event selection, entry and return in all five languages', async ({ page }) => {
-  test.setTimeout(360000);
+test('private ten-event selection, entry and return in all five languages', async ({ page }) => {
+  test.setTimeout(600000);
   const who = await identity(), db = admin(), baptismId = randomUUID();
   const client = createClient(url, key), errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -105,21 +106,21 @@ test('private seven-event selection, entry and return in all five languages', as
     await page.getByRole('button', { name: workspaceCopy('it').newEvent, exact: true }).click();
     await page.waitForURL(/anteprima\/feste$/);
     await createParty(page, 'it', 'fifty', 'Synthetic fifty');
-    for (const type of ['bachelor-party', 'bachelorette-party'] as const) {
+    for (const type of ['bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation'] as const) {
       await page.getByRole('button', { name: workspaceCopy('it').newEvent, exact: true }).click();
       await page.waitForURL(/anteprima\/feste$/);
       await createParty(page, 'it', type, `Synthetic ${type}`);
     }
     const saved = await db.from('events').select('id,event_type,name').eq('owner_id', who.id);
-    expect(saved.error).toBeNull(); expect(saved.data).toHaveLength(7);
-    expect(saved.data!.map(e => e.event_type).sort()).toEqual(['bachelor-party', 'bachelorette-party', 'baptism', 'birthday', 'eighteenth', 'fifty', 'wedding']);
+    expect(saved.error).toBeNull(); expect(saved.data).toHaveLength(10);
+    expect(saved.data!.map(e => e.event_type).sort()).toEqual(['bachelor-party', 'bachelorette-party', 'baptism', 'birthday', 'communion', 'confirmation', 'eighteenth', 'fifty', 'graduation', 'wedding']);
     for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) {
       const c = workspaceCopy(locale);
       for (const event of saved.data!) {
         await page.goto(`/${locale}/anteprima/feste`);
         await page.getByRole('button', { name: new RegExp(event.name!) }).click();
         const path = event.event_type === 'baptism' ? `/${locale}/battesimo?eventId=${event.id}`
-          : ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'].includes(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
+          : isCelebrationType(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
         const expected = new URL(path, 'http://127.0.0.1:3000').href;
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);

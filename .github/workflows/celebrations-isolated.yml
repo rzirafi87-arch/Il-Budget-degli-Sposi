@@ -19,6 +19,7 @@ on:
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
       - 'database/tests/prewedding_celebrations.sql'
+      - 'database/tests/ceremony_celebrations.sql'
       - 'scripts/tests/celebration-workspace-concurrency.mjs'
       - 'scripts/tests/celebration-stack-probe.mjs'
       - 'e2e/celebration-lifecycle.spec.ts'
@@ -112,12 +113,15 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215153635_celebration_preview_create.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215175000_celebration_workspace.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221090000_prewedding_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261223190000_ceremony_celebration_support.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_workspace.sql
       - name: Verify pre-wedding canonical lifecycle and isolation
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/prewedding_celebrations.sql
+      - name: Verify graduation, communion and confirmation lifecycle and isolation
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_celebrations.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

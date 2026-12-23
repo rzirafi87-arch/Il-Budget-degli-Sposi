@@ -73,3 +73,13 @@ it.each(['bachelor-party', 'bachelorette-party'] as const)('creates %s for frien
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
   expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ eventType: initialType, role: 'organizer', scenario: 'weekend', age: null });
 });
+it.each([['graduation', 'dinner'], ['communion', 'restaurant'], ['confirmation', 'aperitif']] as const)('creates %s with its own scenario and no age', async (initialType, scenario) => {
+  render(<CelebrationStart locale="it" initialType={initialType} />);
+  if (initialType === 'communion') expect(screen.getByLabelText('Chi organizza?')).toHaveValue('organizer');
+  fireEvent.change(screen.getByLabelText('Chi organizza?'), { target: { value: 'organizer' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Come vuoi organizzare la giornata?' }), { target: { value: scenario } });
+  fireEvent.change(screen.getByRole('textbox', { name: /Nome di chi/ }), { target: { value: 'Sofia' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ eventType: initialType, role: 'organizer', scenario, age: null, celebrantName: 'Sofia' });
+});

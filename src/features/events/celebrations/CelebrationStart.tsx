@@ -22,7 +22,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
   const s = startCopy[lang], router = useRouter();
   const [type, setType] = useState<CelebrationType>(initialType);
   const c = getCelebrationCopy(lang, type);
-  const [role, setRole] = useState<'celebrant' | 'organizer'>('celebrant');
+  const [role, setRole] = useState<'celebrant' | 'organizer'>(initialType === 'communion' ? 'organizer' : 'celebrant');
   const [scenario, setScenario] = useState<CelebrationPlan['scenario']>('undecided');
   const [name, setName] = useState(''), [country, setCountry] = useState('IT');
   const [busy, setBusy] = useState(false), [error, setError] = useState<'error' | 'auth' | 'uncertain' | ''>('');
@@ -68,7 +68,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
     <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void create(); }}><fieldset disabled={busy} className="grid min-w-0 gap-4">
       <label className="grid gap-1">{s.type}<select className="min-h-11 rounded-lg border p-3" value={type} onChange={e => {
         const next = e.target.value;
-        if (isCelebrationType(next)) { setType(next); if (!celebrationScenarios(next).includes(scenario)) setScenario('undecided'); return; }
+        if (isCelebrationType(next)) { setType(next); if (!celebrationScenarios(next).includes(scenario)) setScenario('undecided'); if (next === 'communion') setRole('organizer'); return; }
         const destination = privateCreationDestination(lang, next);
         if (privatePreview && destination) window.location.assign(destination);
       }}>{celebrationTypes.map(value => <option key={value} value={value}>{c[value]}</option>)}{privatePreview && ['wedding', 'baptism', 'eighteenth'].map(value => <option key={value} value={value}>{eventLabel(lang, value)}</option>)}</select></label>
