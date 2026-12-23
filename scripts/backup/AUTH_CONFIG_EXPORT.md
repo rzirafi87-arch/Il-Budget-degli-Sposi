@@ -22,7 +22,7 @@ del 28/11 verificato con restore isolato.
 2. `PRODUCTION_RECOVERY_CONFIG_BUNDLE`: JSON con i valori originali delle 7
    variabili Vercel sensitive (dal gestore password o dalla fonte, mai da
    Vercel, che non li rende leggibili). Per una variabile che in Production non
-   è configurata, scrivere `{"non_configurato": true}`; i segnaposto sono rifiutati.
+   è configurata, scrivere `{"non_configurato": true}`; i segnaposto ("...", "<...>", testi di esempio) sono rifiutati, così come un provider diverso da brevo/resend, un mittente che non è un indirizzo email, chiavi più corte di 20 caratteri e la chiave del provider scelto attestata come non configurata.
    Se l'originale non è recuperabile (tipicamente `BREVO_API_KEY` o `RESEND_API_KEY`),
    creare una chiave aggiuntiva nel pannello del provider, senza eliminare quella in uso,
    e scrivere `{"valore": "...", "nuova_chiave_ripristino": true}`. Il rapporto la

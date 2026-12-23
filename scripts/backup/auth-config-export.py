@@ -4,7 +4,7 @@ attested Vercel sensitive values, encrypted for the existing backup recipient.
 Only GET requests are sent to the Supabase Management API. Values never reach
 the logs: the log shows HTTP status, key counts and presence flags only.
 Decrypt offline with scripts/backup/decrypt-local.py (same format)."""
-import base64, datetime, hashlib, io, json, os, pathlib, secrets, tarfile, urllib.error, urllib.request
+import base64, datetime, re, hashlib, io, json, os, pathlib, secrets, tarfile, urllib.error, urllib.request
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -38,6 +38,25 @@ def get(path, token):
         return e.code, None
 
 
+PLACEHOLDER_MARKERS = ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO', 'INSERISCI', 'VALORE', 'CHANGEME', '...', '\u2026')
+MIN_SECRET_LENGTH = {'BREVO_API_KEY': 20, 'RESEND_API_KEY': 20, 'SUPABASE_SECRET_KEY': 20, 'SUPABASE_JWT_SECRET': 20}
+
+
+def real_value(name, v):
+    """True only for a plausible real value: no template dots or markers, and
+    the format each variable needs. The value itself is never printed."""
+    if not isinstance(v, str):
+        return False
+    v = v.strip()
+    if not v or v.startswith('<') or any(m in v.upper() for m in PLACEHOLDER_MARKERS) or set(v) <= set('.\u2026 '):
+        return False
+    if name == 'EMAIL_PROVIDER':
+        return v.lower() in ('brevo', 'resend')
+    if name == 'EMAIL_FROM':
+        return re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', v) is not None
+    return len(v) >= MIN_SECRET_LENGTH.get(name, 1)
+
+
 def bundle_status(raw):
     """Each of the 7 variables must hold the original value, a new recovery key
     {"valore": "...", "nuova_chiave_ripristino": true}, or an explicit
@@ -55,15 +74,19 @@ def bundle_status(raw):
         v = vercel.get(k)
         if isinstance(v, dict) and v.get('non_configurato') is True:
             result[k] = 'ATTESTATO_NON_CONFIGURATO'
-        elif (isinstance(v, dict) and v.get('nuova_chiave_ripristino') is True and isinstance(v.get('valore'), str)
-              and v['valore'].strip() and not any(p in v['valore'].upper() for p in ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO'))):
+        elif isinstance(v, dict) and v.get('nuova_chiave_ripristino') is True and real_value(k, v.get('valore')):
             # A new provider key created for recovery: usable, but not the original Vercel value.
             result[k] = 'NUOVA_CHIAVE_RIPRISTINO'
-        elif isinstance(v, str) and v.strip() and not any(p in v.upper() for p in ('YOUR-', 'XXX', 'PLACEHOLDER', 'TODO')):
+        elif real_value(k, v):
             result[k] = 'VALORE_PRESENTE'
         else:
             result[k] = 'MANCANTE'
-    ok = all(s != 'MANCANTE' for s in result.values())
+    # The selected provider's key cannot be attested as not configured.
+    provider = vercel.get('EMAIL_PROVIDER') if isinstance(vercel.get('EMAIL_PROVIDER'), str) else ''
+    needed = {'brevo': 'BREVO_API_KEY', 'resend': 'RESEND_API_KEY'}.get(provider.strip().lower())
+    if needed and result[needed] == 'ATTESTATO_NON_CONFIGURATO':
+        result[needed] = 'INCOERENTE_CON_EMAIL_PROVIDER'
+    ok = all(s in ('VALORE_PRESENTE', 'NUOVA_CHIAVE_RIPRISTINO', 'ATTESTATO_NON_CONFIGURATO') for s in result.values())
     return ('COMPLETO' if ok else 'INCOMPLETO'), result, bundle
 
 
