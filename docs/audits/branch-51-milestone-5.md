@@ -42,7 +42,7 @@ deferred or unresolved HIGH-RISK row.
 Production remains read-only and unchanged. The Production schema/ACL/RLS,
 function signatures, migration history and protected data counts are captured
 by the Milestone 4 inventory. On a clean and a Production-shaped ephemeral
-database, `20260916193000_branch_51_least_privilege.sql` applies and reapplies
+database, `20260917102836_branch_51_least_privilege.sql` applies and reapplies
 without application DML, count or checksum changes. SQL inventory tests verify
 explicit grants, RLS, policy/function/view boundaries and default-deny future
 objects.

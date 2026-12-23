@@ -7,7 +7,7 @@ select (select count(*) from public.event_members) member_count,
        (select md5(coalesce(string_agg(id::text||':'||event_id::text||':'||status||':'||coalesce(invited_email_normalized,''),'|' order by id),'')) from public.event_invitations) invitation_checksum;
 
 -- Equivalent schema carrying the historical 20260914133505 migration is safe.
-\ir ../migrations/20260914150000_branch_48_partner_lifecycle.sql
+\ir ../migrations/20260915152254_branch_48_partner_lifecycle.sql
 do $$ declare b partner_before%rowtype; begin select * into b from partner_before;
   if (select count(*) from public.event_members)<>b.member_count or
      (select count(*) from public.event_invitations)<>b.invitation_count or
@@ -43,7 +43,7 @@ alter table public.event_invitations add constraint event_invitations_status_che
   check(status in ('pending','accepted','expired','revoked'));
 alter table public.event_invitations drop column sent_at,drop column last_sent_at,
   drop column delivery_status,drop column delivery_error_code,drop column rejected_at;
-\ir ../migrations/20260914150000_branch_48_partner_lifecycle.sql
+\ir ../migrations/20260915152254_branch_48_partner_lifecycle.sql
 do $$ begin
   if (select count(*) from information_schema.columns where table_schema='public' and table_name='event_invitations'
       and column_name in ('sent_at','last_sent_at','delivery_status','delivery_error_code','rejected_at'))<>5

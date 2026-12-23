@@ -3,7 +3,7 @@ import path from "node:path";
 
 describe("Branch 41 budget snapshot contract", () => {
   const route = fs.readFileSync(path.join(process.cwd(), "src/app/api/idea-di-budget/route.ts"), "utf8");
-  const migration = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20260909042500_branch_41_budget_snapshot.sql"), "utf8");
+  const migration = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20260909040355_branch_41_budget_snapshot.sql"), "utf8");
 
   it("replaces the N+1 delete/insert chain with one transactional RPC", () => {
     expect(route).toContain('db.rpc("save_budget_idea_snapshot"');
