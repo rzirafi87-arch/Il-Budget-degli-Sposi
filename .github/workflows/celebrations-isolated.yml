@@ -4,6 +4,11 @@ on:
     branches: [integration/project-completion-20261128, feature/celebrations-20261129, cloud/restart-20261215]
     paths:
       - 'src/features/events/celebrations/**'
+      - 'src/lib/eventDestination.ts'
+      - 'src/lib/onboardingRouting.ts'
+      - 'src/lib/privateEventPreview.ts'
+      - 'src/components/PrivateEventPreview.tsx'
+      - 'src/components/__tests__/privateEvent*.test.tsx'
       - 'src/app/api/my/celebration-plan/**'
       - 'src/app/api/my/celebration-create/**'
       - 'src/app/api/my/celebration-workspace/**'
@@ -57,7 +62,7 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm test -- --runInBand src/features/events/celebrations src/app/api/my/celebration-plan/route.test.ts src/app/api/my/celebration-create/route.test.ts src/app/api/my/celebration-workspace/route.test.ts src/app/__tests__/celebration-preview-gate.test.tsx
+      - run: npm test -- --runInBand --silent
       - run: npm run typecheck
       - name: Install isolated PostgreSQL WASM runtime
         run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1
@@ -97,6 +102,7 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
             echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
             echo "CELEBRATION_PREVIEW=1"
+            echo "NEXT_PUBLIC_EIGHTEENTH_PREVIEW=1"
             echo "NEXT_TELEMETRY_DISABLED=1"
           } >> "$GITHUB_ENV"
       - name: Rebuild canonical schema and apply only isolated celebration migrations

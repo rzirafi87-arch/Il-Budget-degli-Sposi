@@ -1,5 +1,7 @@
 import { AppSettingsProvider } from "@/app/(providers)/app-settings";
 import ClientLayoutShell from "@/components/ClientLayoutShell";
+import { PrivateEventPreviewProvider } from "@/components/PrivateEventPreview";
+import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import EventModuleGuard from "@/components/EventModuleGuard";
 import ConsentAwareAnalytics from "@/components/ConsentAwareAnalytics";
@@ -101,7 +103,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <AppSettingsProvider initialLocale={locale}>
           <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Rome">
             <ConsentAwareAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-            <ClientLayoutShell><EventModuleGuard>{children}</EventModuleGuard></ClientLayoutShell>
+            <PrivateEventPreviewProvider enabled={privateEventPreviewEnabled()}>
+              <ClientLayoutShell><EventModuleGuard>{children}</EventModuleGuard></ClientLayoutShell>
+            </PrivateEventPreviewProvider>
           </NextIntlClientProvider>
         </AppSettingsProvider>
       </ThemeProvider>

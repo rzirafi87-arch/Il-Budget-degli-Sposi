@@ -1,3 +1,11 @@
+# Anteprima persistente completata — 21 dicembre 2026
+
+Prevale docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Il target gratuito qrfvnvixmbqtezrzjpeu è completo: 65 tabelle public/5 private, 68 sorgenti del ledger verificati e drill SQL PASS. Cinque override Preview del solo branch, Secret server e chiavi moderne configurati. Deployment dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f, codice applicativo identico a 7eff866.
+
+Collaudo autenticato sulla Preview pubblicata PASS: due eventi/ruoli, budget, preventivo/spesa, acconto/saldo, ospiti, contatti, programma/checklist/invito senza note private, reload, cambio e logout/login. Fixture e identità rimosse dopo logout: conteggi finali zero. Successivamente l'utente ha creato l'account personale e completato il login; verificati Le tue feste, Nuova festa ed Esci sulla Preview. Conservare questo account, che non è una fixture. PASS storici conservati, Safari/iOS reale non certificato, advisor canonici da riesaminare. Backup/Production STOP invariati; nessun costo o modifica QA condiviso.
+
+---
+
 # Stato verificato —16 dicembre2026
 
 Codice 7eff86627014b6ce64a42e85438b4e02e20913a9; PR100, cloud/restart-20261215. Run49774061897 SUCCESS. Log job153339926453 letto integralmente nel perimetro dei risultati:22/22 percorsi autenticati Chromium PASS (birthday/fifty, IT/EN/FR/ES/DE,360/390px), sicurezza/isolamento e doppia scheda PASS, cleanup fixture e stack SUCCESS. Unit/API/UI116 test/10 suite, TypeScript,49 PGlite e build PASS. Schema completo, creazione, workspace, concorrenza PostgreSQL e collisioni UUID PASS. Nessun Safari/iOS reale certificato.

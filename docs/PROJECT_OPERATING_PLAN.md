@@ -1,3 +1,23 @@
+# Prossimo lotto definito — 23 dicembre 2026
+
+Ingresso e navigazione dei cinque eventi implementati, candidato in QA: docs/releases/2026-12-23/NAVIGAZIONE_CINQUE_EVENTI.md. Conservare i dati della revisione personale. Occorrono esito del nuovo ciclo browser e deployment Preview sul codice candidato prima di sostituire il link consegnato.
+
+Primo riscontro personale positivo dell'utente dopo l'accesso verificato. Piano: docs/releases/2026-12-23/PROSSIMA_FASE.md. Priorità: ingresso e navigazione coerenti dei cinque eventi, candidato per tester privati, poi integrazione progressiva degli altri eventi. Il piano non equivale a codice già implementato o rilascio autorizzato. PR94/95/97/100 rilette: HEAD invariati; backup configurazioni ancora STOP.
+
+---
+
+# Stato corrente — anteprima privata collaudata, 21 dicembre 2026
+
+Completato il solo backend gratuito qrfvnvixmbqtezrzjpeu: baseline restante e 63 migrazioni canoniche, 65 tabelle public/5 private, 68 digest del ledger identici ai sorgenti. Drill SQL creazione/workspace PASS con rollback; quattro RPC riservate a service_role. Manifest ed evidenze in docs/releases/2026-12-21.
+
+Configurati cinque override solo per cloud/restart-20261215/Preview, chiavi moderne e Secret server. Deployment dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f7ddf7952346601fa2ee8368264e496d0f, applicazione identica al candidato 7eff866 già PASS. SSO/audience conservati. Browser reale della Preview: login, creazione dei due eventi/ruoli, budget, preventivo→spesa, acconto/saldo, ospite, contatti, programma/checklist/invito senza note private, reload, cambio evento e logout/login PASS. Dati sintetici e identità rimossi; conteggi finali a zero.
+
+Link e stato autorevole: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Accesso personale completato dall'utente e verificato nella Preview: visibili Le tue feste, Nuova festa ed Esci. L'account personale va conservato; i conteggi zero sopra documentano la precedente pulizia delle fixture. Conservare i 22 PASS storici nelle cinque lingue a 360/390px; nessuna nuova certificazione Safari/iOS reale. Advisor: nessun ERROR, avvisi canonici conservati per riesame. Backup/Production STOP invariati, nessun servizio a pagamento o modifica QA condiviso.
+
+Prossima azione: revisione personale dei percorsi Compleanno e 50 anni nella Preview già accessibile; proseguire poi le fasi dei singoli eventi dai pacchetti approvati, verificando i branch concorrenti prima di integrarli. Non ripetere l'installazione su questo target e non estendere il PASS a nuovi eventi.
+
+---
+
 # Prossima azione — anteprima privata dopo QA PASS
 
 Codice7eff866, run49774061897:22 percorsi autenticati PASS, schema/concorrenza e build PASS. Non ripetere indiscriminatamente questi controlli. Completare il solo backend gratuito qrfvnvixmbqtezrzjpeu (baseline000–003 applicata), configurare la Preview con protezioni esistenti, verificare il collegamento reale e consegnare link. Conferma Supabase blocco004 scaduta, ledger da controllare prima di ritentare. Nessuna modifica a QA condiviso/Production, nessun costo nonzero. Aggiornare riepilogo persistente con questo stato e mantenere backup STOP.

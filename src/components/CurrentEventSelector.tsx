@@ -1,7 +1,10 @@
 "use client";
 
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { eventDestination } from "@/lib/eventDestination";
+import { isCelebrationType } from "@/features/events/celebrations/model";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -21,6 +24,7 @@ type Payload = {
 
 export default function CurrentEventSelector() {
   const t = useTranslations("milestone9.currentEvent");
+  const celebrationPreview = usePrivateEventPreview();
   const locale = useLocale();
   const feedback = useTranslations("branch54");
   const [failed, setFailed] = useState(false);
@@ -87,7 +91,7 @@ export default function CurrentEventSelector() {
     }}>{feedback("retry")}</button>
   </div>;
   if (!payload) return null;
-  const addEvent = <a className="app-button app-button--outline mt-2" href={`/${locale}/select-event-type?new=1`}>{t("add")}</a>;
+  const addEvent = <a className="app-button app-button--outline mt-2" href={celebrationPreview ? `/${locale}/anteprima/feste` : `/${locale}/select-event-type?new=1`}>{t("add")}</a>;
   if (payload.events.length === 0) return <div><p className="text-sm text-muted-fg">{t("none")}</p>{addEvent}</div>;
   if (payload.events.length === 1 && payload.status === "RESOLVED") {
     const only = payload.events[0];
@@ -113,9 +117,11 @@ export default function CurrentEventSelector() {
       const next = (await response.json()) as Payload;
       if (!next.currentEvent || next.currentEvent.eventId !== pendingEventId) throw new Error("EVENT_SELECTION_FAILED");
       const eventType = next.currentEvent?.eventType;
-      if (eventType) localStorage.setItem("eventType", eventType);
-      localStorage.setItem("currentEventChangedAt", String(Date.now()));
-      window.location.assign(eventDestination(locale, next.currentEvent));
+      try {
+        if (eventType) localStorage.setItem("eventType", eventType);
+        localStorage.setItem("currentEventChangedAt", String(Date.now()));
+      } catch { /* The authoritative server selection already committed. */ }
+      window.location.assign(eventDestination(locale, next.currentEvent, { celebrationPreview }));
     } catch {
       setFailed(true);
     } finally {
@@ -142,7 +148,7 @@ export default function CurrentEventSelector() {
         <option value="" disabled>{t("choose")}</option>
         {payload.events.map((item) => (
           <option key={item.id} value={item.id}>
-            {item.name || item.eventType}{item.date ? ` · ${item.date.slice(0, 10)}` : ""}{item.capability.availabilityStatus === "COMING_SOON" ? ` · ${t("soon")}` : ""}
+            {item.name || item.eventType}{item.date ? ` · ${item.date.slice(0, 10)}` : ""}{item.capability.availabilityStatus === "COMING_SOON" && !(celebrationPreview && isCelebrationType(item.eventType)) ? ` · ${t("soon")}` : ""}
           </option>
         ))}
       </select>

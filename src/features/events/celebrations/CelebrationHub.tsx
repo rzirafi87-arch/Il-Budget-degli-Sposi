@@ -7,7 +7,9 @@ import CelebrationPlanner from './CelebrationPlanner';
 import CelebrationWorkspace, { celebrationHeaders } from './CelebrationWorkspace';
 import { getCelebrationCopy } from './copy';
 import { workspaceCopy } from './workspaceCopy';
-import { isCelebrationType, type CelebrationType } from './model';
+import type { CelebrationType } from './model';
+import CelebrationSectionNavigation from './CelebrationSectionNavigation';
+import { eventLabel } from './navigationCopy';
 
 type Props = { locale: string; eventId?: string; eventType?: CelebrationType; initialType?: CelebrationType };
 type Event = { id: string; eventType: string; name: string | null };
@@ -17,12 +19,13 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
   const [busy, setBusy] = useState(false), [attempt, setAttempt] = useState(0), [refreshKey, setRefreshKey] = useState(0);
   const [email, setEmail] = useState(''), [password, setPassword] = useState('');
   const dirty = useRef({ plan: false, workspace: false, create: false }), lock = useRef(false);
+  const details = useRef<HTMLDetailsElement>(null);
   const planDirty = useCallback((value: boolean) => { dirty.current.plan = value; }, []);
   const workspaceDirty = useCallback((value: boolean) => { dirty.current.workspace = value; }, []);
   const creationDirty = useCallback((value: boolean) => { dirty.current.create = value; }, []);
   const planSaved = useCallback(() => setRefreshKey(n => n + 1), []);
   const canLeave = () => !(dirty.current.plan || dirty.current.workspace || dirty.current.create) || window.confirm(c.discard);
-  const destination = (e?: { eventId: string; eventType: string }, lang = locale) => e && isCelebrationType(e.eventType) ? `/${lang}/anteprima/feste?eventId=${encodeURIComponent(e.eventId)}&type=${e.eventType}` : e ? eventDestination(lang, e) : `/${lang}/anteprima/feste`;
+  const destination = (e?: { eventId: string; eventType: string }, lang = locale) => e ? eventDestination(lang, e, { celebrationPreview: true }) : `/${lang}/anteprima/feste`;
   useEffect(() => {
     let active = true; setReady(false); setError('');
     void (async () => {
@@ -84,12 +87,12 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
   return <div className="mx-auto w-full max-w-3xl space-y-6 p-4 pb-20">
     <nav className="grid min-w-0 gap-4 rounded-2xl border p-4" aria-label={c.events}><h1 className="text-2xl font-serif">{eventType ? planCopy[eventType] : c.events}</h1>
       <label className="grid min-w-0 gap-1">{c.language}<select className="app-input min-h-11 w-full min-w-0" value={locale} onChange={e => navigate(destination(eventId && eventType ? { eventId, eventType } : undefined, e.target.value))}>{[['it', 'Italiano'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch']].map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
-      {authenticated && <><label className="grid min-w-0 gap-1">{c.events}<select className="app-input min-h-11 w-full min-w-0" value={eventId || ''} disabled={busy} onChange={e => void choose(e.target.value)}><option value="" disabled>—</option>{events?.map(e => <option key={e.id} value={e.id}>{e.name || (isCelebrationType(e.eventType) ? planCopy[e.eventType] : e.eventType)}</option>)}</select></label><div className="flex flex-wrap gap-2"><button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => navigate(`/${locale}/anteprima/feste`)}>{c.newEvent}</button><button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => void logout()}>{c.logout}</button></div></>}
+      {authenticated && <>{eventId && events?.find(e => e.id === eventId)?.name && <p className="break-words font-semibold">{events.find(e => e.id === eventId)!.name}</p>}<label className="grid min-w-0 gap-1">{c.events}<select className="app-input min-h-11 w-full min-w-0" value={eventId || ''} disabled={busy} onChange={e => void choose(e.target.value)}><option value="" disabled>—</option>{events?.map(e => <option key={e.id} value={e.id}>{e.name ? `${e.name} · ${eventLabel(locale, e.eventType)}` : eventLabel(locale, e.eventType)}</option>)}</select></label><div className="flex flex-wrap gap-2">{eventId && <button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => navigate(`/${locale}/anteprima/feste`)}>{c.events}</button>}<button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => navigate(`/${locale}/anteprima/feste`)}>{c.newEvent}</button><button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => void logout()}>{c.logout}</button></div></>}
     </nav>
     {error && <div role="alert" className="space-y-3 rounded-xl border p-4"><p>{error}</p>{authenticated && <button className="app-button app-button--outline" onClick={() => { if (canLeave()) setAttempt(n => n + 1); }}>{planCopy.retry}</button>}</div>}
     {!authenticated && events !== null && <form className="grid min-w-0 gap-4 rounded-2xl border p-4" onSubmit={e => { e.preventDefault(); void login(); }}><h2 className="text-xl font-semibold">{c.login}</h2><fieldset disabled={busy} className="grid min-w-0 gap-3"><label className="grid gap-1">{c.email}<input className="app-input min-h-11 min-w-0" type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></label><label className="grid gap-1">{c.password}<input className="app-input min-h-11 min-w-0" type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label><button className="app-button app-button--primary min-h-11">{c.login}</button></fieldset></form>}
-    {!eventId && <CelebrationStart locale={locale} initialType={initialType} onDirty={creationDirty} />}
-    {eventId && eventType && ready && authenticated && <><CelebrationWorkspace key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={workspaceDirty} refreshKey={refreshKey} /><details className="rounded-2xl border p-3" open><summary className="min-h-11 cursor-pointer font-semibold">{c.details}</summary><CelebrationPlanner key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={planDirty} onSaved={planSaved} /></details></>}
+    {!eventId && <>{authenticated && !!events?.length && <section aria-label={c.events} className="space-y-3"><h2 className="text-xl font-semibold">{c.events}</h2><ul className="grid gap-3 sm:grid-cols-2">{events.map(e => <li key={e.id}><button className="w-full min-w-0 rounded-2xl border bg-card p-4 text-left focus-ring-sage disabled:opacity-60" disabled={busy} onClick={() => void choose(e.id)}><span className="block break-words font-semibold">{e.name || eventLabel(locale, e.eventType)}</span><span className="block text-sm">{eventLabel(locale, e.eventType)} · {c.open}</span></button></li>)}</ul></section>}<CelebrationStart locale={locale} initialType={initialType} onDirty={creationDirty} /></>}
+    {eventId && eventType && ready && authenticated && <><CelebrationSectionNavigation locale={locale} onDetails={() => { if (details.current) details.current.open = true; }} /><CelebrationWorkspace key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={workspaceDirty} refreshKey={refreshKey} /><details ref={details} id="celebration-details" tabIndex={-1} className="scroll-mt-64 rounded-2xl border p-3" open><summary className="min-h-11 cursor-pointer font-semibold">{c.details}</summary><CelebrationPlanner key={eventId} eventId={eventId} eventType={eventType} locale={locale} onDirty={planDirty} onSaved={planSaved} /></details></>}
     {eventId && events === null && !error && <p role="status">{planCopy.loading}</p>}
   </div>;
 }

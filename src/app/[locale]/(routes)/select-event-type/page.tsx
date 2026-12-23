@@ -9,6 +9,7 @@ import {
 } from "@/lib/eventTypeCapabilities";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -58,6 +59,7 @@ const STATUS_COPY = {
 } as const;
 
 export default function SelectEventTypePage() {
+  const privatePreview = usePrivateEventPreview();
   const t = useTranslations();
   const journeyT = useTranslations("branch54");
   const router = useRouter();
@@ -79,6 +81,11 @@ export default function SelectEventTypePage() {
   }[language];
   const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(locale).trim();
   const [selected, setSelected] = useState<string>("");
+  useEffect(() => {
+    if (!privatePreview) return;
+    const requested = new URLSearchParams(window.location.search).get('event');
+    if ((requested === 'wedding' || requested === 'eighteenth') && getEventTypeCapability(requested).availabilityStatus === 'READY') setSelected(requested);
+  }, [privatePreview]);
   const [accessChecked, setAccessChecked] = useState(false);
   const [accessError, setAccessError] = useState<string | null>(null);
   const [accessAttempt, setAccessAttempt] = useState(0);

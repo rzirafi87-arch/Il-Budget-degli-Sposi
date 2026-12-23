@@ -1,3 +1,37 @@
+# Prossimo lotto — 23 dicembre 2026
+
+| Attività | Stato | Criterio di completamento |
+| --- | --- | --- |
+| Revisione personale Compleanno / 50 anni | PRIMO RISCONTRO POSITIVO | L'utente riferisce che sembra funzionare; revisione completa distinta dai PASS tecnici già documentati |
+| Ingresso e navigazione dei cinque eventi | DA IMPLEMENTARE | Selezione server coerente, percorso chiaro da mobile, salvataggi e rientro verificati sul nuovo candidato |
+| Candidato per tester privati | SUCCESSIVO AL LOTTO | Link e commit identificati, accessi privati e scenari riproducibili; nessun invito inviato in questa fase |
+| Altri eventi | FASI DEDICATE | Laurea, Prima Comunione, Cresima, addio al celibato/nubilato; versioni e scelte dei pacchetti da verificare prima di integrarli |
+| Gate backup / rilascio pubblico | STOP INVARIATO | PR97 e29e4c9: export Auth, valori originali Vercel e recupero dei servizi |
+
+Piano e riscontri del codice: docs/releases/2026-12-23/PROSSIMA_FASE.md. PR94/95/97/100 ricontrollate il 23 dicembre, HEAD invariati. Conservare account e dati della revisione personale; i conteggi zero sotto documentano la precedente pulizia delle fixture.
+
+---
+
+# Anteprima privata verificata — 21 dicembre 2026
+
+| Area | Stato corrente | Evidenza |
+| --- | --- | --- |
+| Schema dedicato | PASS | qrfvnvixmbqtezrzjpeu; baseline completa + 63 migrazioni, 65 public/5 private; 68 digest verificati |
+| Persistenza e permessi | PASS | Drill SQL creazione/workspace con rollback; 4 RPC negate ad anon/authenticated e consentite a service_role |
+| Configurazione e deployment | PASS | Cinque override solo del branch Preview; Secret server, chiavi moderne; dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f |
+| Compleanno sulla Preview | PASS | Budget 1200, preventivo→spesa 180 senza duplicazione, acconto 50 + saldo 130, ospite, contatti, programma/checklist/invito |
+| 50 anni sulla Preview | PASS | Organizzatore per altra persona, ristorante, età 50; budget separato 500 e nessuna contaminazione dal Compleanno |
+| Persistenza e rientro | PASS | Reload, cambio evento e logout/login; dati privati nascosti dopo uscita |
+| Pulizia | PASS | Zero utenti/sessioni/eventi/spese/ospiti/contatti/piani/ricevute dopo logout e rimozione delle sole fixture |
+| Collaudi precedenti | PASS CONSERVATO | Codice invariato da 7eff866; run49774061897, 22 casi/cinque lingue/360-390px; nessuna nuova prova Safari/iOS reale |
+| Accesso personale del tester | PASS | Account creato dall'utente e login verificato nella Preview: Le tue feste, Nuova festa ed Esci; conservare account e dati personali |
+| Advisor | RIESAME RESIDUO | Nessun ERROR; 1 search_path WARN e 8 authenticated SECURITY DEFINER WARN canonici, 8 INFO service-only |
+| Backup / Production | STOP INVARIATO | Nessun merge, rilascio o modifica Production; nessun servizio a pagamento |
+
+Rapporto: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Evidenze e manifest JSON nello stesso percorso. SSO e pubblico conservati, QA condiviso e Lenovo non modificati. I PASS valgono per i due percorsi e il perimetro descritto.
+
+---
+
 # Verifica funzionale16 dicembre2026
 
 | Area | Esito | Evidenza |
