@@ -7,9 +7,9 @@ Stato: **anteprima pubblicata, non ancora consegnata ai tester**. Nessun invito 
 | Voce | Valore |
 | --- | --- |
 | Branch | `claude/project-thread-vxgrzk` (PR #106, bozza, base `feature/prewedding-events-20261221` / PR #101, che include la #100) |
-| Commit | codice a77a30f (PR #106), pubblicato su `cloud/restart-20261215` = b92c8b5 |
-| Deployment | dpl_EAEEdZLdx2u3HaXAvJQc5ALLw8A1, READY, Preview: https://il-budget-degli-sposi-26kf1ko1w-rzirafi87-archs-projects.vercel.app/it/anteprima/feste (alias stabile del branch: https://il-budget-degli-sposi-git-cloud-b5a093-rzirafi87-archs-projects.vercel.app/it/anteprima/feste) |
-| Verifiche sul deployment | pagina privata servita (titolo "Anteprima feste", accesso e I tuoi eventi); API workspace anonima risponde 401. Il ciclo autenticato è certificato dalla CI isolata, non ripetuto sul deployment |
+| Commit | codice 249d27d (PR #106: categorie guidate + Laurea, Prima Comunione, Cresima), pubblicato su `cloud/restart-20261215` = 249d27d |
+| Deployment | dpl_Hx9Zs3VL5eZD1eMAyrDcFu1bC7Bz, READY, Preview: https://il-budget-degli-sposi-i6xrlzteu-rzirafi87-archs-projects.vercel.app/it/anteprima/feste (alias stabile del branch: https://il-budget-degli-sposi-git-cloud-b5a093-rzirafi87-archs-projects.vercel.app/it/anteprima/feste) |
+| Verifiche sul deployment | pagina privata servita (titolo "Anteprima feste", accesso, I tuoi eventi, Laurea, Prima Comunione, Cresima); API `/api/my/celebration-workspace` anonima risponde 401. Il ciclo autenticato è certificato dalla CI isolata, non ripetuto sul deployment |
 | Backend | Supabase dedicato `qrfvnvixmbqtezrzjpeu` (Feste PR100), riattivato il 23 dic 2026 alle 18:56 ora italiana. `Preview QA` messo in pausa per restare nel piano gratuito (max 2 progetti attivi) |
 | Ingresso | `/{lingua}/anteprima/feste` (it, en, fr, es, de) |
 | Eventi | Matrimonio, Battesimo, Diciottesimo (percorsi esistenti); Compleanno, 50 anni, Addio al celibato, Addio al nubilato, Laurea, Prima Comunione, Cresima (planner privato) |
@@ -17,6 +17,8 @@ Stato: **anteprima pubblicata, non ancora consegnata ai tester**. Nessun invito 
 ### Pubblicazione dell'anteprima
 
 Gli override Vercel che collegano l'app al database feste e attivano `CELEBRATION_PREVIEW=1` valgono solo per il branch `cloud/restart-20261215`; un deployment di un altro branch non apre l'anteprima privata (404 per costruzione). Per questo, dopo il PASS della CI isolata (run 51401474485 su cd73641: schema completo, ciclo di vita, addii, concorrenza, browser autenticato in 5 lingue a 360/390px), il candidato è stato portato su `cloud/restart-20261215` con un avanzamento lineare (nessun force push, nessuna riscrittura).
+
+Aggiornamento del 23 dic 2026, 20:05 ora italiana: CI isolata verde sul commit 249d27d (run 51408221320: sintetica, schema completo con prove SQL di Laurea/Comunione/Cresima, browser autenticato a 360/390px). Ledger controllato (69 voci, nessuna migrazione delle cerimonie) e applicata soltanto `pr100_20261223190000_ceremony_celebration_support` (sostituisce le stesse 6 funzioni, nessuna tabella o riga modificata); md5 delle 6 funzioni uguali al file; conteggi (1 utente, 2 eventi, 1 spesa, 1 categoria) e impronte di utenti ed eventi identici prima e dopo. Poi `cloud/restart-20261215` avanzato linearmente f984b46 → 249d27d.
 
 Database feste, 23 dic 2026: ledger controllato (68 voci, migrazione degli addii assente) e applicata soltanto `pr100_20261221090000_prewedding_celebration_support` (sostituisce 6 funzioni, nessuna tabella o riga modificata). Il testo delle 6 funzioni in database coincide con il file (md5 verificati). Conteggi e impronte di utenti ed eventi identici prima e dopo: account e dati personali conservati.
 
