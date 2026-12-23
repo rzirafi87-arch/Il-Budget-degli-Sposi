@@ -34,3 +34,11 @@ it('uses the approved invitation voices without private notes', () => {
   expect(celebrationInvitation(plan({ eventType: 'communion', role: 'celebrant', celebrantName: '' }), 'it')).toMatchObject({ ready: false, missing: ['celebrantName'] });
   expect(celebrationInvitation(plan({ eventType: 'communion', role: 'organizer', celebrantName: 'Luca' }), 'it').text.split('\n')[0]).toBe('Con gioia vi invitiamo alla Prima Comunione di Luca.');
 });
+
+import { ceremonyWorkspaceCopies } from './ceremonyWorkspaceCopy';
+it.each(Object.entries(ceremonyWorkspaceCopies))('has complete ceremony workspace copy for %s', (_, copy) => {
+  const flat = (o: object): string[] => Object.values(o).flatMap(v => typeof v === 'string' ? [v] : flat(v));
+  const keys = (o: object): string[] => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? [k] : keys(v).map(x => `${k}.${x}`));
+  expect(keys(copy)).toEqual(keys(ceremonyWorkspaceCopies.it));
+  expect(flat(copy).every(x => x.trim().length > 0)).toBe(true);
+});

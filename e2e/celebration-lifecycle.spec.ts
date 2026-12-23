@@ -7,6 +7,8 @@ import { isCelebrationType, isPreweddingType, type CelebrationLocale, type Celeb
 import { startCopy } from '../src/features/events/celebrations/CelebrationStart';
 import { navigationCopy } from '../src/features/events/celebrations/navigationCopy';
 import { expenseCategories } from '../src/features/events/celebrations/categories';
+import { isCeremonyType } from '../src/features/events/celebrations/ceremonyCopy';
+import { ceremonyWorkspaceCopy } from '../src/features/events/celebrations/ceremonyWorkspaceCopy';
 import { blankPlan } from '../src/features/events/baptism/model';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -61,7 +63,13 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       const db = admin(); let costs = await db.from('expenses').select('id,paid_amount,payment_installments').eq('event_id', eventId); expect(costs.error).toBeNull(); expect(costs.data).toHaveLength(1); expect(Number(costs.data![0].paid_amount)).toBe(250); expect(costs.data![0].payment_installments).toHaveLength(1);
       await expense.getByRole('button', { name: c.payment, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.amount, { exact: true }).fill('750'); await form.getByLabel(c.paymentDate, { exact: true }).fill('2030-01-16'); await saveEditor(page, locale);
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
-      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest'); await form.getByRole('combobox', { name: c.rsvp, exact: true }).selectOption('yes'); await saveEditor(page, locale);
+      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest');
+      if (isCeremonyType(type)) {
+        // Ceremony events reply separately for the celebration and the party, with the meal.
+        const cw = ceremonyWorkspaceCopy(locale), moment = cw.moments[type];
+        await form.getByRole('combobox', { name: `${cw.replyFor}: ${moment.ceremony}`, exact: true }).selectOption('yes'); await form.getByRole('combobox', { name: `${cw.replyFor}: ${moment.party}`, exact: true }).selectOption('yes'); await form.getByRole('combobox', { name: cw.menu, exact: true }).selectOption('child'); await saveEditor(page, locale);
+        const stored = await admin().from('guests').select('ceremony_rsvp,menu_preferences,attending').eq('event_id', eventId); expect(stored.error).toBeNull(); expect(stored.data).toEqual([{ ceremony_rsvp: 'yes', menu_preferences: ['child'], attending: true }]);
+      } else { await form.getByRole('combobox', { name: c.rsvp, exact: true }).selectOption('yes'); await saveEditor(page, locale); }
       for (const kind of ['suppliers', 'locations'] as const) {
         await page.getByRole('button', { name: `${c.addContact} · ${c[kind]}`, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.contactName, { exact: true }).fill(`Synthetic ${kind}`); await form.getByLabel(c.address, { exact: true }).fill('Synthetic address'); await saveEditor(page, locale);
       }
@@ -152,7 +160,7 @@ test('authenticated API isolation, catalogue selections, uncertain retry and rev
     await page.goto('/it/anteprima/feste'); await login(page, owner, 'it'); const eventId = await createParty(page, 'it', 'birthday', 'Synthetic security');
     const call = (path: string, method = 'GET', body?: unknown, jwt = token) => page.evaluate(async ({ path, method, body, jwt }) => { const r = await fetch(path, { method, headers: { Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) }); return { status: r.status, data: await r.json() }; }, { path, method, body, jwt });
     const endpoint = `/api/my/celebration-workspace?eventId=${eventId}`;
-    let data = (await call(endpoint)).data; const expense = randomUUID(), command = { kind: 'expense', id: expense, description: 'Uncertain synthetic', category: 'Food', subcategory: 'Menu', supplier: '', amount: 100, stage: 'committed', savedSupplierId: null };
+    let data = (await call(endpoint)).data; const expense = randomUUID(), command = { kind: 'expense', id: expense, description: 'Uncertain synthetic', category: 'Food', subcategory: 'Menu', supplier: '', amount: 100, stage: 'committed', savedSupplierId: null, share: 'common' };
     const envelope = { eventId, requestId: randomUUID(), revision: data.revision, command };
     expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200); expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200);
     expect((await db.from('expenses').select('id').eq('event_id', eventId)).data).toHaveLength(1);

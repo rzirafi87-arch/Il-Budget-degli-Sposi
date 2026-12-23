@@ -74,3 +74,29 @@ it('opens the editor next to the item whose button was pressed', async () => {
   fireEvent.click(screen.getByRole('button', { name: /acconto o saldo/i }));
   expect(expenseCard).toContainElement(screen.getByRole('form', { name: 'Modifica' }));
 });
+it('records ceremony replies, meals and the paying family for a First Communion', async () => {
+  const guest = { id: '99160000-0000-4000-8000-000000000301', name: 'Nonna Lia', rsvp: 'yes', notes: '' };
+  fetcher.mockResolvedValue(response({ ...state, eventType: 'communion', guests: [guest] }));
+  render(<CelebrationWorkspace eventId={id} eventType="communion" locale="it" onDirty={() => {}} refreshKey={0} />);
+  expect(await screen.findByText('Celebrazione in chiesa: In attesa · Pranzo o festa: Partecipa · Pasto: Da definire')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Presenze e pasti' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Quote delle due famiglie' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('heading', { name: 'Nonna Lia' }).closest('article')!.querySelector('button')!);
+  fireEvent.change(screen.getByRole('combobox', { name: 'Risposta per: Celebrazione in chiesa' }), { target: { value: 'yes' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pasto' }), { target: { value: 'adult' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Salva' }));
+  await waitFor(() => expect(fetcher.mock.calls.some(([, o]) => o?.method === 'POST')).toBe(true));
+  const post = fetcher.mock.calls.find(([, o]) => o?.method === 'POST')!;
+  expect(JSON.parse(post[1].body).command).toEqual({ kind: 'guest', ...guest, ceremonyRsvp: 'yes', menu: 'adult' });
+});
+it('asks which family pays a First Communion expense and keeps other events unchanged', async () => {
+  fetcher.mockResolvedValue(response({ ...state, eventType: 'communion' }));
+  const { unmount } = render(<CelebrationWorkspace eventId={id} eventType="communion" locale="it" onDirty={() => {}} refreshKey={0} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Aggiungi spesa o preventivo' }));
+  expect(screen.getByRole('combobox', { name: 'Chi paga' })).toHaveValue('common');
+  unmount(); fetcher.mockResolvedValue(response(state));
+  render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Aggiungi spesa o preventivo' }));
+  expect(screen.queryByRole('combobox', { name: 'Chi paga' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Presenze e pasti' })).not.toBeInTheDocument();
+});

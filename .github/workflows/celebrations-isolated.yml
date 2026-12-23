@@ -15,11 +15,13 @@ on:
       - 'src/app/**/anteprima/feste/**'
       - 'src/app/__tests__/celebration-preview-gate.test.tsx'
       - 'supabase/migrations/*celebration*'
+      - 'supabase/migrations/20261224090000_ceremony_guest_details.sql'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
       - 'database/tests/prewedding_celebrations.sql'
       - 'database/tests/ceremony_celebrations.sql'
+      - 'database/tests/ceremony_guest_details.sql'
       - 'scripts/tests/celebration-workspace-concurrency.mjs'
       - 'scripts/tests/celebration-stack-probe.mjs'
       - 'e2e/celebration-lifecycle.spec.ts'
@@ -114,6 +116,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215175000_celebration_workspace.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221090000_prewedding_celebration_support.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261223190000_ceremony_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261224090000_ceremony_guest_details.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
@@ -122,6 +125,8 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/prewedding_celebrations.sql
       - name: Verify graduation, communion and confirmation lifecycle and isolation
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_celebrations.sql
+      - name: Verify ceremony replies, meals and family shares
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
