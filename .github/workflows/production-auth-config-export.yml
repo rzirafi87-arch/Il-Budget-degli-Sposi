@@ -1,0 +1,33 @@
+name: Production Auth and Vercel config export (read-only, encrypted)
+on:
+  pull_request:
+    branches: [backup/production-access-20261127]
+    paths: ['.github/workflows/production-auth-config-export.yml', 'scripts/backup/auth-config-export.py']
+permissions: { contents: read }
+concurrency:
+  group: production-auth-config-export
+  cancel-in-progress: false
+jobs:
+  export:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install encryption library
+        run: python3 -m venv /tmp/cfg-python && /tmp/cfg-python/bin/pip -q install 'cryptography==46.0.3'
+      - name: Read-only GET export, encrypt, log presence only
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.BACKUP_SUPABASE_ACCESS_TOKEN }}
+          RECOVERY_CONFIG: ${{ secrets.PRODUCTION_RECOVERY_CONFIG_BUNDLE }}
+        run: /tmp/cfg-python/bin/python scripts/backup/auth-config-export.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-encrypted-config-${{ github.run_id }}
+          path: ${{ runner.temp }}/encrypted-config/*.enc
+          if-no-files-found: ignore
+          retention-days: 7
