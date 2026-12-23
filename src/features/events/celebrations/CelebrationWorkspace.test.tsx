@@ -60,3 +60,17 @@ it('lets the user type a custom category and shows saved spending by category', 
   expect(screen.getByRole('combobox', { name: 'Categoria' })).toHaveValue('other');
   expect(screen.getByLabelText('Nome della categoria')).toHaveValue('Animazione bimbi');
 });
+it('opens the editor next to the item whose button was pressed', async () => {
+  const expense = { id: '99160000-0000-4000-8000-000000000101', category: 'cake', subcategory: 'Torta', description: 'Torta', supplier: '', amount: 100, paid: 0, status: 'pending', savedSupplierId: null, installments: [] };
+  const guest = { id: '99160000-0000-4000-8000-000000000201', name: 'Anna', rsvp: 'pending', notes: '' };
+  fetcher.mockResolvedValue(response({ ...state, expenses: [expense], guests: [guest] }));
+  render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
+  const guestCard = (await screen.findByRole('heading', { name: 'Anna' })).closest('article')!;
+  fireEvent.click(guestCard.querySelector('button')!);
+  const form = screen.getByRole('form', { name: 'Modifica' });
+  expect(guestCard).toContainElement(form); expect(form).toHaveFocus();
+  fireEvent.click(screen.getByRole('button', { name: 'Annulla' }));
+  const expenseCard = screen.getByRole('heading', { name: 'Torta' }).closest('article')!;
+  fireEvent.click(screen.getByRole('button', { name: /acconto o saldo/i }));
+  expect(expenseCard).toContainElement(screen.getByRole('form', { name: 'Modifica' }));
+});
