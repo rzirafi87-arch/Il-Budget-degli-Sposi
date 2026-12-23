@@ -133,7 +133,7 @@ test('private ten-event selection, entry and return in all five languages', asyn
         await page.goto(`/${locale}/wizard`);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);
-        if (['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'].includes(event.event_type)) await page.getByRole('button', { name: c.events, exact: true }).click();
+        if (isCelebrationType(event.event_type)) await page.getByRole('button', { name: c.events, exact: true }).click();
         else await page.getByRole('link', { name: c.events, exact: true }).click();
         await page.waitForURL(`**/${locale}/anteprima/feste`);
         await expect(page.getByRole('button', { name: new RegExp(event.name!) })).toBeVisible();

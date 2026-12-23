@@ -12,7 +12,7 @@ Stato: **anteprima pubblicata, non ancora consegnata ai tester**. Nessun invito 
 | Verifiche sul deployment | pagina privata servita (titolo "Anteprima feste", accesso e I tuoi eventi); API workspace anonima risponde 401. Il ciclo autenticato è certificato dalla CI isolata, non ripetuto sul deployment |
 | Backend | Supabase dedicato `qrfvnvixmbqtezrzjpeu` (Feste PR100), riattivato il 23 dic 2026 alle 18:56 ora italiana. `Preview QA` messo in pausa per restare nel piano gratuito (max 2 progetti attivi) |
 | Ingresso | `/{lingua}/anteprima/feste` (it, en, fr, es, de) |
-| Eventi | Matrimonio, Battesimo, Diciottesimo (percorsi esistenti); Compleanno, 50 anni, Addio al celibato, Addio al nubilato (planner privato) |
+| Eventi | Matrimonio, Battesimo, Diciottesimo (percorsi esistenti); Compleanno, 50 anni, Addio al celibato, Addio al nubilato, Laurea, Prima Comunione, Cresima (planner privato) |
 
 ### Pubblicazione dell'anteprima
 
@@ -25,8 +25,21 @@ Attenzione per il rilascio: dal 23 dic la PR #104 ha allineato le versioni delle
 ## Accesso dei tester
 
 - Ogni tester usa un proprio account creato nell'ambiente dedicato (registrazione email/password dalla pagina dell'anteprima). Non condividere l'account personale del proprietario.
-- Il deployment Preview è protetto da Vercel Authentication: per persone esterne al team serve un link di condivisione (scade) oppure l'aggiunta al team. Da decidere con il proprietario prima di inviare qualcosa.
 - I dati inseriti dai tester restano nel database dedicato; nessun dato di Production è coinvolto.
+
+### Alternative gratuite per superare la protezione Vercel (nessuna attivata)
+
+Il deployment Preview è protetto da Vercel Authentication: oggi lo apre solo chi è nel team Vercel.
+
+| Opzione | Costo | Protezione | Note |
+| --- | --- | --- | --- |
+| **A. Link di condivisione del deployment** (consigliata) | gratuito | resta attiva per tutti gli altri; il link si può revocare | Generato dal pannello Vercel (Share) o dal connettore; i link creati dal connettore scadono dopo 23 ore. Vale per un singolo deployment: a ogni nuova versione serve un nuovo link. Dentro l'app resta obbligatorio l'accesso con account proprio |
+| B. Aggiungere i tester al team Vercel | a pagamento (piano Pro) | invariata | Esclusa dal vincolo di costo zero |
+| C. Disattivare Vercel Authentication sulle Preview | gratuito | rimossa per tutte le Preview | Sconsigliata: esporrebbe anche le Preview di altri branch |
+
+Raccomandazione: opzione A, generando il link solo quando il proprietario indica chi invitare e per quanto tempo; nessun invio automatico.
+
+Da verificare prima del primo tester: la registrazione con email sul database dedicato usa l'invio email gratuito di Supabase, che ha limiti orari bassi. Se la conferma email non arriva, l'alternativa è creare gli account dal pannello Supabase senza conferma.
 
 ## Scenari di prova
 
@@ -58,7 +71,7 @@ Classificazione delle segnalazioni: **bloccante** (perdita o errore di dati, imp
 
 Bloccanti per la consegna ai tester:
 
-- Modalità di accesso dei tester esterni al team Vercel da decidere.
+- Modalità di accesso dei tester esterni da decidere (vedi alternative sopra).
 
 Rifiniture:
 
@@ -66,4 +79,4 @@ Rifiniture:
 - Le spese salvate prima di questo lotto mantengono categoria "Spese e preventivi" e voce "Descrizione" del vecchio precompilato: si correggono modificandole.
 - Matrimonio, Battesimo e Diciottesimo usano i propri percorsi: le categorie guidate di questo lotto riguardano i quattro planner festa.
 - Safari/iOS reale non certificato.
-- Laurea, Prima Comunione e Cresima non ancora nel planner privato.
+- Laurea, Prima Comunione e Cresima: nel planner privato dal 23 dic (scenari, categorie, checklist, inviti in 5 lingue). Fuori perimetro e da progettare: due appuntamenti e conferme separate per proclamazione e festa (Laurea), festa con due famiglie e quote separate (Prima Comunione), conferme distinte per celebrazione e pranzo, pasti adulti/bambini come conteggio.
