@@ -99,6 +99,8 @@ jobs:
           do
             apply "production-extra/supabase/migrations/$m"
           done
+          # Keep the extra checkout out of the app's typecheck/build.
+          rm -rf production-extra
           echo "PRODUCTION_SEQUENCE_APPLIED=YES"
       - name: Compare schema fingerprint with Production (informational)
         run: |
@@ -115,6 +117,10 @@ jobs:
           # Full item list so differences can be located item by item.
           psql "$LOCAL_DATABASE_URL" -At -c "$(sed -e '/^select split_part/,$d' scripts/rollout/schema-fingerprint.sql | sed '/^--/d') select left(md5(item), 10) || ' ' || item from allitems order by item" > local-fingerprint-items.txt
           wc -l local-fingerprint-items.txt
+          echo "Functions that differ from Production (md5 of name, body, security definer, grants):"
+          grep ' fn:' local-fingerprint-items.txt | while read -r hash item; do
+            grep -q "^$hash " scripts/rollout/production-fn-fingerprint-20261223.txt || echo "DIFF $item"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
