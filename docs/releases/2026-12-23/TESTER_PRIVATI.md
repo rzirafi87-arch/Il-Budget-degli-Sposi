@@ -1,13 +1,15 @@
 # Candidato per i tester privati — 23 dicembre 2026
 
-Stato: **in preparazione, non ancora consegnato ai tester**. Nessun invito o messaggio è stato inviato.
+Stato: **anteprima pubblicata, non ancora consegnata ai tester**. Nessun invito o messaggio è stato inviato.
 
 ## Candidato
 
 | Voce | Valore |
 | --- | --- |
 | Branch | `claude/project-thread-vxgrzk` (PR #106, bozza, base `feature/prewedding-events-20261221` / PR #101, che include la #100) |
-| Commit | vedi la PR #106; il deployment va registrato con il suo SHA quando pubblicato |
+| Commit | codice a77a30f (PR #106), pubblicato su `cloud/restart-20261215` = b92c8b5 |
+| Deployment | dpl_EAEEdZLdx2u3HaXAvJQc5ALLw8A1, READY, Preview: https://il-budget-degli-sposi-26kf1ko1w-rzirafi87-archs-projects.vercel.app/it/anteprima/feste (alias stabile del branch: https://il-budget-degli-sposi-git-cloud-b5a093-rzirafi87-archs-projects.vercel.app/it/anteprima/feste) |
+| Verifiche sul deployment | pagina privata servita (titolo "Anteprima feste", accesso e I tuoi eventi); API workspace anonima risponde 401. Il ciclo autenticato è certificato dalla CI isolata, non ripetuto sul deployment |
 | Backend | Supabase dedicato `qrfvnvixmbqtezrzjpeu` (Feste PR100), riattivato il 23 dic 2026 alle 18:56 ora italiana. `Preview QA` messo in pausa per restare nel piano gratuito (max 2 progetti attivi) |
 | Ingresso | `/{lingua}/anteprima/feste` (it, en, fr, es, de) |
 | Eventi | Matrimonio, Battesimo, Diciottesimo (percorsi esistenti); Compleanno, 50 anni, Addio al celibato, Addio al nubilato (planner privato) |
