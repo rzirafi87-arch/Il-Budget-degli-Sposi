@@ -1,7 +1,7 @@
 "use client";
 
 import { useToast } from "@/components/ToastProvider";
-import { WEDDING_BUDGET_CATEGORIES } from "@/constants/budgetCategories";
+import { EVENT_BUDGET_CATEGORIES, WEDDING_BUDGET_CATEGORIES } from "@/constants/budgetCategories";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useTranslations } from "next-intl";
 import { FormEvent, useEffect, useMemo, useState } from "react";
@@ -25,15 +25,17 @@ type SavedSupplierOption = {
   supplier?: { id: string; name: string | null } | null;
 };
 
-type Props = { onCreated?: () => void | Promise<void>; compact?: boolean };
+type Props = { onCreated?: () => void | Promise<void>; compact?: boolean; eventType?: string };
 const CUSTOM = "__custom__";
 
-export function ExpenseForm({ onCreated, compact = false }: Props) {
+export function ExpenseForm({ onCreated, compact = false, eventType = "wedding" }: Props) {
   const t = useTranslations();
   const { showToast } = useToast();
-  const categories = useMemo(() => Object.keys(WEDDING_BUDGET_CATEGORIES), []);
+  // Each event offers its own guided categories; unknown types keep the wedding list.
+  const categoryMap = (EVENT_BUDGET_CATEGORIES as Record<string, Record<string, string[]>>)[eventType] ?? WEDDING_BUDGET_CATEGORIES;
+  const categories = useMemo(() => Object.keys(categoryMap), [categoryMap]);
   const [category, setCategory] = useState(categories[0]);
-  const [subcategory, setSubcategory] = useState(WEDDING_BUDGET_CATEGORIES[categories[0]][0]);
+  const [subcategory, setSubcategory] = useState(categoryMap[categories[0]][0]);
   const [customItem, setCustomItem] = useState("");
   const [supplier, setSupplier] = useState("");
   const [savedSupplierId, setSavedSupplierId] = useState("");
@@ -96,7 +98,7 @@ export function ExpenseForm({ onCreated, compact = false }: Props) {
       setDescription("");
       setNotes("");
       setCustomItem("");
-      setSubcategory(WEDDING_BUDGET_CATEGORIES[category][0]);
+      setSubcategory(categoryMap[category][0]);
       showToast(t("expensesPage.messages.successAdded"), "success");
       await onCreated?.();
     } catch (error) {
@@ -111,8 +113,8 @@ export function ExpenseForm({ onCreated, compact = false }: Props) {
     <form onSubmit={submit} className={compact ? "space-y-4" : "mb-6 rounded-2xl border border-gray-200 bg-white/70 p-4 shadow-sm sm:p-6"}>
       <h3 className="mb-4 text-center font-semibold">{t("expensesPage.form.new")}</h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium">{t("expensesPage.form.category")}<select className={`${inputClass} mt-1`} value={category} onChange={(e) => { const next = e.target.value; setCategory(next); setSubcategory(WEDDING_BUDGET_CATEGORIES[next][0]); }}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label className="block text-sm font-medium">{t("expensesPage.form.subcategory")}<select className={`${inputClass} mt-1`} value={subcategory} onChange={(e) => setSubcategory(e.target.value)}>{WEDDING_BUDGET_CATEGORIES[category].map((item) => <option key={item}>{item}</option>)}<option value={CUSTOM}>{t("expensesPage.form.customItem")}</option></select></label>
+        <label className="block text-sm font-medium">{t("expensesPage.form.category")}<select className={`${inputClass} mt-1`} value={category} onChange={(e) => { const next = e.target.value; setCategory(next); setSubcategory(categoryMap[next][0]); }}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label className="block text-sm font-medium">{t("expensesPage.form.subcategory")}<select className={`${inputClass} mt-1`} value={subcategory} onChange={(e) => setSubcategory(e.target.value)}>{categoryMap[category].map((item) => <option key={item}>{item}</option>)}<option value={CUSTOM}>{t("expensesPage.form.customItem")}</option></select></label>
         {subcategory === CUSTOM ? <label className="block text-sm font-medium sm:col-span-2">{t("expensesPage.form.customItem")}<input required className={`${inputClass} mt-1`} value={customItem} onChange={(e) => setCustomItem(e.target.value)} /></label> : null}
         <label className="block text-sm font-medium">{t("expensesPage.form.amount")}<input required min="0.01" step="0.01" inputMode="decimal" type="number" className={`${inputClass} mt-1`} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={t("expensesPage.form.placeholders.amount")} /></label>
         <label className="block text-sm font-medium">

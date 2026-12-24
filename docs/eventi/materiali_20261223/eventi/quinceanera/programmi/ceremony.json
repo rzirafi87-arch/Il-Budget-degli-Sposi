@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione e ricevimento",
+    "en": "Ceremony and reception",
+    "fr": "Cérémonie et réception",
+    "es": "Ceremonia y recepción",
+    "de": "Zeremonie und Empfang"
+  },
+  "detail": "Momento religioso se scelto e concordato localmente.",
+  "moments": [
+    {
+      "stage": "ceremony",
+      "time": "Con la comunità",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "welcome",
+      "time": "18:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "dinner",
+      "time": "19:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Cena",
+        "en": "Dinner",
+        "fr": "Dîner",
+        "es": "Cena",
+        "de": "Abendessen"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "22:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione aziendale",
+    "en": "Company celebration",
+    "fr": "Fête d’entreprise",
+    "es": "Celebración de empresa",
+    "de": "Betriebsfeier"
+  },
+  "currency": "EUR",
+  "budget_cap": 6500,
+  "participants": 100,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 100,
+      "unit_amount": 42,
+      "paid": 1000,
+      "note": "",
+      "planned": 4200,
+      "due": 3200,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 700,
+      "paid": 200,
+      "note": "",
+      "planned": 700,
+      "due": 500,
+      "overpaid": 0
+    },
+    {
+      "category": "audio",
+      "quantity": 1,
+      "unit_amount": 350,
+      "paid": 100,
+      "note": "",
+      "planned": 350,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 400,
+      "paid": 100,
+      "note": "",
+      "planned": 400,
+      "due": 300,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 50,
+      "note": "",
+      "planned": 300,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "staff",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 0,
+      "note": "",
+      "planned": 250,
+      "due": 250,
+      "overpaid": 0
+    }
+  ],
+  "planned": 6200,
+  "paid": 1450,
+  "due": 4750,
+  "overpaid": 0,
+  "margin": 300
+}

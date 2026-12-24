@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.anniversary.title": "Hochzeitstag",
+  "eventEditorialV2.events.anniversary.subtitle": "Ein Tag für eure Geschichte, so wie ihr ihn möchtet.",
+  "eventEditorialV2.events.anniversary.setup.name": "Namen des Paares",
+  "eventEditorialV2.events.anniversary.invite.self": "Wir feiern unseren Hochzeitstag und freuen uns, wenn du dabei bist.",
+  "eventEditorialV2.events.anniversary.invite.other": "Wir laden dich zum Hochzeitstag von {name} ein.",
+  "eventEditorialV2.events.anniversary.scenario.dinner": "Essen im kleinen Kreis",
+  "eventEditorialV2.events.anniversary.scenario.family": "Familienfeier",
+  "eventEditorialV2.events.anniversary.scenario.vows": "Erneuerung des Eheversprechens und Feier",
+  "eventEditorialV2.events.anniversary.task.01": "Stimme das Format mit dem Paar oder der Kontaktperson ab.",
+  "eventEditorialV2.events.anniversary.task.02": "Reserviere den gewählten Tisch oder Ort.",
+  "eventEditorialV2.events.anniversary.task.03": "Frage, ob Fotos und Nachrichten gesammelt werden sollen.",
+  "eventEditorialV2.events.anniversary.task.04": "Vereinbare Ort und Zeit für die Erneuerung des Eheversprechens.",
+  "eventEditorialV2.events.anniversary.image.1.alt": "Zwei Personen an einem für das Abendessen gedeckten Tisch.",
+  "eventEditorialV2.events.anniversary.image.2.alt": "Familienmitglieder verschiedener Generationen an einem Tisch.",
+  "eventEditorialV2.events.anniversary.image.3.alt": "Ein Paar hält sich in einem ruhigen Moment an den Händen."
+}

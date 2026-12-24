@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelorette-party.title": "Despedida de soltera",
+  "eventEditorialV2.bachelorette-party.subtitle": "Organiza para ti o para una persona que se casa. Acordad el programa y el presupuesto con el grupo.",
+  "eventEditorialV2.bachelorette-party.nameLabel": "Nombre de quien celebra",
+  "eventEditorialV2.bachelorette-party.invite.self": "¡Celebra mi despedida de soltera conmigo!",
+  "eventEditorialV2.bachelorette-party.invite.other": "Celebramos la despedida de soltera de {name}!",
+  "eventEditorialV2.bachelorette-party.scenario.restaurant": "En un restaurante",
+  "eventEditorialV2.bachelorette-party.scenario.day-out": "Un día juntos",
+  "eventEditorialV2.bachelorette-party.scenario.weekend": "Un fin de semana juntos",
+  "eventEditorialV2.bachelorette-party.task.prepare": "Acordar preferencias, participantes y presupuesto con el grupo",
+  "eventEditorialV2.bachelorette-party.task.invite": "Preparar y compartir las invitaciones",
+  "eventEditorialV2.bachelorette-party.task.replies": "Recoger disponibilidad y confirmaciones",
+  "eventEditorialV2.bachelorette-party.task.final": "Revisar horarios, desplazamientos y contactos",
+  "eventEditorialV2.bachelorette-party.task.party": "Seguir el programa acordado",
+  "eventEditorialV2.bachelorette-party.task.close": "Revisar los pagos finales y agradecer al grupo",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-1.alt": "Una futura esposa adulta cena con un pequeño grupo de amistades.",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-2.alt": "Amistades adultas conversan en la terraza soleada de un café.",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-3.alt": "Amistades adultas con bolsas de viaje se reúnen en el jardín de una casa de huéspedes."
+}

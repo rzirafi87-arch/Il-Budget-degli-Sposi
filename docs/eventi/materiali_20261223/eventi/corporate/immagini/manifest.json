@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "corporate-1",
+      "event": "corporate",
+      "scene": "Team",
+      "alt": {
+        "it": "Un piccolo team lavora intorno a un tavolo.",
+        "en": "A small team works around a table.",
+        "fr": "Une petite équipe travaille autour d’une table.",
+        "es": "Un pequeño equipo trabaja alrededor de una mesa.",
+        "de": "Ein kleines Team arbeitet an einem Tisch."
+      },
+      "brief": "Schermi e documenti senza dati leggibili; fotografia reale.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/corporate/corporate-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 193578,
+          "sha256": "c27741f087be9bc9ec9b6059b1a2928e71fe83ea0890acb2a9eef5d9b22c3c64",
+          "original": {
+            "path": "originali/corporate/corporate-1-wide-v2.png",
+            "sha256": "8900d1f8dc54353db19cdd973fa388a34c7193c3dea89e406aecea59e7fd19af",
+            "revision": 2
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/corporate/corporate-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 193792,
+          "sha256": "fbdedaaebbd2c751f3d6059fa46aafbcd2bd4ef0d3445371cd00c07d1924d53a",
+          "original": {
+            "path": "originali/corporate/corporate-1-mobile-v1.png",
+            "sha256": "2526ecbc48776966a152dc8b898ab841609b7c057ed60e0576db231e03a12a88",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "corporate-2",
+      "event": "corporate",
+      "scene": "Meeting",
+      "alt": {
+        "it": "Sala meeting con posti e schermo pronti per un incontro.",
+        "en": "A meeting room with seating and a screen ready for a session.",
+        "fr": "Salle de réunion avec sièges et écran prêts pour une rencontre.",
+        "es": "Sala de reuniones con asientos y pantalla preparados.",
+        "de": "Besprechungsraum mit Sitzplätzen und vorbereitetem Bildschirm."
+      },
+      "brief": "Visibile anche nel mobile, nessun logo inventato.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/corporate/corporate-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 153236,
+          "sha256": "b9e667d6e6ea7dd51b0c4560b3dffca1251c03847306a3e0b2fdeef3dd37970d",
+          "original": {
+            "path": "originali/corporate/corporate-2-wide-v1.png",
+            "sha256": "f39c1e832aa88ac25ed0e79acb42cd1455acc3788664a49eb43950ff9ddc227a",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/corporate/corporate-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 149872,
+          "sha256": "ebe3ff1934f8373d1732fa8c2dcfbfe2185c7e30da4fdc36e2716a43437a192c",
+          "original": {
+            "path": "originali/corporate/corporate-2-mobile-v1.png",
+            "sha256": "2a656fb0c397c64b65f9a751aa75eb2cc88bbeb2fae2c0f7433aa11e4d7948b6",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "corporate-3",
+      "event": "corporate",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Colleghi conversano durante un incontro aziendale.",
+        "en": "Colleagues talk during a company gathering.",
+        "fr": "Des collègues discutent lors d’un événement d’entreprise.",
+        "es": "Compañeros conversan durante un encuentro de empresa.",
+        "de": "Kollegen unterhalten sich bei einer Firmenveranstaltung."
+      },
+      "brief": "Persone diverse, tono professionale senza posa da stock eccessiva.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/corporate/corporate-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 165528,
+          "sha256": "ccd13e9d38cb730e5467abd281dba8a7533f669fc618153413fe690de15d2348",
+          "original": {
+            "path": "originali/corporate/corporate-3-wide-v1.png",
+            "sha256": "849351d2d1a9684a4e84a00c175850cb51bf2a2c1d392a669639e49c5d210cb3",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/corporate/corporate-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 178612,
+          "sha256": "c47000db8326633e7bffaf9b10cb3667233c155d7a3787475d82b2f9eaa27643",
+          "original": {
+            "path": "originali/corporate/corporate-3-mobile-v1.png",
+            "sha256": "3a7f409aba01b9761c813f472ce45759b12043a8ccfe822d70254ba5bcf41406",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

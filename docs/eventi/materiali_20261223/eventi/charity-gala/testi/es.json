@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.charity-gala.title": "Evento cultural, benéfico o gala",
+  "eventEditorialV2.events.charity-gala.subtitle": "Define la finalidad y separa organización, gastos y recaudación.",
+  "eventEditorialV2.events.charity-gala.setup.name": "Título de la iniciativa",
+  "eventEditorialV2.events.charity-gala.invite.self": "Te invitamos a {eventTitle}, una iniciativa dedicada a {purpose}.",
+  "eventEditorialV2.events.charity-gala.invite.other": "{name} te invita a {eventTitle}.",
+  "eventEditorialV2.events.charity-gala.scenario.culture": "Encuentro cultural",
+  "eventEditorialV2.events.charity-gala.scenario.charity": "Cena benéfica",
+  "eventEditorialV2.events.charity-gala.scenario.gala": "Noche de gala",
+  "eventEditorialV2.events.charity-gala.task.01": "Confirma la finalidad y el referente de la iniciativa.",
+  "eventEditorialV2.events.charity-gala.task.02": "Acuerda la sede, el aforo y el programa.",
+  "eventEditorialV2.events.charity-gala.task.03": "Revisa los textos públicos con los referentes implicados.",
+  "eventEditorialV2.events.charity-gala.task.04": "Confirma los roles, las mesas y la gestión de la recaudación prevista.",
+  "eventEditorialV2.events.charity-gala.image.1.alt": "Una sala acogedora preparada para un encuentro cultural.",
+  "eventEditorialV2.events.charity-gala.image.2.alt": "Mesas preparadas para una cena con participantes.",
+  "eventEditorialV2.events.charity-gala.image.3.alt": "Salón nocturno con mesas y un escenario iluminado."
+}

@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "anniversary-1",
+      "event": "anniversary",
+      "scene": "Cena",
+      "alt": {
+        "it": "Due persone a un tavolo apparecchiato per cena.",
+        "en": "Two people at a table set for dinner.",
+        "fr": "Deux personnes à une table dressée pour le dîner.",
+        "es": "Dos personas en una mesa preparada para cenar.",
+        "de": "Zwei Personen an einem für das Abendessen gedeckten Tisch."
+      },
+      "brief": "Gesto spontaneo, luce calda, nessun numero obbligatorio.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/anniversary/anniversary-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 299152,
+          "sha256": "156221124a484dbe0eaf41ed7d45bb7b9386c00d2d3fb843c247e9ea544614d7",
+          "original": {
+            "path": "originali/anniversary/anniversary-1-wide-v1.png",
+            "sha256": "b74dea2b995734e33ed2c2208d258ea36bfbd07f0819f4a17e64c2a7593dbb42",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/anniversary/anniversary-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 405532,
+          "sha256": "71cd5622fa665e3cdbc2ed87ec87c12383aac337096ebadefa649880fead7beb",
+          "original": {
+            "path": "originali/anniversary/anniversary-1-mobile-v1.png",
+            "sha256": "4c50d9b15e6e5bf856d403f7e410e96d1b54af94ed98b18edb80ddd0b285bae0",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "anniversary-2",
+      "event": "anniversary",
+      "scene": "Famiglia",
+      "alt": {
+        "it": "Familiari di età diverse riuniti intorno a una tavola.",
+        "en": "Family members of different ages gathered around a table.",
+        "fr": "Une famille de plusieurs générations réunie autour d’une table.",
+        "es": "Familiares de distintas edades reunidos alrededor de una mesa.",
+        "de": "Familienmitglieder verschiedener Generationen an einem Tisch."
+      },
+      "brief": "Centro leggibile in verticale, palette crema e verde.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/anniversary/anniversary-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 396942,
+          "sha256": "bc80870451e7e15f4c5fe5dab9b01d4eee9bd50774c42ac7996a07fdc56fe7db",
+          "original": {
+            "path": "originali/anniversary/anniversary-2-wide-v1.png",
+            "sha256": "a14a1eed8485e05942100af824e4714c3d83183dd2d5790637d08f31cfcc062a",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/anniversary/anniversary-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 515076,
+          "sha256": "995be3d96a8b64101d64559fdb244c2b5465a628d4fc7b12181a05a8ddf32322",
+          "original": {
+            "path": "originali/anniversary/anniversary-2-mobile-v1.png",
+            "sha256": "c243a7f77ba4dbd4b4a033e3870295f50e4d0d99bab09626ac1697b124939b2a",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "anniversary-3",
+      "event": "anniversary",
+      "scene": "Promesse",
+      "alt": {
+        "it": "Una coppia si tiene per mano durante un momento raccolto.",
+        "en": "A couple hold hands during a quiet moment.",
+        "fr": "Un couple se tient la main dans un moment intime.",
+        "es": "Una pareja se coge de la mano durante un momento íntimo.",
+        "de": "Ein Paar hält sich in einem ruhigen Moment an den Händen."
+      },
+      "brief": "Ambiente sobrio; elementi religiosi solo se scelti.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/anniversary/anniversary-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 351902,
+          "sha256": "2e2b0c31b898051a938790f117e47116bb35c3f1c7b6215f9dc4127f4ecc1000",
+          "original": {
+            "path": "originali/anniversary/anniversary-3-wide-v1.png",
+            "sha256": "99160afa505949a3827cc33c3d860db8c0e55c42a0b340c72f319b55efe3731c",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/anniversary/anniversary-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 429068,
+          "sha256": "8c24da95d811640699491fa66e7122339f38a8ee7422f53e37da5b38834f3030",
+          "original": {
+            "path": "originali/anniversary/anniversary-3-mobile-v1.png",
+            "sha256": "e67bf1c2777593e4bd02f80c8c946dcf51a837df32ab873af4b2e3b4e02cc0f6",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

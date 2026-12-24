@@ -1,0 +1,78 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Pranzo a casa",
+    "en": "Lunch at home",
+    "fr": "Repas à la maison",
+    "es": "Comida en casa",
+    "de": "Essen zu Hause"
+  },
+  "detail": "Un referente organizza la celebrazione e il pranzo domestico.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "10:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "10:30",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "photos",
+      "time": "11:20",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Fotografie facoltative",
+        "en": "Optional photos",
+        "fr": "Photos facultatives",
+        "es": "Fotografías opcionales",
+        "de": "Optionale Fotos"
+      }
+    },
+    {
+      "stage": "transfer",
+      "time": "11:35",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Spostamento",
+        "en": "Transfer",
+        "fr": "Déplacement",
+        "es": "Desplazamiento",
+        "de": "Ortswechsel"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "12:15",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    }
+  ]
+}

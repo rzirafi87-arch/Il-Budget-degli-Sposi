@@ -1,0 +1,114 @@
+[
+  {
+    "id": "gender-reveal.task.01",
+    "anchor": "party",
+    "offset_days": -28,
+    "label": {
+      "it": "Concorda cosa condividere e con chi.",
+      "en": "Agree on what to share and with whom.",
+      "fr": "Convenez des informations à partager et des destinataires.",
+      "es": "Acuerda qué compartir y con quién.",
+      "de": "Vereinbare, welche Angaben mit wem geteilt werden."
+    },
+    "condition": "Con i genitori o i referenti.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.02",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Scegli il gesto dell’annuncio e il referente.",
+      "en": "Choose the announcement moment and contact person.",
+      "fr": "Choisissez le moment de l’annonce et le référent.",
+      "es": "Elige el momento del anuncio y la persona responsable.",
+      "de": "Wähle die Form der Bekanntgabe und die Kontaktperson."
+    },
+    "condition": "Busta, cartoncino o torta; facoltativo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.03",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Conferma luogo e alternativa al coperto.",
+      "en": "Confirm the venue and indoor alternative.",
+      "fr": "Confirmez le lieu et la solution abritée.",
+      "es": "Confirma el lugar y la alternativa cubierta.",
+      "de": "Bestätige Ort und überdachte Alternative."
+    },
+    "condition": "Alternativa per lo scenario giardino.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.04",
+    "anchor": "party",
+    "offset_days": -3,
+    "label": {
+      "it": "Verifica che i messaggi non anticipino l’annuncio.",
+      "en": "Check that messages do not reveal the announcement.",
+      "fr": "Vérifiez que les messages ne dévoilent pas l’annonce.",
+      "es": "Comprueba que los mensajes no adelanten el anuncio.",
+      "de": "Prüfe, dass Nachrichten die Bekanntgabe nicht vorwegnehmen."
+    },
+    "condition": "Rileggere anteprima e allegati.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "gender-reveal.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

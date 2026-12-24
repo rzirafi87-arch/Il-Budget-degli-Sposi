@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Brunch con amici",
+    "en": "Brunch with friends",
+    "fr": "Brunch entre amis",
+    "es": "Brunch con amigos",
+    "de": "Brunch mit Freunden"
+  },
+  "currency": "EUR",
+  "budget_cap": 700,
+  "participants": 20,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 20,
+      "unit_amount": 24,
+      "paid": 120,
+      "note": "",
+      "planned": 480,
+      "due": 360,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 70,
+      "paid": 20,
+      "note": "",
+      "planned": 70,
+      "due": 50,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 50,
+      "paid": 10,
+      "note": "",
+      "planned": 50,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "activities",
+      "quantity": 1,
+      "unit_amount": 20,
+      "paid": 0,
+      "note": "",
+      "planned": 20,
+      "due": 20,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 10,
+      "paid": 0,
+      "note": "",
+      "planned": 10,
+      "due": 10,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 630,
+  "paid": 150,
+  "due": 480,
+  "overpaid": 0,
+  "margin": 70
+}

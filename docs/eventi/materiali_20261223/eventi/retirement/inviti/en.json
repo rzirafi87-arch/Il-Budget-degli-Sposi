@@ -1,0 +1,28 @@
+{
+  "audience": "Invitati selezionati",
+  "openings": {
+    "self": "I would love you to celebrate this new chapter with me.",
+    "organizer": "We’re getting together to celebrate {name}’s retirement."
+  },
+  "date_time": "On {eventDate} at {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Please reply by {rsvpDate}.",
+    "eventEditorialV2.common.where": "We will meet at {venue}, {address}."
+  },
+  "reminder": "A reminder for {eventTitle} on {eventDate} at {startTime}, at {venue}. {publicDetails}",
+  "date_only": "Save the date: {eventDate}. Time and venue will follow.",
+  "common_text_file": "../../../dati/testi_comuni/en.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

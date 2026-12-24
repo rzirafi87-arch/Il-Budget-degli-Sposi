@@ -470,6 +470,14 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131655_branch_54_first_value_activation.sql
           node scripts/run-pgtap.mjs --file supabase/tests/branch_54_activation.sql --database-url-env LOCAL_DATABASE_URL
           node scripts/test-branch54-activation-concurrency.mjs
+      - name: Apply atomic Idea Budget replacement twice and verify concurrency
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131800_atomic_budget_idea_apply.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131800_atomic_budget_idea_apply.sql
+          npm ci --ignore-scripts
+          node scripts/test-atomic-budget-concurrency.mjs
+      - name: Install atomic event update in isolated database
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131801_atomic_event_update.sql
 
       - name: Run every pgTAP suite with TAP enforcement
         run: |

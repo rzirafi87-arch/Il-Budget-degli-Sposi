@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena con le famiglie",
+    "en": "Dinner with the families",
+    "fr": "Dîner avec les familles",
+    "es": "Cena con las familias",
+    "de": "Essen mit den Familien"
+  },
+  "detail": "Tavolo e presentazioni informali.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "19:45",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "dinner",
+      "time": "20:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Cena",
+        "en": "Dinner",
+        "fr": "Dîner",
+        "es": "Cena",
+        "de": "Abendessen"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "21:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "23:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

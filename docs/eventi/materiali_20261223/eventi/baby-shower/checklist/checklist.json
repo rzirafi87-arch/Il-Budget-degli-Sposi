@@ -1,0 +1,114 @@
+[
+  {
+    "id": "baby-shower.task.01",
+    "anchor": "party",
+    "offset_days": -28,
+    "label": {
+      "it": "Concorda formula e durata con chi festeggia.",
+      "en": "Agree on format and duration with those celebrating.",
+      "fr": "Convenez du format et de la durée avec les personnes fêtées.",
+      "es": "Acuerda formato y duración con quienes celebran.",
+      "de": "Vereinbare Format und Dauer mit den gefeierten Personen."
+    },
+    "condition": "All’avvio.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.02",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Conferma spazio e servizio per gli ospiti.",
+      "en": "Confirm the venue and refreshments.",
+      "fr": "Confirmez le lieu et la restauration.",
+      "es": "Confirma el espacio y el servicio para invitados.",
+      "de": "Bestätige Ort und Verpflegung."
+    },
+    "condition": "Secondo scenario.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.03",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Scegli le attività desiderate e i materiali.",
+      "en": "Choose the desired activities and materials.",
+      "fr": "Choisissez les activités souhaitées et le matériel.",
+      "es": "Elige las actividades deseadas y los materiales.",
+      "de": "Wähle gewünschte Aktivitäten und Materialien."
+    },
+    "condition": "Tutte facoltative.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.04",
+    "anchor": "party",
+    "offset_days": -3,
+    "label": {
+      "it": "Verifica tempi, sedute e indicazioni per l’arrivo.",
+      "en": "Check timing, seating and arrival details.",
+      "fr": "Vérifiez les horaires, les places assises et l’arrivée.",
+      "es": "Revisa horarios, asientos e indicaciones de llegada.",
+      "de": "Prüfe Zeiten, Sitzplätze und Ankunftshinweise."
+    },
+    "condition": "Aggiornare solo i dettagli pubblici.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "baby-shower.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

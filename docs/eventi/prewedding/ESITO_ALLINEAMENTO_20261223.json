@@ -1,0 +1,356 @@
+{
+  "date": "2026-12-23",
+  "repo": "rzirafi87-arch/Il-Budget-degli-Sposi",
+  "code_sha": "ab592c2e332763a517121f3f88c746f97ad96a31",
+  "code_tree": "8bd7c94132b98b8ef1b996e97ffe4ae7d6216f3d",
+  "code_base": "aae9beb4b906e96503ccaff0eead3a123f5c719a",
+  "documentation_base": "38b33e7a820a572f5e091130eaeeb3659ea96e18",
+  "run_id": 51398367019,
+  "run_url": "https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/actions/runs/51398367019",
+  "jobs": [
+    {
+      "id": 158810861372,
+      "name": "full-schema",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run supabase/setup-cli@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Start disposable Supabase stack without remote credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Rebuild canonical schema and apply only isolated celebration migrations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify creation, authorization, retries and rollback on complete schema",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify canonical workspace, payments, isolation, privileges and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify pre-wedding canonical lifecycle and isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify actual concurrent payment and revision races on isolated database",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Reload isolated REST schema and probe real Auth before the browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Authenticated lifecycle in five languages at 360 and 390 CSS pixels",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Destroy disposable stack",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    },
+    {
+      "id": 158810861854,
+      "name": "synthetic",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run npm test -- --runInBand --silent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install isolated PostgreSQL WASM runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Synthetic SQL drill without external databases or credentials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 158810862077,
+      "name": "recovery-inputs",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check protected recovery input availability without reading or printing values",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        }
+      ]
+    }
+  ],
+  "local": {
+    "jest_tests": 1172,
+    "jest_suites": 167,
+    "typecheck": "PASS",
+    "build": "PASS"
+  },
+  "remote": {
+    "jest_tests": 1172,
+    "jest_suites": 167,
+    "typecheck": "PASS",
+    "pglite_checks": 67,
+    "full_schema": "PASS",
+    "canonical_prewedding": "PASS",
+    "concurrency": "PASS",
+    "real_auth": "PASS",
+    "chromium_cases": 44,
+    "widths": [
+      360,
+      390
+    ],
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "lifecycle_matrix": {
+      "birthday it": 2,
+      "fifty it": 2,
+      "bachelor-party it": 2,
+      "bachelorette-party it": 2,
+      "birthday en": 2,
+      "fifty en": 2,
+      "bachelor-party en": 2,
+      "bachelorette-party en": 2,
+      "birthday fr": 2,
+      "fifty fr": 2,
+      "bachelor-party fr": 2,
+      "bachelorette-party fr": 2,
+      "birthday es": 2,
+      "fifty es": 2,
+      "bachelor-party es": 2,
+      "bachelorette-party es": 2,
+      "birthday de": 2,
+      "fifty de": 2,
+      "bachelor-party de": 2,
+      "bachelorette-party de": 2
+    },
+    "seven_event_navigation_cases": 2,
+    "security_cases": 2,
+    "teardown": "PASS"
+  },
+  "limits": [
+    "Chromium viewport only; real Safari/iOS not tested",
+    "Static gallery browser QA not run",
+    "No persistent PR100 backend migration or public release",
+    "Original 13 material packages do not certify application integration",
+    "recovery-inputs job checks secret presence only, not backup/config recovery"
+  ],
+  "logs_read": true,
+  "filtered_log": [
+    "2026-12-23T17:48:48.9612735Z psql:database/tests/celebration_preview_create.sql:54: NOTICE:  PASS_CELEBRATION_CREATION_FULL_SCHEMA",
+    "2026-12-23T17:48:49.1161730Z psql:database/tests/celebration_workspace.sql:88: NOTICE:  PASS_CELEBRATION_WORKSPACE_FULL_SCHEMA",
+    "2026-12-23T17:48:49.2227766Z psql:database/tests/prewedding_celebrations.sql:41: NOTICE:  PASS_PREWEDDING_CANONICAL_LIFECYCLE",
+    "2026-12-23T17:48:49.4126994Z PASS_CELEBRATION_MULTICONNECTION: identical replay once; competing deposits one commit/one conflict; overpayment rejected; exact settlement",
+    "2026-12-23T17:48:49.5032481Z PASS_CELEBRATION_UUID_COLLISION_RACES: expense, guest and private contact preserve event ownership",
+    "2026-12-23T17:48:49.5274579Z PASS_CELEBRATION_CONCURRENCY_CLEANUP",
+    "2026-12-23T17:48:49.8139723Z PASS_ISOLATED_AUTH_HEALTH",
+    "2026-12-23T17:48:49.8849372Z PASS_ISOLATED_POSTGREST_FUNCTION_VISIBLE",
+    "2026-12-23T17:48:50.1276744Z PASS_ISOLATED_REAL_AUTH_CREATE_AND_LOGIN",
+    "2026-12-23T17:48:50.2310838Z PASS_ISOLATED_AUTH_PROBE_CLEANUP",
+    "2026-12-23T17:50:17.7006468Z PASS_AUTHENTICATED_CELEBRATION birthday it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:24.1967872Z PASS_AUTHENTICATED_CELEBRATION fifty it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:30.9828977Z PASS_AUTHENTICATED_CELEBRATION bachelor-party it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:37.6728438Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:44.5501668Z PASS_AUTHENTICATED_CELEBRATION birthday en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:51.2282163Z PASS_AUTHENTICATED_CELEBRATION fifty en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:50:58.0930104Z PASS_AUTHENTICATED_CELEBRATION bachelor-party en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:04.7856963Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:11.4943456Z PASS_AUTHENTICATED_CELEBRATION birthday fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:18.0978911Z PASS_AUTHENTICATED_CELEBRATION fifty fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:24.8160703Z PASS_AUTHENTICATED_CELEBRATION bachelor-party fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:31.8485925Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:39.1484984Z PASS_AUTHENTICATED_CELEBRATION birthday es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:46.3436841Z PASS_AUTHENTICATED_CELEBRATION fifty es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:51:53.0380671Z PASS_AUTHENTICATED_CELEBRATION bachelor-party es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:52:00.1449607Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:52:07.1706693Z PASS_AUTHENTICATED_CELEBRATION birthday de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:52:13.8592541Z PASS_AUTHENTICATED_CELEBRATION fifty de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:52:20.5330753Z PASS_AUTHENTICATED_CELEBRATION bachelor-party de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:52:27.3717742Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:53:24.2063856Z PASS_PRIVATE_SEVEN_EVENT_NAVIGATION; authorized selection, ordinary entry and return; five locales; Chromium viewport only",
+    "2026-12-23T17:53:29.1178443Z PASS_CELEBRATION_SECURITY_CLEANUP",
+    "2026-12-23T17:53:36.5700796Z PASS_AUTHENTICATED_CELEBRATION birthday it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:53:43.4053171Z PASS_AUTHENTICATED_CELEBRATION fifty it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:53:50.3820455Z PASS_AUTHENTICATED_CELEBRATION bachelor-party it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:53:57.1173574Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party it; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:03.9224661Z PASS_AUTHENTICATED_CELEBRATION birthday en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:11.0324918Z PASS_AUTHENTICATED_CELEBRATION fifty en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:17.9848658Z PASS_AUTHENTICATED_CELEBRATION bachelor-party en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:24.6754525Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party en; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:31.4177092Z PASS_AUTHENTICATED_CELEBRATION birthday fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:38.0610051Z PASS_AUTHENTICATED_CELEBRATION fifty fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:44.7010336Z PASS_AUTHENTICATED_CELEBRATION bachelor-party fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:51.6154963Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party fr; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:54:58.3879425Z PASS_AUTHENTICATED_CELEBRATION birthday es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:04.9982559Z PASS_AUTHENTICATED_CELEBRATION fifty es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:11.6200993Z PASS_AUTHENTICATED_CELEBRATION bachelor-party es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:18.4325293Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party es; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:25.1942051Z PASS_AUTHENTICATED_CELEBRATION birthday de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:31.9893723Z PASS_AUTHENTICATED_CELEBRATION fifty de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:38.9589375Z PASS_AUTHENTICATED_CELEBRATION bachelor-party de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:55:45.7335769Z PASS_AUTHENTICATED_CELEBRATION bachelorette-party de; creation/save/reload/logout/login/switch/isolation; Chromium viewport only",
+    "2026-12-23T17:56:42.1458881Z PASS_PRIVATE_SEVEN_EVENT_NAVIGATION; authorized selection, ordinary entry and return; five locales; Chromium viewport only",
+    "2026-12-23T17:56:47.1186008Z PASS_CELEBRATION_SECURITY_CLEANUP",
+    "2026-12-23T17:56:47.2372932Z   44 passed (6.7m)",
+    "2026-12-23T17:57:03.1949135Z Stopped supabase local development setup."
+  ]
+}

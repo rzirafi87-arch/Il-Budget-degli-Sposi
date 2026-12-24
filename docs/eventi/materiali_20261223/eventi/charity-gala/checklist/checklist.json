@@ -1,0 +1,114 @@
+[
+  {
+    "id": "charity-gala.task.01",
+    "anchor": "party",
+    "offset_days": -60,
+    "label": {
+      "it": "Conferma finalità e referente dell’iniziativa.",
+      "en": "Confirm the initiative’s purpose and contact person.",
+      "fr": "Confirmez la finalité et le référent de l’initiative.",
+      "es": "Confirma la finalidad y el referente de la iniciativa.",
+      "de": "Bestätige Zweck und Kontaktperson der Initiative."
+    },
+    "condition": "Raccolta solo se esplicitamente selezionata.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.02",
+    "anchor": "party",
+    "offset_days": -45,
+    "label": {
+      "it": "Concorda sede, capienza e programma.",
+      "en": "Agree on the venue, capacity and programme.",
+      "fr": "Convenez du lieu, de la capacité et du programme.",
+      "es": "Acuerda la sede, el aforo y el programa.",
+      "de": "Vereinbare Ort, Kapazität und Programm."
+    },
+    "condition": "Tutti gli scenari.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.03",
+    "anchor": "party",
+    "offset_days": -30,
+    "label": {
+      "it": "Verifica i testi pubblici con i referenti coinvolti.",
+      "en": "Check public wording with the relevant contacts.",
+      "fr": "Vérifiez les textes publics avec les référents concernés.",
+      "es": "Revisa los textos públicos con los referentes implicados.",
+      "de": "Prüfe öffentliche Texte mit den zuständigen Kontaktpersonen."
+    },
+    "condition": "Finalità, destinatario e informazioni dei partner solo se confermati.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.04",
+    "anchor": "party",
+    "offset_days": -7,
+    "label": {
+      "it": "Conferma ruoli, tavoli e gestione della raccolta prevista.",
+      "en": "Confirm roles, seating and any planned fundraising arrangements.",
+      "fr": "Confirmez les rôles, les tables et l’organisation de la collecte prévue.",
+      "es": "Confirma los roles, las mesas y la gestión de la recaudación prevista.",
+      "de": "Bestätige Rollen, Tische und eine gegebenenfalls geplante Spendensammlung."
+    },
+    "condition": "Nessuna transazione avviata dall’app nel perimetro editoriale.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "charity-gala.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.engagement-party.title": "Verlobungsfeier",
+  "eventEditorialV2.events.engagement-party.subtitle": "Feiert eure Verlobung so, wie es zu euch passt.",
+  "eventEditorialV2.events.engagement-party.setup.name": "Namen des Paares",
+  "eventEditorialV2.events.engagement-party.invite.self": "Wir haben uns verlobt und möchten mit dir feiern.",
+  "eventEditorialV2.events.engagement-party.invite.other": "Wir laden dich zur Verlobungsfeier von {name} ein.",
+  "eventEditorialV2.events.engagement-party.scenario.home": "Treffen zu Hause",
+  "eventEditorialV2.events.engagement-party.scenario.dinner": "Essen mit den Familien",
+  "eventEditorialV2.events.engagement-party.scenario.party": "Feier mit Freunden",
+  "eventEditorialV2.events.engagement-party.task.01": "Stimme Feier und Bekanntgabe mit dem Paar ab.",
+  "eventEditorialV2.events.engagement-party.task.02": "Bestätige Ort, Tisch und Format.",
+  "eventEditorialV2.events.engagement-party.task.03": "Bereite die Einladung ohne verpflichtenden Hochzeitstermin vor.",
+  "eventEditorialV2.events.engagement-party.task.04": "Vereinbare gegebenenfalls Beiträge und Fotos.",
+  "eventEditorialV2.events.engagement-party.image.1.alt": "Ein Paar und Freunde an einem Tisch zu Hause.",
+  "eventEditorialV2.events.engagement-party.image.2.alt": "Zwei Familien unterhalten sich beim Essen.",
+  "eventEditorialV2.events.engagement-party.image.3.alt": "Ein Paar stößt mit Freunden in einer Location an."
+}

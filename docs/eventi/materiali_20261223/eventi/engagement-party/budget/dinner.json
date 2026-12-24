@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena con le famiglie",
+    "en": "Dinner with the families",
+    "fr": "Dîner avec les familles",
+    "es": "Cena con las familias",
+    "de": "Essen mit den Familien"
+  },
+  "currency": "EUR",
+  "budget_cap": 1300,
+  "participants": 24,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 24,
+      "unit_amount": 40,
+      "paid": 250,
+      "note": "",
+      "planned": 960,
+      "due": 710,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 90,
+      "paid": 20,
+      "note": "",
+      "planned": 90,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 75,
+      "paid": 25,
+      "note": "",
+      "planned": 75,
+      "due": 50,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 0,
+      "note": "",
+      "planned": 80,
+      "due": 80,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 15,
+      "paid": 0,
+      "note": "",
+      "planned": 15,
+      "due": 15,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1220,
+  "paid": 295,
+  "due": 925,
+  "overpaid": 0,
+  "margin": 80
+}

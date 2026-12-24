@@ -1,0 +1,679 @@
+{
+  "slug": "retirement",
+  "registry_key": "retirement",
+  "title": {
+    "it": "Festa di pensionamento",
+    "en": "Retirement party",
+    "fr": "Fête de départ à la retraite",
+    "es": "Fiesta de jubilación",
+    "de": "Abschiedsfeier zum Ruhestand"
+  },
+  "subtitle": {
+    "it": "Organizza il saluto e i ricordi con tempi semplici.",
+    "en": "Plan the farewell and memories at an easy pace.",
+    "fr": "Préparez le départ et les souvenirs en toute simplicité.",
+    "es": "Organiza la despedida y los recuerdos con sencillez.",
+    "de": "Plane Abschied und Erinnerungen in einem passenden Rahmen."
+  },
+  "name_label": {
+    "it": "Nome di chi festeggia",
+    "en": "Name of the person celebrating",
+    "fr": "Prénom de la personne fêtée",
+    "es": "Nombre de quien celebra",
+    "de": "Name der gefeierten Person"
+  },
+  "purpose": "Organizzare una festa e un saluto, senza entrare nel calcolo o nelle pratiche della pensione.",
+  "setup": [
+    "Per me o per un’altra persona.",
+    "Nome, formula e data della festa, distinta dall’ultimo giorno di lavoro.",
+    "Invitati e referente per eventuali interventi.",
+    "Messaggi o fotografie facoltativi, da condividere con permesso.",
+    "Budget dell’evento e, se presente, regalo collettivo su registro separato.",
+    "Paese, valuta, luogo e durata prevista."
+  ],
+  "dashboard": [
+    "Programma e momento dei saluti.",
+    "Conferme e pasti.",
+    "Messaggi e foto facoltativi.",
+    "Budget della festa.",
+    "Referente del regalo, se scelto, separato dalle spese."
+  ],
+  "tasks": [
+    {
+      "id": "retirement.task.01",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Concorda il tipo di saluto con chi festeggia.",
+        "en": "Agree on the farewell format with the person celebrating.",
+        "fr": "Convenez du format avec la personne fêtée.",
+        "es": "Acuerda el tipo de despedida con quien celebra.",
+        "de": "Stimme die Form des Abschieds mit der gefeierten Person ab."
+      },
+      "condition": "Niente sorpresa presunta.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Prenota lo spazio e concorda il menù.",
+        "en": "Book the venue and agree on the menu.",
+        "fr": "Réservez le lieu et convenez du menu.",
+        "es": "Reserva el espacio y acuerda el menú.",
+        "de": "Reserviere den Ort und vereinbare das Menü."
+      },
+      "condition": "Secondo scenario.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Raccogli i messaggi che possono essere condivisi.",
+        "en": "Collect messages that may be shared.",
+        "fr": "Recueillez les messages autorisés à être partagés.",
+        "es": "Recoge los mensajes que se pueden compartir.",
+        "de": "Sammle Nachrichten, die geteilt werden dürfen."
+      },
+      "condition": "Facoltativo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.04",
+      "anchor": "party",
+      "offset_days": -3,
+      "label": {
+        "it": "Conferma l’ordine dei saluti e il referente.",
+        "en": "Confirm the order of speeches and the contact person.",
+        "fr": "Confirmez l’ordre des interventions et le référent.",
+        "es": "Confirma el orden de las intervenciones y el referente.",
+        "de": "Bestätige die Reihenfolge der Beiträge und die Kontaktperson."
+      },
+      "condition": "Interventi brevi, sempre facoltativi.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "retirement.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "work",
+      "label": {
+        "it": "Saluto sul lavoro",
+        "en": "Workplace farewell",
+        "fr": "Départ au travail",
+        "es": "Despedida en el trabajo",
+        "de": "Abschied am Arbeitsplatz"
+      },
+      "detail": "Breve momento con il team, senza dati lavorativi riservati.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 400,
+        "participants": 20,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 20,
+            "unit_amount": 12,
+            "paid": 60,
+            "note": "",
+            "planned": 240,
+            "due": 180,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 20,
+            "note": "",
+            "planned": 60,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 15,
+            "paid": 0,
+            "note": "",
+            "planned": 15,
+            "due": 15,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 335,
+        "paid": 80,
+        "due": 255,
+        "overpaid": 0,
+        "margin": 65
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "16:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "16:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": {
+        "it": "Cena con colleghi e amici",
+        "en": "Dinner with colleagues and friends",
+        "fr": "Dîner avec collègues et amis",
+        "es": "Cena con compañeros y amigos",
+        "de": "Essen mit Kollegen und Freunden"
+      },
+      "detail": "Lista unica, menù e interventi facoltativi.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1700,
+        "participants": 30,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 30,
+            "unit_amount": 40,
+            "paid": 300,
+            "note": "",
+            "planned": 1200,
+            "due": 900,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 110,
+            "paid": 30,
+            "note": "",
+            "planned": 110,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 70,
+            "paid": 20,
+            "note": "",
+            "planned": 70,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 0,
+            "note": "",
+            "planned": 120,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 0,
+            "note": "",
+            "planned": 60,
+            "due": 60,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1580,
+        "paid": 350,
+        "due": 1230,
+        "overpaid": 0,
+        "margin": 120
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:45",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "21:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "label": {
+        "it": "Festa con familiari e amici",
+        "en": "Family and friends celebration",
+        "fr": "Fête avec les proches",
+        "es": "Fiesta con familiares y amigos",
+        "de": "Feier mit Familie und Freunden"
+      },
+      "detail": "Scenario personale, senza riferimenti aziendali imposti.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1000,
+        "participants": 25,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 25,
+            "unit_amount": 25,
+            "paid": 100,
+            "note": "",
+            "planned": 625,
+            "due": 525,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 30,
+            "note": "",
+            "planned": 100,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 20,
+            "note": "",
+            "planned": 80,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 45,
+            "paid": 0,
+            "note": "",
+            "planned": 45,
+            "due": 45,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 10,
+            "paid": 0,
+            "note": "",
+            "planned": 10,
+            "due": 10,
+            "overpaid": 0
+          }
+        ],
+        "planned": 860,
+        "paid": 150,
+        "due": 710,
+        "overpaid": 0,
+        "margin": 140
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "12:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "15:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Mi piacerebbe festeggiare con te l’inizio di una nuova fase.",
+      "en": "I would love you to celebrate this new chapter with me.",
+      "fr": "J’aimerais fêter avec vous le début de cette nouvelle étape.",
+      "es": "Me gustaría celebrar contigo el comienzo de esta nueva etapa.",
+      "de": "Ich möchte den Beginn dieses neuen Abschnitts mit dir feiern."
+    },
+    {
+      "it": "Ci ritroviamo per festeggiare il pensionamento di {name}.",
+      "en": "We’re getting together to celebrate {name}’s retirement.",
+      "fr": "Nous nous retrouvons pour fêter le départ à la retraite de {name}.",
+      "es": "Nos reunimos para celebrar la jubilación de {name}.",
+      "de": "Wir treffen uns, um den Ruhestand von {name} zu feiern."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "retirement-1",
+      "scene": "Lavoro",
+      "alt": {
+        "it": "Colleghi riuniti per un piccolo saluto in ufficio.",
+        "en": "Colleagues gathered for a small farewell at the office.",
+        "fr": "Des collègues réunis pour un départ au bureau.",
+        "es": "Compañeros reunidos para una despedida en la oficina.",
+        "de": "Kollegen bei einem kleinen Abschied im Büro."
+      },
+      "brief": "Nessun documento o schermo leggibile.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "retirement-2",
+      "scene": "Cena",
+      "alt": {
+        "it": "Persone intorno a un tavolo durante un saluto.",
+        "en": "People around a table during a farewell.",
+        "fr": "Des personnes réunies autour d’une table pour un départ.",
+        "es": "Personas alrededor de una mesa durante una despedida.",
+        "de": "Menschen an einem Tisch bei einer Abschiedsfeier."
+      },
+      "brief": "Emozione naturale, nessun simbolo legato all’età.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "retirement-3",
+      "scene": "Famiglia",
+      "alt": {
+        "it": "Un gruppo familiare brinda in un ambiente raccolto.",
+        "en": "A family group makes a toast in a small setting.",
+        "fr": "Une famille porte un toast dans un cadre intime.",
+        "es": "Un grupo familiar brinda en un ambiente íntimo.",
+        "de": "Eine Familie stößt in gemütlicher Runde an."
+      },
+      "brief": "Toni caldi, persone centrali, nessun marchio imposto.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Data festa e ultimo giorno di lavoro sono campi distinti.",
+    "Regalo collettivo e contributi non riducono automaticamente il costo della festa.",
+    "Interventi e fotografie si pubblicano solo dopo una scelta esplicita."
+  ],
+  "example": "Una collega organizza una cena per 30 persone. Chiede a tre persone un breve saluto e raccoglie i messaggi autorizzati. Con limite 1.700 euro il previsto è 1.580 e il pagato 350. Il contributo al regalo resta su una lista separata. Il rientro ripristina lo stesso programma e le risposte.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/retirement.ts",
+    "api": "src/app/api/my/retirement-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "218d442164e14120655e63050cce2b6788db8060",
+    "api_sha": "c6a60ca083654c750366246065e19a214d7daf66",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/retirement-1.jpg",
+      "public/images/carousels/retirement-2.jpg",
+      "public/images/carousels/retirement-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+    "proposed_namespace": "eventEditorialV2.events.retirement",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

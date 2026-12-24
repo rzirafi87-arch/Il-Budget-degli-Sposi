@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-23",
+  "status": "PASS_PRIVATE_NAVIGATION",
+  "code_sha": "aae9beb4b906e96503ccaff0eead3a123f5c719a",
+  "branch": "cloud/restart-20261215",
+  "pull_request": 100,
+  "preview": {
+    "id": "dpl_CuAGEJqp8HpK9tRy4cKvu52FALfB",
+    "state": "READY",
+    "target": "preview",
+    "api_target": null,
+    "url": "https://il-budget-degli-sposi-6obu5bq8v-rzirafi87-archs-projects.vercel.app/it/anteprima/feste",
+    "sha": "aae9beb4b906e96503ccaff0eead3a123f5c719a"
+  },
+  "workflow": {
+    "id": 51337497269,
+    "url": "https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/actions/runs/51337497269",
+    "conclusion": "success",
+    "jobs": {
+      "synthetic": 158600040647,
+      "full_schema": 158600041402,
+      "recovery_inputs": 158600041365
+    }
+  },
+  "checks": {
+    "unit": {
+      "status": "PASS",
+      "tests": 1151,
+      "suites": 166,
+      "failed": 0,
+      "skipped": 0,
+      "local": true,
+      "remote": true
+    },
+    "typescript": "PASS",
+    "changed_files_lint": "PASS",
+    "local_build": "PASS",
+    "remote_build": "PASS",
+    "pglite_checks": 49,
+    "full_schema_creation_and_workspace": "PASS",
+    "multiconnection_payments_and_uuid_races": "PASS",
+    "browser": {
+      "status": "PASS",
+      "cases": 24,
+      "locales": [
+        "it",
+        "en",
+        "fr",
+        "es",
+        "de"
+      ],
+      "widths": [
+        360,
+        390
+      ],
+      "engine": "Chromium",
+      "five_event_navigation": {
+        "events": [
+          "wedding",
+          "baptism",
+          "eighteenth",
+          "birthday",
+          "fifty"
+        ],
+        "combinations": 50,
+        "scope": [
+          "authorized selection",
+          "ordinary wizard entry",
+          "return to saved events"
+        ]
+      },
+      "celebration_lifecycle": [
+        "creation",
+        "budget",
+        "quote to expense",
+        "deposit and settlement",
+        "guests",
+        "contacts",
+        "programme/checklist",
+        "private invitation",
+        "reload",
+        "logout/login",
+        "event isolation",
+        "section navigation retaining drafts",
+        "reopen details panel"
+      ]
+    },
+    "fixture_cleanup": "PASS; synthetic identities/data removed and disposable stack destroyed"
+  },
+  "persistent_backend": {
+    "ref": "qrfvnvixmbqtezrzjpeu",
+    "data_mutations_by_agent": "none in this phase",
+    "personal_review_account_and_data": "preserved"
+  },
+  "configuration": {
+    "new_override": {
+      "key": "NEXT_PUBLIC_EIGHTEENTH_PREVIEW",
+      "value": "1",
+      "target": [
+        "preview"
+      ],
+      "gitBranch": "cloud/restart-20261215"
+    },
+    "existing_five_branch_overrides": "unchanged",
+    "sso": "all_except_custom_domains; unchanged",
+    "shared_qa": "unchanged",
+    "production": "unchanged",
+    "paid_services_enabled": false
+  },
+  "limitations": [
+    "No new real Safari/iOS certification",
+    "Five-event matrix certifies entry/selection/return; historical module QA remains scoped",
+    "No public capability activation or Production release",
+    "No tester invitations sent"
+  ],
+  "backup_gate": {
+    "status": "STOP",
+    "auth_export_access_configured": false,
+    "recovery_config_bundle_configured": false,
+    "note": "Presence check only; workflow SUCCESS does not certify backup/configuration recovery"
+  },
+  "separate_branch_observed": {
+    "branch": "feature/prewedding-events-20261221",
+    "sha": "ab13cf26f6ad8c8c08ef48c466f8bc30625b63b9",
+    "deployment_state": "READY",
+    "functional_review": "not performed in this phase; check before subsequent integration"
+  }
+}
