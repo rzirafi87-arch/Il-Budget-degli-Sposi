@@ -148,7 +148,7 @@ export default function CurrentEventSelector() {
         <option value="" disabled>{t("choose")}</option>
         {payload.events.map((item) => (
           <option key={item.id} value={item.id}>
-            {item.name || item.eventType}{item.date ? ` · ${item.date.slice(0, 10)}` : ""}{item.capability.availabilityStatus === "COMING_SOON" && !(celebrationPreview && isCelebrationType(item.eventType)) ? ` · ${t("soon")}` : ""}
+            {item.name || item.eventType}{item.date ? ` · ${item.date.slice(0, 10)}` : ""}{item.capability.availabilityStatus === "COMING_SOON" && !(celebrationPreview && (isCelebrationType(item.eventType) || item.eventType === "baptism")) ? ` · ${t("soon")}` : ""}
           </option>
         ))}
       </select>

@@ -10,6 +10,8 @@ import {
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+import { isCelebrationType } from "@/features/events/celebrations/model";
+import { privateCreationDestination } from "@/lib/eventDestination";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -165,6 +167,12 @@ export default function SelectEventTypePage() {
     }));
   }, [t]);
 
+  // Published celebrations and the baptism have their own planners: open them
+  // instead of the wedding-style setup, which still accepts only READY types.
+  const plannerRoute = (slug: string) => !privatePreview ? null
+    : isCelebrationType(slug) ? `/${locale}/anteprima/feste?type=${slug}`
+    : slug === "baptism" ? privateCreationDestination(locale, slug) : null;
+
   const visibleEvents = events.filter(event => normalizeSearch(`${event.label} ${event.slug}`).includes(normalizeSearch(query)));
 
   async function handleSelect(code: string) {
@@ -254,7 +262,8 @@ export default function SelectEventTypePage() {
           </form>
         ) : <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {visibleEvents.map((event) => {
-            const isReady = event.capability.availabilityStatus === "READY";
+            const route = plannerRoute(event.slug);
+            const isReady = event.capability.availabilityStatus === "READY" || !!route;
             const isSelected = selected === event.slug;
             return (
               <button
@@ -268,7 +277,7 @@ export default function SelectEventTypePage() {
                       : "border-border shadow-sm hover:border-primary"
                     : "cursor-not-allowed border-border/60 opacity-75"
                 }`}
-                onClick={() => event.slug === "eighteenth" ? setSelected(event.slug) : void handleSelect(event.slug)}
+                onClick={() => route ? router.push(route) : event.slug === "eighteenth" ? setSelected(event.slug) : void handleSelect(event.slug)}
                 aria-pressed={isSelected}
                 aria-disabled={!isReady}
                 aria-describedby={!isReady ? `event-type-${event.slug}-status` : undefined}
