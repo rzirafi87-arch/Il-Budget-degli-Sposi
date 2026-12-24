@@ -146,6 +146,7 @@ jobs:
         run: npx playwright test --config=playwright.celebrations.config.ts
       - name: Roll the database back with data present and compare with the Production schema
         run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/seed-before-rollback.sql
           q="select (select count(*) from public.events)||'/'||(select count(*) from public.expenses)||'/'||(select count(*) from public.guests)||'/'||(select count(*) from auth.users)"
           before=$(psql "$LOCAL_DATABASE_URL" -At -c "$q")
           echo "rows events/expenses/guests/users before rollback: $before"
@@ -153,6 +154,7 @@ jobs:
           after=$(psql "$LOCAL_DATABASE_URL" -At -c "$q")
           echo "rows after rollback: $after"
           test "$before" = "$after"
+          case "$before" in 0/*|*/0/*) echo "Rollback drill had no data"; exit 1;; esac
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-rollback.txt"
           diff -u "$RUNNER_TEMP/schema-production.txt" "$RUNNER_TEMP/schema-after-rollback.txt"
           echo "Rollback returns exactly to the Production schema."
