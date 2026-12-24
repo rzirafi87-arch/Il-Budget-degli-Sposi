@@ -27,6 +27,8 @@ on:
       - 'e2e/celebration-lifecycle.spec.ts'
       - 'playwright.celebrations.config.ts'
       - '.github/workflows/celebrations-isolated.yml'
+      - 'scripts/rollback/**'
+      - 'scripts/rebuild-local-supabase.sh'
 permissions:
   contents: read
 concurrency:
@@ -108,9 +110,14 @@ jobs:
             echo "NEXT_PUBLIC_EIGHTEENTH_PREVIEW=1"
             echo "NEXT_TELEMETRY_DISABLED=1"
           } >> "$GITHUB_ENV"
-      - name: Rebuild canonical schema and apply only isolated celebration migrations
+      - name: Rebuild the Production schema, record it, then apply the nine release migrations
         run: |
-          bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          REBUILD_STOP_AFTER=20261123131956_baptism_restore_client_rpc_grants.sql bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-production.txt"
+          wc -l "$RUNNER_TEMP/schema-production.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261125100634_baptism_revision_parent_cascade_guard.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261125102641_eighteenth_party_plan_revision.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261125104656_eighteenth_partial_payments.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261129084925_celebration_party_plans.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215153635_celebration_preview_create.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215175000_celebration_workspace.sql
@@ -137,6 +144,30 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Authenticated lifecycle in five languages at 360 and 390 CSS pixels
         run: npx playwright test --config=playwright.celebrations.config.ts
+      - name: Roll the database back with data present and compare with the Production schema
+        run: |
+          q="select (select count(*) from public.events)||'/'||(select count(*) from public.expenses)||'/'||(select count(*) from public.guests)||'/'||(select count(*) from auth.users)"
+          before=$(psql "$LOCAL_DATABASE_URL" -At -c "$q")
+          echo "rows events/expenses/guests/users before rollback: $before"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/feste-release-rollback.sql
+          after=$(psql "$LOCAL_DATABASE_URL" -At -c "$q")
+          echo "rows after rollback: $after"
+          test "$before" = "$after"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-rollback.txt"
+          diff -u "$RUNNER_TEMP/schema-production.txt" "$RUNNER_TEMP/schema-after-rollback.txt"
+          echo "Rollback returns exactly to the Production schema."
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/feste-release-rollback.sql
+          echo "Rollback is safe to run twice."
+      - name: Re-apply the release after a rollback
+        run: |
+          for m in 20261125100634_baptism_revision_parent_cascade_guard 20261125102641_eighteenth_party_plan_revision \
+            20261125104656_eighteenth_partial_payments 20261129084925_celebration_party_plans \
+            20261215153635_celebration_preview_create 20261215175000_celebration_workspace \
+            20261221090000_prewedding_celebration_support 20261223190000_ceremony_celebration_support \
+            20261224090000_ceremony_guest_details; do
+            psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f "supabase/migrations/$m.sql"
+          done
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
       - uses: actions/upload-artifact@v4
         if: always()
         with:

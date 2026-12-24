@@ -71,4 +71,8 @@ do
     apply scripts/preflight-branch53-seat-integrity.sql
   fi
   apply "supabase/migrations/$migration"
+  # Optional stop point, e.g. the last migration already applied in Production.
+  if [[ -n "${REBUILD_STOP_AFTER:-}" && "$migration" == "$REBUILD_STOP_AFTER" ]]; then
+    break
+  fi
 done
