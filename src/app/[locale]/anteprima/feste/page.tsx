@@ -1,6 +1,7 @@
 import { isCelebrationType } from '@/features/events/celebrations/model';
 import { notFound } from 'next/navigation';
 import CelebrationHub from '@/features/events/celebrations/CelebrationHub';
+import { privateEventPreviewEnabled } from '@/lib/privateEventPreview';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Anteprima feste', robots: { index: false, follow: false } };
@@ -11,7 +12,7 @@ export default async function CelebrationPreview({ params, searchParams }: {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ eventId?: string; type?: string }>;
 }) {
-  if (process.env.CELEBRATION_PREVIEW !== '1' || process.env.VERCEL_ENV === 'production') notFound();
+  if (!privateEventPreviewEnabled()) notFound();
   const { locale } = await params;
   const { eventId, type } = await searchParams;
   if (eventId === undefined && (type === undefined || isCelebrationType(type))) {

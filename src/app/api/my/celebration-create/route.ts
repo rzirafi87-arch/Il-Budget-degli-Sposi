@@ -4,6 +4,7 @@ import { CURRENT_EVENT_COOKIE, resolveCurrentEvent } from '@/lib/currentEvent';
 import { getServiceClient } from '@/lib/supabaseServer';
 import { generatePublicId } from '@/lib/publicId';
 import { parseCelebrationPlan } from '@/features/events/celebrations/model';
+import { privateEventPreviewEnabled } from '@/lib/privateEventPreview';
 
 export const runtime = 'nodejs';
 const json = (body: unknown, status: number) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -11,7 +12,7 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 
 // Dedicated preview creation never changes the public registration capabilities.
 export async function POST(req: NextRequest) {
-  if (process.env.CELEBRATION_PREVIEW !== '1' || process.env.VERCEL_ENV === 'production') return json({ error: 'NOT_FOUND' }, 404);
+  if (!privateEventPreviewEnabled()) return json({ error: 'NOT_FOUND' }, 404);
   try {
     const { userId } = await requireUser(req);
     const raw = await req.text();

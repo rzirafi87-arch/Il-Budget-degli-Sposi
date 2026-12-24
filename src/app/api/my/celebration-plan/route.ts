@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireFinancialAccess, financialErrorResponse } from '@/lib/financialAuthorization';
 import { getServiceClient } from '@/lib/supabaseServer';
 import { emptyCelebrationPlan, parseCelebrationPlan, isCelebrationType } from '@/features/events/celebrations/model';
+import { privateEventPreviewEnabled } from '@/lib/privateEventPreview';
 
 export const runtime = 'nodejs';
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-const enabled = () => process.env.CELEBRATION_PREVIEW === '1' && process.env.VERCEL_ENV !== 'production';
+const enabled = privateEventPreviewEnabled;
 const supported = isCelebrationType;
 
 export async function GET(req: NextRequest) {

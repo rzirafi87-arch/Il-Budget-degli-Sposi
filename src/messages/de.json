@@ -661,6 +661,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Junggesellenabschied",
+    "bachelorette-party": "Junggesellinnenabschied",
     "wedding": "Hochzeit",
     "baptism": "Taufe",
     "eighteenth": "18. Geburtstag",

@@ -282,6 +282,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Bachelor party",
+    "bachelorette-party": "Bachelorette party",
     "wedding": "Wedding",
     "baptism": "Baptism",
     "eighteenth": "18th Birthday",

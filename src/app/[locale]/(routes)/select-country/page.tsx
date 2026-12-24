@@ -31,7 +31,6 @@ export default function SelectCountryPage() {
   useEffect(() => {
     if (!selectedCountry) return;
     let active = true;
-    setTradition(null);
     fetch(`/api/traditions?country=${encodeURIComponent(selectedCountry)}`)
       .then((r) => r.json())
       .then((d) => { if (active) setTradition((d.traditions && d.traditions[0]) || null); })
@@ -76,6 +75,7 @@ export default function SelectCountryPage() {
   }, [selectedCountry]);
 
   function handleSelect(code: string) {
+    setTradition(null);
     setSelectedCountry(code);
   }
 

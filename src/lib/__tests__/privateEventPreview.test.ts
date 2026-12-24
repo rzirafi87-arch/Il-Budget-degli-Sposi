@@ -18,3 +18,12 @@ it('enables it on the explicitly configured Preview', () => {
   process.env.CELEBRATION_PREVIEW = '1'; process.env.VERCEL_ENV = 'preview';
   expect(privateEventPreviewEnabled()).toBe(true);
 });
+it('opens the celebrations on Production only with the separate public switch', () => {
+  const prior = process.env.CELEBRATIONS_PUBLIC;
+  delete process.env.CELEBRATION_PREVIEW; process.env.VERCEL_ENV = 'production';
+  process.env.CELEBRATIONS_PUBLIC = '0';
+  expect(privateEventPreviewEnabled()).toBe(false);
+  process.env.CELEBRATIONS_PUBLIC = '1';
+  expect(privateEventPreviewEnabled()).toBe(true);
+  if (prior === undefined) delete process.env.CELEBRATIONS_PUBLIC; else process.env.CELEBRATIONS_PUBLIC = prior;
+});

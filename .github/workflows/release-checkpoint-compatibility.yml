@@ -96,7 +96,7 @@ jobs:
           echo "ISOLATED_RESTORE=PASS; PRODUCTION_BACKUP_NOT_VERIFIED" >> "$GITHUB_STEP_SUMMARY"
       - name: Reapply B54 migration to verify idempotence
         working-directory: new-schema
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131655_branch_54_first_value_activation.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017132156_branch_54_first_value_activation.sql
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Build application against ephemeral Supabase
