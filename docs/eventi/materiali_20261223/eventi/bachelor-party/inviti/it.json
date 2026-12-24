@@ -1,0 +1,28 @@
+{
+  "audience": "Invitati selezionati",
+  "openings": {
+    "self": "Festeggio il mio addio al celibato: vieni anche tu!",
+    "organizer": "Festeggiamo l’addio al celibato di {name}!"
+  },
+  "date_time": "Il {eventDate}, alle {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Conferma entro il {rsvpDate}.",
+    "eventEditorialV2.common.where": "Ci vediamo a {venue}, {address}."
+  },
+  "reminder": "Ti ricordiamo {eventTitle} il {eventDate}, alle {startTime}, a {venue}. {publicDetails}",
+  "date_only": "Segna la data: {eventDate}. Orari e luogo seguiranno.",
+  "common_text_file": "../../../dati/testi_comuni/it.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

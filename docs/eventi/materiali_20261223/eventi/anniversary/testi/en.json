@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.anniversary.title": "Wedding anniversary",
+  "eventEditorialV2.events.anniversary.subtitle": "A day for your story, in the way you choose.",
+  "eventEditorialV2.events.anniversary.setup.name": "Couple’s names",
+  "eventEditorialV2.events.anniversary.invite.self": "We’re celebrating our anniversary and would love you to join us.",
+  "eventEditorialV2.events.anniversary.invite.other": "You’re invited to celebrate {name}’s wedding anniversary.",
+  "eventEditorialV2.events.anniversary.scenario.dinner": "Intimate dinner",
+  "eventEditorialV2.events.anniversary.scenario.family": "Family celebration",
+  "eventEditorialV2.events.anniversary.scenario.vows": "Vow renewal and celebration",
+  "eventEditorialV2.events.anniversary.task.01": "Agree on the format with the couple or contact person.",
+  "eventEditorialV2.events.anniversary.task.02": "Book the chosen table or venue.",
+  "eventEditorialV2.events.anniversary.task.03": "Ask whether to collect photos and messages.",
+  "eventEditorialV2.events.anniversary.task.04": "Agree on the time and place for the vow renewal.",
+  "eventEditorialV2.events.anniversary.image.1.alt": "Two people at a table set for dinner.",
+  "eventEditorialV2.events.anniversary.image.2.alt": "Family members of different ages gathered around a table.",
+  "eventEditorialV2.events.anniversary.image.3.alt": "A couple hold hands during a quiet moment."
+}

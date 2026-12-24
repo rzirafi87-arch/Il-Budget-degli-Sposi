@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelor-party.title": "Bachelor party",
+  "eventEditorialV2.bachelor-party.subtitle": "Plan for yourself or for someone getting married. Agree on the programme and budget with the group.",
+  "eventEditorialV2.bachelor-party.nameLabel": "Name of the person celebrating",
+  "eventEditorialV2.bachelor-party.invite.self": "Join me for my bachelor party!",
+  "eventEditorialV2.bachelor-party.invite.other": "Join us for the bachelor party of {name}!",
+  "eventEditorialV2.bachelor-party.scenario.restaurant": "At a restaurant",
+  "eventEditorialV2.bachelor-party.scenario.day-out": "A day together",
+  "eventEditorialV2.bachelor-party.scenario.weekend": "A weekend together",
+  "eventEditorialV2.bachelor-party.task.prepare": "Agree on preferences, participants and budget with the group",
+  "eventEditorialV2.bachelor-party.task.invite": "Prepare and share invitations",
+  "eventEditorialV2.bachelor-party.task.replies": "Collect availability and confirmations",
+  "eventEditorialV2.bachelor-party.task.final": "Recheck times, travel and contacts",
+  "eventEditorialV2.bachelor-party.task.party": "Follow the agreed programme",
+  "eventEditorialV2.bachelor-party.task.close": "Check final payments and thank the group",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-1.alt": "An adult groom-to-be shares dinner with a small group of friends.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-2.alt": "Adult friends walk along a quiet lakeside path.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-3.alt": "Adult friends with small travel bags arrive in a guesthouse courtyard."
+}

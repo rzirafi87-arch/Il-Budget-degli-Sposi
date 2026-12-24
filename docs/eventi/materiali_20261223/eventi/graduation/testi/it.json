@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.graduation.title": "Laurea",
+  "eventEditorialV2.events.graduation.subtitle": "Tieni distinti proclamazione e festa.",
+  "eventEditorialV2.events.graduation.setup.name": "Nome di chi si laurea",
+  "eventEditorialV2.events.graduation.invite.self": "Festeggio la mia laurea e mi farebbe piacere averti con me!",
+  "eventEditorialV2.events.graduation.invite.other": "Festeggiamo la laurea di {name} e ci farebbe piacere averti con noi.",
+  "eventEditorialV2.events.graduation.scenario.toast": "Brindisi vicino all’università",
+  "eventEditorialV2.events.graduation.scenario.dinner": "Cena con familiari e amici",
+  "eventEditorialV2.events.graduation.scenario.venue": "Festa in locale",
+  "eventEditorialV2.events.graduation.task.01": "Verifica posti e ingresso per la proclamazione.",
+  "eventEditorialV2.events.graduation.task.02": "Concorda luogo e formula della festa.",
+  "eventEditorialV2.events.graduation.task.03": "Salva e comunica l’orario quando l’università lo annuncia.",
+  "eventEditorialV2.events.graduation.task.04": "Conferma il numero definitivo al locale.",
+  "eventEditorialV2.events.graduation.image.1.alt": "Amici alzano i calici vicino all’università.",
+  "eventEditorialV2.events.graduation.image.2.alt": "Familiari e amici a cena intorno a una tavola apparecchiata.",
+  "eventEditorialV2.events.graduation.image.3.alt": "Amici conversano accanto al buffet in un locale."
+}

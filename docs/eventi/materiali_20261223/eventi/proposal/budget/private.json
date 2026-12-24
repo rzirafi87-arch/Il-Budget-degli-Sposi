@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Momento privato",
+    "en": "Private moment",
+    "fr": "Moment privé",
+    "es": "Momento privado",
+    "de": "Privater Moment"
+  },
+  "currency": "EUR",
+  "budget_cap": 250,
+  "participants": 2,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 2,
+      "unit_amount": 45,
+      "paid": 20,
+      "note": "",
+      "planned": 90,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 30,
+      "paid": 0,
+      "note": "",
+      "planned": 30,
+      "due": 30,
+      "overpaid": 0
+    },
+    {
+      "category": "transport",
+      "quantity": 1,
+      "unit_amount": 20,
+      "paid": 0,
+      "note": "",
+      "planned": 20,
+      "due": 20,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "ring",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 140,
+  "paid": 20,
+  "due": 120,
+  "overpaid": 0,
+  "margin": 110
+}

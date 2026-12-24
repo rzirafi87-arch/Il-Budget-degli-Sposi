@@ -1,0 +1,154 @@
+name: Celebrations isolated checks
+on:
+  pull_request:
+    branches: [main, integration/project-completion-20261128, feature/celebrations-20261129, cloud/restart-20261215, feature/prewedding-events-20261221]
+    paths:
+      - 'src/features/events/celebrations/**'
+      - 'src/lib/eventDestination.ts'
+      - 'src/lib/onboardingRouting.ts'
+      - 'src/lib/privateEventPreview.ts'
+      - 'src/components/PrivateEventPreview.tsx'
+      - 'src/components/__tests__/privateEvent*.test.tsx'
+      - 'src/app/api/my/celebration-plan/**'
+      - 'src/app/api/my/celebration-create/**'
+      - 'src/app/api/my/celebration-workspace/**'
+      - 'src/app/**/anteprima/feste/**'
+      - 'src/app/__tests__/celebration-preview-gate.test.tsx'
+      - 'supabase/migrations/*celebration*'
+      - 'supabase/migrations/20261224090000_ceremony_guest_details.sql'
+      - 'scripts/tests/celebration-plans-pglite.mjs'
+      - 'database/tests/celebration_preview_create.sql'
+      - 'database/tests/celebration_workspace.sql'
+      - 'database/tests/prewedding_celebrations.sql'
+      - 'database/tests/ceremony_celebrations.sql'
+      - 'database/tests/ceremony_guest_details.sql'
+      - 'scripts/tests/celebration-workspace-concurrency.mjs'
+      - 'scripts/tests/celebration-stack-probe.mjs'
+      - 'e2e/celebration-lifecycle.spec.ts'
+      - 'playwright.celebrations.config.ts'
+      - '.github/workflows/celebrations-isolated.yml'
+permissions:
+  contents: read
+concurrency:
+  group: celebrations-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  recovery-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check protected recovery input availability without reading or printing values
+        env:
+          AUTH_EXPORT_ACCESS: ${{ secrets.BACKUP_SUPABASE_ACCESS_TOKEN }}
+          RECOVERY_CONFIG: ${{ secrets.PRODUCTION_RECOVERY_CONFIG_BUNDLE }}
+        run: |
+          if test -n "$AUTH_EXPORT_ACCESS"; then
+            echo 'AUTH_EXPORT_ACCESS_CONFIGURED=yes' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'AUTH_EXPORT_ACCESS_CONFIGURED=no' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -n "$RECOVERY_CONFIG"; then
+            echo 'RECOVERY_CONFIG_BUNDLE_CONFIGURED=yes' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'RECOVERY_CONFIG_BUNDLE_CONFIGURED=no' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo 'PRESENCE_ONLY; NOT_CONFIG_COVERAGE_OR_RESTORE_PASS' | tee -a "$GITHUB_STEP_SUMMARY"
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test -- --runInBand --silent
+      - run: npm run typecheck
+      - name: Install isolated PostgreSQL WASM runtime
+        run: npm install --prefix "$RUNNER_TEMP/celebration-sql" --no-save --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.1
+      - name: Synthetic SQL drill without external databases or credentials
+        run: CELEBRATION_PGLITE_MODULE="$RUNNER_TEMP/celebration-sql/node_modules/@electric-sql/pglite/dist/index.js" node scripts/tests/celebration-plans-pglite.mjs
+  full-schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      LOCAL_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Start disposable Supabase stack without remote credentials
+        run: |
+          mkdir .supabase-celebrations
+          cd .supabase-celebrations
+          supabase init
+          supabase start
+          supabase status -o env > status.env
+          set -a
+          source status.env
+          set +a
+          for value in "$API_URL" "$ANON_KEY" "$SERVICE_ROLE_KEY"; do echo "::add-mask::$value"; done
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "CELEBRATION_PREVIEW=1"
+            echo "NEXT_PUBLIC_EIGHTEENTH_PREVIEW=1"
+            echo "NEXT_TELEMETRY_DISABLED=1"
+          } >> "$GITHUB_ENV"
+      - name: Rebuild canonical schema and apply only isolated celebration migrations
+        run: |
+          bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261129084925_celebration_party_plans.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215153635_celebration_preview_create.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261215175000_celebration_workspace.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221090000_prewedding_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261223190000_ceremony_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261224090000_ceremony_guest_details.sql
+      - name: Verify creation, authorization, retries and rollback on complete schema
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
+      - name: Verify canonical workspace, payments, isolation, privileges and rollback
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_workspace.sql
+      - name: Verify pre-wedding canonical lifecycle and isolation
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/prewedding_celebrations.sql
+      - name: Verify graduation, communion and confirmation lifecycle and isolation
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_celebrations.sql
+      - name: Verify ceremony replies, meals and family shares
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
+      - name: Verify actual concurrent payment and revision races on isolated database
+        run: node scripts/tests/celebration-workspace-concurrency.mjs
+      - name: Reload isolated REST schema and probe real Auth before the browser
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
+          node scripts/tests/celebration-stack-probe.mjs
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Authenticated lifecycle in five languages at 360 and 390 CSS pixels
+        run: npx playwright test --config=playwright.celebrations.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: celebration-isolated-results
+          path: |
+            celebration-isolated-results.json
+            test-results/**/error-context.md
+          retention-days: 7
+      - name: Destroy disposable stack
+        if: always()
+        run: |
+          if test -d .supabase-celebrations/supabase; then
+            cd .supabase-celebrations
+            supabase stop --no-backup
+          fi

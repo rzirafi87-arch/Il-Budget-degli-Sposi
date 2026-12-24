@@ -56,7 +56,16 @@ for migration in \
   20261017094331_branch_53_table_mutation_acl_followup.sql \
   20261017094350_branch_53_late_upload_guard_followup.sql \
   20261017104931_branch_53_document_download_hardening.sql \
-  20261123131655_branch_54_first_value_activation.sql
+  20261123131655_branch_54_first_value_activation.sql \
+  20261123131705_branch_57_private_rls_hardening.sql \
+  20261123131800_atomic_budget_idea_apply.sql \
+  20261123131801_atomic_event_update.sql \
+  20261123131802_baptism_family_plans.sql \
+  20261123131955_baptism_family_validation.sql \
+  20261123131956_baptism_restore_client_rpc_grants.sql \
+  20261125100634_baptism_revision_parent_cascade_guard.sql \
+  20261125102641_eighteenth_party_plan_revision.sql \
+  20261125104656_eighteenth_partial_payments.sql
 do
   if [[ "$migration" == "20261017093734_branch_53_transactional_tables.sql" ]]; then
     apply scripts/preflight-branch53-seat-integrity.sql

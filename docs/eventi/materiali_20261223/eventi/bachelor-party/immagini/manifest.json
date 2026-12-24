@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "bachelor-party-1",
+      "event": "bachelor-party",
+      "scene": "Cena",
+      "alt": {
+        "it": "Un futuro sposo adulto cena con un piccolo gruppo di amici.",
+        "en": "An adult groom-to-be shares dinner with a small group of friends.",
+        "fr": "Un futur marié adulte dîne avec un petit groupe de proches.",
+        "es": "Un futuro esposo adulto cena con un pequeño grupo de amistades.",
+        "de": "Ein erwachsener Bräutigam in spe isst mit einer kleinen Freundesgruppe."
+      },
+      "brief": "Interno di un ristorante semplice ed elegante, tavolo apparecchiato, luce serale calda. Gruppo adulto misto, gesti spontanei, nessuna scritta o costume obbligatorio.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelor-party/bachelor-party-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 152974,
+          "sha256": "77306005b2936542e23c665069c1761a39fce573fb2e9fcce21be08df03392ab",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-1-wide-v1.png",
+            "sha256": "220401f2b2b888c3862bf940a5bf88d4f1b793f0d443cc092fe566eb26ab5395",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelor-party/bachelor-party-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 177376,
+          "sha256": "3984f40213ed181fc7e2f97834a25d0a75c151f613fc485fe56e5eeeb6e757e0",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-1-mobile-v1.png",
+            "sha256": "4e8d88fe44ab3ea6da561d064da54a5fecb62867c4efd8876a4c7198f95b05b0",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bachelor-party-2",
+      "event": "bachelor-party",
+      "scene": "Giornata insieme",
+      "alt": {
+        "it": "Amici adulti camminano lungo un tranquillo sentiero vicino al lago.",
+        "en": "Adult friends walk along a quiet lakeside path.",
+        "fr": "Des amis adultes marchent sur un chemin calme au bord d’un lac.",
+        "es": "Amistades adultas pasean por un sendero tranquilo junto al lago.",
+        "de": "Erwachsene Freunde gehen auf einem ruhigen Weg am See spazieren."
+      },
+      "brief": "Camminata informale di giorno su percorso piano vicino al lago, piccolo gruppo adulto centrale, abiti comuni, nessuna attività estrema.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelor-party/bachelor-party-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 436626,
+          "sha256": "3c9db567f66665aa19d44975f742314ed36ff3b0a8b3fb1c4ae9b8b315608157",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-2-wide-v1.png",
+            "sha256": "6b09125689b5e75b117d8f781db6166733cc255812d8b03ad886b6e97313a6d1",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelor-party/bachelor-party-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 524760,
+          "sha256": "f62865c584ed41d0599b303129d1ee92eaa31991291e22f0f959d1408adbb6d8",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-2-mobile-v1.png",
+            "sha256": "a46e9daaaeb46a07c09368badbbdeef5c138788f9529940a97f3f8fafd1371a7",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bachelor-party-3",
+      "event": "bachelor-party",
+      "scene": "Weekend",
+      "alt": {
+        "it": "Amici adulti con piccoli bagagli arrivano nel cortile di una casa per ospiti.",
+        "en": "Adult friends with small travel bags arrive in a guesthouse courtyard.",
+        "fr": "Des amis adultes avec de petits bagages arrivent dans la cour d’une maison d’hôtes.",
+        "es": "Amistades adultas con bolsas pequeñas llegan al patio de una casa de huéspedes.",
+        "de": "Erwachsene Freunde mit kleinen Reisetaschen kommen im Hof eines Gästehauses an."
+      },
+      "brief": "Cortile di una casa per ospiti accessibile, arrivo di giorno con borse per un breve soggiorno, gruppo adulto raccolto, nessun marchio o destinazione reale dichiarata.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelor-party/bachelor-party-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 402984,
+          "sha256": "837661a781cc1ce6c5d55285a8536bdcc1619dbf33f201fc7509e0fea3a48f1c",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-3-wide-v1.png",
+            "sha256": "4ccb7ef5cd9409701f002fa3af76dd0ebffdfc804d1e8a374e2488c116b0b691",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelor-party/bachelor-party-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 447876,
+          "sha256": "1144c0405dcc34fc98334b13b49f3cc4875c9ff1829de1b4a507d7ee7f35e062",
+          "original": {
+            "path": "originali/bachelor-party/bachelor-party-3-mobile-v1.png",
+            "sha256": "d0355a3322e5f5462b1290ede7d6bc574a7fc3cfc9476f818a287a5601b44a42",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

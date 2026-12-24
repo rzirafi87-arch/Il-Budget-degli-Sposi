@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Rinnovo delle promesse e festa",
+    "en": "Vow renewal and celebration",
+    "fr": "Renouvellement des vœux et fête",
+    "es": "Renovación de votos y fiesta",
+    "de": "Erneuerung des Eheversprechens und Feier"
+  },
+  "currency": "EUR",
+  "budget_cap": 3000,
+  "participants": 40,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 40,
+      "unit_amount": 42,
+      "paid": 400,
+      "note": "",
+      "planned": 1680,
+      "due": 1280,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 350,
+      "paid": 100,
+      "note": "",
+      "planned": 350,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 100,
+      "note": "",
+      "planned": 300,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 180,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 0,
+      "note": "",
+      "planned": 250,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "ceremony",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 2760,
+  "paid": 650,
+  "due": 2110,
+  "overpaid": 0,
+  "margin": 240
+}

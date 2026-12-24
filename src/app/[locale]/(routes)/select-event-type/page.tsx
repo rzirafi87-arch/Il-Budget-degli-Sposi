@@ -9,6 +9,7 @@ import {
 } from "@/lib/eventTypeCapabilities";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -58,6 +59,7 @@ const STATUS_COPY = {
 } as const;
 
 export default function SelectEventTypePage() {
+  const privatePreview = usePrivateEventPreview();
   const t = useTranslations();
   const journeyT = useTranslations("branch54");
   const router = useRouter();
@@ -66,9 +68,24 @@ export default function SelectEventTypePage() {
   const language = (["it", "en", "es", "fr", "de"] as const).find((item) => item === locale) || "it";
   const statusCopy = STATUS_COPY[language];
   const [tradition, setTradition] = useState<WeddingTradition | null>(null);
+  const [partyDetails, setPartyDetails] = useState({ name: "", date: "", budget: "" });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const searchCopy = {
+    it: { search: "Cerca un evento", empty: "Nessun evento trovato", back: "Cambia tipo di evento" },
+    en: { search: "Search for an event", empty: "No events found", back: "Change event type" },
+    fr: { search: "Rechercher un événement", empty: "Aucun événement trouvé", back: "Changer de type d’événement" },
+    es: { search: "Buscar un evento", empty: "No se encontraron eventos", back: "Cambiar tipo de evento" },
+    de: { search: "Veranstaltung suchen", empty: "Keine Veranstaltungen gefunden", back: "Veranstaltungsart ändern" },
+  }[language];
+  const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(locale).trim();
   const [selected, setSelected] = useState<string>("");
+  useEffect(() => {
+    if (!privatePreview) return;
+    const requested = new URLSearchParams(window.location.search).get('event');
+    if ((requested === 'wedding' || requested === 'eighteenth') && getEventTypeCapability(requested).availabilityStatus === 'READY') setSelected(requested);
+  }, [privatePreview]);
   const [accessChecked, setAccessChecked] = useState(false);
   const [accessError, setAccessError] = useState<string | null>(null);
   const [accessAttempt, setAccessAttempt] = useState(0);
@@ -148,6 +165,8 @@ export default function SelectEventTypePage() {
     }));
   }, [t]);
 
+  const visibleEvents = events.filter(event => normalizeSearch(`${event.label} ${event.slug}`).includes(normalizeSearch(query)));
+
   async function handleSelect(code: string) {
     const capability = getEventTypeCapability(code);
     if (saving || capability.availabilityStatus !== "READY") return;
@@ -155,9 +174,6 @@ export default function SelectEventTypePage() {
     setSaving(true);
     setError(null);
     try {
-      localStorage.setItem("eventType", code);
-      document.cookie = `eventType=${code}; Path=/; Max-Age=15552000; SameSite=Lax`;
-      window.dispatchEvent(new CustomEvent("event-type-changed", { detail: code }));
       setSelected(code);
 
       const { data, error: sessionError } = await getBrowserClient().auth.getSession();
@@ -173,12 +189,16 @@ export default function SelectEventTypePage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${accessToken}`,
         },
-        body: JSON.stringify({ eventType: code, country, language: locale, createAdditional }),
+        body: JSON.stringify({ eventType: code, country, language: locale, createAdditional, ...(code === "eighteenth" ? { ...partyDetails, budget: Number(partyDetails.budget) } : {}) }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload.ok) {
         throw new Error(payload.error || statusCopy.genericError);
       }
+
+      localStorage.setItem("eventType", code);
+      document.cookie = `eventType=${code}; Path=/; Max-Age=15552000; SameSite=Lax`;
+      window.dispatchEvent(new CustomEvent("event-type-changed", { detail: code }));
 
       router.replace(`/${locale}/dashboard`);
     } catch {
@@ -214,10 +234,26 @@ export default function SelectEventTypePage() {
           {t("onboarding.selectEventTypeTitle")}
         </h1>
 
-        {tradition && <div className="mb-6"><WeddingTraditionInfo tradition={tradition} /></div>}
+        {selected === "wedding" && tradition && <div className="mb-6"><WeddingTraditionInfo tradition={tradition} /></div>}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {events.map((event) => {
+        {selected !== "eighteenth" && <label className="mb-4 grid gap-2">
+          <span>{searchCopy.search}</span>
+          <input type="search" value={query} disabled={saving} onChange={event => setQuery(event.target.value)} className="w-full rounded-xl border border-gray-300 bg-white p-3" />
+        </label>}
+        {selected !== "eighteenth" && visibleEvents.length === 0 && <p role="status" className="mb-4">{searchCopy.empty}</p>}
+        {selected === "eighteenth" ? (
+          <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void handleSelect(selected); }}>
+            <button type="button" disabled={saving} className="app-button app-button--secondary" onClick={() => { setSelected(""); setError(null); }}>{searchCopy.back}</button>
+            {(["name", "date", "budget"] as const).map(key => <label key={key} className="grid gap-1">
+              {t("party18." + key)}
+              <input required type={{ name: "text", date: "date", budget: "number" }[key]}
+                maxLength={120} min={key === "budget" ? 0 : undefined} step={key === "budget" ? "0.01" : undefined}
+                value={partyDetails[key]} onChange={e => setPartyDetails({ ...partyDetails, [key]: e.target.value })} />
+            </label>)}
+            <button disabled={saving} className="app-button app-button--primary">{t("party18.start")}</button>
+          </form>
+        ) : <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {visibleEvents.map((event) => {
             const isReady = event.capability.availabilityStatus === "READY";
             const isSelected = selected === event.slug;
             return (
@@ -232,7 +268,7 @@ export default function SelectEventTypePage() {
                       : "border-border shadow-sm hover:border-primary"
                     : "cursor-not-allowed border-border/60 opacity-75"
                 }`}
-                onClick={() => void handleSelect(event.slug)}
+                onClick={() => event.slug === "eighteenth" ? setSelected(event.slug) : void handleSelect(event.slug)}
                 aria-pressed={isSelected}
                 aria-disabled={!isReady}
                 aria-describedby={!isReady ? `event-type-${event.slug}-status` : undefined}
@@ -264,7 +300,7 @@ export default function SelectEventTypePage() {
               </button>
             );
           })}
-        </div>
+        </div>}
 
         {saving && <p className="mt-6 text-center font-semibold text-[#7A8A74]">{statusCopy.creating}</p>}
         {error && <p className="mt-6 text-center font-semibold text-red-600" role="alert">{error}</p>}

@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena con colleghi e amici",
+    "en": "Dinner with colleagues and friends",
+    "fr": "Dîner avec collègues et amis",
+    "es": "Cena con compañeros y amigos",
+    "de": "Essen mit Kollegen und Freunden"
+  },
+  "detail": "Lista unica, menù e interventi facoltativi.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "19:45",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "dinner",
+      "time": "20:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Cena",
+        "en": "Dinner",
+        "fr": "Dîner",
+        "es": "Cena",
+        "de": "Abendessen"
+      }
+    },
+    {
+      "stage": "speeches",
+      "time": "21:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Interventi concordati",
+        "en": "Agreed contributions",
+        "fr": "Interventions convenues",
+        "es": "Intervenciones acordadas",
+        "de": "Vereinbarte Beiträge"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "23:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

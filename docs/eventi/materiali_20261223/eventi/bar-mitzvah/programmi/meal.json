@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione e pranzo",
+    "en": "Celebration and meal",
+    "fr": "Célébration et repas",
+    "es": "Celebración y comida",
+    "de": "Feier mit Essen"
+  },
+  "detail": "Presenze distinte e richieste alimentari concordate.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "Con la comunità",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "Con la comunità",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "transfer",
+      "time": "Da concordare",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Spostamento",
+        "en": "Transfer",
+        "fr": "Déplacement",
+        "es": "Desplazamiento",
+        "de": "Ortswechsel"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "13:00, esempio",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    }
+  ]
+}

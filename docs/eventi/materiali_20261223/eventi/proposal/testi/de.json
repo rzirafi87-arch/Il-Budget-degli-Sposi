@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.events.proposal.title": "Heiratsantrag",
+  "eventEditorialV2.events.proposal.subtitle": "Plane einen privaten Moment mit den Details, die euch wichtig sind.",
+  "eventEditorialV2.events.proposal.setup.name": "Privater Projekttitel",
+  "eventEditorialV2.events.proposal.invite.self": "Ich bitte dich um vertrauliche Hilfe bei einem geplanten Moment.",
+  "eventEditorialV2.events.proposal.invite.other": "Vertrauliche Nachricht für Helfende beim Plan von {name}.",
+  "eventEditorialV2.events.proposal.scenario.private": "Privater Moment",
+  "eventEditorialV2.events.proposal.scenario.dinner": "Essen an einem gewählten Ort",
+  "eventEditorialV2.events.proposal.scenario.gathering": "Antrag mit anschließendem Treffen",
+  "eventEditorialV2.events.proposal.task.01": "Wähle einen Rahmen, der zu den Wünschen des Paares passt.",
+  "eventEditorialV2.events.proposal.task.02": "Prüfe Ort und Alternative vertraulich.",
+  "eventEditorialV2.events.proposal.task.03": "Bestätige gegebenenfalls berechtigte Helfende.",
+  "eventEditorialV2.events.proposal.task.04": "Vereinbare, wann der Plan beendet oder verschoben wird.",
+  "eventEditorialV2.events.proposal.task.guests": "Prüfe Absprachen mit Helfenden vertraulich.",
+  "eventEditorialV2.events.proposal.task.reminder": "Prüfe Absprachen mit Helfenden vertraulich.",
+  "eventEditorialV2.events.proposal.image.1.alt": "Zwei Personen gehen an einem ruhigen Ort spazieren.",
+  "eventEditorialV2.events.proposal.image.2.alt": "Ein Tisch für zwei mit warmem Licht und wenigen Blumen.",
+  "eventEditorialV2.events.proposal.image.3.alt": "Ein gedeckter Tisch für eine kleine Gruppe."
+}

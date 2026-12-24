@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.quinceanera.title": "Quinceañera",
+  "eventEditorialV2.events.quinceanera.subtitle": "Una fiesta de quince años según las decisiones de la familia.",
+  "eventEditorialV2.events.quinceanera.setup.name": "Nombre de quien celebra",
+  "eventEditorialV2.events.quinceanera.invite.self": "Celebro mis quince años y me encantaría que me acompañaras.",
+  "eventEditorialV2.events.quinceanera.invite.other": "Te invitamos a celebrar los quince años de {name}.",
+  "eventEditorialV2.events.quinceanera.scenario.family": "Fiesta familiar",
+  "eventEditorialV2.events.quinceanera.scenario.ceremony": "Ceremonia y recepción",
+  "eventEditorialV2.events.quinceanera.scenario.dance": "Fiesta con baile",
+  "eventEditorialV2.events.quinceanera.task.01": "Elige qué tradiciones incluir en la fiesta.",
+  "eventEditorialV2.events.quinceanera.task.02": "Acuerda la celebración opcional con la comunidad.",
+  "eventEditorialV2.events.quinceanera.task.03": "Confirma el lugar, el menú y la música elegida.",
+  "eventEditorialV2.events.quinceanera.task.04": "Ensaya solo los momentos que habéis elegido.",
+  "eventEditorialV2.events.quinceanera.image.1.alt": "Una familia reunida alrededor de una tarta de fiesta.",
+  "eventEditorialV2.events.quinceanera.image.2.alt": "Entrada de una iglesia preparada para recibir a una familia.",
+  "eventEditorialV2.events.quinceanera.image.3.alt": "Un pequeño grupo baila en un salón decorado."
+}

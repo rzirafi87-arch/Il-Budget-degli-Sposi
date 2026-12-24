@@ -1,0 +1,681 @@
+{
+  "slug": "confirmation",
+  "registry_key": "confirmation",
+  "title": {
+    "it": "Cresima",
+    "en": "Confirmation",
+    "fr": "Confirmation",
+    "es": "Confirmación",
+    "de": "Firmung"
+  },
+  "subtitle": {
+    "it": "Organizza la cerimonia e il ritrovo secondo gli accordi con la comunità.",
+    "en": "Plan the ceremony and gathering with your community.",
+    "fr": "Organisez la cérémonie et la rencontre avec votre communauté.",
+    "es": "Organiza la ceremonia y el encuentro con tu comunidad.",
+    "de": "Plane Zeremonie und Beisammensein mit deiner Gemeinde."
+  },
+  "name_label": {
+    "it": "Nome di chi riceve la Cresima",
+    "en": "Name of the person being confirmed",
+    "fr": "Nom de la personne qui reçoit la confirmation",
+    "es": "Nombre de quien recibe la Confirmación",
+    "de": "Name der Person, die gefirmt wird"
+  },
+  "purpose": "Conservare la dicitura richiesta per il nome, il suggerimento rinominabile Padrino o Madrina e la scena di una persona adulta accompagnata.",
+  "setup": [
+    "Per me o per un’altra persona; nessuna età presupposta.",
+    "Nome facoltativo, programma e data anche da definire.",
+    "Paese e valuta; partecipanti e budget completabili più tardi.",
+    "Comunità e luogo della cerimonia.",
+    "Padrino o Madrina come ruolo rinominabile, persona facoltativa.",
+    "Incontri concordati con titolo, data, ora e luogo senza scadenze religiose imposte."
+  ],
+  "dashboard": [
+    "Programma e indicazioni condivisibili.",
+    "Prossima attività o incontro concordato.",
+    "Accordi privati con la comunità.",
+    "Ospiti e conferme per il ricevimento scelto.",
+    "Budget, residuo e messaggio da copiare."
+  ],
+  "tasks": [
+    {
+      "id": "confirmation.task.01",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Concorda con la comunità data e dettagli della cerimonia.",
+        "en": "Agree on the ceremony date and details with the community.",
+        "fr": "Convenez de la date et des détails avec la communauté.",
+        "es": "Acuerda la fecha y los detalles con la comunidad.",
+        "de": "Vereinbare Datum und Einzelheiten mit der Gemeinde."
+      },
+      "condition": "All’avvio; data effettiva quando concordata.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.02",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Annota gli incontri e i ruoli concordati.",
+        "en": "Record agreed meetings and roles.",
+        "fr": "Notez les rencontres et les rôles convenus.",
+        "es": "Anota los encuentros y los roles acordados.",
+        "de": "Notiere vereinbarte Treffen und Rollen."
+      },
+      "condition": "Solo se pertinenti.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.03",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Conferma il luogo del pranzo o dell’aperitivo.",
+        "en": "Confirm the lunch or reception venue.",
+        "fr": "Confirmez le lieu du repas ou de l’apéritif.",
+        "es": "Confirma el lugar de la comida o del aperitivo.",
+        "de": "Bestätige den Ort für Essen oder Empfang."
+      },
+      "condition": "Esclusa sola cerimonia.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.04",
+      "anchor": "party",
+      "offset_days": -7,
+      "label": {
+        "it": "Ricontrolla orari, ritrovo e accessi.",
+        "en": "Recheck times, meeting point and access.",
+        "fr": "Revérifiez les horaires, le rendez-vous et les accès.",
+        "es": "Revisa horarios, punto de encuentro y accesos.",
+        "de": "Prüfe Uhrzeiten, Treffpunkt und Zugänge erneut."
+      },
+      "condition": "Tutti.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "confirmation.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ceremony",
+      "label": {
+        "it": "Sola cerimonia",
+        "en": "Ceremony only",
+        "fr": "Cérémonie seule",
+        "es": "Solo ceremonia",
+        "de": "Nur Zeremonie"
+      },
+      "detail": "Ritrovo e indicazioni per l’accesso.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 220,
+        "participants": 10,
+        "rows": [
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 50,
+            "note": "",
+            "planned": 100,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 20,
+            "note": "",
+            "planned": 60,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "ceremony",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "gifts",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 160,
+        "paid": 70,
+        "due": 90,
+        "overpaid": 0,
+        "margin": 60
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "10:40",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "11:00",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "photos",
+          "time": "Dopo la cerimonia",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Fotografie facoltative",
+            "en": "Optional photos",
+            "fr": "Photos facultatives",
+            "es": "Fotografías opcionales",
+            "de": "Optionale Fotos"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "Da concordare",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "label": {
+        "it": "Cerimonia con pranzo",
+        "en": "Ceremony and lunch",
+        "fr": "Cérémonie et déjeuner",
+        "es": "Ceremonia y comida",
+        "de": "Zeremonie mit Essen"
+      },
+      "detail": "Ricevimento distinto, conteggi adulti e bambini.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1700,
+        "participants": 28,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 24,
+            "unit_amount": 42,
+            "paid": 260,
+            "note": "",
+            "planned": 1008,
+            "due": 748,
+            "overpaid": 0
+          },
+          {
+            "category": "childMeal",
+            "quantity": 4,
+            "unit_amount": 18,
+            "paid": 40,
+            "note": "",
+            "planned": 72,
+            "due": 32,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 120,
+            "note": "",
+            "planned": 120,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 230,
+            "paid": 70,
+            "note": "",
+            "planned": 230,
+            "due": 160,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 0,
+            "note": "",
+            "planned": 100,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1530,
+        "paid": 490,
+        "due": 1040,
+        "overpaid": 0,
+        "margin": 170
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "10:40",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "11:00",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "12:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aperitif",
+      "label": {
+        "it": "Cerimonia con aperitivo",
+        "en": "Ceremony and refreshments",
+        "fr": "Cérémonie et apéritif",
+        "es": "Ceremonia y aperitivo",
+        "de": "Zeremonie mit kleinem Empfang"
+      },
+      "detail": "Durata e alternativa coperta concordate.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 750,
+        "participants": 22,
+        "rows": [
+          {
+            "category": "adultMeal",
+            "quantity": 20,
+            "unit_amount": 19,
+            "paid": 100,
+            "note": "",
+            "planned": 380,
+            "due": 280,
+            "overpaid": 0
+          },
+          {
+            "category": "childMeal",
+            "quantity": 2,
+            "unit_amount": 12,
+            "paid": 0,
+            "note": "",
+            "planned": 24,
+            "due": 24,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 50,
+            "note": "",
+            "planned": 100,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 20,
+            "note": "",
+            "planned": 60,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 0,
+            "note": "",
+            "planned": 100,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 664,
+        "paid": 170,
+        "due": 494,
+        "overpaid": 0,
+        "margin": 86
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:40",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "ceremony",
+          "time": "17:00",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "transfer",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Spostamento",
+            "en": "Transfer",
+            "fr": "Déplacement",
+            "es": "Desplazamiento",
+            "de": "Ortswechsel"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "18:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Mi farebbe piacere averti con me il giorno della mia Cresima.",
+      "en": "I would love you to join me on my Confirmation day.",
+      "fr": "Je serais heureux de vous avoir à mes côtés le jour de ma confirmation.",
+      "es": "Me gustaría que me acompañaras el día de mi Confirmación.",
+      "de": "Ich würde mich freuen, wenn du bei meiner Firmung dabei bist."
+    },
+    {
+      "it": "Ci farebbe piacere averti con noi per la Cresima di {name}.",
+      "en": "We would love you to join us for {name}’s Confirmation.",
+      "fr": "Nous serions heureux de vous accueillir pour la confirmation de {name}.",
+      "es": "Nos gustaría que nos acompañaras en la Confirmación de {name}.",
+      "de": "Wir freuen uns, wenn du bei der Firmung von {name} dabei bist."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "confirmation-1",
+      "scene": "Cerimonia",
+      "alt": {
+        "it": "Una persona adulta con chi la accompagna all’ingresso di una chiesa.",
+        "en": "An adult with a companion at a church entrance.",
+        "fr": "Une personne adulte et son accompagnant à l’entrée d’une église.",
+        "es": "Una persona adulta con su acompañante a la entrada de una iglesia.",
+        "de": "Eine erwachsene Person mit Begleitung am Eingang einer Kirche."
+      },
+      "brief": "Due soggetti centrali, luce naturale, apertura già scelta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "confirmation-2",
+      "scene": "Pranzo",
+      "alt": {
+        "it": "Tavola da pranzo con piatti chiari e rami d’ulivo.",
+        "en": "A lunch table with pale plates and olive branches.",
+        "fr": "Table de déjeuner avec des assiettes claires et des rameaux d’olivier.",
+        "es": "Mesa para comer con platos claros y ramas de olivo.",
+        "de": "Gedeckter Mittagstisch mit hellen Tellern und Olivenzweigen."
+      },
+      "brief": "Due coperti centrali riconoscibili nel taglio mobile.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "confirmation-3",
+      "scene": "Aperitivo",
+      "alt": {
+        "it": "Tavolo in cortile con stuzzichini, caraffe e bicchieri.",
+        "en": "A courtyard table with snacks, jugs and glasses.",
+        "fr": "Table dans une cour avec amuse-bouches, carafes et verres.",
+        "es": "Mesa en un patio con aperitivos, jarras y vasos.",
+        "de": "Tisch im Hof mit Häppchen, Krügen und Gläsern."
+      },
+      "brief": "Vassoio e caraffe centrali; verde oliva e crema.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Firmung in tedesco per questo contesto cattolico, conservando il lessico delle scelte pregresse.",
+    "Se si passa a sola cerimonia si archiviano i dettagli del ricevimento, senza eliminare spese o pagamenti.",
+    "Note della comunità ed esigenze individuali non entrano negli inviti."
+  ],
+  "example": "Giulia organizza la propria Cresima da adulta. Salva il pranzo con data ancora aperta e un ruolo rinominato Madrina. Dopo l’accordo con la comunità registra cerimonia e incontro. Con 24 adulti e quattro bambini il previsto è 1.530 euro, il pagato 490 e il residuo 1.040. Il rientro conserva anche l’incontro privato.",
+  "approval": "Scelte pregresse conservate; nuove parti da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/confirmation.ts",
+    "api": "src/app/api/my/confirmation-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "9318a2f491f96367787a672402885a7756a3971c",
+    "api_sha": "43997af712a35ea36f6ad6ca810c5620b6d795f9",
+    "pages_present": [
+      "src/app/[locale]/(routes)/cresima/page.tsx"
+    ],
+    "assets": [
+      "public/images/carousels/confirmation-1.jpg",
+      "public/images/carousels/confirmation-2.jpg",
+      "public/images/carousels/confirmation-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.confirmation",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

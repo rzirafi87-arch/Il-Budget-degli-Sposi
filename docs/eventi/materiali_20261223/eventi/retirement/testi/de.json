@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.retirement.title": "Abschiedsfeier zum Ruhestand",
+  "eventEditorialV2.events.retirement.subtitle": "Plane Abschied und Erinnerungen in einem passenden Rahmen.",
+  "eventEditorialV2.events.retirement.setup.name": "Name der gefeierten Person",
+  "eventEditorialV2.events.retirement.invite.self": "Ich möchte den Beginn dieses neuen Abschnitts mit dir feiern.",
+  "eventEditorialV2.events.retirement.invite.other": "Wir treffen uns, um den Ruhestand von {name} zu feiern.",
+  "eventEditorialV2.events.retirement.scenario.work": "Abschied am Arbeitsplatz",
+  "eventEditorialV2.events.retirement.scenario.dinner": "Essen mit Kollegen und Freunden",
+  "eventEditorialV2.events.retirement.scenario.family": "Feier mit Familie und Freunden",
+  "eventEditorialV2.events.retirement.task.01": "Stimme die Form des Abschieds mit der gefeierten Person ab.",
+  "eventEditorialV2.events.retirement.task.02": "Reserviere den Ort und vereinbare das Menü.",
+  "eventEditorialV2.events.retirement.task.03": "Sammle Nachrichten, die geteilt werden dürfen.",
+  "eventEditorialV2.events.retirement.task.04": "Bestätige die Reihenfolge der Beiträge und die Kontaktperson.",
+  "eventEditorialV2.events.retirement.image.1.alt": "Kollegen bei einem kleinen Abschied im Büro.",
+  "eventEditorialV2.events.retirement.image.2.alt": "Menschen an einem Tisch bei einer Abschiedsfeier.",
+  "eventEditorialV2.events.retirement.image.3.alt": "Eine Familie stößt in gemütlicher Runde an."
+}

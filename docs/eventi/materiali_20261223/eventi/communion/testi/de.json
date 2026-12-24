@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.communion.title": "Erstkommunion",
+  "eventEditorialV2.events.communion.subtitle": "Plane Feier und Essen, auch gemeinsam mit einer zweiten Familie.",
+  "eventEditorialV2.events.communion.setup.name": "Name der Person, die zur Erstkommunion geht",
+  "eventEditorialV2.events.communion.invite.self": "Wir laden euch herzlich zur Erstkommunion von {name} ein.",
+  "eventEditorialV2.events.communion.invite.other": "Wir laden euch herzlich zur Erstkommunion von {name} ein.",
+  "eventEditorialV2.events.communion.scenario.home": "Essen zu Hause",
+  "eventEditorialV2.events.communion.scenario.restaurant": "Essen im Restaurant",
+  "eventEditorialV2.events.communion.scenario.shared": "Gemeinsame Feier zweier Familien",
+  "eventEditorialV2.events.communion.task.01": "Bestätige Datum und Treffpunkt mit der Gemeinde.",
+  "eventEditorialV2.events.communion.task.02": "Vereinbart Ort und Kostenaufteilung.",
+  "eventEditorialV2.events.communion.task.03": "Bereite Einladungen für Zeremonie und Essen vor.",
+  "eventEditorialV2.events.communion.task.04": "Bestätige Mahlzeiten und Plätze mit dem Gastgeber.",
+  "eventEditorialV2.events.communion.image.1.alt": "Kircheneingang mit offener Tür im Morgenlicht.",
+  "eventEditorialV2.events.communion.image.2.alt": "Gedeckter Tisch zu Hause mit hellen Blumen und Kindertellern.",
+  "eventEditorialV2.events.communion.image.3.alt": "Zwei Tafeln in einem Raum mit einem Tisch für die Torte."
+}

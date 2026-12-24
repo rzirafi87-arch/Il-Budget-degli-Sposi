@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cerimonia con pranzo",
+    "en": "Ceremony and lunch",
+    "fr": "Cérémonie et déjeuner",
+    "es": "Ceremonia y comida",
+    "de": "Zeremonie mit Essen"
+  },
+  "detail": "Ricevimento distinto, conteggi adulti e bambini.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "10:40",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "11:00",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "transfer",
+      "time": "12:15",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Spostamento",
+        "en": "Transfer",
+        "fr": "Déplacement",
+        "es": "Desplazamiento",
+        "de": "Ortswechsel"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "13:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    }
+  ]
+}

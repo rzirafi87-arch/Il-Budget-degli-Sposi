@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.anniversary.title": "Anniversaire de mariage",
+  "eventEditorialV2.events.anniversary.subtitle": "Une journée pour votre histoire, selon vos envies.",
+  "eventEditorialV2.events.anniversary.setup.name": "Prénoms du couple",
+  "eventEditorialV2.events.anniversary.invite.self": "Nous fêtons notre anniversaire de mariage et serions heureux de vous accueillir.",
+  "eventEditorialV2.events.anniversary.invite.other": "Nous vous invitons à fêter l’anniversaire de mariage de {name}.",
+  "eventEditorialV2.events.anniversary.scenario.dinner": "Dîner intime",
+  "eventEditorialV2.events.anniversary.scenario.family": "Fête en famille",
+  "eventEditorialV2.events.anniversary.scenario.vows": "Renouvellement des vœux et fête",
+  "eventEditorialV2.events.anniversary.task.01": "Convenez du format avec le couple ou le référent.",
+  "eventEditorialV2.events.anniversary.task.02": "Réservez la table ou le lieu choisi.",
+  "eventEditorialV2.events.anniversary.task.03": "Demandez si des photos et messages sont souhaités.",
+  "eventEditorialV2.events.anniversary.task.04": "Convenez du lieu et de l’horaire du renouvellement des vœux.",
+  "eventEditorialV2.events.anniversary.image.1.alt": "Deux personnes à une table dressée pour le dîner.",
+  "eventEditorialV2.events.anniversary.image.2.alt": "Une famille de plusieurs générations réunie autour d’une table.",
+  "eventEditorialV2.events.anniversary.image.3.alt": "Un couple se tient la main dans un moment intime."
+}

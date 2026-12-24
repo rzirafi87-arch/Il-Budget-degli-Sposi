@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Una giornata insieme",
+    "en": "A day together",
+    "fr": "Une journée ensemble",
+    "es": "Un día juntos",
+    "de": "Ein gemeinsamer Tag"
+  },
+  "currency": "EUR",
+  "budget_cap": 800,
+  "participants": 10,
+  "rows": [
+    {
+      "category": "meal",
+      "quantity": 10,
+      "unit_amount": 25,
+      "paid": 50,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 250,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "transport",
+      "quantity": 1,
+      "unit_amount": 180,
+      "paid": 60,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 180,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "activity",
+      "quantity": 10,
+      "unit_amount": 20,
+      "paid": 50,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 200,
+      "due": 150,
+      "overpaid": 0
+    },
+    {
+      "category": "accommodation",
+      "quantity": 0,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "extras",
+      "quantity": 1,
+      "unit_amount": 40,
+      "paid": 10,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 40,
+      "due": 30,
+      "overpaid": 0
+    },
+    {
+      "category": "materials",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "Esempio fittizio, non dato utente",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 670,
+  "paid": 170,
+  "due": 500,
+  "overpaid": 0,
+  "margin": 130
+}

@@ -1,0 +1,666 @@
+{
+  "slug": "proposal",
+  "registry_key": "proposal",
+  "title": {
+    "it": "Proposta di matrimonio",
+    "en": "Marriage proposal",
+    "fr": "Demande en mariage",
+    "es": "Propuesta de matrimonio",
+    "de": "Heiratsantrag"
+  },
+  "subtitle": {
+    "it": "Prepara un momento riservato, con i dettagli che contano per voi.",
+    "en": "Plan a private moment with the details that matter to you.",
+    "fr": "Préparez un moment privé avec les détails qui comptent pour vous.",
+    "es": "Prepara un momento privado con los detalles que os importan.",
+    "de": "Plane einen privaten Moment mit den Details, die euch wichtig sind."
+  },
+  "name_label": {
+    "it": "Titolo privato del progetto",
+    "en": "Private project title",
+    "fr": "Titre privé du projet",
+    "es": "Título privado del proyecto",
+    "de": "Privater Projekttitel"
+  },
+  "purpose": "Dare priorità a riservatezza, libertà della risposta e controllo dell’organizzatore. Non presumere un esito positivo.",
+  "setup": [
+    "Titolo privato, senza nome visibile nelle notifiche condivise.",
+    "Scenario e data anche da decidere.",
+    "Luogo e piano alternativo riservati.",
+    "Eventuale anello o simbolo, con budget separabile e facoltativo.",
+    "Collaboratori da aggiungere uno per volta.",
+    "Foto e condivisione della notizia solo dopo una scelta esplicita."
+  ],
+  "dashboard": [
+    "Programma visibile solo a organizzatore e collaboratori autorizzati.",
+    "Accordi riservati e referente.",
+    "Budget, simbolo facoltativo e acconti.",
+    "Piano alternativo.",
+    "Testi ai collaboratori; eventuale festa successiva non confermata."
+  ],
+  "tasks": [
+    {
+      "id": "proposal.task.01",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Scegli un contesto adatto alle preferenze della coppia.",
+        "en": "Choose a setting that suits the couple’s preferences.",
+        "fr": "Choisissez un cadre adapté aux préférences du couple.",
+        "es": "Elige un contexto acorde con las preferencias de la pareja.",
+        "de": "Wähle einen Rahmen, der zu den Wünschen des Paares passt."
+      },
+      "condition": "Senza pressione pubblica presunta.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Verifica luogo e alternativa in privato.",
+        "en": "Check the venue and alternative privately.",
+        "fr": "Vérifiez le lieu et l’alternative en privé.",
+        "es": "Comprueba el lugar y la alternativa en privado.",
+        "de": "Prüfe Ort und Alternative vertraulich."
+      },
+      "condition": "Accordi non pubblici.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Conferma gli eventuali collaboratori autorizzati.",
+        "en": "Confirm any authorised helpers.",
+        "fr": "Confirmez les personnes autorisées à aider.",
+        "es": "Confirma los colaboradores autorizados.",
+        "de": "Bestätige gegebenenfalls berechtigte Helfende."
+      },
+      "condition": "Nessuna notifica automatica alla persona destinataria.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.04",
+      "anchor": "party",
+      "offset_days": -2,
+      "label": {
+        "it": "Concorda quando interrompere o rinviare il programma.",
+        "en": "Agree on when to stop or postpone the plan.",
+        "fr": "Convenez des conditions d’arrêt ou de report.",
+        "es": "Acuerda cuándo detener o aplazar el plan.",
+        "de": "Vereinbare, wann der Plan beendet oder verschoben wird."
+      },
+      "condition": "Il ritrovo successivo resta facoltativo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Verifica in privato gli accordi con chi collabora.",
+        "en": "Privately check arrangements with helpers.",
+        "fr": "Vérifiez en privé les accords avec les personnes qui aident.",
+        "es": "Revisa en privado los acuerdos con quienes colaboran.",
+        "de": "Prüfe Absprachen mit Helfenden vertraulich."
+      },
+      "condition": "Solo collaboratori invitati esplicitamente; nessun avviso alla persona destinataria.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Verifica in privato gli accordi con chi collabora.",
+        "en": "Privately check arrangements with helpers.",
+        "fr": "Vérifiez en privé les accords avec les personnes qui aident.",
+        "es": "Revisa en privado los acuerdos con quienes colaboran.",
+        "de": "Prüfe Absprachen mit Helfenden vertraulich."
+      },
+      "condition": "Solo collaboratori invitati esplicitamente; nessun avviso alla persona destinataria.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "proposal.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "private",
+      "label": {
+        "it": "Momento privato",
+        "en": "Private moment",
+        "fr": "Moment privé",
+        "es": "Momento privado",
+        "de": "Privater Moment"
+      },
+      "detail": "Solo le persone interessate; nessun invito ospiti automatico.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 250,
+        "participants": 2,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 2,
+            "unit_amount": 45,
+            "paid": 20,
+            "note": "",
+            "planned": 90,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 30,
+            "paid": 0,
+            "note": "",
+            "planned": 30,
+            "due": 30,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "ring",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 140,
+        "paid": 20,
+        "due": 120,
+        "overpaid": 0,
+        "margin": 110
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "Da scegliere sul momento",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "Senza durata imposta",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": {
+        "it": "Cena in un luogo scelto",
+        "en": "Dinner at a chosen venue",
+        "fr": "Dîner dans un lieu choisi",
+        "es": "Cena en un lugar elegido",
+        "de": "Essen an einem gewählten Ort"
+      },
+      "detail": "Accordi riservati con locale o fotografo.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 800,
+        "participants": 2,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 2,
+            "unit_amount": 90,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 30,
+            "note": "",
+            "planned": 100,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 20,
+            "note": "",
+            "planned": 80,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 50,
+            "note": "",
+            "planned": 250,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 40,
+            "paid": 0,
+            "note": "",
+            "planned": 40,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "ring",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 650,
+        "paid": 150,
+        "due": 500,
+        "overpaid": 0,
+        "margin": 150
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:30",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "Da scegliere sul momento",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "Senza durata imposta",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gathering",
+      "label": {
+        "it": "Proposta e ritrovo successivo",
+        "en": "Proposal and later gathering",
+        "fr": "Demande et rencontre ensuite",
+        "es": "Propuesta y encuentro posterior",
+        "de": "Antrag mit anschließendem Treffen"
+      },
+      "detail": "Il ritrovo si conferma solo dopo una decisione esplicita.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1200,
+        "participants": 12,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 12,
+            "unit_amount": 35,
+            "paid": 100,
+            "note": "",
+            "planned": 420,
+            "due": 320,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 50,
+            "note": "",
+            "planned": 150,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 20,
+            "note": "",
+            "planned": 80,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 50,
+            "note": "",
+            "planned": 250,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 70,
+            "paid": 0,
+            "note": "",
+            "planned": 70,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "ring",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 970,
+        "paid": 220,
+        "due": 750,
+        "overpaid": 0,
+        "margin": 230
+      },
+      "program_example": [
+        {
+          "stage": "moment",
+          "time": "Da scegliere sul momento",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "welcome",
+          "time": "Solo dopo conferma esplicita",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "Solo se il ritrovo viene confermato",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "Da concordare",
+          "anchor": "party",
+          "visibility": "private",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ti chiedo un aiuto riservato per un momento che sto preparando.",
+      "en": "I would like your confidential help with a moment I’m planning.",
+      "fr": "Je vous demande une aide confidentielle pour un moment que je prépare.",
+      "es": "Te pido ayuda confidencial para un momento que estoy preparando.",
+      "de": "Ich bitte dich um vertrauliche Hilfe bei einem geplanten Moment."
+    },
+    {
+      "it": "Messaggio riservato per chi collabora al progetto di {name}.",
+      "en": "Private message for helpers working on {name}’s plan.",
+      "fr": "Message privé pour les personnes qui aident au projet de {name}.",
+      "es": "Mensaje privado para quienes colaboran en el plan de {name}.",
+      "de": "Vertrauliche Nachricht für Helfende beim Plan von {name}."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "proposal-1",
+      "scene": "Privato",
+      "alt": {
+        "it": "Due persone camminano in un luogo tranquillo.",
+        "en": "Two people walk in a quiet place.",
+        "fr": "Deux personnes marchent dans un endroit calme.",
+        "es": "Dos personas pasean en un lugar tranquilo.",
+        "de": "Zwei Personen gehen an einem ruhigen Ort spazieren."
+      },
+      "brief": "Nessuna risposta o gesto imposto; identità non necessaria.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "proposal-2",
+      "scene": "Cena",
+      "alt": {
+        "it": "Un tavolo per due con luce calda e pochi fiori.",
+        "en": "A table for two with warm light and a few flowers.",
+        "fr": "Une table pour deux, lumière chaude et quelques fleurs.",
+        "es": "Una mesa para dos con luz cálida y algunas flores.",
+        "de": "Ein Tisch für zwei mit warmem Licht und wenigen Blumen."
+      },
+      "brief": "Tavolo centrale, nessun anello obbligatorio.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "proposal-3",
+      "scene": "Ritrovo",
+      "alt": {
+        "it": "Una tavola pronta per un piccolo gruppo.",
+        "en": "A table ready for a small group.",
+        "fr": "Une table prête pour un petit groupe.",
+        "es": "Una mesa preparada para un pequeño grupo.",
+        "de": "Ein gedeckter Tisch für eine kleine Gruppe."
+      },
+      "brief": "Scena neutra che non anticipi l’esito della proposta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Il titolo privato non appare in inviti generici, export ospiti o notifiche condivise.",
+    "Nessun flusso presuppone che la proposta venga accettata.",
+    "Il valore zero dell’anello negli esempi indica voce esclusa, non costo di mercato."
+  ],
+  "example": "Una persona prepara una cena riservata per due e autorizza un solo collaboratore. Il previsto è 650 euro, il pagato 150 e il limite 800. L’anello resta escluso dal campione. Se il programma viene rimandato, conserva gli acconti e aggiorna soltanto il collaboratore. Non invia un annuncio di fidanzamento in automatico.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/proposal.ts",
+    "api": "src/app/api/my/proposal-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "105450a77fbae76dfe8caee613b1982c6719b6b9",
+    "api_sha": "66a87a007163bc477e02eb4e33369b3d367a4413",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/proposal-1.jpg",
+      "public/images/carousels/proposal-2.jpg",
+      "public/images/carousels/proposal-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.proposal",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.retirement.title": "Festa di pensionamento",
+  "eventEditorialV2.events.retirement.subtitle": "Organizza il saluto e i ricordi con tempi semplici.",
+  "eventEditorialV2.events.retirement.setup.name": "Nome di chi festeggia",
+  "eventEditorialV2.events.retirement.invite.self": "Mi piacerebbe festeggiare con te l’inizio di una nuova fase.",
+  "eventEditorialV2.events.retirement.invite.other": "Ci ritroviamo per festeggiare il pensionamento di {name}.",
+  "eventEditorialV2.events.retirement.scenario.work": "Saluto sul lavoro",
+  "eventEditorialV2.events.retirement.scenario.dinner": "Cena con colleghi e amici",
+  "eventEditorialV2.events.retirement.scenario.family": "Festa con familiari e amici",
+  "eventEditorialV2.events.retirement.task.01": "Concorda il tipo di saluto con chi festeggia.",
+  "eventEditorialV2.events.retirement.task.02": "Prenota lo spazio e concorda il menù.",
+  "eventEditorialV2.events.retirement.task.03": "Raccogli i messaggi che possono essere condivisi.",
+  "eventEditorialV2.events.retirement.task.04": "Conferma l’ordine dei saluti e il referente.",
+  "eventEditorialV2.events.retirement.image.1.alt": "Colleghi riuniti per un piccolo saluto in ufficio.",
+  "eventEditorialV2.events.retirement.image.2.alt": "Persone intorno a un tavolo durante un saluto.",
+  "eventEditorialV2.events.retirement.image.3.alt": "Un gruppo familiare brinda in un ambiente raccolto."
+}

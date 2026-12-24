@@ -1,0 +1,114 @@
+[
+  {
+    "id": "proposal.task.01",
+    "anchor": "party",
+    "offset_days": -30,
+    "label": {
+      "it": "Scegli un contesto adatto alle preferenze della coppia.",
+      "en": "Choose a setting that suits the couple’s preferences.",
+      "fr": "Choisissez un cadre adapté aux préférences du couple.",
+      "es": "Elige un contexto acorde con las preferencias de la pareja.",
+      "de": "Wähle einen Rahmen, der zu den Wünschen des Paares passt."
+    },
+    "condition": "Senza pressione pubblica presunta.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.02",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Verifica luogo e alternativa in privato.",
+      "en": "Check the venue and alternative privately.",
+      "fr": "Vérifiez le lieu et l’alternative en privé.",
+      "es": "Comprueba el lugar y la alternativa en privado.",
+      "de": "Prüfe Ort und Alternative vertraulich."
+    },
+    "condition": "Accordi non pubblici.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.03",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Conferma gli eventuali collaboratori autorizzati.",
+      "en": "Confirm any authorised helpers.",
+      "fr": "Confirmez les personnes autorisées à aider.",
+      "es": "Confirma los colaboradores autorizados.",
+      "de": "Bestätige gegebenenfalls berechtigte Helfende."
+    },
+    "condition": "Nessuna notifica automatica alla persona destinataria.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.04",
+    "anchor": "party",
+    "offset_days": -2,
+    "label": {
+      "it": "Concorda quando interrompere o rinviare il programma.",
+      "en": "Agree on when to stop or postpone the plan.",
+      "fr": "Convenez des conditions d’arrêt ou de report.",
+      "es": "Acuerda cuándo detener o aplazar el plan.",
+      "de": "Vereinbare, wann der Plan beendet oder verschoben wird."
+    },
+    "condition": "Il ritrovo successivo resta facoltativo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Verifica in privato gli accordi con chi collabora.",
+      "en": "Privately check arrangements with helpers.",
+      "fr": "Vérifiez en privé les accords avec les personnes qui aident.",
+      "es": "Revisa en privado los acuerdos con quienes colaboran.",
+      "de": "Prüfe Absprachen mit Helfenden vertraulich."
+    },
+    "condition": "Solo collaboratori invitati esplicitamente; nessun avviso alla persona destinataria.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Verifica in privato gli accordi con chi collabora.",
+      "en": "Privately check arrangements with helpers.",
+      "fr": "Vérifiez en privé les accords avec les personnes qui aident.",
+      "es": "Revisa en privado los acuerdos con quienes colaboran.",
+      "de": "Prüfe Absprachen mit Helfenden vertraulich."
+    },
+    "condition": "Solo collaboratori invitati esplicitamente; nessun avviso alla persona destinataria.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "proposal.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

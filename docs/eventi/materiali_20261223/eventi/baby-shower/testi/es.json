@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.baby-shower.title": "Baby shower",
+  "eventEditorialV2.events.baby-shower.subtitle": "Un encuentro según los deseos de quienes celebran.",
+  "eventEditorialV2.events.baby-shower.setup.name": "Nombres para mostrar en el evento",
+  "eventEditorialV2.events.baby-shower.invite.self": "Nos gustaría que nos acompañaras en nuestro baby shower.",
+  "eventEditorialV2.events.baby-shower.invite.other": "Te invitamos al baby shower de {name}.",
+  "eventEditorialV2.events.baby-shower.scenario.home": "Merienda en casa",
+  "eventEditorialV2.events.baby-shower.scenario.brunch": "Brunch con amigos",
+  "eventEditorialV2.events.baby-shower.scenario.venue": "Encuentro en una sala",
+  "eventEditorialV2.events.baby-shower.task.01": "Acuerda formato y duración con quienes celebran.",
+  "eventEditorialV2.events.baby-shower.task.02": "Confirma el espacio y el servicio para invitados.",
+  "eventEditorialV2.events.baby-shower.task.03": "Elige las actividades deseadas y los materiales.",
+  "eventEditorialV2.events.baby-shower.task.04": "Revisa horarios, asientos e indicaciones de llegada.",
+  "eventEditorialV2.events.baby-shower.image.1.alt": "Mesa en casa con pequeños dulces y adornos de papel.",
+  "eventEditorialV2.events.baby-shower.image.2.alt": "Un grupo de amigos sentado a una mesa de brunch.",
+  "eventEditorialV2.events.baby-shower.image.3.alt": "Sala luminosa con mesa de dulces y asientos."
+}

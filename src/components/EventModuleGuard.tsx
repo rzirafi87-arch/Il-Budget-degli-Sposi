@@ -1,6 +1,9 @@
 "use client";
 
 import { LoadingState } from "@/components/ui/LoadingState";
+import { eventDestination } from "@/lib/eventDestination";
+import { isCelebrationType } from "@/features/events/celebrations/model";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import {
   getEventTypeCapability,
@@ -42,6 +45,7 @@ function normalizePathname(pathname: string | null): string {
 }
 
 export default function EventModuleGuard({ children }: { children: ReactNode }) {
+  const celebrationPreview = usePrivateEventPreview();
   const pathname = usePathname();
   const router = useRouter();
   const locale = useLocale();
@@ -93,6 +97,14 @@ export default function EventModuleGuard({ children }: { children: ReactNode }) 
         }
 
         const eventType = normalizeEventType(status.event.event_type);
+        if (celebrationPreview && isCelebrationType(eventType)) {
+          router.replace(eventDestination(locale, { eventType, eventId: status.event.id }, { celebrationPreview }));
+          return;
+        }
+        if (eventType === "baptism" && routeModule === "dashboard") {
+          router.replace(eventDestination(locale, { eventType, eventId: status.event.id }));
+          return;
+        }
         const capability = getEventTypeCapability(eventType);
         try {
           localStorage.setItem("eventType", eventType);
@@ -102,7 +114,8 @@ export default function EventModuleGuard({ children }: { children: ReactNode }) 
           // The authoritative DB value remains available in this execution.
         }
 
-        if (capability.availabilityStatus !== "READY" || !isModuleEnabled(eventType, routeModule)) {
+        const baptismPreview = eventType === "baptism" && isModuleEnabled(eventType, routeModule, { legacy: true });
+        if (!baptismPreview && (capability.availabilityStatus !== "READY" || !isModuleEnabled(eventType, routeModule))) {
           router.replace(`/${locale}/coming-soon?legacy=1`);
           return;
         }
@@ -117,7 +130,7 @@ export default function EventModuleGuard({ children }: { children: ReactNode }) 
     return () => {
       active = false;
     };
-  }, [isLegacyComingSoonRoute, isUnguarded, locale, normalizedPath, routeModule, router]);
+  }, [celebrationPreview, isLegacyComingSoonRoute, isUnguarded, locale, normalizedPath, routeModule, router]);
 
   if (isUnguarded) {
     return <>{children}</>;

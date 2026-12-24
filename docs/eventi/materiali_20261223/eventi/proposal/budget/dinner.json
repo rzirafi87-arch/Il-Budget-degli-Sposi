@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena in un luogo scelto",
+    "en": "Dinner at a chosen venue",
+    "fr": "Dîner dans un lieu choisi",
+    "es": "Cena en un lugar elegido",
+    "de": "Essen an einem gewählten Ort"
+  },
+  "currency": "EUR",
+  "budget_cap": 800,
+  "participants": 2,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 2,
+      "unit_amount": 90,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 100,
+      "paid": 30,
+      "note": "",
+      "planned": 100,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 20,
+      "note": "",
+      "planned": 80,
+      "due": 60,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 50,
+      "note": "",
+      "planned": 250,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "transport",
+      "quantity": 1,
+      "unit_amount": 40,
+      "paid": 0,
+      "note": "",
+      "planned": 40,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "ring",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 650,
+  "paid": 150,
+  "due": 500,
+  "overpaid": 0,
+  "margin": 150
+}

@@ -1,0 +1,28 @@
+{
+  "audience": "Solo collaboratori autorizzati",
+  "openings": {
+    "self": "Ich bitte dich um vertrauliche Hilfe bei einem geplanten Moment.",
+    "organizer": "Vertrauliche Nachricht für Helfende beim Plan von {name}."
+  },
+  "date_time": "Am {eventDate} um {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Bitte antworte bis zum {rsvpDate}.",
+    "eventEditorialV2.common.where": "Wir treffen uns hier: {venue}, {address}."
+  },
+  "reminder": null,
+  "date_only": null,
+  "common_text_file": "../../../dati/testi_comuni/de.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

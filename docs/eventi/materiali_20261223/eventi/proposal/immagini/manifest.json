@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "proposal-1",
+      "event": "proposal",
+      "scene": "Privato",
+      "alt": {
+        "it": "Due persone camminano in un luogo tranquillo.",
+        "en": "Two people walk in a quiet place.",
+        "fr": "Deux personnes marchent dans un endroit calme.",
+        "es": "Dos personas pasean en un lugar tranquilo.",
+        "de": "Zwei Personen gehen an einem ruhigen Ort spazieren."
+      },
+      "brief": "Nessuna risposta o gesto imposto; identità non necessaria.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/proposal/proposal-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 268940,
+          "sha256": "0ed2c042484a281c5d6fd77d087e49190ada38fc32bbffc692e8f3f1baef1d02",
+          "original": {
+            "path": "originali/proposal/proposal-1-wide-v1.png",
+            "sha256": "cd9cb1bbc5304c46d802fc7e834b7c22cb22b0b24d5a56d72d0197a9dda1493c",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/proposal/proposal-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 443644,
+          "sha256": "c9146a6c0296bbe7e124997a20441c5718f4d426a1f674fe9fa31c96fd4bfdef",
+          "original": {
+            "path": "originali/proposal/proposal-1-mobile-v1.png",
+            "sha256": "3709c0032ae231ba903ef0f727e21992128a7912e3eed5a5add2add32a3f60d5",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "proposal-2",
+      "event": "proposal",
+      "scene": "Cena",
+      "alt": {
+        "it": "Un tavolo per due con luce calda e pochi fiori.",
+        "en": "A table for two with warm light and a few flowers.",
+        "fr": "Une table pour deux, lumière chaude et quelques fleurs.",
+        "es": "Una mesa para dos con luz cálida y algunas flores.",
+        "de": "Ein Tisch für zwei mit warmem Licht und wenigen Blumen."
+      },
+      "brief": "Tavolo centrale, nessun anello obbligatorio.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/proposal/proposal-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 308960,
+          "sha256": "9f364e91971372a08e6353de0a8b50c279373518d3ddaa7f659cc260c3057129",
+          "original": {
+            "path": "originali/proposal/proposal-2-wide-v2.png",
+            "sha256": "f07595a9fe89a3a92d439fd95297ac15d0f947c691f16daad3b5fcc165d3065d",
+            "revision": 2
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/proposal/proposal-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 394958,
+          "sha256": "18503fdc8cd52ad8b40417fa4c1e59ab7b722d583dcc34806c1df52bcc4dd24f",
+          "original": {
+            "path": "originali/proposal/proposal-2-mobile-v1.png",
+            "sha256": "033dd3711c6523ef01836fdfc6251c13093a3cf97a40059171e6c9909be398a4",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "proposal-3",
+      "event": "proposal",
+      "scene": "Ritrovo",
+      "alt": {
+        "it": "Una tavola pronta per un piccolo gruppo.",
+        "en": "A table ready for a small group.",
+        "fr": "Une table prête pour un petit groupe.",
+        "es": "Una mesa preparada para un pequeño grupo.",
+        "de": "Ein gedeckter Tisch für eine kleine Gruppe."
+      },
+      "brief": "Scena neutra che non anticipi l’esito della proposta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/proposal/proposal-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 399932,
+          "sha256": "182b372edc4f3c535b78c511d3f41f49268156f9517a67d1857d443c154378a8",
+          "original": {
+            "path": "originali/proposal/proposal-3-wide-v1.png",
+            "sha256": "080b03620ae11e8db04093f468bf6e82e5bf1beb70b18a74a7cadc43d3a882b2",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/proposal/proposal-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 474202,
+          "sha256": "3546b6c7170b623cf79fc375b71fdedaa90b4ea0b4c052b9d135bf0263fd9570",
+          "original": {
+            "path": "originali/proposal/proposal-3-mobile-v1.png",
+            "sha256": "30efe77f087681245bfd689c98ecd4f6b579a23610b9e05af05c5b9c619c10f5",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

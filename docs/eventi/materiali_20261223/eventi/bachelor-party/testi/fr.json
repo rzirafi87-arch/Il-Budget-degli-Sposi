@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelor-party.title": "Enterrement de vie de garçon",
+  "eventEditorialV2.bachelor-party.subtitle": "Organisez pour vous ou pour une personne qui se marie. Convenez du programme et du budget avec le groupe.",
+  "eventEditorialV2.bachelor-party.nameLabel": "Nom de la personne qui fête",
+  "eventEditorialV2.bachelor-party.invite.self": "Fêtons mon enterrement de vie de garçon !",
+  "eventEditorialV2.bachelor-party.invite.other": "Fêtons l’enterrement de vie de garçon de {name}!",
+  "eventEditorialV2.bachelor-party.scenario.restaurant": "Au restaurant",
+  "eventEditorialV2.bachelor-party.scenario.day-out": "Une journée ensemble",
+  "eventEditorialV2.bachelor-party.scenario.weekend": "Un week-end ensemble",
+  "eventEditorialV2.bachelor-party.task.prepare": "Convenir des préférences, participants et budget avec le groupe",
+  "eventEditorialV2.bachelor-party.task.invite": "Préparer et partager les invitations",
+  "eventEditorialV2.bachelor-party.task.replies": "Recueillir les disponibilités et confirmations",
+  "eventEditorialV2.bachelor-party.task.final": "Vérifier horaires, déplacements et contacts",
+  "eventEditorialV2.bachelor-party.task.party": "Suivre le programme convenu",
+  "eventEditorialV2.bachelor-party.task.close": "Vérifier les soldes et remercier le groupe",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-1.alt": "Un futur marié adulte dîne avec un petit groupe de proches.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-2.alt": "Des amis adultes marchent sur un chemin calme au bord d’un lac.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-3.alt": "Des amis adultes avec de petits bagages arrivent dans la cour d’une maison d’hôtes."
+}
