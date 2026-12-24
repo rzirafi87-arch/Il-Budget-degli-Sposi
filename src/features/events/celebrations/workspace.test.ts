@@ -1,4 +1,4 @@
-import { parseWorkspaceRequest, workspaceTotals, type Workspace } from './workspace';
+import { familyShares, guestCounts, parseWorkspaceRequest, workspaceTotals, type Expense, type Guest, type Workspace } from './workspace';
 import { workspaceCopies } from './workspaceCopy';
 const id = '99160000-0000-4000-8000-000000000001';
 const request = (command: unknown) => ({ eventId: id, requestId: id, revision: 1, command });
@@ -14,10 +14,32 @@ it.each([NaN, Infinity, -1, 0.001, 100000000])('rejects invalid money %s', amoun
 });
 it('rejects actor injection, unknown keys and malformed references', () => {
   expect(parseWorkspaceRequest({ ...request({ kind: 'budget', totalBudget: 10, currency: 'EUR' }), actorId: id })).toBeNull();
-  expect(parseWorkspaceRequest(request({ kind: 'guest', id, name: 'Guest', rsvp: 'yes', notes: '', eventId: id }))).toBeNull();
-  expect(parseWorkspaceRequest(request({ kind: 'guest', id: 'foreign', name: 'Guest', rsvp: 'yes', notes: '' }))).toBeNull();
+  expect(parseWorkspaceRequest(request({ kind: 'guest', id, name: 'Guest', rsvp: 'yes', notes: '', ceremonyRsvp: 'yes', menu: 'adult', eventId: id }))).toBeNull();
+  expect(parseWorkspaceRequest(request({ kind: 'guest', id: 'foreign', name: 'Guest', rsvp: 'yes', notes: '', ceremonyRsvp: 'yes', menu: 'adult' }))).toBeNull();
 });
 it('does not count a quote as a commitment or count an installment twice', () => {
   const data = { totalBudget: 1000, expenses: [{ amount: 300, paid: 100, status: 'pending', installments: [{ amount: 100 }] }, { amount: 900, paid: 0, status: 'quote' }], guests: [{ rsvp: 'yes' }, { rsvp: 'no' }] } as Workspace;
   expect(workspaceTotals(data)).toEqual({ committed: 300, paid: 100, balance: 200, available: 700, confirmed: 1 });
+});
+
+it('requires the ceremony reply, meal and family share with known values', () => {
+  const guest = { kind: 'guest', id, name: 'Guest', rsvp: 'yes', notes: '', ceremonyRsvp: 'no', menu: 'child' };
+  expect(parseWorkspaceRequest(request(guest))).not.toBeNull();
+  expect(parseWorkspaceRequest(request({ ...guest, menu: 'vegan' }))).toBeNull();
+  expect(parseWorkspaceRequest(request({ ...guest, ceremonyRsvp: 'maybe' }))).toBeNull();
+  const legacy: Record<string, unknown> = { ...guest }; delete legacy.ceremonyRsvp; delete legacy.menu; expect(parseWorkspaceRequest(request(legacy))).toBeNull();
+  const expense = { kind: 'expense', id, category: 'venue', subcategory: 'Sala', description: 'Sala', supplier: '', amount: 10, stage: 'committed', savedSupplierId: null, share: 'family_b' };
+  expect(parseWorkspaceRequest(request(expense))).not.toBeNull();
+  expect(parseWorkspaceRequest(request({ ...expense, share: 'bride' }))).toBeNull();
+});
+it('counts ceremony replies and meals only for guests coming to the party', () => {
+  const guests = [
+    { rsvp: 'yes', ceremonyRsvp: 'yes', menu: 'adult' }, { rsvp: 'yes', ceremonyRsvp: 'no', menu: 'child' }, { rsvp: 'yes', ceremonyRsvp: 'yes', menu: 'pending' },
+    { rsvp: 'no', ceremonyRsvp: 'yes', menu: 'adult' }, { rsvp: 'yes', ceremonyRsvp: 'pending', menu: 'none' },
+  ] as Guest[];
+  expect(guestCounts(guests)).toEqual({ ceremony: 3, party: 4, adult: 1, child: 1, noMeal: 1, menuPending: 1 });
+});
+it('splits shared committed costs in half between the two families, cent exact', () => {
+  const expenses = [{ amount: 100.01, status: 'pending', share: 'common' }, { amount: 50, status: 'approved', share: 'family_a' }, { amount: 30, status: 'pending', share: 'family_b' }, { amount: 999, status: 'quote', share: 'family_a' }] as Expense[];
+  expect(familyShares(expenses)).toEqual({ familyA: 100.01, familyB: 80 });
 });

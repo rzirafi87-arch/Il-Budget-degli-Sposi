@@ -107,6 +107,20 @@ try {
   await rejected(()=>save(id,actor,2,{...p,eventType:kind==='bachelor-party'?'bachelorette-party':'bachelor-party'}),'EVENT_UNAVAILABLE');checks++;
   assert.equal((await db.query('select revision from public.celebration_party_plans where event_id=$1',[id])).rows[0].revision,2);checks++;
  }
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261223190000_ceremony_celebration_support.sql',import.meta.url),'utf8'));
+ for (const [index,[kind,scenario,wrong]] of [['graduation','toast','home'],['communion','restaurant','hall'],['confirmation','lunch','restaurant']].entries()) {
+  const id=`99230000-0000-4000-8000-00000000000${index+1}`;
+  const p={...plan,eventType:kind,role:'organizer',scenario,celebrantName:'Synthetic'};
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await save(id,actor,1,{...p,role:'celebrant'}),2);checks++;
+  await rejected(()=>save(id,stranger,2,p),'EVENT_UNAVAILABLE');checks++;
+  await rejected(()=>save(id,actor,2,{...p,age:8}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,scenario:wrong}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
+ }
+ // Pre-wedding rules survive the replacement.
+ await rejected(()=>save('99210000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'bachelor-party',scenario:'toast'}),'INVALID_CELEBRATION_PLAN');checks++;
  assert.equal(await save(created,actor,1,{...plan,theme:'still birthday'}),2);checks++;
  assert.equal(await save(b,actor,2,{...plan,eventType:'fifty',age:50}),3);checks++;
  console.log(JSON.stringify({checks,status:'PASS_SYNTHETIC_POSTGRES_WASM',limits:['not_supabase_schema_parity','not_multiconnection_concurrency','not_remote_or_production_apply']}));

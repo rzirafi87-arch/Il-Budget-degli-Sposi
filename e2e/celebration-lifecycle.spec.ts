@@ -3,9 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { getCelebrationCopy } from '../src/features/events/celebrations/copy';
 import { workspaceCopy } from '../src/features/events/celebrations/workspaceCopy';
-import { isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
+import { isCelebrationType, isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
 import { startCopy } from '../src/features/events/celebrations/CelebrationStart';
 import { navigationCopy } from '../src/features/events/celebrations/navigationCopy';
+import { expenseCategories } from '../src/features/events/celebrations/categories';
+import { isCeremonyType } from '../src/features/events/celebrations/ceremonyCopy';
+import { ceremonyWorkspaceCopy } from '../src/features/events/celebrations/ceremonyWorkspaceCopy';
 import { blankPlan } from '../src/features/events/baptism/model';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -31,14 +34,14 @@ const editor = (page: Page, locale: string) => page.getByRole('form', { name: wo
 async function saveEditor(page: Page, locale: string) { const form = editor(page, locale); await form.getByRole('button', { name: workspaceCopy(locale).save, exact: true }).click(); await expect(form).toHaveCount(0); await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible(); }
 async function createParty(page: Page, locale: CelebrationLocale, type: CelebrationType, name: string) {
   const p = getCelebrationCopy(locale, type), s = startCopy[locale];
-  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : type === 'birthday' ? 'home' : 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
+  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : ({ birthday: 'home', graduation: 'dinner', communion: 'restaurant', confirmation: 'lunch' } as Record<string, string>)[type] ?? 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
   await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
   await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible();
   return new URL(page.url()).searchParams.get('eventId')!;
 }
-for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'] as const) {
+for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation'] as const) {
   test(`${type} authenticated lifecycle ${locale}`, async ({ page }) => {
     const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale, type);
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
@@ -52,7 +55,7 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       await expect(editor(page, locale).getByLabel(c.budget, { exact: true })).toHaveValue('2000');
       await saveEditor(page, locale);
       await page.getByRole('button', { name: c.addExpense, exact: true }).click();
-      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
+      let form = editor(page, locale); await form.getByLabel(c.description, { exact: true }).fill('Synthetic menu'); await form.getByRole('combobox', { name: c.category, exact: true }).selectOption(expenseCategories(type)[0]); await form.getByLabel(c.amount, { exact: true }).fill('1000'); await form.getByRole('combobox', { name: c.stage, exact: true }).selectOption('quote'); await saveEditor(page, locale);
       const expense = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Synthetic menu', exact: true }) });
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
       await expense.getByRole('button', { name: c.edit, exact: true }).click(); await editor(page, locale).getByRole('combobox', { name: c.stage, exact: true }).selectOption('committed'); await saveEditor(page, locale);
@@ -60,7 +63,13 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
       const db = admin(); let costs = await db.from('expenses').select('id,paid_amount,payment_installments').eq('event_id', eventId); expect(costs.error).toBeNull(); expect(costs.data).toHaveLength(1); expect(Number(costs.data![0].paid_amount)).toBe(250); expect(costs.data![0].payment_installments).toHaveLength(1);
       await expense.getByRole('button', { name: c.payment, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.amount, { exact: true }).fill('750'); await form.getByLabel(c.paymentDate, { exact: true }).fill('2030-01-16'); await saveEditor(page, locale);
       await expect(expense.getByRole('button', { name: c.payment, exact: true })).toHaveCount(0);
-      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest'); await form.getByRole('combobox', { name: c.rsvp, exact: true }).selectOption('yes'); await saveEditor(page, locale);
+      await page.getByRole('button', { name: c.addGuest, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.guestName, { exact: true }).fill('Synthetic guest');
+      if (isCeremonyType(type)) {
+        // Ceremony events reply separately for the celebration and the party, with the meal.
+        const cw = ceremonyWorkspaceCopy(locale), moment = cw.moments[type];
+        await form.getByRole('combobox', { name: `${cw.replyFor}: ${moment.ceremony}`, exact: true }).selectOption('yes'); await form.getByRole('combobox', { name: `${cw.replyFor}: ${moment.party}`, exact: true }).selectOption('yes'); await form.getByRole('combobox', { name: cw.menu, exact: true }).selectOption('child'); await saveEditor(page, locale);
+        const stored = await admin().from('guests').select('ceremony_rsvp,menu_preferences,attending').eq('event_id', eventId); expect(stored.error).toBeNull(); expect(stored.data).toEqual([{ ceremony_rsvp: 'yes', menu_preferences: ['child'], attending: true }]);
+      } else { await form.getByRole('combobox', { name: c.rsvp, exact: true }).selectOption('yes'); await saveEditor(page, locale); }
       for (const kind of ['suppliers', 'locations'] as const) {
         await page.getByRole('button', { name: `${c.addContact} · ${c[kind]}`, exact: true }).click(); form = editor(page, locale); await form.getByLabel(c.contactName, { exact: true }).fill(`Synthetic ${kind}`); await form.getByLabel(c.address, { exact: true }).fill('Synthetic address'); await saveEditor(page, locale);
       }
@@ -85,8 +94,8 @@ for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of
     } finally { await cleanup(who.id); }
   });
 }
-test('private seven-event selection, entry and return in all five languages', async ({ page }) => {
-  test.setTimeout(360000);
+test('private ten-event selection, entry and return in all five languages', async ({ page }) => {
+  test.setTimeout(600000);
   const who = await identity(), db = admin(), baptismId = randomUUID();
   const client = createClient(url, key), errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -105,21 +114,21 @@ test('private seven-event selection, entry and return in all five languages', as
     await page.getByRole('button', { name: workspaceCopy('it').newEvent, exact: true }).click();
     await page.waitForURL(/anteprima\/feste$/);
     await createParty(page, 'it', 'fifty', 'Synthetic fifty');
-    for (const type of ['bachelor-party', 'bachelorette-party'] as const) {
+    for (const type of ['bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation'] as const) {
       await page.getByRole('button', { name: workspaceCopy('it').newEvent, exact: true }).click();
       await page.waitForURL(/anteprima\/feste$/);
       await createParty(page, 'it', type, `Synthetic ${type}`);
     }
     const saved = await db.from('events').select('id,event_type,name').eq('owner_id', who.id);
-    expect(saved.error).toBeNull(); expect(saved.data).toHaveLength(7);
-    expect(saved.data!.map(e => e.event_type).sort()).toEqual(['bachelor-party', 'bachelorette-party', 'baptism', 'birthday', 'eighteenth', 'fifty', 'wedding']);
+    expect(saved.error).toBeNull(); expect(saved.data).toHaveLength(10);
+    expect(saved.data!.map(e => e.event_type).sort()).toEqual(['bachelor-party', 'bachelorette-party', 'baptism', 'birthday', 'communion', 'confirmation', 'eighteenth', 'fifty', 'graduation', 'wedding']);
     for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) {
       const c = workspaceCopy(locale);
       for (const event of saved.data!) {
         await page.goto(`/${locale}/anteprima/feste`);
         await page.getByRole('button', { name: new RegExp(event.name!) }).click();
         const path = event.event_type === 'baptism' ? `/${locale}/battesimo?eventId=${event.id}`
-          : ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'].includes(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
+          : isCelebrationType(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
         const expected = new URL(path, 'http://127.0.0.1:3000').href;
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);
@@ -132,7 +141,7 @@ test('private seven-event selection, entry and return in all five languages', as
         await page.goto(`/${locale}/wizard`);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);
-        if (['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'].includes(event.event_type)) await page.getByRole('button', { name: c.events, exact: true }).click();
+        if (isCelebrationType(event.event_type)) await page.getByRole('button', { name: c.events, exact: true }).click();
         else await page.getByRole('link', { name: c.events, exact: true }).click();
         await page.waitForURL(`**/${locale}/anteprima/feste`);
         await expect(page.getByRole('button', { name: new RegExp(event.name!) })).toBeVisible();
@@ -151,7 +160,7 @@ test('authenticated API isolation, catalogue selections, uncertain retry and rev
     await page.goto('/it/anteprima/feste'); await login(page, owner, 'it'); const eventId = await createParty(page, 'it', 'birthday', 'Synthetic security');
     const call = (path: string, method = 'GET', body?: unknown, jwt = token) => page.evaluate(async ({ path, method, body, jwt }) => { const r = await fetch(path, { method, headers: { Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) }); return { status: r.status, data: await r.json() }; }, { path, method, body, jwt });
     const endpoint = `/api/my/celebration-workspace?eventId=${eventId}`;
-    let data = (await call(endpoint)).data; const expense = randomUUID(), command = { kind: 'expense', id: expense, description: 'Uncertain synthetic', category: 'Food', subcategory: 'Menu', supplier: '', amount: 100, stage: 'committed', savedSupplierId: null };
+    let data = (await call(endpoint)).data; const expense = randomUUID(), command = { kind: 'expense', id: expense, description: 'Uncertain synthetic', category: 'Food', subcategory: 'Menu', supplier: '', amount: 100, stage: 'committed', savedSupplierId: null, share: 'common' };
     const envelope = { eventId, requestId: randomUUID(), revision: data.revision, command };
     expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200); expect((await call('/api/my/celebration-workspace', 'POST', envelope)).status).toBe(200);
     expect((await db.from('expenses').select('id').eq('event_id', eventId)).data).toHaveLength(1);
