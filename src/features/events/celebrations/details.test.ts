@@ -1,0 +1,65 @@
+import { approvalCovers, familyBalance, fundTotals } from './details';
+import { celebrationChecklist, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
+
+const base = (type: CelebrationPlan['eventType'], details?: unknown): CelebrationPlan => ({ ...emptyCelebrationPlan(type), ...(details === undefined ? {} : { details }) } as CelebrationPlan);
+
+describe('event details', () => {
+  it('accepts plans without details and each type with its own details', () => {
+    expect(parseCelebrationPlan(base('communion')).ok).toBe(true);
+    for (const [type, details] of [
+      ['communion', { advancedBy: 'family_b', reimbursements: [{ id: 'r1', from: 'family_a', amount: 12.5, date: '2030-05-20', note: '' }] }],
+      ['graduation', { proclamation: { date: '2030-05-03', time: '11:00', place: 'Aula Magna' } }],
+      ['confirmation', { sponsor: { name: 'Zia', role: 'godmother' } }],
+      ['corporate', { team: [{ id: 'a', name: 'Ada', role: 'approver' }], approval: { status: 'approved', by: 'Ada', date: '2030-01-01', note: '' } }],
+      ['charity-gala', { funds: [{ id: 'f', kind: 'pledge', source: 'Banca', amount: 1000, date: null, note: '' }] }],
+    ] as const) expect([type, parseCelebrationPlan(base(type, details)).ok]).toEqual([type, true]);
+  });
+  it('rejects details of another type, bad amounts, dates and duplicate ids (same rules as the database)', () => {
+    for (const [type, details] of [
+      ['communion', { sponsor: { name: 'x', role: 'godmother' } }],
+      ['communion', { reimbursements: [{ id: 'r1', from: 'family_a', amount: 0, date: '2030-05-20', note: '' }] }],
+      ['communion', { reimbursements: [{ id: 'r1', from: 'family_a', amount: 1, date: '2030-02-30', note: '' }] }],
+      ['communion', { reimbursements: [{ id: 'r1', from: 'family_a', amount: 1, date: '2030-02-03', note: '' }, { id: 'r1', from: 'family_a', amount: 1, date: '2030-02-03', note: '' }] }],
+      ['communion', { advancedBy: 'family_c' }],
+      ['communion', []],
+      ['corporate', { team: [{ id: 'a', name: ' ', role: 'approver' }] }],
+      ['charity-gala', { funds: [{ id: 'f', kind: 'loan', source: 'B', amount: 1, date: null, note: '' }] }],
+      ['graduation', { proclamation: { date: null, time: '25:00', place: '' } }],
+      ['birthday', { proclamation: { date: null, time: '', place: '' } }],
+    ] as const) expect([type, JSON.stringify(details), parseCelebrationPlan(base(type, details)).ok]).toEqual([type, JSON.stringify(details), false]);
+  });
+  it('puts the proclamation in the graduation invitation and counts ceremony tasks from it', () => {
+    const plan = { ...base('graduation', { proclamation: { date: '2030-07-10', time: '11:00', place: 'Aula Magna' } }), role: 'celebrant' as const, eventDate: '2030-07-12', startTime: '20:00', venue: 'Trattoria', replyBy: '2030-07-01', replyContact: 'Me', privateNotes: 'PRIVATE' };
+    const invite = celebrationInvitation(plan, 'it');
+    expect(invite.text).toContain('Proclamazione: 10 luglio 2030 alle 11:00 · Aula Magna');
+    expect(invite.text).not.toContain('PRIVATE');
+    expect(celebrationChecklist(plan).find(t => t.id === 'graduation.task.01')!.due).toBe('2030-06-19');
+  });
+  it('keeps the confirmation sponsor out of the invitation', () => {
+    const plan = { ...base('confirmation', { sponsor: { name: 'ZIA_PRIVATA', role: 'godmother' } }), eventDate: '2030-07-12', startTime: '10:00', venue: 'Chiesa', replyBy: '2030-07-01', replyContact: 'Me' };
+    expect(celebrationInvitation(plan, 'it').text).not.toContain('ZIA_PRIVATA');
+  });
+});
+
+describe('communion family balance', () => {
+  const expenses = [{ paid: 100, share: 'common' as const, status: 'pending' }, { paid: 40, share: 'family_b' as const, status: 'pending' }, { paid: 0.01, share: 'common' as const, status: 'pending' }];
+  it('computes what the other family owes after reimbursements', () => {
+    expect(familyBalance(expenses, {})).toMatchObject({ paidShareA: 50.01, paidShareB: 90, debtor: 'family_b', owed: 90 });
+    const after = familyBalance(expenses, { reimbursements: [{ id: 'a', from: 'family_b', amount: 60, date: '2030-01-01', note: '' }] });
+    expect(after).toMatchObject({ reimbursed: 60, owed: 30 });
+    expect(familyBalance(expenses, { advancedBy: 'family_b' })).toMatchObject({ debtor: 'family_a', owed: 50.01 });
+  });
+});
+
+describe('gala funds and corporate approval', () => {
+  it('keeps sponsorships, pledges and received amounts apart', () => {
+    expect(fundTotals([{ id: '1', kind: 'sponsorship', source: 'A', amount: 500, date: null, note: '' }, { id: '2', kind: 'pledge', source: 'B', amount: 300, date: null, note: '' }, { id: '3', kind: 'received', source: 'C', amount: 120.5, date: null, note: '' }], 200))
+      .toEqual({ sponsorship: 500, pledge: 300, received: 120.5, net: 420.5 });
+  });
+  it('an approval stops covering the budget when committed costs exceed it', () => {
+    const approval = { status: 'approved' as const, by: 'Ada', date: '2030-01-01', note: '' };
+    expect(approvalCovers(approval, 1000, 900)).toBe(true);
+    expect(approvalCovers(approval, 1000, 1000.01)).toBe(false);
+    expect(approvalCovers({ ...approval, status: 'pending' }, 1000, 1)).toBe(false);
+  });
+});

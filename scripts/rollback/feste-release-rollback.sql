@@ -21,6 +21,11 @@ drop table if exists public.celebration_workspace_versions;
 drop function if exists public.create_celebration_preview(uuid,uuid,text,text,text,jsonb);
 drop function if exists public.save_celebration_party_plan(uuid,uuid,integer,jsonb);
 drop function if exists private.valid_celebration_party_plan(jsonb);
+-- 20261227090000_celebration_event_details helpers.
+drop function if exists private.valid_celebration_details(text,jsonb);
+drop function if exists private.valid_celebration_day(jsonb);
+drop function if exists private.valid_celebration_text(jsonb,integer,boolean);
+drop function if exists private.valid_celebration_amount(jsonb);
 drop table if exists public.celebration_party_plans;
 -- 20261224090000_ceremony_guest_details.
 alter table public.guests drop constraint if exists guests_ceremony_rsvp_check;

@@ -1,0 +1,28 @@
+-- Synthetic fixture only; run on the disposable full-schema stack and roll back.
+-- Event-specific details (20261227090000_celebration_event_details.sql).
+begin;
+insert into auth.users(id,email) values ('99270900-0000-4000-8000-000000000001','details-owner@example.invalid');
+do $$
+declare actor uuid:='99270900-0000-4000-8000-000000000001'; eid uuid:=gen_random_uuid(); p jsonb;
+ base jsonb:='{"version":1,"eventType":"communion","role":"organizer","scenario":"home","celebrantName":"Synthetic","age":null,"eventDate":"2030-05-12","startTime":"10:00","venue":"","address":"","replyBy":null,"replyContact":"","theme":"","privateNotes":"","programme":[],"completed":{}}';
+begin
+ if public.create_celebration_preview(eid,actor,'synthetic_details_000001','IT','it',base)<>eid then raise exception 'CREATE_FAILED';end if;
+ p:=base||'{"details":{"advancedBy":"family_a","reimbursements":[{"id":"r1","from":"family_b","amount":120.5,"date":"2030-05-20","note":""}]}}';
+ if public.save_celebration_party_plan(eid,actor,1,p)<>2 then raise exception 'DETAILS_SAVE_FAILED';end if;
+ if (select plan->'details'->'reimbursements'->0->>'amount' from public.celebration_party_plans where event_id=eid)<>'120.5' then raise exception 'DETAILS_LOST';end if;
+ -- Plans without details keep validating; details of another event type are rejected.
+ if public.save_celebration_party_plan(eid,actor,2,base)<>3 then raise exception 'PLAN_WITHOUT_DETAILS_REJECTED';end if;
+ begin
+  perform public.save_celebration_party_plan(eid,actor,3,base||'{"details":{"sponsor":{"name":"x","role":"godmother"}}}');
+  raise exception 'FOREIGN_DETAILS_ACCEPTED';
+ exception when invalid_parameter_value then null;end;
+ if private.valid_celebration_party_plan(base||'{"details":{"reimbursements":[{"id":"r1","from":"family_b","amount":0,"date":"2030-05-20","note":""}]}}') then raise exception 'ZERO_AMOUNT_ACCEPTED';end if;
+ if private.valid_celebration_party_plan(base||'{"details":{"advancedBy":"family_a"},"extra":1}') then raise exception 'EXTRA_KEY_ACCEPTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"graduation","scenario":"toast","details":{"proclamation":{"date":"2030-05-03","time":"11:00","place":"Aula"}}}') then raise exception 'GRADUATION_REJECTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"confirmation","scenario":"lunch","details":{"sponsor":{"name":"Zia","role":"godmother"}}}') then raise exception 'CONFIRMATION_REJECTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"corporate","scenario":"hall","details":{"team":[{"id":"a","name":"Ada","role":"approver"}],"approval":{"status":"approved","by":"Ada","date":"2030-01-01","note":""}}}') then raise exception 'CORPORATE_REJECTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"charity-gala","scenario":"hall","details":{"funds":[{"id":"f","kind":"pledge","source":"Banca","amount":1000,"date":null,"note":""}]}}') then raise exception 'GALA_REJECTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"birthday","details":{"funds":[]}}') then raise exception 'BIRTHDAY_DETAILS_ACCEPTED';end if;
+ raise notice 'PASS_CELEBRATION_EVENT_DETAILS';
+end $$;
+rollback;

@@ -1,0 +1,113 @@
+'use client';
+import { useEffect, useState } from 'react';
+import type { CelebrationPlan, CelebrationType } from './model';
+import { approvalCovers, detailKeys, familyBalance, fundTotals, LIST_LIMIT, type CelebrationDetails, type Family, type Fund, type Reimbursement, type TeamMember } from './details';
+import { detailsCopy } from './detailsCopy';
+import { workspaceTotals, type Workspace } from './workspace';
+import { celebrationHeaders } from './CelebrationWorkspace';
+
+type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void };
+const newId = () => crypto.randomUUID();
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Event-specific fields saved with the plan, plus read-only summaries computed from the saved workspace. */
+export default function EventDetails({ plan, eventId, eventType, locale, disabled, refreshKey = 0, onChange }: Props) {
+  const keys = detailKeys[eventType];
+  const t = detailsCopy(locale), d = plan.details ?? {};
+  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala';
+  const [workspace, setWorkspace] = useState<Workspace | null>(null), [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!needsWorkspace) return;
+    let active = true;
+    void (async () => {
+      const response = await fetch(`/api/my/celebration-workspace?eventId=${encodeURIComponent(eventId)}`, { headers: await celebrationHeaders(), cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const next = await response.json() as Workspace;
+      if (next.eventId !== eventId || !Array.isArray(next.expenses)) throw new Error();
+      if (active) { setWorkspace({ ...next, expenses: next.expenses.map(e => ({ ...e, share: e.share ?? 'common' })) }); setFailed(false); }
+    })().catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [eventId, needsWorkspace, refreshKey]);
+  if (!keys) return null;
+  const set = (patch: CelebrationDetails) => onChange({ ...d, ...patch });
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: workspace?.currency ?? 'EUR' }).format(value);
+  const input = 'app-input min-h-11 w-full min-w-0';
+  const num = (value: string) => { const n = Math.round(Number(value) * 100) / 100; return Number.isFinite(n) ? n : 0; };
+  const family = (f: Family) => f === 'family_a' ? t.familyA : t.familyB;
+  const row = 'grid min-w-0 gap-2 rounded-xl border bg-white p-3';
+  return <section className="grid min-w-0 gap-4 rounded-2xl border bg-sage-50 p-4" aria-labelledby="event-details">
+    <div><h2 id="event-details" className="text-xl font-semibold">{t.title}</h2><p className="text-sm">{t.saveHint}</p></div>
+
+    {eventType === 'graduation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.proclamation}</legend><p className="text-sm">{t.proclamationHint}</p>
+      {(() => { const p = d.proclamation ?? { date: null, time: '', place: '' }; return <>
+        <label className="grid gap-1">{t.date}<input className={input} type="date" value={p.date ?? ''} onChange={e => set({ proclamation: { ...p, date: e.target.value || null } })} /></label>
+        <label className="grid gap-1">{t.time}<input className={input} type="time" value={p.time} onChange={e => set({ proclamation: { ...p, time: e.target.value } })} /></label>
+        <label className="grid gap-1">{t.place}<input className={input} maxLength={200} value={p.place} onChange={e => set({ proclamation: { ...p, place: e.target.value } })} /></label>
+      </>; })()}
+    </fieldset>}
+
+    {eventType === 'confirmation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.sponsor}</legend><p className="text-sm">{t.sponsorHint}</p>
+      {(() => { const s = d.sponsor ?? { name: '', role: 'godmother' as const }; return <>
+        <label className="grid gap-1">{t.sponsorName}<input className={input} maxLength={120} value={s.name} onChange={e => set({ sponsor: { ...s, name: e.target.value } })} /></label>
+        <label className="grid gap-1">{t.role}<select className={input} value={s.role} onChange={e => set({ sponsor: { ...s, role: e.target.value as 'godfather' | 'godmother' } })}><option value="godmother">{t.godmother}</option><option value="godfather">{t.godfather}</option></select></label>
+      </>; })()}
+    </fieldset>}
+
+    {eventType === 'communion' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.families}</legend>
+      <label className="grid gap-1">{t.advancedBy}<select className={input} value={d.advancedBy ?? 'family_a'} onChange={e => set({ advancedBy: e.target.value as Family })}><option value="family_a">{t.familyA}</option><option value="family_b">{t.familyB}</option></select></label>
+      {workspace && (() => { const b = familyBalance(workspace.expenses, d); return <dl className="grid grid-cols-2 gap-2">
+        <div className={row}><dt className="text-sm">{t.paidShare} · {t.familyA}</dt><dd className="font-semibold">{money(b.paidShareA)}</dd></div>
+        <div className={row}><dt className="text-sm">{t.paidShare} · {t.familyB}</dt><dd className="font-semibold">{money(b.paidShareB)}</dd></div>
+        <div className={row}><dt className="text-sm">{t.reimbursed}</dt><dd className="font-semibold">{money(b.reimbursed)}</dd></div>
+        <div className={row}><dt className="text-sm">{b.owed > 0 ? t.owes.replace('{family}', family(b.debtor)) : b.owed < 0 ? t.overpaid : t.settled}</dt><dd className="font-semibold">{money(Math.abs(b.owed))}</dd></div>
+      </dl>; })()}
+      {(d.reimbursements ?? []).map((r, i) => { const update = (patch: Partial<Reimbursement>) => set({ reimbursements: d.reimbursements!.map(x => x.id === r.id ? { ...x, ...patch } : x) }); return <div key={r.id} className={row}>
+        <label className="grid gap-1">{t.from} {i + 1}<select className={input} value={r.from} onChange={e => update({ from: e.target.value as Family })}><option value="family_b">{t.familyB}</option><option value="family_a">{t.familyA}</option></select></label>
+        <label className="grid gap-1">{t.amount} {i + 1}<input className={input} type="number" min="0.01" max="99999999.99" step="0.01" value={r.amount || ''} onChange={e => update({ amount: num(e.target.value) })} /></label>
+        <label className="grid gap-1">{t.date} {i + 1}<input className={input} type="date" value={r.date} onChange={e => update({ date: e.target.value })} /></label>
+        <label className="grid gap-1">{t.note} {i + 1}<input className={input} maxLength={300} value={r.note} onChange={e => update({ note: e.target.value })} /></label>
+        <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ reimbursements: d.reimbursements!.filter(x => x.id !== r.id) })}>{t.remove} {i + 1}</button>
+      </div>; })}
+      <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.reimbursements?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ reimbursements: [...(d.reimbursements ?? []), { id: newId(), from: (d.advancedBy ?? 'family_a') === 'family_a' ? 'family_b' : 'family_a', amount: 0, date: today(), note: '' }] })}>{t.addReimbursement}</button>
+    </fieldset>}
+
+    {eventType === 'corporate' && <>
+      <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.team}</legend>
+        {(d.team ?? []).map((m, i) => { const update = (patch: Partial<TeamMember>) => set({ team: d.team!.map(x => x.id === m.id ? { ...x, ...patch } : x) }); return <div key={m.id} className={row}>
+          <label className="grid gap-1">{t.member} {i + 1}<input className={input} required maxLength={120} value={m.name} onChange={e => update({ name: e.target.value })} /></label>
+          <label className="grid gap-1">{t.role} {i + 1}<select className={input} value={m.role} onChange={e => update({ role: e.target.value as TeamMember['role'] })}>{(Object.keys(t.roles) as TeamMember['role'][]).map(r => <option key={r} value={r}>{t.roles[r]}</option>)}</select></label>
+          <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ team: d.team!.filter(x => x.id !== m.id) })}>{t.remove} {i + 1}</button>
+        </div>; })}
+        <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.team?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ team: [...(d.team ?? []), { id: newId(), name: '', role: 'organizer' }] })}>{t.addMember}</button>
+      </fieldset>
+      <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.approval}</legend>
+        {(() => { const a = d.approval ?? { status: 'draft' as const, by: '', date: null, note: '' }; const approvers = (d.team ?? []).filter(m => m.role === 'approver' && m.name.trim()); return <>
+          <label className="grid gap-1">{t.status}<select className={input} value={a.status} onChange={e => set({ approval: { ...a, status: e.target.value as typeof a.status, date: e.target.value === 'approved' ? a.date ?? today() : a.date } })}>{(Object.keys(t.statuses) as (typeof a.status)[]).map(s => <option key={s} value={s}>{t.statuses[s]}</option>)}</select></label>
+          <label className="grid gap-1">{t.approvedBy}<input className={input} maxLength={120} list="corporate-approvers" value={a.by} onChange={e => set({ approval: { ...a, by: e.target.value } })} /><datalist id="corporate-approvers">{approvers.map(m => <option key={m.id} value={m.name} />)}</datalist></label>
+          <label className="grid gap-1">{t.approvalDate}<input className={input} type="date" value={a.date ?? ''} onChange={e => set({ approval: { ...a, date: e.target.value || null } })} /></label>
+          <label className="grid gap-1">{t.note}<input className={input} maxLength={300} value={a.note} onChange={e => set({ approval: { ...a, note: e.target.value } })} /></label>
+          {workspace && a.status === 'approved' && <p className="rounded-xl border bg-white p-3">{approvalCovers(a, workspace.totalBudget, workspaceTotals(workspace).committed) ? t.approvalOk : t.approvalExceeded}</p>}
+        </>; })()}
+      </fieldset>
+    </>}
+
+    {eventType === 'charity-gala' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.funds}</legend><p className="text-sm">{t.fundHint}</p>
+      {workspace && (() => { const f = fundTotals(d.funds ?? [], workspaceTotals(workspace).paid); return <dl className="grid grid-cols-2 gap-2">
+        <div className={row}><dt className="text-sm">{t.kinds.sponsorship}</dt><dd className="font-semibold">{money(f.sponsorship)}</dd></div>
+        <div className={row}><dt className="text-sm">{t.kinds.received}</dt><dd className="font-semibold">{money(f.received)}</dd></div>
+        <div className={row}><dt className="text-sm">{t.pledgesOpen}</dt><dd className="font-semibold">{money(f.pledge)}</dd></div>
+        <div className={row}><dt className="text-sm">{t.net}</dt><dd className="font-semibold">{money(f.net)}</dd></div>
+      </dl>; })()}
+      {(d.funds ?? []).map((f, i) => { const update = (patch: Partial<Fund>) => set({ funds: d.funds!.map(x => x.id === f.id ? { ...x, ...patch } : x) }); return <div key={f.id} className={row}>
+        <label className="grid gap-1">{t.kind} {i + 1}<select className={input} value={f.kind} onChange={e => update({ kind: e.target.value as Fund['kind'] })}>{(Object.keys(t.kinds) as Fund['kind'][]).map(k => <option key={k} value={k}>{t.kinds[k]}</option>)}</select></label>
+        <label className="grid gap-1">{t.source} {i + 1}<input className={input} required maxLength={200} value={f.source} onChange={e => update({ source: e.target.value })} /></label>
+        <label className="grid gap-1">{t.amount} {i + 1}<input className={input} type="number" min="0.01" max="99999999.99" step="0.01" value={f.amount || ''} onChange={e => update({ amount: num(e.target.value) })} /></label>
+        <label className="grid gap-1">{t.date} {i + 1}<input className={input} type="date" value={f.date ?? ''} onChange={e => update({ date: e.target.value || null })} /></label>
+        <label className="grid gap-1">{t.note} {i + 1}<input className={input} maxLength={300} value={f.note} onChange={e => update({ note: e.target.value })} /></label>
+        <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ funds: d.funds!.filter(x => x.id !== f.id) })}>{t.remove} {i + 1}</button>
+      </div>; })}
+      <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.funds?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ funds: [...(d.funds ?? []), { id: newId(), kind: 'sponsorship', source: '', amount: 0, date: null, note: '' }] })}>{t.addFund}</button>
+    </fieldset>}
+    {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}
+  </section>;
+}
