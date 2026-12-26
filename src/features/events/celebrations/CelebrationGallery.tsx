@@ -26,7 +26,7 @@ export default function CelebrationGallery({ type, scenario, locale }: { type: C
     onKeyDown={e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); }}>
     <picture>
       <source media="(max-width: 640px)" srcSet={current.mobile} />
-      <img src={current.wide} alt={current.alt[lang]} width={current.width} height={current.height} className="block aspect-[4/5] w-full object-cover sm:aspect-[16/7]" />
+      <img src={current.wide} alt={current.alt[lang]} width={current.width} height={current.height} decoding="async" className="block aspect-[4/5] w-full object-cover sm:aspect-video" />
     </picture>
     {images.length > 1 && <>
       <button type="button" onClick={() => move(-1)} aria-label={c.previous} className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-2xl text-gray-800 shadow-soft"><span aria-hidden>‹</span></button>
