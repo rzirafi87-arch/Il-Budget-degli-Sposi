@@ -22,7 +22,7 @@ begin
   if workspace->>'eventType'<>c[1] then raise exception 'WORKSPACE_TYPE_LOST %',c[1];end if;
   result:=public.mutate_celebration_workspace(eid,actor,gen_random_uuid(),(workspace->>'revision')::integer,'{"kind":"budget","totalBudget":1600,"currency":"EUR"}');
   result:=public.mutate_celebration_workspace(eid,actor,gen_random_uuid(),(result->>'revision')::integer,
-   jsonb_build_object('kind','expense','id',expense,'category','venue','subcategory','','description','Synthetic venue','supplier','','amount',1400,'stage','committed','savedSupplierId',null,'share','common'));
+   jsonb_build_object('kind','expense','id',expense,'category','venue','subcategory','Sala','description','Synthetic venue','supplier','','amount',1400,'stage','committed','savedSupplierId',null,'share','common'));
   result:=public.mutate_celebration_workspace(eid,actor,gen_random_uuid(),(result->>'revision')::integer,
    jsonb_build_object('kind','guest','id',guest,'name','Synthetic guest','rsvp','yes','notes','','ceremonyRsvp','pending','menu','pending'));
   rev:=(result->>'revision')::integer;
