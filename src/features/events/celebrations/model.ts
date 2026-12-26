@@ -7,6 +7,7 @@ export const celebrationEditorialStatus = 'proposal_pending_review' as const;
 import { getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
 import { getAnniversaryCopy } from './anniversaryCopy';
 import { getNewEventCopy, isNewEventType, newEventDefinitions, newEventTypes } from './newEventsCopy';
+import { editorialTasksFor, editorialText, isKnownTaskId, legacyTaskId } from './editorial';
 export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
 export type CelebrationType = typeof celebrationTypes[number];
 export function isCelebrationType(value: unknown): value is CelebrationType {
@@ -90,7 +91,7 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
     if (value.eventDate && item.at < `${value.eventDate}T${value.startTime || '00:00'}`) return fail('PROGRAMME_BEFORE_EVENT');
   }
   const completed = value.completed;
-  if (!object(completed) || Object.keys(completed).some(key => !taskDefinitions.some(([id]) => id === key) || typeof completed[key] !== 'boolean')) return fail('CHECKLIST_INVALID');
+  if (!object(completed) || Object.keys(completed).length > 80 || Object.keys(completed).some(key => !isKnownTaskId(value.eventType as CelebrationType, key) || typeof completed[key] !== 'boolean')) return fail('CHECKLIST_INVALID');
   // Reconstruct nested containers; no shared references with caller input.
   const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed } } as CelebrationPlan;
   return { ok: true, plan };
@@ -102,10 +103,29 @@ export function celebrationDue(day: string | null, offset: number): string | nul
   const result = date.toISOString().slice(0, 10);
   return validCelebrationDate(result) ? result : null;
 }
-export function celebrationChecklist(plan: CelebrationPlan) {
-  return taskDefinitions.map(([id, offset]) => ({ id, offset, due: celebrationDue(plan.eventDate, offset),
+export type CelebrationTask = { id: string; offset: number | null; due: string | null; titleKey: string; label: string | null; completed: boolean };
+/**
+ * Event types with an editorial package use its checklist (stable ids such as
+ * "communion.task.01", scenario conditions, relative due dates; "manual" tasks have no
+ * computed date). Birthday and fifty keep the six standard tasks.
+ */
+export function celebrationChecklist(plan: CelebrationPlan, locale = 'it'): CelebrationTask[] {
+  const editorial = editorialTasksFor(plan.eventType, plan.scenario);
+  if (editorial) return editorial.map(task => {
+    const legacy = legacyTaskId(task.id);
+    return { id: task.id, offset: task.offset, due: task.offset === null ? null : celebrationDue(plan.eventDate, task.offset), titleKey: '', label: editorialText(task.label, locale),
+      completed: plan.completed[task.id] ?? (legacy ? plan.completed[legacy] === true : false) };
+  });
+  return taskDefinitions.map(([id, offset]) => ({ id, offset, due: celebrationDue(plan.eventDate, offset), label: null,
     titleKey: `${plan.eventType}.tasks.${id}${['prepare', 'final'].includes(id) && plan.scenario !== 'undecided' ? `.${plan.scenario}` : ''}`,
     completed: plan.completed[id] === true }));
+}
+/** Ticking an editorial task also clears its legacy key, so an old tick cannot override the new choice. */
+export function toggleCelebrationTask(plan: CelebrationPlan, taskId: string, done: boolean): CelebrationPlan['completed'] {
+  const next = { ...plan.completed, [taskId]: done };
+  const legacy = taskId.includes('.task.') ? legacyTaskId(taskId) : null;
+  if (legacy && Object.hasOwn(next, legacy)) delete next[legacy];
+  return next;
 }
 const wording = {
   it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], 'bachelor-party': ['Festeggio il mio addio al celibato: vieni anche tu!', 'Festeggiamo l’addio al celibato di'], 'bachelorette-party': ['Festeggio il mio addio al nubilato: vieni anche tu!', 'Festeggiamo l’addio al nubilato di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },

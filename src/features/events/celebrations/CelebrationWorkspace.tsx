@@ -9,6 +9,8 @@ import { workspaceCopy } from './workspaceCopy';
 import { getCelebrationCopy } from './copy';
 import { OTHER_CATEGORY, categoryLabel, categoryTotals, expenseCategories, isGuidedCategory } from './categories';
 import { guidanceCopy } from './workspaceGuidanceCopy';
+import BudgetTemplates from './BudgetTemplates';
+import { editorialCopy, fill } from './editorialCopy';
 
 export async function celebrationHeaders() {
   const { data, error } = await getBrowserClient().auth.getSession();
@@ -62,6 +64,30 @@ export default function CelebrationWorkspace({ eventId, eventType, locale, onDir
     } catch { setUncertain(true); setMessage(c.uncertain); }
     finally { saving.current = false; if (alive.current) setBusy(false); }
   }
+  /** Template rows: one request each, every one with the revision returned by the previous save. */
+  async function applyMany(commands: Command[]) {
+    if (!data || saving.current || draft || uncertain) return;
+    saving.current = true; setBusy(true); setMessage('');
+    let revision = data.revision, done = 0;
+    try {
+      for (const command of commands) {
+        const body = { eventId, revision, requestId: crypto.randomUUID(), command };
+        if (!parseWorkspaceRequest(body)) throw new Error();
+        const response = await fetch('/api/my/celebration-workspace', { method: 'POST', headers: await celebrationHeaders(), body: JSON.stringify(body) });
+        if (!response.ok) throw new Error();
+        const result = await response.json();
+        if (result.eventId !== eventId || result.requestId !== body.requestId || !Number.isSafeInteger(result.revision)) throw new Error();
+        revision = result.revision; done++;
+      }
+      setMessage(fill(editorialCopy(locale).added, { count: done }));
+    } catch { setMessage(done ? `${fill(editorialCopy(locale).added, { count: done })} ${c.saveError}` : c.saveError); }
+    finally {
+      saving.current = false;
+      // Re-read even after a failure: rows already saved show up and are not offered again.
+      try { await read(); } catch { setFailed(true); }
+      if (alive.current) setBusy(false);
+    }
+  }
   async function find() {
     const ticket = ++searchTicket.current; setMessage(''); setResults(null);
     try {
@@ -100,8 +126,8 @@ export default function CelebrationWorkspace({ eventId, eventType, locale, onDir
     {message && <p role={message === c.saved ? 'status' : 'alert'}>{message}</p>}
     <button className="app-button app-button--outline" disabled={busy} onClick={reload}>{planCopy.retry}</button>
     {draft && !anchors.has(anchor) && editor}
-    <section id="celebration-expenses" tabIndex={-1} className="scroll-mt-64 space-y-3" aria-label={c.expenses}><h2 className="text-xl font-semibold">{c.expenses}</h2><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(newExpense(), 'expense-new')}>{c.addExpense}</button>{place('expense-new')}{data.expenses.length === 0 && <p className="text-sm">{g.noExpenses}</p>}
-      {data.expenses.map(e => <article key={e.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{e.description}</h3><p className="break-words text-sm">{[categoryLabel(e.category, locale), e.subcategory !== e.description ? e.subcategory : '', e.supplier, families ? cw.shares[e.share] : ''].filter(Boolean).join(' · ')}</p><p>{e.status === 'quote' ? c.quote : c.commitment}: {money(e.amount)}</p><p>{c.paid}: {money(e.paid)} · {c.balance}: {money(e.amount - e.paid)}</p><div className="flex flex-wrap gap-2"><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(editExpense(e), `expense:${e.id}`)}>{c.edit}</button>{e.status !== 'quote' && e.amount > e.paid && <button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'payment', id: crypto.randomUUID(), expenseId: e.id, amount: Number((e.amount - e.paid).toFixed(2)), date: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), note: '' }, `expense:${e.id}`)}>{c.payment}</button>}</div>{place(`expense:${e.id}`)}{e.installments.length > 0 && <details><summary className="min-h-11 cursor-pointer">{c.history}</summary><ul className="space-y-2">{e.installments.map(p => <li className="break-words" key={p.id}>{p.date} · {money(p.amount)}{p.note && ` · ${p.note}`}</li>)}</ul></details>}</article>)}
+    <section id="celebration-expenses" tabIndex={-1} className="scroll-mt-64 space-y-3" aria-label={c.expenses}><h2 className="text-xl font-semibold">{c.expenses}</h2><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(newExpense(), 'expense-new')}>{c.addExpense}</button>{place('expense-new')}<BudgetTemplates eventType={eventType} locale={locale} expenses={data.expenses} disabled={disabled || Boolean(draft)} onApply={applyMany} />{data.expenses.length === 0 && <p className="text-sm">{g.noExpenses}</p>}
+      {data.expenses.map(e => <article key={e.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{e.description}</h3><p className="break-words text-sm">{[categoryLabel(e.category, locale), e.subcategory !== e.description ? e.subcategory : '', e.supplier, families ? cw.shares[e.share] : ''].filter(Boolean).join(' · ')}</p><p>{e.status === 'quote' ? c.quote : c.commitment}: {e.status === 'quote' && e.amount === 0 ? editorialCopy(locale).toQuote : money(e.amount)}</p><p>{c.paid}: {money(e.paid)} · {c.balance}: {money(e.amount - e.paid)}</p><div className="flex flex-wrap gap-2"><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit(editExpense(e), `expense:${e.id}`)}>{c.edit}</button>{e.status !== 'quote' && e.amount > e.paid && <button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'payment', id: crypto.randomUUID(), expenseId: e.id, amount: Number((e.amount - e.paid).toFixed(2)), date: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), note: '' }, `expense:${e.id}`)}>{c.payment}</button>}</div>{place(`expense:${e.id}`)}{e.installments.length > 0 && <details><summary className="min-h-11 cursor-pointer">{c.history}</summary><ul className="space-y-2">{e.installments.map(p => <li className="break-words" key={p.id}>{p.date} · {money(p.amount)}{p.note && ` · ${p.note}`}</li>)}</ul></details>}</article>)}
     </section>
     <section id="celebration-guests" tabIndex={-1} className="scroll-mt-64 space-y-3" aria-label={c.guests}><h2 className="text-xl font-semibold">{c.guests}</h2><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'guest', id: crypto.randomUUID(), name: '', rsvp: 'pending', notes: '', ceremonyRsvp: 'pending', menu: 'pending' }, 'guest-new')}>{c.addGuest}</button>{place('guest-new')}{data.guests.length === 0 && <p className="text-sm">{g.noGuests}</p>}{data.guests.map(g => <article key={g.id} className="min-w-0 space-y-2 rounded-2xl border p-4"><h3 className="break-words font-semibold">{g.name}</h3>{ceremony ? <p>{ceremony.ceremony}: {c[g.ceremonyRsvp]} · {ceremony.party}: {c[g.rsvp]} · {cw.menu}: {cw.menus[g.menu]}</p> : <p>{c[g.rsvp]}</p>}<p className="break-words">{g.notes}</p><button className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => edit({ kind: 'guest', ...g }, `guest:${g.id}`)}>{c.edit}</button>{place(`guest:${g.id}`)}</article>)}</section>
     <section id="celebration-contacts" tabIndex={-1} className="scroll-mt-64 space-y-4" aria-label={c.catalog}><h2 className="text-xl font-semibold">{c.suppliers} / {c.locations}</h2><div className="flex flex-wrap gap-2">{(['supplier', 'location'] as const).map(kind => <button key={kind} className="app-button app-button--outline min-h-11" disabled={disabled} onClick={() => contactEditor(kind)}>{c.addContact} · {kind === 'supplier' ? c.suppliers : c.locations}</button>)}</div>{place('contact-new')}
