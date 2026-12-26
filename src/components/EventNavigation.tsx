@@ -8,7 +8,7 @@ import { PrivateEventReturnLink, usePrivateEventPreview } from '@/components/Pri
  * confirmed, server-authorized selector of the wedding settings, plus the link back to
  * the list of events.
  */
-export default function BaptismEventNavigation() {
+export default function EventNavigation() {
   if (!usePrivateEventPreview()) return null;
   return <div className="mx-auto grid w-full max-w-7xl gap-1 sm:grid-cols-[auto_minmax(0,20rem)] sm:items-end sm:justify-between">
     <PrivateEventReturnLink />

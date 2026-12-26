@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import BaptismEventNavigation from '@/components/BaptismEventNavigation';
+import EventNavigation from '@/components/EventNavigation';
 import { PrivateEventPreviewProvider } from '@/components/PrivateEventPreview';
 
 jest.mock('next-intl', () => ({ useLocale: () => 'it', useTranslations: () => (key: string) => key }));
@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 
 it('offers every event of the account from the baptism page, without "soon" labels', async () => {
-  render(<PrivateEventPreviewProvider enabled><BaptismEventNavigation /></PrivateEventPreviewProvider>);
+  render(<PrivateEventPreviewProvider enabled><EventNavigation /></PrivateEventPreviewProvider>);
   const select = await screen.findByRole('combobox');
   expect(screen.getAllByRole('option').map(o => o.textContent)).toEqual(['choose', 'Battesimo di Leo', 'Matrimonio', 'Pensione di Anna']);
   expect(screen.getByRole('link', { name: 'I tuoi eventi' })).toHaveAttribute('href', '/it/anteprima/feste');
@@ -29,7 +29,7 @@ it('offers every event of the account from the baptism page, without "soon" labe
   await waitFor(() => expect(mockFetch).toHaveBeenCalledWith('/api/my/current-event', expect.objectContaining({ method: 'POST', body: JSON.stringify({ eventId: 'retirement-1' }) })));
 });
 it('shows nothing when the planners are not published', () => {
-  const { container } = render(<BaptismEventNavigation />);
+  const { container } = render(<EventNavigation />);
   expect(container).toBeEmptyDOMElement();
   expect(mockFetch).not.toHaveBeenCalled();
 });
