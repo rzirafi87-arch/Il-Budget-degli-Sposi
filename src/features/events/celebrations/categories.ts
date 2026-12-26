@@ -14,7 +14,9 @@ const preweddingCategories = ['meal', 'activity', 'transport', 'accommodation', 
 const graduationCategories = ['venue', 'food', 'adultMeal', 'drinks', 'cake', 'laurel', 'photo', 'music', 'invites', OTHER_CATEGORY] as const;
 const communionCategories = ['venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'gifts', 'outfit', 'invites', OTHER_CATEGORY] as const;
 const confirmationCategories = ['ceremony', 'outfit', 'venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'transport', 'gifts', 'invites', OTHER_CATEGORY] as const;
-type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number];
+// Anniversary keys follow the three budgets of docs/eventi/materiali_20261223/eventi/anniversary/budget.
+const anniversaryCategories = ['venue', 'food', 'cake', 'decor', 'photo', 'music', 'transport', 'invites', 'ceremony', OTHER_CATEGORY] as const;
+type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number];
 
 const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   venue: { it: 'Location', en: 'Venue', fr: 'Lieu', es: 'Lugar', de: 'Veranstaltungsort' },
@@ -45,6 +47,7 @@ export function expenseCategories(type: CelebrationType): readonly CategoryKey[]
   if (type === 'graduation') return graduationCategories;
   if (type === 'communion') return communionCategories;
   if (type === 'confirmation') return confirmationCategories;
+  if (type === 'anniversary') return anniversaryCategories;
   return isPreweddingType(type) ? preweddingCategories : partyCategories;
 }
 export function isGuidedCategory(type: CelebrationType, value: string): boolean {

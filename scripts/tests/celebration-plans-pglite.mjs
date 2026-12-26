@@ -119,6 +119,22 @@ try {
   await rejected(()=>save(id,actor,2,{...p,scenario:wrong}),'INVALID_CELEBRATION_PLAN');checks++;
   await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
  }
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261226150000_anniversary_celebration_support.sql',import.meta.url),'utf8'));
+ for (const [index,[role,scenario,age]] of [['celebrant','dinner',25],['organizer','vows',null]].entries()) {
+  const id=`99261000-0000-4000-8000-00000000000${index+1}`;
+  const p={...plan,eventType:'anniversary',role,scenario,age,celebrantName:'Synthetic couple'};
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal((await db.query('select name from public.events where id=$1',[id])).rows[0].name,'Anniversario di matrimonio');checks++;
+  assert.equal(await save(id,actor,1,{...p,scenario:'family'}),2);checks++;
+  await rejected(()=>save(id,stranger,2,p),'EVENT_UNAVAILABLE');checks++;
+  await rejected(()=>save(id,actor,2,{...p,scenario:'weekend'}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,age:200}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
+ }
+ // Ceremony rules survive the replacement: no age, no anniversary formats.
+ await rejected(()=>save('99230000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'graduation',role:'organizer',scenario:'toast',celebrantName:'Synthetic',age:8}),'INVALID_CELEBRATION_PLAN');checks++;
+ await rejected(()=>save('99230000-0000-4000-8000-000000000002',actor,2,{...plan,eventType:'communion',role:'organizer',scenario:'vows',celebrantName:'Synthetic'}),'INVALID_CELEBRATION_PLAN');checks++;
  // Pre-wedding rules survive the replacement.
  await rejected(()=>save('99210000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'bachelor-party',scenario:'toast'}),'INVALID_CELEBRATION_PLAN');checks++;
  assert.equal(await save(created,actor,1,{...plan,theme:'still birthday'}),2);checks++;

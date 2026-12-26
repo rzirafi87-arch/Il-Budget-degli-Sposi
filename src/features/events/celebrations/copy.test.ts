@@ -5,7 +5,9 @@ it('provides complete nonempty copy in five locales with no crossed event wordin
  for(const copy of Object.values(celebrationCopy)){
   expect(Object.keys(copy).sort()).toEqual(keys);
   for(const value of Object.values(copy))expect(typeof value==='string'&&value.trim().length>0).toBe(true);
-  expect(JSON.stringify(copy)).not.toMatch(/18 anni|wedding|matrimonio|battesimo/i);
+  // The wedding anniversary title names the marriage on purpose.
+  const others=Object.entries(copy).filter(([key])=>key!=='anniversary');
+  expect(JSON.stringify(others)).not.toMatch(/18 anni|wedding|matrimonio|battesimo/i);
  }
  expect(getCelebrationCopy('unknown')).toBe(celebrationCopy.it);
 });

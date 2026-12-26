@@ -1,8 +1,9 @@
 import { isPreweddingType, type CelebrationLocale, type CelebrationType } from './model';
 import { getPreweddingCopy } from './preweddingCopy';
 import { ceremonyTypes, getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
+import { getAnniversaryCopy } from './anniversaryCopy';
 const keys = ['birthday','fifty','intro','role','celebrant','organizer','scenario','undecided','home','restaurant','hall','name','age','date','dateHint','time','venue','address','replyBy','replyContact','theme','notes','programme','activity','at','add','remove','checklist','noDate','invitation','incomplete','save','saved','loading','loadError','saveError','conflict','retry','unsaved','invalid','prepare','invite','replies','final','party','close'] as const;
-type Copy = Record<typeof keys[number] | 'bachelor-party' | 'bachelorette-party' | 'day-out' | 'weekend' | 'graduation' | 'communion' | 'confirmation' | 'toast' | 'dinner' | 'ceremony' | 'lunch' | 'aperitif',string>;
+type Copy = Record<typeof keys[number] | 'bachelor-party' | 'bachelorette-party' | 'day-out' | 'weekend' | 'graduation' | 'communion' | 'confirmation' | 'toast' | 'dinner' | 'ceremony' | 'lunch' | 'aperitif' | 'anniversary' | 'family' | 'vows',string>;
 const values:Record<CelebrationLocale,readonly string[]> = {
  it:['Compleanno','Festa dei 50 anni','Organizza la festa con i tuoi tempi. Puoi definire la data più avanti.','Chi organizza?','Festeggio io','Organizzo per un’altra persona','Dove festeggiate?','Da decidere','A casa','Al ristorante','In sala','Nome di chi festeggia','Età (facoltativa)','Data della festa','Lascia vuoto se la data è da definire.','Orario','Luogo della festa','Indirizzo','Risposta entro il','Contatto per le risposte','Tema (facoltativo)','Note private','Programma','Attività','Data e ora','Aggiungi attività','Rimuovi','Checklist','Data da definire','Anteprima invito','Completa data, orario, luogo e conferme per preparare l’invito.','Salva festa','Festa salvata.','Caricamento della festa…','Non riusciamo a caricare la festa.','Salvataggio non riuscito. I tuoi dati restano nel modulo.','La festa è stata modificata altrove. I tuoi dati restano nel modulo: ricarica solo dopo averli conservati.','Ricarica dati','Modifiche non salvate','Controlla i dati della festa e gli orari del programma.','Definisci budget e luogo','Invia gli inviti','Raccogli le conferme','Conferma presenze e preparativi','Festeggia e segui il programma','Controlla saldi e ringraziamenti'],
  en:['Birthday','50th birthday','Plan at your own pace. You can decide the date later.','Who is organizing?','My own celebration','For someone else','Where will you celebrate?','To be decided','At home','At a restaurant','At a venue','Name of the person celebrating','Age (optional)','Celebration date','Leave blank if the date is undecided.','Start time','Venue','Address','Reply by','Reply contact','Theme (optional)','Private notes','Programme','Activity','Date and time','Add activity','Remove','Checklist','Date to be decided','Invitation preview','Complete the date, time, venue and reply details to prepare the invitation.','Save celebration','Celebration saved.','Loading celebration…','We could not load the celebration.','Could not save. Your changes remain in the form.','This celebration changed elsewhere. Your changes remain in the form; keep a copy before reloading.','Reload data','Unsaved changes','Check the celebration details and programme times.','Set the budget and venue','Send invitations','Collect replies','Confirm attendance and preparations','Celebrate and follow the programme','Check balances and thank guests'],
@@ -16,11 +17,14 @@ for (const locale of Object.keys(celebrationCopy) as CelebrationLocale[]) {
  Object.assign(celebrationCopy[locale],{'bachelor-party':p.bachelor,'bachelorette-party':p.bachelorette,'day-out':p.dayOut,weekend:p.weekend});
  const r=getCeremonyCopy(locale);
  for(const type of ceremonyTypes)Object.assign(celebrationCopy[locale],{[type]:r[type].title});
+ const a=getAnniversaryCopy(locale);
+ Object.assign(celebrationCopy[locale],{anniversary:a.title,family:a.scenarios.family,vows:a.scenarios.vows});
  Object.assign(celebrationCopy[locale],{toast:r.graduation.scenarios.toast,dinner:r.graduation.scenarios.dinner,ceremony:r.confirmation.scenarios.ceremony,lunch:r.confirmation.scenarios.lunch,aperitif:r.confirmation.scenarios.aperitif});
 }
 export function getCelebrationCopy(locale:string,eventType?:CelebrationType):Copy {
  const p=getPreweddingCopy(locale),base=celebrationCopy[locale as CelebrationLocale] || celebrationCopy.it;
  if(isCeremonyType(eventType)){const r=getCeremonyCopy(locale)[eventType];return {...base,...r.scenarios,intro:r.intro,scenario:r.scenario,celebrant:r.celebrant,organizer:r.organizer,name:r.name,date:r.date,dateHint:r.dateHint,venue:r.venue};}
+ if(eventType==='anniversary'){const a=getAnniversaryCopy(locale);return {...base,...a.scenarios,intro:a.intro,scenario:a.scenario,celebrant:a.celebrant,organizer:a.organizer,name:a.name,age:a.years,date:a.date,dateHint:a.dateHint,venue:a.venue};}
  return isPreweddingType(eventType)?{...base,intro:p.intro,celebrant:p.celebrant,organizer:p.organizer,scenario:p.scenario,date:p.date,dateHint:p.dateHint,venue:p.venue}:base;
 }
 const scenarioTasks:Record<CelebrationLocale,Record<'prepare'|'final',Record<'home'|'restaurant'|'hall',string>>>={
@@ -33,6 +37,7 @@ const scenarioTasks:Record<CelebrationLocale,Record<'prepare'|'final',Record<'ho
 export function celebrationTaskCopy(locale:string,id:'prepare'|'invite'|'replies'|'final'|'party'|'close',scenario:string,eventType?:CelebrationType):string{
  if(isPreweddingType(eventType))return getPreweddingCopy(locale).tasks[id];
  if(isCeremonyType(eventType))return getCeremonyCopy(locale)[eventType].tasks[id];
+ if(eventType==='anniversary'){const a=getAnniversaryCopy(locale);return id==='prepare'&&scenario==='vows'?a.prepareVows:a.tasks[id];}
  const lang=Object.hasOwn(scenarioTasks,locale)?locale as CelebrationLocale:'it';
  if((id==='prepare'||id==='final')&&['home','restaurant','hall'].includes(scenario))return scenarioTasks[lang][id][scenario as 'home'|'restaurant'|'hall'];
  return getCelebrationCopy(locale)[id];
