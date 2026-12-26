@@ -1,0 +1,681 @@
+{
+  "slug": "engagement-party",
+  "registry_key": "engagement",
+  "title": {
+    "it": "Festa di fidanzamento",
+    "en": "Engagement party",
+    "fr": "Fête de fiançailles",
+    "es": "Fiesta de compromiso",
+    "de": "Verlobungsfeier"
+  },
+  "subtitle": {
+    "it": "Condividete il fidanzamento con una festa della vostra misura.",
+    "en": "Celebrate your engagement in your own way.",
+    "fr": "Fêtez vos fiançailles à votre manière.",
+    "es": "Celebrad vuestro compromiso a vuestra manera.",
+    "de": "Feiert eure Verlobung so, wie es zu euch passt."
+  },
+  "name_label": {
+    "it": "Nomi della coppia",
+    "en": "Couple’s names",
+    "fr": "Prénoms du couple",
+    "es": "Nombres de la pareja",
+    "de": "Namen des Paares"
+  },
+  "purpose": "Tenere la festa di fidanzamento distinta sia dalla proposta sia dal futuro matrimonio. Non imporre una data di nozze.",
+  "setup": [
+    "Per la coppia o per un’altra coppia.",
+    "Nomi da mostrare, scenario e data della festa.",
+    "Paese, valuta, numero partecipanti e budget.",
+    "Annuncio già condiviso o da comunicare durante l’incontro.",
+    "Programma e persone autorizzate a conoscerlo.",
+    "Foto, discorsi e musica facoltativi."
+  ],
+  "dashboard": [
+    "Programma della festa.",
+    "Invitati e gruppi scelti liberamente.",
+    "Budget della sola festa.",
+    "Prossima attività.",
+    "Messaggio di invito e aggiornamento."
+  ],
+  "tasks": [
+    {
+      "id": "engagement-party.task.01",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Concorda con la coppia la festa e l’annuncio.",
+        "en": "Agree on the party and announcement with the couple.",
+        "fr": "Convenez de la fête et de l’annonce avec le couple.",
+        "es": "Acuerda la fiesta y el anuncio con la pareja.",
+        "de": "Stimme Feier und Bekanntgabe mit dem Paar ab."
+      },
+      "condition": "Prima di condividere nomi o notizia.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Conferma luogo, tavolo e formula.",
+        "en": "Confirm venue, table and format.",
+        "fr": "Confirmez le lieu, la table et la formule.",
+        "es": "Confirma el lugar, la mesa y el formato.",
+        "de": "Bestätige Ort, Tisch und Format."
+      },
+      "condition": "Secondo scenario.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Prepara l’invito senza una data di nozze obbligatoria.",
+        "en": "Prepare the invitation without requiring a wedding date.",
+        "fr": "Préparez l’invitation sans imposer de date de mariage.",
+        "es": "Prepara la invitación sin exigir una fecha de boda.",
+        "de": "Bereite die Einladung ohne verpflichtenden Hochzeitstermin vor."
+      },
+      "condition": "Tutti.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.04",
+      "anchor": "party",
+      "offset_days": -3,
+      "label": {
+        "it": "Concorda eventuali interventi e fotografie.",
+        "en": "Agree on any speeches and photos.",
+        "fr": "Convenez des éventuelles interventions et photos.",
+        "es": "Acuerda las intervenciones y las fotografías opcionales.",
+        "de": "Vereinbare gegebenenfalls Beiträge und Fotos."
+      },
+      "condition": "Solo se desiderati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "engagement-party.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "home",
+      "label": {
+        "it": "Incontro a casa",
+        "en": "Gathering at home",
+        "fr": "Rencontre à la maison",
+        "es": "Encuentro en casa",
+        "de": "Treffen zu Hause"
+      },
+      "detail": "Pranzo o aperitivo semplice con le persone scelte.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 450,
+        "participants": 16,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 16,
+            "unit_amount": 16,
+            "paid": 60,
+            "note": "",
+            "planned": 256,
+            "due": 196,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 20,
+            "note": "",
+            "planned": 60,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 45,
+            "paid": 0,
+            "note": "",
+            "planned": 45,
+            "due": 45,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 10,
+            "paid": 0,
+            "note": "",
+            "planned": 10,
+            "due": 10,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 371,
+        "paid": 80,
+        "due": 291,
+        "overpaid": 0,
+        "margin": 79
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "18:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "20:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": {
+        "it": "Cena con le famiglie",
+        "en": "Dinner with the families",
+        "fr": "Dîner avec les familles",
+        "es": "Cena con las familias",
+        "de": "Essen mit den Familien"
+      },
+      "detail": "Tavolo e presentazioni informali.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1300,
+        "participants": 24,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 24,
+            "unit_amount": 40,
+            "paid": 250,
+            "note": "",
+            "planned": 960,
+            "due": 710,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 90,
+            "paid": 20,
+            "note": "",
+            "planned": 90,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 75,
+            "paid": 25,
+            "note": "",
+            "planned": 75,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 0,
+            "note": "",
+            "planned": 80,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 15,
+            "paid": 0,
+            "note": "",
+            "planned": 15,
+            "due": 15,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1220,
+        "paid": 295,
+        "due": 925,
+        "overpaid": 0,
+        "margin": 80
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:45",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "21:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "label": {
+        "it": "Festa con amici",
+        "en": "Party with friends",
+        "fr": "Fête avec les amis",
+        "es": "Fiesta con amigos",
+        "de": "Feier mit Freunden"
+      },
+      "detail": "Spazio e musica facoltativa.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 2400,
+        "participants": 40,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 40,
+            "unit_amount": 32,
+            "paid": 300,
+            "note": "",
+            "planned": 1280,
+            "due": 980,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 350,
+            "paid": 100,
+            "note": "",
+            "planned": 350,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 50,
+            "note": "",
+            "planned": 250,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 130,
+            "paid": 30,
+            "note": "",
+            "planned": 130,
+            "due": 100,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 0,
+            "note": "",
+            "planned": 120,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 0,
+            "note": "",
+            "planned": 150,
+            "due": 150,
+            "overpaid": 0
+          }
+        ],
+        "planned": 2280,
+        "paid": 480,
+        "due": 1800,
+        "overpaid": 0,
+        "margin": 120
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "20:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "dance",
+          "time": "21:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Musica e ballo facoltativi",
+            "en": "Optional music and dancing",
+            "fr": "Musique et danse facultatives",
+            "es": "Música y baile opcionales",
+            "de": "Optionale Musik und Tanz"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ci siamo fidanzati e ci piacerebbe festeggiare con te.",
+      "en": "We’re engaged and would love to celebrate with you.",
+      "fr": "Nous nous sommes fiancés et aimerions fêter cela avec vous.",
+      "es": "Nos hemos comprometido y nos gustaría celebrarlo contigo.",
+      "de": "Wir haben uns verlobt und möchten mit dir feiern."
+    },
+    {
+      "it": "Ti invitiamo a festeggiare il fidanzamento di {name}.",
+      "en": "You’re invited to celebrate the engagement of {name}.",
+      "fr": "Nous vous invitons à fêter les fiançailles de {name}.",
+      "es": "Te invitamos a celebrar el compromiso de {name}.",
+      "de": "Wir laden dich zur Verlobungsfeier von {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "engagement-party-1",
+      "scene": "Casa",
+      "alt": {
+        "it": "Una coppia e alcuni amici intorno a un tavolo di casa.",
+        "en": "A couple and friends around a table at home.",
+        "fr": "Un couple et des amis autour d’une table à la maison.",
+        "es": "Una pareja y amigos alrededor de una mesa en casa.",
+        "de": "Ein Paar und Freunde an einem Tisch zu Hause."
+      },
+      "brief": "Gesti naturali, spazio domestico.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "engagement-party-2",
+      "scene": "Famiglie",
+      "alt": {
+        "it": "Due gruppi familiari conversano durante una cena.",
+        "en": "Two family groups talk during dinner.",
+        "fr": "Deux familles discutent pendant un dîner.",
+        "es": "Dos grupos familiares conversan durante una cena.",
+        "de": "Zwei Familien unterhalten sich beim Essen."
+      },
+      "brief": "Inquadratura raccolta, nessuna posa cerimoniale imposta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "engagement-party-3",
+      "scene": "Festa",
+      "alt": {
+        "it": "Una coppia brinda con amici in un locale.",
+        "en": "A couple toast with friends at a venue.",
+        "fr": "Un couple trinque avec des amis dans un établissement.",
+        "es": "Una pareja brinda con amigos en un local.",
+        "de": "Ein Paar stößt mit Freunden in einer Location an."
+      },
+      "brief": "Toni caldi, sfondo reale, nessuna scritta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "engagement del registro va normalizzato in engagement-party.",
+    "Creare un matrimonio successivo richiederà un’azione esplicita, senza copiare automaticamente dati e spese.",
+    "In caso di annuncio non ancora pubblico, usare inviti neutri approvati dalla coppia."
+  ],
+  "example": "Una coppia organizza la cena con le famiglie per 24 persone. Salva la festa senza indicare la data del matrimonio. Con tetto 1.300 euro il previsto è 1.220 e il pagato 295. Il programma contiene cena e un breve brindisi. La riapertura mantiene le conferme e non crea un evento matrimonio.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/engagement.ts",
+    "api": "src/app/api/my/engagement-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "60fbe29efb8c57559a0185b6376b9cc3426fc1d8",
+    "api_sha": "d6182c359b8f7d96871461694bd0ca048f2db00c",
+    "pages_present": [
+      "src/app/[locale]/(routes)/engagement-party/page.tsx"
+    ],
+    "assets": [
+      "public/images/carousels/engagement-1.jpg",
+      "public/images/carousels/engagement-2.jpg",
+      "public/images/carousels/engagement-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.engagement-party",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

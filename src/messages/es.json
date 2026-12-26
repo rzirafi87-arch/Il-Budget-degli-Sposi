@@ -661,6 +661,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Despedida de soltero",
+    "bachelorette-party": "Despedida de soltera",
     "wedding": "Boda",
     "baptism": "Bautizo",
     "eighteenth": "18º cumpleaños",

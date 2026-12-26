@@ -1,3 +1,115 @@
+# Prossimo lotto — 23 dicembre 2026
+
+| Attività | Stato | Criterio di completamento |
+| --- | --- | --- |
+| Revisione personale Compleanno / 50 anni | PRIMO RISCONTRO POSITIVO | L'utente riferisce che sembra funzionare; revisione completa distinta dai PASS tecnici già documentati |
+| Ingresso e navigazione dei cinque eventi | PASS | aae9beb; run51337497269 SUCCESS, 24 test browser; scelta/ingresso/ritorno nelle cinque lingue a 360/390px; Preview READY sullo stesso codice |
+| Candidato per tester privati | ANTEPRIMA AGGIORNATA, CONSEGNA DA PREPARARE | Link e commit identificati, accessi privati e scenari riproducibili; nessun invito inviato in questa fase |
+| Altri eventi | FASI DEDICATE | Laurea, Prima Comunione, Cresima, addio al celibato/nubilato; versioni e scelte dei pacchetti da verificare prima di integrarli |
+| Gate backup / rilascio pubblico | STOP INVARIATO | PR97 e29e4c9: export Auth, valori originali Vercel e recupero dei servizi |
+
+Piano: docs/releases/2026-12-23/PROSSIMA_FASE.md. Esito verificato e link nuovo candidato: docs/releases/2026-12-23/NAVIGAZIONE_CINQUE_EVENTI.md. PR94/95/97/100 ricontrollate il 23 dicembre, HEAD invariati. Conservare account e dati della revisione personale; i conteggi zero sotto documentano la precedente pulizia delle fixture.
+
+---
+
+# Anteprima privata verificata — 21 dicembre 2026
+
+| Area | Stato corrente | Evidenza |
+| --- | --- | --- |
+| Schema dedicato | PASS | qrfvnvixmbqtezrzjpeu; baseline completa + 63 migrazioni, 65 public/5 private; 68 digest verificati |
+| Persistenza e permessi | PASS | Drill SQL creazione/workspace con rollback; 4 RPC negate ad anon/authenticated e consentite a service_role |
+| Configurazione e deployment | PASS | Cinque override solo del branch Preview; Secret server, chiavi moderne; dpl_35tPDhUp6PkBxHD95QvRs3fVN8V7 READY su 9c4c71f |
+| Compleanno sulla Preview | PASS | Budget 1200, preventivo→spesa 180 senza duplicazione, acconto 50 + saldo 130, ospite, contatti, programma/checklist/invito |
+| 50 anni sulla Preview | PASS | Organizzatore per altra persona, ristorante, età 50; budget separato 500 e nessuna contaminazione dal Compleanno |
+| Persistenza e rientro | PASS | Reload, cambio evento e logout/login; dati privati nascosti dopo uscita |
+| Pulizia | PASS | Zero utenti/sessioni/eventi/spese/ospiti/contatti/piani/ricevute dopo logout e rimozione delle sole fixture |
+| Collaudi precedenti | PASS CONSERVATO | Codice invariato da 7eff866; run49774061897, 22 casi/cinque lingue/360-390px; nessuna nuova prova Safari/iOS reale |
+| Accesso personale del tester | PASS | Account creato dall'utente e login verificato nella Preview: Le tue feste, Nuova festa ed Esci; conservare account e dati personali |
+| Advisor | RIESAME RESIDUO | Nessun ERROR; 1 search_path WARN e 8 authenticated SECURITY DEFINER WARN canonici, 8 INFO service-only |
+| Backup / Production | STOP INVARIATO | Nessun merge, rilascio o modifica Production; nessun servizio a pagamento |
+
+Rapporto: docs/releases/2026-12-21/ANTEPRIMA_PRIVATA.md. Evidenze e manifest JSON nello stesso percorso. SSO e pubblico conservati, QA condiviso e Lenovo non modificati. I PASS valgono per i due percorsi e il perimetro descritto.
+
+---
+
+# Verifica funzionale16 dicembre2026
+
+| Area | Esito | Evidenza |
+|---|---|---|
+| Compleanno e50: percorso autenticato | PASS nello stack isolato | Codice7eff866; run49774061897;22/22 casi, cinque lingue,360/390px |
+| Budget, spese/preventivi, acconti/saldo, conferme, contatti, programma/checklist/inviti, rientro e cambio | PASS nel perimetro | Dati reali sintetici Supabase, salvataggio/reload/logout/login, isolamento e doppia scheda |
+| Schema/transazioni/concorrenza | PASS | Schema completo, replay, collisioni UUID, nessuna duplicazione, cleanup |
+| Unit/API/UI e build | PASS |116 test/10 suite, TypeScript,49 PGlite e build |
+| Safari/iOS reale | NON CERTIFICATO | Chromium mobile emulato, non dispositivo iOS |
+| Anteprima privata persistente | IN CORSO | Backend gratuito separato creato, schema parziale000–003,44 tabelle; collegamento e browser remoto residui |
+| Backup / Production | STOP invariato | Nessun merge, migrazione, scrittura o deploy Production; blocchi configurazioni conservati |
+
+---
+
+# Ripresa16 dicembre2026
+
+Run49592245569:116 test/10 suite, TypeScript,49 PGlite, schema, concorrenza, build e probe Auth/REST PASS. Browser login PASS, fermato su selettore test getByLabel exact; correzione per ruolo combobox predisposta. Percorso completo ancora STOP. Backend separato gratuito creato con autorizzazione esplicita: qrfvnvixmbqtezrzjpeu, ancora vuoto dopo tentativo baseline interrotto. Anteprima da collegare e verificare; audience e Production invariati; backup STOP.
+
+---
+
+# Percorso autenticato — STOP intermedio15/12
+
+Codice33cbbdf, run49589747560: SQL completo/concorrenza/build PASS confermati dai log, browser installato. Primo caso in timeout180s,21 non eseguiti, cleanup SUCCESS. Nessuna certificazione autenticata. Predisposti probe Auth/API, attese limitate, verifica HTTP prima della navigazione e regressione tra due schede. Nuovo candidato da eseguire. Anteprima persistente in attesa della scelta organizzazione e verifica costo zero; Production/backup STOP invariati.
+
+---
+
+# Checkpoint SQL e concorrenza — 15 dicembre 2026
+
+Codice b9f5b39cc1d36b8dcaac415617f76c1150ae17e5; run49588697408/job152699690943: step schema, creazione, workspace completo e concorrenza SUCCESS. Job ancora IN PROGRESS; build/browser in corso, logs finali da leggere. Nessun PASS autenticato anticipato.116 test/10 suite, TypeScript e49 PGlite remoti PASS. Anteprima persistente e completamento ancora STOP; accessi/Production invariati.
+
+---
+
+# QA workspace — checkpoint intermedio15/12
+
+Codice remoto f0ace419; run49587852657 synthetic PASS:116 test/10 suite, TypeScript e49 PGlite. Build locale e60 controlli anonimi Chromium PASS. Drill completo ancora STOP su fixture location duplicata nel secondo giro; fixture corrette. Revisione isolamento concorrente completata con predicati ON CONFLICT e regressione aggiunta, da certificare nel prossimo run. Percorso autenticato e anteprima persistente ancora STOP. QA condiviso/Production e protezioni accesso invariati.
+
+---
+
+# Candidato workspace Compleanno / 50 — 15 dicembre 2026
+
+| Area | Stato | Evidenza / limite |
+|---|---|---|
+| Moduli canonici e UI cinque lingue | Implementati, QA IN CORSO | Dashboard, budget, preventivi/spese, pagamenti, conferme, fornitori/location, rientro e cambio evento |
+| Verifica locale | PASS nel perimetro |113 test/9 suite, TypeScript PASS |
+| Schema completo, concorrenza, browser autenticato | DA ESEGUIRE | Stack Supabase effimero e22 percorsi Chromium predisposti; nessun PASS anticipato |
+| Anteprima privata funzionale | STOP | Non ancora certificata; flag condivisi invariati |
+| Backup / Production | STOP invariato | Export Auth, sette originali sensitive e recupero servizi mancanti |
+
+Checkpoint dettagliato del15/12 autorevole. Copia Lenovo non disponibile, copia cloud precedente preservata.
+
+---
+
+# Ripresa lifecycle — 15 dicembre 2026
+
+PR100@88ebc024 riconfermata; worktree cloud separato e copia precedente preservata. Compleanno/50 IN CORSO, nessun nuovo PASS funzionale dichiarato. Prossimo passo: integrazione moduli canonici e QA autenticato su stack isolato. Gate backup STOP; Production e accesso anteprime invariati. Dettaglio corrente nel checkpoint del15/12.
+
+---
+
+# Aggiornamento operativo — 15 dicembre 2026
+
+Ripresa senza Lenovo da PR99@3506cb2, branch separato cloud/restart-20261215, PR100. Dettagli, vincoli e prossima azione: docs/releases/2026-12-15/CHECKPOINT_RIPRESA.md. Le sezioni seguenti sono storico.
+
+| Area | Stato verificato | Evidenza | Limiti / azione residua |
+|---|---|---|---|
+| Production app | Build READY, nessuna modifica | Main cd6b406a; deployment dpl_54kfaRR3cR9Buvzfp77D82w7Ves7 | Database Production INACTIVE; nessun PASS salute applicativa dedotto |
+| QA condiviso | Riattivato, ACTIVE_HEALTHY | Progetto tnopiqxlcuakkavpwbrq, PostgreSQL17.12 | Nessuna migrazione celebrazioni applicata; schema da conservare |
+| Gate backup primi tre eventi | STOP | Inventario sette variabili Vercel ancora sensitive; job152669372691: entrambi gli input protetti assenti | Export Auth, originali Vercel, recupero isolato dei servizi mancanti; nessun rilascio autorizzato |
+| Matrimonio/Battesimo/Diciottesimo | PASS storici conservati | PR94/95 e restore DB28/11 | Non ripetuti i test già validi, nessuna estensione a Production attuale |
+| Compleanno/50: creazione privata | Implementata e verificata nel perimetro | PR100 codice2b9289e; run49581436723 SUCCESS;85 test/7 suite, TypeScript/build PASS;49 controlli PGlite PASS | Non equivale a completamento degli eventi; registro pubblico invariato |
+| Compleanno/50: schema completo | PASS isolato | Run49581436723/job152673636674: PASS_CELEBRATION_CREATION_FULL_SCHEMA, ROLLBACK, cleanup SUCCESS | Fixture sintetiche su stack Supabase completo; non concorrenza multi-connessione o QA browser autenticato |
+| Compleanno/50: percorso completo | INCOMPLETO | Creazione, piano, programma/checklist e inviti predisposti | Integrare budget/pagamenti/invitati/fornitori/location, rientro e cambio evento; poi mobile autenticato |
+| Compleanno/50: ingresso mobile | PASS locale anonimo |60 controlli Chromium,360/390px, cinque lingue; runner riproducibile | Nessun ciclo autenticato, nessun Safari/iOS reale |
+| Continuità Lenovo | Da riconciliare | Nessun accesso al PC; branch precedenti preservati | Confrontare le modifiche locali prima di sincronizzarle |
+
+Nessun servizio a pagamento attivato. Nessun merge, riattivazione, migrazione, DML o deploy Production.
+
+---
+
 # Aggiornamento operativo — 29 novembre 2026
 
 Questa sezione integra i checkpoint del28/11 conservati sotto. Branch feature/celebrations-20261129, PR99, codice1d7eeff1b304c79499a65bc0b52f7e31fce95015.

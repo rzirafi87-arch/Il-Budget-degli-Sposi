@@ -136,7 +136,7 @@ export default function BudgetPage() {
         actions={<div className="flex flex-wrap gap-2"><button className={buttonClasses({ variant: "primary" })} onClick={() => setShowExpenseForm((value) => !value)}>{t("budgetPage.registerExpense")}</button><AppButtonLink href={`/${locale}/idea-di-budget`} variant="secondary"><Lightbulb size={18} aria-hidden />{t("budgetPage.ctaIdeaBudget")}</AppButtonLink></div>}
       />
 
-      {showExpenseForm && <div className="mb-6 rounded-2xl border bg-white/80 p-4 sm:p-6"><ExpenseForm compact onCreated={() => { setShowExpenseForm(false); setExpenseRefresh((value) => value + 1); }} /></div>}
+      {showExpenseForm && <div className="mb-6 rounded-2xl border bg-white/80 p-4 sm:p-6"><ExpenseForm compact eventType={userEventType} onCreated={() => { setShowExpenseForm(false); setExpenseRefresh((value) => value + 1); }} /></div>}
 
       {/* Carosello immagini */}
       <ImageCarousel images={getPageImages("budget", country)} height="280px" />

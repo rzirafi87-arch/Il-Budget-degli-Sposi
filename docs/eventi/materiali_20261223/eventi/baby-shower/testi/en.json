@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.baby-shower.title": "Baby shower",
+  "eventEditorialV2.events.baby-shower.subtitle": "A gathering shaped around the wishes of those celebrating.",
+  "eventEditorialV2.events.baby-shower.setup.name": "Names to display for the event",
+  "eventEditorialV2.events.baby-shower.invite.self": "We would love you to join us for our baby shower.",
+  "eventEditorialV2.events.baby-shower.invite.other": "You’re invited to a baby shower for {name}.",
+  "eventEditorialV2.events.baby-shower.scenario.home": "Afternoon gathering at home",
+  "eventEditorialV2.events.baby-shower.scenario.brunch": "Brunch with friends",
+  "eventEditorialV2.events.baby-shower.scenario.venue": "Gathering in a hall",
+  "eventEditorialV2.events.baby-shower.task.01": "Agree on format and duration with those celebrating.",
+  "eventEditorialV2.events.baby-shower.task.02": "Confirm the venue and refreshments.",
+  "eventEditorialV2.events.baby-shower.task.03": "Choose the desired activities and materials.",
+  "eventEditorialV2.events.baby-shower.task.04": "Check timing, seating and arrival details.",
+  "eventEditorialV2.events.baby-shower.image.1.alt": "A table at home with small cakes and paper decorations.",
+  "eventEditorialV2.events.baby-shower.image.2.alt": "A group of friends seated at a brunch table.",
+  "eventEditorialV2.events.baby-shower.image.3.alt": "A bright room with a dessert table and seating."
+}

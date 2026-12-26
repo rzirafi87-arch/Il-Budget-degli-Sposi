@@ -1,0 +1,681 @@
+{
+  "slug": "baby-shower",
+  "registry_key": "baby-shower",
+  "title": {
+    "it": "Baby shower",
+    "en": "Baby shower",
+    "fr": "Baby shower",
+    "es": "Baby shower",
+    "de": "Babyparty"
+  },
+  "subtitle": {
+    "it": "Un incontro da organizzare secondo i desideri di chi festeggia.",
+    "en": "A gathering shaped around the wishes of those celebrating.",
+    "fr": "Une rencontre selon les envies des personnes fêtées.",
+    "es": "Un encuentro según los deseos de quienes celebran.",
+    "de": "Ein Treffen nach den Wünschen der gefeierten Personen."
+  },
+  "name_label": {
+    "it": "Nomi da mostrare nell’evento",
+    "en": "Names to display for the event",
+    "fr": "Prénoms à afficher pour l’événement",
+    "es": "Nombres para mostrar en el evento",
+    "de": "Anzeigenamen für die Veranstaltung"
+  },
+  "purpose": "Preparare un incontro conviviale senza fissare settimane di gravidanza, partecipanti in base al genere o regali obbligatori.",
+  "setup": [
+    "Chi organizza e quali nomi mostrare.",
+    "Scenario, data e orario scelti con chi festeggia.",
+    "Numero partecipanti, luogo, Paese e valuta.",
+    "Budget facoltativo e durata indicativa.",
+    "Giochi, messaggi e fotografie attivabili singolarmente.",
+    "Lista desideri o regali soltanto se scelta e su registro separato."
+  ],
+  "dashboard": [
+    "Programma e attività selezionate.",
+    "Partecipanti e richieste ricevute in privato.",
+    "Materiali da preparare.",
+    "Budget con acconti.",
+    "Invito senza informazioni personali non richieste."
+  ],
+  "tasks": [
+    {
+      "id": "baby-shower.task.01",
+      "anchor": "party",
+      "offset_days": -28,
+      "label": {
+        "it": "Concorda formula e durata con chi festeggia.",
+        "en": "Agree on format and duration with those celebrating.",
+        "fr": "Convenez du format et de la durée avec les personnes fêtées.",
+        "es": "Acuerda formato y duración con quienes celebran.",
+        "de": "Vereinbare Format und Dauer mit den gefeierten Personen."
+      },
+      "condition": "All’avvio.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Conferma spazio e servizio per gli ospiti.",
+        "en": "Confirm the venue and refreshments.",
+        "fr": "Confirmez le lieu et la restauration.",
+        "es": "Confirma el espacio y el servicio para invitados.",
+        "de": "Bestätige Ort und Verpflegung."
+      },
+      "condition": "Secondo scenario.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Scegli le attività desiderate e i materiali.",
+        "en": "Choose the desired activities and materials.",
+        "fr": "Choisissez les activités souhaitées et le matériel.",
+        "es": "Elige las actividades deseadas y los materiales.",
+        "de": "Wähle gewünschte Aktivitäten und Materialien."
+      },
+      "condition": "Tutte facoltative.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.04",
+      "anchor": "party",
+      "offset_days": -3,
+      "label": {
+        "it": "Verifica tempi, sedute e indicazioni per l’arrivo.",
+        "en": "Check timing, seating and arrival details.",
+        "fr": "Vérifiez les horaires, les places assises et l’arrivée.",
+        "es": "Revisa horarios, asientos e indicaciones de llegada.",
+        "de": "Prüfe Zeiten, Sitzplätze und Ankunftshinweise."
+      },
+      "condition": "Aggiornare solo i dettagli pubblici.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "baby-shower.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "home",
+      "label": {
+        "it": "Merenda a casa",
+        "en": "Afternoon gathering at home",
+        "fr": "Goûter à la maison",
+        "es": "Merienda en casa",
+        "de": "Treffen zu Hause"
+      },
+      "detail": "Durata e attività facoltative.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 350,
+        "participants": 15,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 15,
+            "unit_amount": 12,
+            "paid": 40,
+            "note": "",
+            "planned": 180,
+            "due": 140,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 55,
+            "paid": 15,
+            "note": "",
+            "planned": 55,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 35,
+            "paid": 0,
+            "note": "",
+            "planned": 35,
+            "due": 35,
+            "overpaid": 0
+          },
+          {
+            "category": "activities",
+            "quantity": 1,
+            "unit_amount": 15,
+            "paid": 0,
+            "note": "",
+            "planned": 15,
+            "due": 15,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 285,
+        "paid": 55,
+        "due": 230,
+        "overpaid": 0,
+        "margin": 65
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "16:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "activities",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività facoltative",
+            "en": "Optional activities",
+            "fr": "Activités facultatives",
+            "es": "Actividades opcionales",
+            "de": "Optionale Aktivitäten"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brunch",
+      "label": {
+        "it": "Brunch con amici",
+        "en": "Brunch with friends",
+        "fr": "Brunch entre amis",
+        "es": "Brunch con amigos",
+        "de": "Brunch mit Freunden"
+      },
+      "detail": "Servizio a persona, senza aspettative sui regali.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 700,
+        "participants": 20,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 20,
+            "unit_amount": 24,
+            "paid": 120,
+            "note": "",
+            "planned": 480,
+            "due": 360,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 70,
+            "paid": 20,
+            "note": "",
+            "planned": 70,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 50,
+            "paid": 10,
+            "note": "",
+            "planned": 50,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "activities",
+            "quantity": 1,
+            "unit_amount": 20,
+            "paid": 0,
+            "note": "",
+            "planned": 20,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 10,
+            "paid": 0,
+            "note": "",
+            "planned": 10,
+            "due": 10,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 630,
+        "paid": 150,
+        "due": 480,
+        "overpaid": 0,
+        "margin": 70
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "10:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "11:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "activities",
+          "time": "12:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività facoltative",
+            "en": "Optional activities",
+            "fr": "Activités facultatives",
+            "es": "Actividades opcionales",
+            "de": "Optionale Aktivitäten"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venue",
+      "label": {
+        "it": "Incontro in sala",
+        "en": "Gathering in a hall",
+        "fr": "Rencontre en salle",
+        "es": "Encuentro en una sala",
+        "de": "Treffen in einem Saal"
+      },
+      "detail": "Spazio e numero partecipanti modificabili.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1300,
+        "participants": 30,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 30,
+            "unit_amount": 25,
+            "paid": 200,
+            "note": "",
+            "planned": 750,
+            "due": 550,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 90,
+            "paid": 20,
+            "note": "",
+            "planned": 90,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 20,
+            "note": "",
+            "planned": 80,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "activities",
+            "quantity": 1,
+            "unit_amount": 30,
+            "paid": 0,
+            "note": "",
+            "planned": 30,
+            "due": 30,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 0,
+            "note": "",
+            "planned": 60,
+            "due": 60,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1190,
+        "paid": 290,
+        "due": 900,
+        "overpaid": 0,
+        "margin": 110
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "activities",
+          "time": "16:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività facoltative",
+            "en": "Optional activities",
+            "fr": "Activités facultatives",
+            "es": "Actividades opcionales",
+            "de": "Optionale Aktivitäten"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "17:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "18:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ci piacerebbe ritrovarci con te per il nostro Baby shower.",
+      "en": "We would love you to join us for our baby shower.",
+      "fr": "Nous aimerions vous retrouver pour notre baby shower.",
+      "es": "Nos gustaría que nos acompañaras en nuestro baby shower.",
+      "de": "Wir freuen uns, wenn du bei unserer Babyparty dabei bist."
+    },
+    {
+      "it": "Ti invitiamo al Baby shower per {name}.",
+      "en": "You’re invited to a baby shower for {name}.",
+      "fr": "Nous vous invitons à la baby shower pour {name}.",
+      "es": "Te invitamos al baby shower de {name}.",
+      "de": "Wir laden dich zur Babyparty für {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "baby-shower-1",
+      "scene": "Casa",
+      "alt": {
+        "it": "Tavola di casa con piccoli dolci e decorazioni di carta.",
+        "en": "A table at home with small cakes and paper decorations.",
+        "fr": "Table à la maison avec petits gâteaux et décorations en papier.",
+        "es": "Mesa en casa con pequeños dulces y adornos de papel.",
+        "de": "Tisch zu Hause mit kleinen Kuchen und Papierdekoration."
+      },
+      "brief": "Palette salvia e pesca, niente testo nella foto.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "baby-shower-2",
+      "scene": "Brunch",
+      "alt": {
+        "it": "Un gruppo di amici seduto a un tavolo da brunch.",
+        "en": "A group of friends seated at a brunch table.",
+        "fr": "Un groupe d’amis assis autour d’un brunch.",
+        "es": "Un grupo de amigos sentado a una mesa de brunch.",
+        "de": "Eine Gruppe von Freunden beim Brunch."
+      },
+      "brief": "Inquadratura inclusiva, nessuna composizione imposta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "baby-shower-3",
+      "scene": "Sala",
+      "alt": {
+        "it": "Sala luminosa con tavolo dolci e spazio per sedersi.",
+        "en": "A bright room with a dessert table and seating.",
+        "fr": "Salle lumineuse avec table de desserts et places assises.",
+        "es": "Sala luminosa con mesa de dulces y asientos.",
+        "de": "Heller Raum mit Desserttisch und Sitzgelegenheiten."
+      },
+      "brief": "Percorso libero e tavolo centrali anche in 4:5.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Non collegare automaticamente l’evento a un Gender reveal.",
+    "Dati sanitari non necessari per creare o gestire la festa.",
+    "Giochi e lista regali inizialmente disattivati."
+  ],
+  "example": "Una sorella organizza un brunch per 20 persone dopo aver concordato durata e attività. Il previsto è 630 euro, il pagato 150 e il limite 700. Due giochi facoltativi entrano nella checklist solo quando selezionati. Un cambio di formula conserva gli acconti e propone di archiviare le attività non più pertinenti.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/babyshower.ts",
+    "api": "src/app/api/my/babyshower-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "908270f6a3941b66d76a390a91aed5105d422717",
+    "api_sha": "ed9e66e1875424d7fd028b4cb8929524e6944d7a",
+    "pages_present": [
+      "src/app/[locale]/(routes)/baby-shower/page.tsx"
+    ],
+    "assets": [
+      "public/images/carousels/babyshower-1.jpg",
+      "public/images/carousels/babyshower-2.jpg",
+      "public/images/carousels/babyshower-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+    "proposed_namespace": "eventEditorialV2.events.baby-shower",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

@@ -283,6 +283,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Addio al celibato",
+    "bachelorette-party": "Addio al nubilato",
     "wedding": "Matrimonio",
     "baptism": "Battesimo",
     "eighteenth": "Diciottesimo",

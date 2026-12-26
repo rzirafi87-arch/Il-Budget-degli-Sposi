@@ -1,0 +1,682 @@
+{
+  "slug": "bachelorette-party",
+  "registry_key": "bachelorette-party",
+  "title": {
+    "it": "Addio al nubilato",
+    "en": "Bachelorette party",
+    "fr": "Enterrement de vie de jeune fille",
+    "es": "Despedida de soltera",
+    "de": "Junggesellinnenabschied"
+  },
+  "subtitle": {
+    "it": "Organizza la festa per te o per una persona che si sposa. Concordate programma e budget con il gruppo.",
+    "en": "Plan for yourself or for someone getting married. Agree on the programme and budget with the group.",
+    "fr": "Organisez pour vous ou pour une personne qui se marie. Convenez du programme et du budget avec le groupe.",
+    "es": "Organiza para ti o para una persona que se casa. Acordad el programa y el presupuesto con el grupo.",
+    "de": "Plane für dich oder für eine Person, die heiratet. Vereinbart Programm und Budget mit der Gruppe."
+  },
+  "name_label": {
+    "it": "Nome di chi festeggia",
+    "en": "Name of the person celebrating",
+    "fr": "Nom de la personne qui fête",
+    "es": "Nombre de quien celebra",
+    "de": "Name der feiernden Person"
+  },
+  "purpose": "Organizzazione per amici/testimoni o da parte di uno dei futuri sposi, con evento autonomo e programma concordato. Nessun accesso automatico ai dati del Matrimonio.",
+  "setup": [
+    "Scegli celibato o nubilato.",
+    "Indica se festeggi in prima persona oppure organizzi come amico, testimone o futuro coniuge.",
+    "Scegli cena, giornata insieme, weekend o da decidere.",
+    "Inserisci il nome di chi festeggia, Paese e lingua.",
+    "Data e programma possono essere completati più avanti; il weekend può occupare più giorni.",
+    "Concorda il budget del gruppo prima di registrare spese o prenotare."
+  ],
+  "dashboard": [
+    "Budget del gruppo, preventivi, costi e pagamenti distinti.",
+    "Invitati con conferma da registrare manualmente.",
+    "Fornitori e luoghi salvati dall’evento corrente.",
+    "Programma, checklist relativa e invito copiabile.",
+    "Rientro, selezione evento e logout/login sullo stesso evento."
+  ],
+  "tasks": [
+    {
+      "id": "bachelorette-party.task.prepare",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Concorda preferenze, partecipanti e budget con il gruppo",
+        "en": "Agree on preferences, participants and budget with the group",
+        "fr": "Convenir des préférences, participants et budget avec le groupe",
+        "es": "Acordar preferencias, participantes y presupuesto con el grupo",
+        "de": "Wünsche, Teilnehmende und Budget mit der Gruppe abstimmen"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    },
+    {
+      "id": "bachelorette-party.task.invite",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Prepara e condividi gli inviti",
+        "en": "Prepare and share invitations",
+        "fr": "Préparer et partager les invitations",
+        "es": "Preparar y compartir las invitaciones",
+        "de": "Einladungen vorbereiten und teilen"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    },
+    {
+      "id": "bachelorette-party.task.replies",
+      "anchor": "party",
+      "offset_days": -7,
+      "label": {
+        "it": "Raccogli disponibilità e conferme",
+        "en": "Collect availability and confirmations",
+        "fr": "Recueillir les disponibilités et confirmations",
+        "es": "Recoger disponibilidad y confirmaciones",
+        "de": "Verfügbarkeit und Zusagen sammeln"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    },
+    {
+      "id": "bachelorette-party.task.final",
+      "anchor": "party",
+      "offset_days": -2,
+      "label": {
+        "it": "Ricontrolla orari, spostamenti e recapiti",
+        "en": "Recheck times, travel and contacts",
+        "fr": "Vérifier horaires, déplacements et contacts",
+        "es": "Revisar horarios, desplazamientos y contactos",
+        "de": "Zeiten, Fahrten und Kontakte prüfen"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    },
+    {
+      "id": "bachelorette-party.task.party",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Segui il programma concordato",
+        "en": "Follow the agreed programme",
+        "fr": "Suivre le programme convenu",
+        "es": "Seguir el programa acordado",
+        "de": "Dem vereinbarten Programm folgen"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    },
+    {
+      "id": "bachelorette-party.task.close",
+      "anchor": "party",
+      "offset_days": 1,
+      "label": {
+        "it": "Verifica i saldi e ringrazia il gruppo",
+        "en": "Check final payments and thank the group",
+        "fr": "Vérifier les soldes et remercier le groupe",
+        "es": "Revisar los pagos finales y agradecer al grupo",
+        "de": "Schlusszahlungen prüfen und der Gruppe danken"
+      },
+      "condition": "Attività manuale del gruppo; la scadenza si calcola dalla data di inizio quando definita.",
+      "manual_date_preserved": false
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "restaurant",
+      "label": {
+        "it": "Al ristorante",
+        "en": "At a restaurant",
+        "fr": "Au restaurant",
+        "es": "En un restaurante",
+        "de": "Im Restaurant"
+      },
+      "detail": "Programma concordato dal gruppo; eventuali prenotazioni restano esterne e manuali.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 650,
+        "participants": 8,
+        "rows": [
+          {
+            "category": "meal",
+            "quantity": 8,
+            "unit_amount": 40,
+            "paid": 80,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 320,
+            "due": 240,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 80,
+            "paid": 20,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 80,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "activity",
+            "quantity": 8,
+            "unit_amount": 15,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 120,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "accommodation",
+            "quantity": 0,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "extras",
+            "quantity": 1,
+            "unit_amount": 30,
+            "paid": 10,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 30,
+            "due": 20,
+            "overpaid": 0
+          },
+          {
+            "category": "materials",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 550,
+        "paid": 110,
+        "due": 440,
+        "overpaid": 0,
+        "margin": 100
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo",
+            "en": "Meeting point",
+            "fr": "Rendez-vous",
+            "es": "Encuentro",
+            "de": "Treffpunkt"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "together",
+          "time": "21:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Tempo insieme",
+            "en": "Time together",
+            "fr": "Moment ensemble",
+            "es": "Tiempo juntos",
+            "de": "Gemeinsame Zeit"
+          }
+        },
+        {
+          "stage": "return",
+          "time": "22:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Rientro",
+            "en": "Return",
+            "fr": "Retour",
+            "es": "Regreso",
+            "de": "Rückkehr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day-out",
+      "label": {
+        "it": "Una giornata insieme",
+        "en": "A day together",
+        "fr": "Une journée ensemble",
+        "es": "Un día juntos",
+        "de": "Ein gemeinsamer Tag"
+      },
+      "detail": "Programma concordato dal gruppo; eventuali prenotazioni restano esterne e manuali.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 800,
+        "participants": 10,
+        "rows": [
+          {
+            "category": "meal",
+            "quantity": 10,
+            "unit_amount": 25,
+            "paid": 50,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 250,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 60,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 180,
+            "due": 120,
+            "overpaid": 0
+          },
+          {
+            "category": "activity",
+            "quantity": 10,
+            "unit_amount": 20,
+            "paid": 50,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 200,
+            "due": 150,
+            "overpaid": 0
+          },
+          {
+            "category": "accommodation",
+            "quantity": 0,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "extras",
+            "quantity": 1,
+            "unit_amount": 40,
+            "paid": 10,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 40,
+            "due": 30,
+            "overpaid": 0
+          },
+          {
+            "category": "materials",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 670,
+        "paid": 170,
+        "due": 500,
+        "overpaid": 0,
+        "margin": 130
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "09:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo",
+            "en": "Meeting point",
+            "fr": "Rendez-vous",
+            "es": "Encuentro",
+            "de": "Treffpunkt"
+          }
+        },
+        {
+          "stage": "activity",
+          "time": "10:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività concordata",
+            "en": "Agreed activity",
+            "fr": "Activité convenue",
+            "es": "Actividad acordada",
+            "de": "Vereinbarte Aktivität"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        },
+        {
+          "stage": "together",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Tempo insieme",
+            "en": "Time together",
+            "fr": "Moment ensemble",
+            "es": "Tiempo juntos",
+            "de": "Gemeinsame Zeit"
+          }
+        },
+        {
+          "stage": "return",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Rientro",
+            "en": "Return",
+            "fr": "Retour",
+            "es": "Regreso",
+            "de": "Rückkehr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weekend",
+      "label": {
+        "it": "Un weekend insieme",
+        "en": "A weekend together",
+        "fr": "Un week-end ensemble",
+        "es": "Un fin de semana juntos",
+        "de": "Ein gemeinsames Wochenende"
+      },
+      "detail": "Programma concordato dal gruppo; eventuali prenotazioni restano esterne e manuali.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 2200,
+        "participants": 8,
+        "rows": [
+          {
+            "category": "meal",
+            "quantity": 8,
+            "unit_amount": 70,
+            "paid": 100,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 560,
+            "due": 460,
+            "overpaid": 0
+          },
+          {
+            "category": "transport",
+            "quantity": 1,
+            "unit_amount": 240,
+            "paid": 60,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 240,
+            "due": 180,
+            "overpaid": 0
+          },
+          {
+            "category": "activity",
+            "quantity": 8,
+            "unit_amount": 35,
+            "paid": 60,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 280,
+            "due": 220,
+            "overpaid": 0
+          },
+          {
+            "category": "accommodation",
+            "quantity": 8,
+            "unit_amount": 100,
+            "paid": 260,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 800,
+            "due": 540,
+            "overpaid": 0
+          },
+          {
+            "category": "extras",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 20,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 60,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "materials",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "Esempio fittizio, non dato utente",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1940,
+        "paid": 500,
+        "due": 1440,
+        "overpaid": 0,
+        "margin": 260
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "G1 18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo",
+            "en": "Meeting point",
+            "fr": "Rendez-vous",
+            "es": "Encuentro",
+            "de": "Treffpunkt"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "G1 19:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "activity",
+          "time": "G2 10:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Attività concordata",
+            "en": "Agreed activity",
+            "fr": "Activité convenue",
+            "es": "Actividad acordada",
+            "de": "Vereinbarte Aktivität"
+          }
+        },
+        {
+          "stage": "lunch",
+          "time": "G2 13:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Pranzo",
+            "en": "Lunch",
+            "fr": "Déjeuner",
+            "es": "Comida",
+            "de": "Mittagessen"
+          }
+        },
+        {
+          "stage": "together",
+          "time": "G2 16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Tempo insieme",
+            "en": "Time together",
+            "fr": "Moment ensemble",
+            "es": "Tiempo juntos",
+            "de": "Gemeinsame Zeit"
+          }
+        },
+        {
+          "stage": "return",
+          "time": "G3 16:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Rientro",
+            "en": "Return",
+            "fr": "Retour",
+            "es": "Regreso",
+            "de": "Rückkehr"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Festeggio il mio addio al nubilato: vieni anche tu!",
+      "en": "Join me for my bachelorette party!",
+      "fr": "Fêtons mon enterrement de vie de jeune fille !",
+      "es": "¡Celebra mi despedida de soltera conmigo!",
+      "de": "Feiere meinen Junggesellinnenabschied mit mir!"
+    },
+    {
+      "it": "Festeggiamo l’addio al nubilato di {name}!",
+      "en": "Join us for the bachelorette party of {name}!",
+      "fr": "Fêtons l’enterrement de vie de jeune fille de {name}!",
+      "es": "Celebramos la despedida de soltera de {name}!",
+      "de": "Wir feiern den Junggesellinnenabschied von {name}!"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bachelorette-party-1",
+      "scene": "Cena",
+      "alt": {
+        "it": "Una futura sposa adulta cena con un piccolo gruppo di amici.",
+        "en": "An adult bride-to-be shares dinner with a small group of friends.",
+        "fr": "Une future mariée adulte dîne avec un petit groupe de proches.",
+        "es": "Una futura esposa adulta cena con un pequeño grupo de amistades.",
+        "de": "Eine erwachsene Braut in spe isst mit einer kleinen Freundesgruppe."
+      },
+      "brief": "Interno di un ristorante raccolto con luce calda, gruppo adulto misto e tavolo centrale. Nessun velo, fascia, scritta, costume o colore obbligatorio.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "bachelorette-party-2",
+      "scene": "Giornata insieme",
+      "alt": {
+        "it": "Amici adulti conversano sulla terrazza di un caffè al sole.",
+        "en": "Adult friends talk on a sunny café terrace.",
+        "fr": "Des amis adultes discutent sur la terrasse ensoleillée d’un café.",
+        "es": "Amistades adultas conversan en la terraza soleada de un café.",
+        "de": "Erwachsene Freunde unterhalten sich auf einer sonnigen Caféterrasse."
+      },
+      "brief": "Terrazza di un caffè durante una giornata insieme, tavolino e gruppo adulto centrali, tazze e caraffe senza marchi, atmosfera naturale.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "bachelorette-party-3",
+      "scene": "Weekend",
+      "alt": {
+        "it": "Amici adulti con borse da viaggio si ritrovano nel giardino di una casa per ospiti.",
+        "en": "Adult friends with overnight bags gather in a guesthouse garden.",
+        "fr": "Des amis adultes avec des sacs de voyage se retrouvent dans le jardin d’une maison d’hôtes.",
+        "es": "Amistades adultas con bolsas de viaje se reúnen en el jardín de una casa de huéspedes.",
+        "de": "Erwachsene Freunde mit Reisetaschen treffen sich im Garten eines Gästehauses."
+      },
+      "brief": "Piccolo giardino di una casa per ospiti, gruppo adulto appena arrivato con borse da weekend, conversazione informale, nessuna promessa di servizi o località specifiche.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Entrambi gli eventi accettano amici di qualsiasi genere; il nome dell’evento non limita il gruppo.",
+    "Inviti e programma condiviso non includono note private o dettagli dei pagamenti.",
+    "Ripartire quote o rimborsi non crea nuove spese nel budget: il planner non implementa un motore automatico di rimborsi.",
+    "Nessun invio automatico, acquisto, viaggio, prenotazione o accesso al Matrimonio collegato."
+  ],
+  "example": "Un gruppo organizza per Giulia un weekend di tre giorni per otto persone. Imposta un limite di 2.200 euro. Le sei voci di esempio totalizzano 1.940 euro; 500 sono già pagati, 1.440 restano da pagare e il margine è 260. Il programma termina G3 alle 16:30. Le note del gruppo restano private.",
+  "approval": "Aggiunta richiesta dall’utente il 16 dicembre; implementazione privata nella PR101 del 21 dicembre, contenuti e fotografie da revisionare.",
+  "source": {
+    "snapshot": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3",
+    "template": "src/features/events/celebrations/model.ts",
+    "api": "src/app/api/my/celebration-workspace/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "assets_verified": false,
+    "pages_present": [
+      "src/app/[locale]/anteprima/feste/page.tsx"
+    ],
+    "assets": [
+      "public/images/events/bachelorette-party/bachelorette-party-1-wide.webp",
+      "public/images/events/bachelorette-party/bachelorette-party-2-wide.webp",
+      "public/images/events/bachelorette-party/bachelorette-party-3-wide.webp"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Nuove fotografie selezionate verificate nel pacchetto del 23 dicembre; percorsi e hash nel manifest"
+  },
+  "integration": {
+    "status": "Implementato in PR101; CI privata PASS 42/42, cinque lingue a 360/390 px; non rilasciato",
+    "public_enabled": false,
+    "migration": "20261221090000_prewedding_celebration_support.sql",
+    "code_pr": "https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/pull/101",
+    "code_sha": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3"
+  },
+  "delivery_assets_verified": true
+}

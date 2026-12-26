@@ -4,7 +4,7 @@ import path from "node:path";
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8");
 
 describe("Branch 47 partner collaboration contract", () => {
-  const migration = read("supabase/migrations/20260913132811_branch_47_partner_collaboration.sql");
+  const migration = read("supabase/migrations/20260913215351_branch_47_partner_collaboration.sql");
 
   it("defines canonical memberships, invitations and owner-only destructive access", () => {
     expect(migration).toContain("create table if not exists public.event_members");

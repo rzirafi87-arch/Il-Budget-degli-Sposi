@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.anniversary.title": "Anniversario di matrimonio",
+  "eventEditorialV2.events.anniversary.subtitle": "Una giornata per la vostra storia, con la formula che preferite.",
+  "eventEditorialV2.events.anniversary.setup.name": "Nomi della coppia",
+  "eventEditorialV2.events.anniversary.invite.self": "Festeggiamo il nostro anniversario e ci piacerebbe averti con noi.",
+  "eventEditorialV2.events.anniversary.invite.other": "Ti invitiamo a festeggiare l’anniversario di {name}.",
+  "eventEditorialV2.events.anniversary.scenario.dinner": "Cena intima",
+  "eventEditorialV2.events.anniversary.scenario.family": "Festa con la famiglia",
+  "eventEditorialV2.events.anniversary.scenario.vows": "Rinnovo delle promesse e festa",
+  "eventEditorialV2.events.anniversary.task.01": "Concorda la formula con la coppia o con il referente.",
+  "eventEditorialV2.events.anniversary.task.02": "Prenota il tavolo o lo spazio scelto.",
+  "eventEditorialV2.events.anniversary.task.03": "Chiedi se raccogliere foto e messaggi.",
+  "eventEditorialV2.events.anniversary.task.04": "Concorda tempi e luogo del rinnovo delle promesse.",
+  "eventEditorialV2.events.anniversary.image.1.alt": "Due persone a un tavolo apparecchiato per cena.",
+  "eventEditorialV2.events.anniversary.image.2.alt": "Familiari di età diverse riuniti intorno a una tavola.",
+  "eventEditorialV2.events.anniversary.image.3.alt": "Una coppia si tiene per mano durante un momento raccolto."
+}

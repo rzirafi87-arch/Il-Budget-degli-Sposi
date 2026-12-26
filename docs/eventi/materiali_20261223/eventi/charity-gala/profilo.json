@@ -1,0 +1,679 @@
+{
+  "slug": "charity-gala",
+  "registry_key": "charity-gala",
+  "title": {
+    "it": "Evento culturale, benefico o gala",
+    "en": "Cultural, charity or gala event",
+    "fr": "Événement culturel, caritatif ou gala",
+    "es": "Evento cultural, benéfico o gala",
+    "de": "Kultur-, Benefizveranstaltung oder Gala"
+  },
+  "subtitle": {
+    "it": "Definisci la finalità e separa organizzazione, costi e raccolta.",
+    "en": "Define the purpose and keep planning, costs and fundraising separate.",
+    "fr": "Définissez la finalité et distinguez organisation, frais et collecte.",
+    "es": "Define la finalidad y separa organización, gastos y recaudación.",
+    "de": "Lege den Zweck fest und trenne Planung, Kosten und Spendensammlung."
+  },
+  "name_label": {
+    "it": "Titolo dell’iniziativa",
+    "en": "Initiative title",
+    "fr": "Titre de l’initiative",
+    "es": "Título de la iniciativa",
+    "de": "Titel der Initiative"
+  },
+  "purpose": "Conservare il singolo slug charity-gala e usare tre scenari. Non trasformare un incontro culturale in raccolta fondi né promettere pagamenti o ricevute fiscali.",
+  "setup": [
+    "Titolo, referente e organizzazione promotrice.",
+    "Finalità: culturale, benefica o gala.",
+    "Data, luogo, capienza, Paese e valuta.",
+    "Budget dell’organizzazione.",
+    "Solo se previsto: destinatario della raccolta e referente per i versamenti.",
+    "Programma, ospiti, partner e indicazioni condivisibili."
+  ],
+  "dashboard": [
+    "Finalità e programma.",
+    "Referenti per accoglienza, palco e tavoli.",
+    "Conferme e capienza.",
+    "Costi e pagamenti ai fornitori.",
+    "Registro separato delle promesse e delle somme ricevute, se attivato."
+  ],
+  "tasks": [
+    {
+      "id": "charity-gala.task.01",
+      "anchor": "party",
+      "offset_days": -60,
+      "label": {
+        "it": "Conferma finalità e referente dell’iniziativa.",
+        "en": "Confirm the initiative’s purpose and contact person.",
+        "fr": "Confirmez la finalité et le référent de l’initiative.",
+        "es": "Confirma la finalidad y el referente de la iniciativa.",
+        "de": "Bestätige Zweck und Kontaktperson der Initiative."
+      },
+      "condition": "Raccolta solo se esplicitamente selezionata.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.02",
+      "anchor": "party",
+      "offset_days": -45,
+      "label": {
+        "it": "Concorda sede, capienza e programma.",
+        "en": "Agree on the venue, capacity and programme.",
+        "fr": "Convenez du lieu, de la capacité et du programme.",
+        "es": "Acuerda la sede, el aforo y el programa.",
+        "de": "Vereinbare Ort, Kapazität und Programm."
+      },
+      "condition": "Tutti gli scenari.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.03",
+      "anchor": "party",
+      "offset_days": -30,
+      "label": {
+        "it": "Verifica i testi pubblici con i referenti coinvolti.",
+        "en": "Check public wording with the relevant contacts.",
+        "fr": "Vérifiez les textes publics avec les référents concernés.",
+        "es": "Revisa los textos públicos con los referentes implicados.",
+        "de": "Prüfe öffentliche Texte mit den zuständigen Kontaktpersonen."
+      },
+      "condition": "Finalità, destinatario e informazioni dei partner solo se confermati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.04",
+      "anchor": "party",
+      "offset_days": -7,
+      "label": {
+        "it": "Conferma ruoli, tavoli e gestione della raccolta prevista.",
+        "en": "Confirm roles, seating and any planned fundraising arrangements.",
+        "fr": "Confirmez les rôles, les tables et l’organisation de la collecte prévue.",
+        "es": "Confirma los roles, las mesas y la gestión de la recaudación prevista.",
+        "de": "Bestätige Rollen, Tische und eine gegebenenfalls geplante Spendensammlung."
+      },
+      "condition": "Nessuna transazione avviata dall’app nel perimetro editoriale.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "charity-gala.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "culture",
+      "label": {
+        "it": "Incontro culturale",
+        "en": "Cultural gathering",
+        "fr": "Rencontre culturelle",
+        "es": "Encuentro cultural",
+        "de": "Kulturveranstaltung"
+      },
+      "detail": "Programma e accoglienza; raccolta disattivata se non prevista.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1800,
+        "participants": 40,
+        "rows": [
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 350,
+            "paid": 100,
+            "note": "",
+            "planned": 350,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "program",
+            "quantity": 1,
+            "unit_amount": 400,
+            "paid": 100,
+            "note": "",
+            "planned": 400,
+            "due": 300,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 50,
+            "note": "",
+            "planned": 250,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 20,
+            "note": "",
+            "planned": 100,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "food",
+            "quantity": 40,
+            "unit_amount": 8,
+            "paid": 50,
+            "note": "",
+            "planned": 320,
+            "due": 270,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 150,
+            "paid": 0,
+            "note": "",
+            "planned": 150,
+            "due": 150,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1570,
+        "paid": 320,
+        "due": 1250,
+        "overpaid": 0,
+        "margin": 230
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "18:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "19:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "charity",
+      "label": {
+        "it": "Cena benefica",
+        "en": "Charity dinner",
+        "fr": "Dîner caritatif",
+        "es": "Cena benéfica",
+        "de": "Benefizessen"
+      },
+      "detail": "Finalità e referente verificati dall’organizzatore; somme promesse e ricevute distinte.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 4500,
+        "participants": 70,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 70,
+            "unit_amount": 38,
+            "paid": 600,
+            "note": "",
+            "planned": 2660,
+            "due": 2060,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 550,
+            "paid": 150,
+            "note": "",
+            "planned": 550,
+            "due": 400,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 100,
+            "note": "",
+            "planned": 300,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 140,
+            "paid": 30,
+            "note": "",
+            "planned": 140,
+            "due": 110,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 200,
+            "paid": 50,
+            "note": "",
+            "planned": 200,
+            "due": 150,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 250,
+            "paid": 0,
+            "note": "",
+            "planned": 250,
+            "due": 250,
+            "overpaid": 0
+          }
+        ],
+        "planned": 4100,
+        "paid": 930,
+        "due": 3170,
+        "overpaid": 0,
+        "margin": 400
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "speeches",
+          "time": "21:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Interventi concordati",
+            "en": "Agreed contributions",
+            "fr": "Interventions convenues",
+            "es": "Intervenciones acordadas",
+            "de": "Vereinbarte Beiträge"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gala",
+      "label": {
+        "it": "Serata di gala",
+        "en": "Gala evening",
+        "fr": "Soirée de gala",
+        "es": "Noche de gala",
+        "de": "Galaabend"
+      },
+      "detail": "Programma, tavoli, partner e contributi in registri separati.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 10000,
+        "participants": 120,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 120,
+            "unit_amount": 48,
+            "paid": 1500,
+            "note": "",
+            "planned": 5760,
+            "due": 4260,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 1200,
+            "paid": 300,
+            "note": "",
+            "planned": 1200,
+            "due": 900,
+            "overpaid": 0
+          },
+          {
+            "category": "program",
+            "quantity": 1,
+            "unit_amount": 900,
+            "paid": 200,
+            "note": "",
+            "planned": 900,
+            "due": 700,
+            "overpaid": 0
+          },
+          {
+            "category": "audio",
+            "quantity": 1,
+            "unit_amount": 600,
+            "paid": 100,
+            "note": "",
+            "planned": 600,
+            "due": 500,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 450,
+            "paid": 100,
+            "note": "",
+            "planned": 450,
+            "due": 350,
+            "overpaid": 0
+          },
+          {
+            "category": "staff",
+            "quantity": 1,
+            "unit_amount": 500,
+            "paid": 100,
+            "note": "",
+            "planned": 500,
+            "due": 400,
+            "overpaid": 0
+          }
+        ],
+        "planned": 9410,
+        "paid": 2300,
+        "due": 7110,
+        "overpaid": 0,
+        "margin": 590
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "20:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "21:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ti invitiamo a {eventTitle}, un’iniziativa dedicata a {purpose}.",
+      "en": "You’re invited to {eventTitle}, an initiative dedicated to {purpose}.",
+      "fr": "Nous vous invitons à {eventTitle}, une initiative consacrée à {purpose}.",
+      "es": "Te invitamos a {eventTitle}, una iniciativa dedicada a {purpose}.",
+      "de": "Wir laden dich zu {eventTitle} ein, einer Initiative für {purpose}."
+    },
+    {
+      "it": "{name} ti invita a {eventTitle}.",
+      "en": "{name} invites you to {eventTitle}.",
+      "fr": "{name} vous invite à {eventTitle}.",
+      "es": "{name} te invita a {eventTitle}.",
+      "de": "{name} lädt dich zu {eventTitle} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "charity-gala-1",
+      "scene": "Cultura",
+      "alt": {
+        "it": "Una sala raccolta pronta per un incontro culturale.",
+        "en": "A small room ready for a cultural gathering.",
+        "fr": "Une petite salle prête pour une rencontre culturelle.",
+        "es": "Una sala acogedora preparada para un encuentro cultural.",
+        "de": "Ein kleiner Raum, vorbereitet für eine Kulturveranstaltung."
+      },
+      "brief": "Palco semplice, sedute visibili, nessuna cifra o logo inventati.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "charity-gala-2",
+      "scene": "Cena benefica",
+      "alt": {
+        "it": "Tavoli apparecchiati per una cena con partecipanti.",
+        "en": "Set tables for a dinner with participants.",
+        "fr": "Tables dressées pour un dîner avec des participants.",
+        "es": "Mesas preparadas para una cena con participantes.",
+        "de": "Gedeckte Tische für ein gemeinsames Abendessen."
+      },
+      "brief": "Racconto dell’incontro, nessuna rappresentazione stereotipata di beneficiari.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "charity-gala-3",
+      "scene": "Gala",
+      "alt": {
+        "it": "Sala serale con tavoli e un palco illuminato.",
+        "en": "An evening hall with tables and a lit stage.",
+        "fr": "Salle en soirée avec des tables et une scène éclairée.",
+        "es": "Salón nocturno con mesas y un escenario iluminado.",
+        "de": "Abendlicher Saal mit Tischen und beleuchteter Bühne."
+      },
+      "brief": "Illuminazione credibile; niente importi o risultati fittizi.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Spese organizzative, sponsorizzazioni in natura, somme promesse e somme ricevute hanno registri diversi.",
+    "Una promessa non aumenta il ricevuto e non riduce il residuo dovuto ai fornitori.",
+    "Biglietteria, donazioni online e ricevute non sono funzioni dichiarate dal pacchetto."
+  ],
+  "example": "Un’associazione prepara una cena per 70 persone con limite costi di 4.500 euro. Il previsto è 4.100 e il pagato 930. Registra separatamente una promessa di 300 euro e una somma già ricevuta di 200: il ricevuto resta 200 e il residuo fornitori 3.170. Il messaggio cita la finalità approvata e non pubblica nomi di donatori.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/charity-gala.ts",
+    "api": "src/app/api/my/charity-gala-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "c0530628cf3a74ae30aa3aa2d6c391283c581b1e",
+    "api_sha": "a679837b39f4c6257d67251932fe9de4d0426431",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/charity-gala-1.jpg",
+      "public/images/carousels/charity-gala-2.jpg",
+      "public/images/carousels/charity-gala-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+    "proposed_namespace": "eventEditorialV2.events.charity-gala",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

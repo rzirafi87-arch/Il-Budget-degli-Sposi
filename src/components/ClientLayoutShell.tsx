@@ -16,6 +16,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Lightbulb, MessageCircle, Settings } from "lucide-react";
 import { buttonClasses } from "@/components/ui/AppButton";
 import UserMenu from "@/components/UserMenu";
+import { PrivateEventReturnLink } from "@/components/PrivateEventPreview";
 
 export default function ClientLayoutShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -91,8 +92,8 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
     } catch {}
   }, [locale]);
 
-  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo") {
-    return <ToastProvider>{children}</ToastProvider>;
+  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo" || normalizedPath === "/anteprima/feste") {
+    return <ToastProvider>{normalizedPath === "/battesimo" && <PrivateEventReturnLink />}{children}</ToastProvider>;
   }
 
   return (
@@ -159,6 +160,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
         <div aria-hidden className="h-0" />
       )}
 
+      {!isOnboarding && <PrivateEventReturnLink />}
       <QuickSettings showTrigger={!showHeader} />
       <main className="min-h-screen bg-bg text-fg">
         <Background />

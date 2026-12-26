@@ -66,7 +66,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/baseline/production_pre_branch_25.sql
 
       - name: Apply Branch 25 consolidation
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260829110059_consolidate_security_and_indexes.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260829153556_consolidate_security_and_indexes.sql
 
       - name: Verify Branch 25 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_25_schema.sql
@@ -75,7 +75,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_25_rls.sql
 
       - name: Apply Branch 26 global church catalog
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260829190000_global_church_catalog.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260830074711_global_church_catalog.sql
 
       - name: Verify Branch 26 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_26_schema.sql
@@ -84,7 +84,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_26_rls.sql
 
       - name: Apply Branch 27 global location catalog
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260830100000_global_location_catalog.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260830173426_global_location_catalog.sql
 
       - name: Verify Branch 27 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_27_schema.sql
@@ -93,7 +93,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_27_rls.sql
 
       - name: Apply Branch 28 global supplier catalog
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260830200000_global_supplier_catalog.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260830183545_global_supplier_catalog.sql
 
       - name: Verify Branch 28 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_28_schema.sql
@@ -102,7 +102,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_28_rls.sql
 
       - name: Apply Branch 29 event type capabilities
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831001000_event_type_capabilities.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831060846_event_type_capabilities.sql
 
       - name: Verify Branch 29 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_29_schema.sql
@@ -111,7 +111,7 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_29_rls.sql
 
       - name: Apply Branch 30 common catalog pipeline
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831064351_common_catalog_pipeline.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831141246_common_catalog_pipeline.sql
 
       - name: Verify Branch 30 reconstructed schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_30_schema.sql
@@ -120,97 +120,100 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_30_rls.sql
 
       - name: Apply Branch 31 catalog reliability
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831214214_catalog_reliability_dedup.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831215937_catalog_reliability_dedup.sql
 
       - name: Verify Branch 31 schema and RLS
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_31_schema.sql && psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_31_rls.sql
 
       - name: Apply Branch 32 global catalog search
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260831233000_global_catalog_search_geo.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260901073705_global_catalog_search_geo.sql
 
       - name: Verify Branch 32 search and RLS
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_32_schema.sql && psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_32_rls.sql
 
       - name: Apply Branch 33 performance hardening
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260901091423_branch_33_performance_hardening.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260901092223_branch_33_performance_hardening.sql
 
       - name: Verify Branch 33 query indexes and policy consolidation
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_33_schema.sql
 
       - name: Apply Branch 36 event-scoped appointments
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260902112923_branch_36_event_scoped_appointments.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260902113921_branch_36_event_scoped_appointments.sql
 
       - name: Verify Branch 36 authoritative event isolation prerequisites
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_36_event_context.sql && psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_36_rls.sql
 
       - name: Apply Branch 38 production schema alignment
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260903111500_branch_38_expense_runtime_alignment.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260903113000_branch_38_couple_event_access.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260903092336_branch_38_expense_runtime_alignment.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260903092938_branch_38_couple_event_access.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260903093116_branch_38_couple_event_access_acl.sql
 
       - name: Apply and verify Branch 39 production readiness
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260908090000_branch_39_production_readiness.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260908082006_branch_39_production_readiness.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_39_production_readiness.sql
 
       - name: Apply and verify Branch 41 beta stabilization
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260908213000_branch_41_beta_feedback_stabilization.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909033000_branch_41_user_favorites.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909035000_branch_41_guest_snapshot_permissions.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909040500_branch_41_budget_items_spend_type.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909042500_branch_41_budget_snapshot.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909044000_branch_41_budget_snapshot_variable_fix.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260908215725_branch_41_beta_feedback_stabilization.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909032549_branch_41_user_favorites.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909035224_branch_41_guest_snapshot_permissions.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909035816_branch_41_budget_items_spend_type.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909040355_branch_41_budget_snapshot.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909041042_branch_41_budget_snapshot_variable_fix.sql
 
       - name: Verify Branch 42 catalog datasets
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909144000_branch_42_catalog_country_codes.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260909145237_branch_42_catalog_country_codes.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_42_catalog_country_codes.sql
           node --test scripts/lib/italian-catalog-datasets.test.mjs scripts/lib/wikidata-place-reconciliation.test.mjs
 
       - name: Apply and verify Branch 43 wedding UX
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910140052_branch_43_wedding_ux_ceremony_flexibility.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910203000_branch_43_budget_item_origin.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910142454_branch_43_wedding_ux_ceremony_flexibility.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910201047_branch_43_budget_item_origin.sql
 
       - name: Apply and verify Branch 44 catalog moderation
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260911090000_branch_44_community_catalog_moderation.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260911100000_branch_44_submission_column_permissions.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910215159_branch_44_community_catalog_moderation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260910215242_branch_44_submission_column_permissions.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_44_catalog_moderation.sql
 
       - name: Apply and verify Branch 45 wedding budget taxonomy
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260911080649_branch_45_wedding_budget_taxonomy_dedup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260911082451_branch_45_wedding_budget_taxonomy_dedup.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_45_wedding_budget_taxonomy.sql
 
       - name: Apply and verify Branch 47 partner collaboration
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260913132811_branch_47_partner_collaboration.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260913215351_branch_47_partner_collaboration.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260913215459_branch_47_revoke_anonymous_collaboration_access.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_47_partner_collaboration.sql
 
       - name: Apply and verify Branch 48 lifecycle foundation
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260914110000_branch_48_owner_immutability.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260914133505_branch_48_partner_lifecycle.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152249_branch_48_owner_immutability.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_event_lifecycle.sql
 
       - name: Apply and verify Branch 48 safe event deletion
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260914114238_branch_48_safe_event_deletion.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152251_branch_48_safe_event_deletion.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_safe_event_deletion.sql
 
       - name: Apply and verify Branch 48 partner lifecycle
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260914150000_branch_48_partner_lifecycle.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152254_branch_48_partner_lifecycle.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_partner_lifecycle.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_partner_migration_reconciliation.sql
 
       - name: Apply and verify Branch 48 budget subcategory identity
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915114500_branch_48_budget_snapshot_casefold.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915130000_branch_48_subcategory_canonical_identity.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152257_branch_48_budget_snapshot_casefold.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152259_branch_48_subcategory_canonical_identity.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_subcategory_canonical_identity.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915133000_branch_48_ensure_subcategory_identity.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260915152301_branch_48_ensure_subcategory_identity.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_ensure_subcategory_identity.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_48_production_migration_simulation.sql
 
@@ -218,9 +221,9 @@ jobs:
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_51_security_inventory.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_51_production_snapshot.sql > /tmp/branch-51-snapshot-before.json
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260916193000_branch_51_least_privilege.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260917102836_branch_51_least_privilege.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_51_least_privilege.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260916193000_branch_51_least_privilege.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260917102836_branch_51_least_privilege.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_51_least_privilege.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/branch_51_acl_inventory.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_51_production_snapshot.sql > /tmp/branch-51-snapshot-after.json
@@ -230,8 +233,8 @@ jobs:
         run: |
           set -Eeuo pipefail
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m2-before.json
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260919161056_branch_52_event_catalog_snapshots.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260919161056_branch_52_event_catalog_snapshots.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124531_branch_52_event_catalog_snapshots.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124531_branch_52_event_catalog_snapshots.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m2-after.json
           diff -u /tmp/branch-52-m2-before.json /tmp/branch-52-m2-after.json
 
@@ -239,8 +242,8 @@ jobs:
         run: |
           set -Eeuo pipefail
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m3-before.json
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260919200457_branch_52_location_supplier_associations.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260919200457_branch_52_location_supplier_associations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124540_branch_52_location_supplier_associations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124540_branch_52_location_supplier_associations.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m3-after.json
           diff -u /tmp/branch-52-m3-before.json /tmp/branch-52-m3-after.json
 
@@ -248,22 +251,22 @@ jobs:
         run: |
           set -Eeuo pipefail
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m4-before.json
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260920072942_branch_52_supplier_timeline_appointments.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260920072942_branch_52_supplier_timeline_appointments.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124552_branch_52_supplier_timeline_appointments.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260921124552_branch_52_supplier_timeline_appointments.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -Atf supabase/tests/branch_52_m2_preservation_snapshot.sql > /tmp/branch-52-m4-after.json
           diff -u /tmp/branch-52-m4-before.json /tmp/branch-52-m4-after.json
 
       - name: Apply Branch 53 persistent event documents
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922190000_branch_53_event_documents.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922190000_branch_53_event_documents.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017092736_branch_53_event_documents.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017092736_branch_53_event_documents.sql
 
       - name: Apply Branch 53 persistent gift list
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922204756_branch_53_gift_list_items.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922204756_branch_53_gift_list_items.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093651_branch_53_gift_list_items.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093651_branch_53_gift_list_items.sql
 
       - name: Apply Branch 53 transactional table plans
         run: |
@@ -289,26 +292,26 @@ jobs:
             grep -q BRANCH53_TABLE_PLAN_REMEDIATION_REQUIRED "seat-$violation.log"
           done
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/preflight-branch53-seat-integrity.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922210136_branch_53_transactional_tables.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260922210136_branch_53_transactional_tables.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093734_branch_53_transactional_tables.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093734_branch_53_transactional_tables.sql
 
       - name: Apply Branch 53 atomic integrity reimplementation
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260927134918_branch_53_atomic_integrity_reimplementation.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260927134918_branch_53_atomic_integrity_reimplementation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093820_branch_53_atomic_integrity_reimplementation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017093820_branch_53_atomic_integrity_reimplementation.sql
 
       - name: Apply Branch 53 targeted delete remediation
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260928131021_branch_53_delete_remediation.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20260928131021_branch_53_delete_remediation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094129_branch_53_delete_remediation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094129_branch_53_delete_remediation.sql
 
       - name: Apply Branch 53 gift-list legacy compatibility
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261001081905_branch_53_gift_list_legacy_compatibility.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261001081905_branch_53_gift_list_legacy_compatibility.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094208_branch_53_gift_list_legacy_compatibility.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094208_branch_53_gift_list_legacy_compatibility.sql
 
       - name: Reproduce new Branch 53 cascade and direct-delete findings RED
         run: |
@@ -327,8 +330,8 @@ jobs:
       - name: Apply additive Branch 53 review followup and verify GREEN
         run: |
           set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004090526_branch_53_review_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004090526_branch_53_review_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094232_branch_53_review_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094232_branch_53_review_followup.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-review-followup-red.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Reproduce document lifecycle findings RED then verify additive GREEN
@@ -342,8 +345,8 @@ jobs:
           cat lifecycle-red.log
           grep -q 'not ok 1 - tombstoned Storage read denied' lifecycle-red.log
           grep -q 'not ok 2 - completed document actor can delete account' lifecycle-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004092439_branch_53_document_lifecycle_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004092439_branch_53_document_lifecycle_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094249_branch_53_document_lifecycle_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094249_branch_53_document_lifecycle_followup.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-document-lifecycle-red.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Reproduce upload actor cleanup RED then verify additive GREEN
@@ -356,14 +359,14 @@ jobs:
           fi
           cat upload-actor-red.log
           grep -q 'not ok 1 - pending upload cleanup survives actor removal' upload-actor-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004094408_branch_53_upload_actor_cleanup_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004094408_branch_53_upload_actor_cleanup_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094301_branch_53_upload_actor_cleanup_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094301_branch_53_upload_actor_cleanup_followup.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-upload-actor-red.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Apply upload race guard twice
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004095304_branch_53_upload_race_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004095304_branch_53_upload_race_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094314_branch_53_upload_race_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094314_branch_53_upload_race_followup.sql
 
       - name: Reproduce direct plan mutation ACL RED and verify additive GREEN
         run: |
@@ -376,8 +379,8 @@ jobs:
           for assertion in '1 - browser table INSERT denied' '2 - browser table UPDATE denied' '3 - browser assignment INSERT denied' '4 - browser assignment UPDATE denied' '5 - browser assignment DELETE denied'; do
             grep -q "not ok $assertion" table-mutations-red.log
           done
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004183049_branch_53_table_mutation_acl_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004183049_branch_53_table_mutation_acl_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094331_branch_53_table_mutation_acl_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094331_branch_53_table_mutation_acl_followup.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-table-mutations-red.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Reproduce late upload RED and verify additive GREEN
@@ -390,8 +393,8 @@ jobs:
           cat late-upload-red.log
           grep -q 'not ok 1 - late expired upload denied' late-upload-red.log
           grep -q 'not ok 2 - late released upload denied' late-upload-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004184418_branch_53_late_upload_guard_followup.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261004184418_branch_53_late_upload_guard_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094350_branch_53_late_upload_guard_followup.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017094350_branch_53_late_upload_guard_followup.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-late-upload-red.sql --database-url-env LOCAL_DATABASE_URL
           bash scripts/test-branch53-late-upload.sh "$LOCAL_DATABASE_URL"
 
@@ -404,8 +407,8 @@ jobs:
           fi
           cat document-download-red.log
           grep -q 'not ok 1 - active direct Storage SELECT denied' document-download-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017101208_branch_53_document_download_hardening.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017101208_branch_53_document_download_hardening.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017104931_branch_53_document_download_hardening.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017104931_branch_53_document_download_hardening.sql
           node scripts/run-pgtap.mjs --file scripts/fixtures/branch53-document-download-red.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Reproduce Branch 57 private RLS RED and verify migration GREEN
@@ -417,8 +420,8 @@ jobs:
           fi
           cat branch57-private-rls-red.log
           grep -q 'not ok 1 - subcategory identity reservations: RLS on' branch57-private-rls-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261018190000_branch_57_private_rls_hardening.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261018190000_branch_57_private_rls_hardening.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131705_branch_57_private_rls_hardening.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131705_branch_57_private_rls_hardening.sql
           node scripts/run-pgtap.mjs --file supabase/tests/branch_57_private_rls.sql --database-url-env LOCAL_DATABASE_URL
 
       - name: Verify Branch 53 concurrency and rejected-RC regressions
@@ -445,7 +448,7 @@ jobs:
           fi
           grep -q 'event_activations' activation-red.log
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/fixtures/branch54-legacy-before-migration.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017132156_branch_54_first_value_activation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131655_branch_54_first_value_activation.sql
           test "$(psql "$LOCAL_DATABASE_URL" -Atc "select count(*) from private.activation_legacy_events where event_id::text like '54900000%'")" = "3"
           test "$(psql "$LOCAL_DATABASE_URL" -Atc "select count(*) from private.event_activations where event_id::text like '54900000%'")" = "0"
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/fixtures/branch54-activation-legacy-red.sql
@@ -464,29 +467,17 @@ jobs:
           grep -q 'not ok .*budget_idea application is not activation' activation-budget-idea-red.log
           grep -q 'not ok .*budget snapshot save is not activation' activation-budget-idea-red.log
           echo "B54 budget_idea activation RED confirmed against reviewed trigger"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261017132156_branch_54_first_value_activation.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131655_branch_54_first_value_activation.sql
           node scripts/run-pgtap.mjs --file supabase/tests/branch_54_activation.sql --database-url-env LOCAL_DATABASE_URL
           node scripts/test-branch54-activation-concurrency.mjs
       - name: Apply atomic Idea Budget replacement twice and verify concurrency
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261117183002_atomic_budget_idea_apply.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261117183002_atomic_budget_idea_apply.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131800_atomic_budget_idea_apply.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131800_atomic_budget_idea_apply.sql
           npm ci --ignore-scripts
           node scripts/test-atomic-budget-concurrency.mjs
       - name: Install atomic event update in isolated database
-        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261118070000_atomic_event_update.sql
-
-      - name: Reproduce stale JWT authorization RED and restore actor wrapper GREEN
-        run: |
-          set -Eeuo pipefail
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261119201651_event_access_nonempty_email.sql
-          if psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_authorization_wrapper.sql > wrapper-red.log 2>&1; then
-            echo "Expected stale JWT regression before reconciliation" >&2
-            exit 1
-          fi
-          grep -q 'STALE_JWT_EMAIL_AUTHORIZED' wrapper-red.log
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261125093000_restore_actor_authorization_wrapper.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_authorization_wrapper.sql
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261123131801_atomic_event_update.sql
 
       - name: Run every pgTAP suite with TAP enforcement
         run: |

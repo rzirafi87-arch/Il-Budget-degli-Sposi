@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione con la comunità",
+    "en": "Community celebration",
+    "fr": "Célébration avec la communauté",
+    "es": "Celebración con la comunidad",
+    "de": "Feier mit der Gemeinde"
+  },
+  "detail": "Nome e programma concordati con la comunità.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "Da concordare",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "Con la comunità",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "photos",
+      "time": "Solo se concordate",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Fotografie facoltative",
+        "en": "Optional photos",
+        "fr": "Photos facultatives",
+        "es": "Fotografías opcionales",
+        "de": "Optionale Fotos"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "Da concordare",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

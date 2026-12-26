@@ -25,7 +25,7 @@ const report = {
   refs: {
     oldApp: "7aaf48c0736fa50187864145f1d7d41fc1265014",
     newSchema: process.env.NEW_SCHEMA_REF,
-    lastMigration: "20261017101208_branch_53_document_download_hardening.sql",
+    lastMigration: "20261017104931_branch_53_document_download_hardening.sql",
   },
   runId: process.env.GITHUB_RUN_ID,
   gates: {},

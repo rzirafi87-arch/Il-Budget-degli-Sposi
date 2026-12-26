@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Incontro a casa",
+    "en": "Gathering at home",
+    "fr": "Rencontre à la maison",
+    "es": "Encuentro en casa",
+    "de": "Treffen zu Hause"
+  },
+  "detail": "Pranzo o aperitivo semplice con le persone scelte.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "18:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "18:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "19:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "20:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

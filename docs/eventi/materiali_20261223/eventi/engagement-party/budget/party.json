@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Festa con amici",
+    "en": "Party with friends",
+    "fr": "Fête avec les amis",
+    "es": "Fiesta con amigos",
+    "de": "Feier mit Freunden"
+  },
+  "currency": "EUR",
+  "budget_cap": 2400,
+  "participants": 40,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 40,
+      "unit_amount": 32,
+      "paid": 300,
+      "note": "",
+      "planned": 1280,
+      "due": 980,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 350,
+      "paid": 100,
+      "note": "",
+      "planned": 350,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 50,
+      "note": "",
+      "planned": 250,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 130,
+      "paid": 30,
+      "note": "",
+      "planned": 130,
+      "due": 100,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 120,
+      "paid": 0,
+      "note": "",
+      "planned": 120,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 150,
+      "paid": 0,
+      "note": "",
+      "planned": 150,
+      "due": 150,
+      "overpaid": 0
+    }
+  ],
+  "planned": 2280,
+  "paid": 480,
+  "due": 1800,
+  "overpaid": 0,
+  "margin": 120
+}

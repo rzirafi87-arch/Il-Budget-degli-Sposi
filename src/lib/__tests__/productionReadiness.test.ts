@@ -24,7 +24,7 @@ describe("Branch 39 production readiness", () => {
   });
   it("rebuilds Branch 38 and Branch 39 migrations", () => {
     const workflow = read(".github/workflows/database-rebuild.yml");
-    expect(workflow).toContain("20260903111500_branch_38_expense_runtime_alignment.sql");
-    expect(workflow).toContain("20260908090000_branch_39_production_readiness.sql");
+    expect(workflow).toContain("20260903092336_branch_38_expense_runtime_alignment.sql");
+    expect(workflow).toContain("20260908082006_branch_39_production_readiness.sql");
   });
 });

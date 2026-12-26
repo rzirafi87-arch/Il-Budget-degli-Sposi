@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Merenda in giardino",
+    "en": "Garden gathering",
+    "fr": "Goûter au jardin",
+    "es": "Merienda en el jardín",
+    "de": "Treffen im Garten"
+  },
+  "currency": "EUR",
+  "budget_cap": 500,
+  "participants": 20,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 20,
+      "unit_amount": 13,
+      "paid": 60,
+      "note": "",
+      "planned": 260,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 65,
+      "paid": 20,
+      "note": "",
+      "planned": 65,
+      "due": 45,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 70,
+      "paid": 20,
+      "note": "",
+      "planned": 70,
+      "due": 50,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 40,
+      "paid": 0,
+      "note": "",
+      "planned": 40,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "reveal",
+      "quantity": 1,
+      "unit_amount": 10,
+      "paid": 0,
+      "note": "",
+      "planned": 10,
+      "due": 10,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 445,
+  "paid": 100,
+  "due": 345,
+  "overpaid": 0,
+  "margin": 55
+}

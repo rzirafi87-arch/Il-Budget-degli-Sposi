@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.gender-reveal.title": "Gender reveal",
+  "eventEditorialV2.events.gender-reveal.subtitle": "Plan a gathering and share only the details you choose.",
+  "eventEditorialV2.events.gender-reveal.setup.name": "Names to show on the invitation",
+  "eventEditorialV2.events.gender-reveal.invite.self": "We would love you to join us to share some special news.",
+  "eventEditorialV2.events.gender-reveal.invite.other": "You’re invited to share a special moment with {name}.",
+  "eventEditorialV2.events.gender-reveal.scenario.home": "Announcement at home",
+  "eventEditorialV2.events.gender-reveal.scenario.garden": "Garden gathering",
+  "eventEditorialV2.events.gender-reveal.scenario.venue": "Gathering at a venue",
+  "eventEditorialV2.events.gender-reveal.task.01": "Agree on what to share and with whom.",
+  "eventEditorialV2.events.gender-reveal.task.02": "Choose the announcement moment and contact person.",
+  "eventEditorialV2.events.gender-reveal.task.03": "Confirm the venue and indoor alternative.",
+  "eventEditorialV2.events.gender-reveal.task.04": "Check that messages do not reveal the announcement.",
+  "eventEditorialV2.events.gender-reveal.image.1.alt": "A sealed envelope on a table with small cakes.",
+  "eventEditorialV2.events.gender-reveal.image.2.alt": "A snack table in a garden.",
+  "eventEditorialV2.events.gender-reveal.image.3.alt": "A small group around an uncut cake."
+}

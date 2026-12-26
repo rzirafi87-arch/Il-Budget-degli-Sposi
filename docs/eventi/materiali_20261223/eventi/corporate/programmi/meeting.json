@@ -1,0 +1,78 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Meeting o formazione",
+    "en": "Meeting or training",
+    "fr": "Réunion ou formation",
+    "es": "Reunión o formación",
+    "de": "Meeting oder Schulung"
+  },
+  "detail": "Agenda, relatori e materiali; in presenza, remoto o ibrido come scelta esplicita.",
+  "moments": [
+    {
+      "stage": "tech",
+      "time": "08:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Prova tecnica",
+        "en": "Technical check",
+        "fr": "Essai technique",
+        "es": "Prueba técnica",
+        "de": "Technikprobe"
+      }
+    },
+    {
+      "stage": "welcome",
+      "time": "09:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "speeches",
+      "time": "09:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Interventi concordati",
+        "en": "Agreed contributions",
+        "fr": "Interventions convenues",
+        "es": "Intervenciones acordadas",
+        "de": "Vereinbarte Beiträge"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "13:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "17:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.retirement.title": "Fête de départ à la retraite",
+  "eventEditorialV2.events.retirement.subtitle": "Préparez le départ et les souvenirs en toute simplicité.",
+  "eventEditorialV2.events.retirement.setup.name": "Prénom de la personne fêtée",
+  "eventEditorialV2.events.retirement.invite.self": "J’aimerais fêter avec vous le début de cette nouvelle étape.",
+  "eventEditorialV2.events.retirement.invite.other": "Nous nous retrouvons pour fêter le départ à la retraite de {name}.",
+  "eventEditorialV2.events.retirement.scenario.work": "Départ au travail",
+  "eventEditorialV2.events.retirement.scenario.dinner": "Dîner avec collègues et amis",
+  "eventEditorialV2.events.retirement.scenario.family": "Fête avec les proches",
+  "eventEditorialV2.events.retirement.task.01": "Convenez du format avec la personne fêtée.",
+  "eventEditorialV2.events.retirement.task.02": "Réservez le lieu et convenez du menu.",
+  "eventEditorialV2.events.retirement.task.03": "Recueillez les messages autorisés à être partagés.",
+  "eventEditorialV2.events.retirement.task.04": "Confirmez l’ordre des interventions et le référent.",
+  "eventEditorialV2.events.retirement.image.1.alt": "Des collègues réunis pour un départ au bureau.",
+  "eventEditorialV2.events.retirement.image.2.alt": "Des personnes réunies autour d’une table pour un départ.",
+  "eventEditorialV2.events.retirement.image.3.alt": "Une famille porte un toast dans un cadre intime."
+}

@@ -1,0 +1,28 @@
+{
+  "audience": "Invitati selezionati",
+  "openings": {
+    "self": "Te invitamos a {eventTitle}, una iniciativa dedicada a {purpose}.",
+    "organizer": "{name} te invita a {eventTitle}."
+  },
+  "date_time": "El {eventDate} a las {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Confirma antes del {rsvpDate}.",
+    "eventEditorialV2.common.where": "Nos vemos en {venue}, {address}."
+  },
+  "reminder": "Te recordamos {eventTitle} el {eventDate} a las {startTime}, en {venue}. {publicDetails}",
+  "date_only": "Reserva la fecha: {eventDate}. Comunicaremos la hora y el lugar más adelante.",
+  "common_text_file": "../../../dati/testi_comuni/es.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

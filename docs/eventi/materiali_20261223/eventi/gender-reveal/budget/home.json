@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Annuncio a casa",
+    "en": "Announcement at home",
+    "fr": "Annonce à la maison",
+    "es": "Anuncio en casa",
+    "de": "Bekanntgabe zu Hause"
+  },
+  "currency": "EUR",
+  "budget_cap": 250,
+  "participants": 12,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 12,
+      "unit_amount": 10,
+      "paid": 30,
+      "note": "",
+      "planned": 120,
+      "due": 90,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 50,
+      "paid": 10,
+      "note": "",
+      "planned": 50,
+      "due": 40,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 25,
+      "paid": 0,
+      "note": "",
+      "planned": 25,
+      "due": 25,
+      "overpaid": 0
+    },
+    {
+      "category": "reveal",
+      "quantity": 1,
+      "unit_amount": 5,
+      "paid": 0,
+      "note": "",
+      "planned": 5,
+      "due": 5,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 200,
+  "paid": 40,
+  "due": 160,
+  "overpaid": 0,
+  "margin": 50
+}

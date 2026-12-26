@@ -4,13 +4,22 @@
  * Data belongs to one authoritative event; this module never selects or persists events.
  */
 export const celebrationEditorialStatus = 'proposal_pending_review' as const;
-export type CelebrationType = 'birthday' | 'fifty';
+import { getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
+import { getAnniversaryCopy } from './anniversaryCopy';
+export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary'] as const;
+export type CelebrationType = typeof celebrationTypes[number];
+export function isCelebrationType(value: unknown): value is CelebrationType {
+  return typeof value === 'string' && (celebrationTypes as readonly string[]).includes(value);
+}
+export function isPreweddingType(value: unknown): value is 'bachelor-party' | 'bachelorette-party' {
+  return value === 'bachelor-party' || value === 'bachelorette-party';
+}
 export type CelebrationLocale = 'it' | 'en' | 'fr' | 'es' | 'de';
 export type CelebrationPlan = {
   version: 1;
   eventType: CelebrationType;
   role: 'celebrant' | 'organizer';
-  scenario: 'home' | 'restaurant' | 'hall' | 'undecided';
+  scenario: 'home' | 'restaurant' | 'hall' | 'day-out' | 'weekend' | 'toast' | 'dinner' | 'ceremony' | 'lunch' | 'aperitif' | 'family' | 'vows' | 'undecided';
   celebrantName: string;
   age: number | null;
   eventDate: string | null;
@@ -24,6 +33,13 @@ export type CelebrationPlan = {
   programme: { id: string; title: string; at: string }[];
   completed: Record<string, boolean>;
 };
+export function celebrationScenarios(type: CelebrationType): readonly CelebrationPlan['scenario'][] {
+  if (type === 'graduation') return ['undecided', 'toast', 'dinner', 'hall'];
+  if (type === 'communion') return ['undecided', 'home', 'restaurant'];
+  if (type === 'confirmation') return ['undecided', 'ceremony', 'lunch', 'aperitif'];
+  if (type === 'anniversary') return ['undecided', 'dinner', 'family', 'vows'];
+  return isPreweddingType(type) ? ['undecided', 'restaurant', 'day-out', 'weekend'] : ['undecided', 'home', 'restaurant', 'hall'];
+}
 export function emptyCelebrationPlan(eventType: CelebrationType): CelebrationPlan {
   return { version: 1, eventType, role: 'celebrant', scenario: 'undecided', celebrantName: '',
     age: eventType === 'fifty' ? 50 : null, eventDate: null, startTime: '', venue: '', address: '',
@@ -45,9 +61,9 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   if (!object(value)) return fail('PLAN_INVALID');
   const keys = Object.keys(emptyCelebrationPlan('birthday'));
   if (Object.keys(value).some(key => !keys.includes(key)) || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
-  if (value.version !== 1 || !['birthday', 'fifty'].includes(value.eventType as string)) return fail('EVENT_TYPE_INVALID');
+  if (value.version !== 1 || !isCelebrationType(value.eventType)) return fail('EVENT_TYPE_INVALID');
   if (!['celebrant', 'organizer'].includes(value.role as string)) return fail('ROLE_INVALID');
-  if (!['home', 'restaurant', 'hall', 'undecided'].includes(value.scenario as string)) return fail('SCENARIO_INVALID');
+  if (!celebrationScenarios(value.eventType).includes(value.scenario as CelebrationPlan['scenario'])) return fail('SCENARIO_INVALID');
   const limits = { celebrantName: 120, venue: 200, address: 300, replyContact: 200, theme: 120, privateNotes: 4000 };
   for (const [key, limit] of Object.entries(limits)) {
     const field = value[key];
@@ -56,6 +72,7 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   }
   if (value.age !== null && (typeof value.age !== 'number' || !Number.isInteger(value.age) || value.age < 0 || value.age > 130)) return fail('AGE_INVALID');
   if (value.eventType === 'fifty' && value.age !== 50) return fail('FIFTY_AGE_INVALID');
+  if ((isPreweddingType(value.eventType) || isCeremonyType(value.eventType)) && value.age !== null) return fail('AGE_NOT_APPLICABLE');
   if (value.eventDate !== null && !validCelebrationDate(value.eventDate)) return fail('DATE_INVALID');
   if (value.replyBy !== null && !validCelebrationDate(value.replyBy)) return fail('REPLY_DATE_INVALID');
   if (typeof value.startTime !== 'string' || (value.startTime !== '' && !validTime(value.startTime))) return fail('TIME_INVALID');
@@ -89,11 +106,11 @@ export function celebrationChecklist(plan: CelebrationPlan) {
     completed: plan.completed[id] === true }));
 }
 const wording = {
-  it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },
-  en: { birthday: ['Join me for my birthday!', 'Join us for the birthday of'], fifty: ['I’m turning 50 and would love to celebrate with you!', 'Join us for the 50th birthday of'], at: 'at', theme: 'Theme', reply: 'Please reply by' },
-  fr: { birthday: ['Je fête mon anniversaire !', 'Fêtons l’anniversaire de'], fifty: ['Je fête mes 50 ans et j’aimerais te retrouver !', 'Fêtons les 50 ans de'], at: 'à', theme: 'Thème', reply: 'Merci de répondre avant le' },
-  es: { birthday: ['¡Te invito a celebrar mi cumpleaños!', 'Celebremos el cumpleaños de'], fifty: ['¡Cumplo 50 años y me encantaría celebrarlo contigo!', 'Celebremos los 50 años de'], at: 'a las', theme: 'Tema', reply: 'Confirma antes del' },
-  de: { birthday: ['Feiere meinen Geburtstag mit mir!', 'Wir feiern Geburtstag mit'], fifty: ['Ich werde 50 und würde gern mit dir feiern!', 'Wir feiern den 50. Geburtstag mit'], at: 'um', theme: 'Motto', reply: 'Bitte antworte bis' },
+  it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], 'bachelor-party': ['Festeggio il mio addio al celibato: vieni anche tu!', 'Festeggiamo l’addio al celibato di'], 'bachelorette-party': ['Festeggio il mio addio al nubilato: vieni anche tu!', 'Festeggiamo l’addio al nubilato di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },
+  en: { birthday: ['Join me for my birthday!', 'Join us for the birthday of'], fifty: ['I’m turning 50 and would love to celebrate with you!', 'Join us for the 50th birthday of'], 'bachelor-party': ['Join me for my bachelor party!', 'Join us for the bachelor party of'], 'bachelorette-party': ['Join me for my bachelorette party!', 'Join us for the bachelorette party of'], at: 'at', theme: 'Theme', reply: 'Please reply by' },
+  fr: { birthday: ['Je fête mon anniversaire !', 'Fêtons l’anniversaire de'], fifty: ['Je fête mes 50 ans et j’aimerais te retrouver !', 'Fêtons les 50 ans de'], 'bachelor-party': ['Fêtons mon enterrement de vie de garçon !', 'Fêtons l’enterrement de vie de garçon de'], 'bachelorette-party': ['Fêtons mon enterrement de vie de jeune fille !', 'Fêtons l’enterrement de vie de jeune fille de'], at: 'à', theme: 'Thème', reply: 'Merci de répondre avant le' },
+  es: { birthday: ['¡Te invito a celebrar mi cumpleaños!', 'Celebremos el cumpleaños de'], fifty: ['¡Cumplo 50 años y me encantaría celebrarlo contigo!', 'Celebremos los 50 años de'], 'bachelor-party': ['¡Celebra mi despedida de soltero conmigo!', 'Celebramos la despedida de soltero de'], 'bachelorette-party': ['¡Celebra mi despedida de soltera conmigo!', 'Celebramos la despedida de soltera de'], at: 'a las', theme: 'Tema', reply: 'Confirma antes del' },
+  de: { birthday: ['Feiere meinen Geburtstag mit mir!', 'Wir feiern Geburtstag mit'], fifty: ['Ich werde 50 und würde gern mit dir feiern!', 'Wir feiern den 50. Geburtstag mit'], 'bachelor-party': ['Feiere meinen Junggesellenabschied mit mir!', 'Wir feiern den Junggesellenabschied von'], 'bachelorette-party': ['Feiere meinen Junggesellinnenabschied mit mir!', 'Wir feiern den Junggesellinnenabschied von'], at: 'um', theme: 'Motto', reply: 'Bitte antworte bis' },
 } as const;
 export function celebrationInvitation(input: CelebrationPlan, locale: CelebrationLocale = 'it'): { ready: boolean; text: string; missing: string[] } {
   const parsed = parseCelebrationPlan(input);
@@ -104,14 +121,18 @@ export function celebrationInvitation(input: CelebrationPlan, locale: Celebratio
     if (!plan.venue.trim() && !missing.includes('venue')) missing.push('venue');
     if (!plan.replyContact.trim() && !missing.includes('replyContact')) missing.push('replyContact');
   }
-  if (plan.role === 'organizer' && !plan.celebrantName.trim()) missing.push('celebrantName');
+  if ((plan.role === 'organizer' || plan.eventType === 'communion') && !plan.celebrantName.trim()) missing.push('celebrantName');
   if (missing.length) return { ready: false, text: '', missing };
   const lang = Object.hasOwn(wording, locale) ? locale : 'it';
   const w = wording[lang];
   const format = (day: string) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`));
   // Explicit whitelist: programme, completed, privateNotes and future fields never enter the message.
   return { ready: true, missing: [], text: [
-    plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
+    isCeremonyType(plan.eventType)
+      ? getCeremonyCopy(lang)[plan.eventType].invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
+      : plan.eventType === 'anniversary'
+      ? getAnniversaryCopy(lang).invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
+      : plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
     `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
     [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),
     plan.theme.trim() ? `${w.theme}: ${plan.theme.trim()}` : '',

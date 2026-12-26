@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.charity-gala.title": "Evento culturale, benefico o gala",
+  "eventEditorialV2.events.charity-gala.subtitle": "Definisci la finalità e separa organizzazione, costi e raccolta.",
+  "eventEditorialV2.events.charity-gala.setup.name": "Titolo dell’iniziativa",
+  "eventEditorialV2.events.charity-gala.invite.self": "Ti invitiamo a {eventTitle}, un’iniziativa dedicata a {purpose}.",
+  "eventEditorialV2.events.charity-gala.invite.other": "{name} ti invita a {eventTitle}.",
+  "eventEditorialV2.events.charity-gala.scenario.culture": "Incontro culturale",
+  "eventEditorialV2.events.charity-gala.scenario.charity": "Cena benefica",
+  "eventEditorialV2.events.charity-gala.scenario.gala": "Serata di gala",
+  "eventEditorialV2.events.charity-gala.task.01": "Conferma finalità e referente dell’iniziativa.",
+  "eventEditorialV2.events.charity-gala.task.02": "Concorda sede, capienza e programma.",
+  "eventEditorialV2.events.charity-gala.task.03": "Verifica i testi pubblici con i referenti coinvolti.",
+  "eventEditorialV2.events.charity-gala.task.04": "Conferma ruoli, tavoli e gestione della raccolta prevista.",
+  "eventEditorialV2.events.charity-gala.image.1.alt": "Una sala raccolta pronta per un incontro culturale.",
+  "eventEditorialV2.events.charity-gala.image.2.alt": "Tavoli apparecchiati per una cena con partecipanti.",
+  "eventEditorialV2.events.charity-gala.image.3.alt": "Sala serale con tavoli e un palco illuminato."
+}

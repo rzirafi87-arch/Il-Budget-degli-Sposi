@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.events.proposal.title": "Proposta di matrimonio",
+  "eventEditorialV2.events.proposal.subtitle": "Prepara un momento riservato, con i dettagli che contano per voi.",
+  "eventEditorialV2.events.proposal.setup.name": "Titolo privato del progetto",
+  "eventEditorialV2.events.proposal.invite.self": "Ti chiedo un aiuto riservato per un momento che sto preparando.",
+  "eventEditorialV2.events.proposal.invite.other": "Messaggio riservato per chi collabora al progetto di {name}.",
+  "eventEditorialV2.events.proposal.scenario.private": "Momento privato",
+  "eventEditorialV2.events.proposal.scenario.dinner": "Cena in un luogo scelto",
+  "eventEditorialV2.events.proposal.scenario.gathering": "Proposta e ritrovo successivo",
+  "eventEditorialV2.events.proposal.task.01": "Scegli un contesto adatto alle preferenze della coppia.",
+  "eventEditorialV2.events.proposal.task.02": "Verifica luogo e alternativa in privato.",
+  "eventEditorialV2.events.proposal.task.03": "Conferma gli eventuali collaboratori autorizzati.",
+  "eventEditorialV2.events.proposal.task.04": "Concorda quando interrompere o rinviare il programma.",
+  "eventEditorialV2.events.proposal.task.guests": "Verifica in privato gli accordi con chi collabora.",
+  "eventEditorialV2.events.proposal.task.reminder": "Verifica in privato gli accordi con chi collabora.",
+  "eventEditorialV2.events.proposal.image.1.alt": "Due persone camminano in un luogo tranquillo.",
+  "eventEditorialV2.events.proposal.image.2.alt": "Un tavolo per due con luce calda e pochi fiori.",
+  "eventEditorialV2.events.proposal.image.3.alt": "Una tavola pronta per un piccolo gruppo."
+}

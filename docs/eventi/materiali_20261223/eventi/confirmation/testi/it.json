@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.confirmation.title": "Cresima",
+  "eventEditorialV2.events.confirmation.subtitle": "Organizza la cerimonia e il ritrovo secondo gli accordi con la comunità.",
+  "eventEditorialV2.events.confirmation.setup.name": "Nome di chi riceve la Cresima",
+  "eventEditorialV2.events.confirmation.invite.self": "Mi farebbe piacere averti con me il giorno della mia Cresima.",
+  "eventEditorialV2.events.confirmation.invite.other": "Ci farebbe piacere averti con noi per la Cresima di {name}.",
+  "eventEditorialV2.events.confirmation.scenario.ceremony": "Sola cerimonia",
+  "eventEditorialV2.events.confirmation.scenario.lunch": "Cerimonia con pranzo",
+  "eventEditorialV2.events.confirmation.scenario.aperitif": "Cerimonia con aperitivo",
+  "eventEditorialV2.events.confirmation.task.01": "Concorda con la comunità data e dettagli della cerimonia.",
+  "eventEditorialV2.events.confirmation.task.02": "Annota gli incontri e i ruoli concordati.",
+  "eventEditorialV2.events.confirmation.task.03": "Conferma il luogo del pranzo o dell’aperitivo.",
+  "eventEditorialV2.events.confirmation.task.04": "Ricontrolla orari, ritrovo e accessi.",
+  "eventEditorialV2.events.confirmation.image.1.alt": "Una persona adulta con chi la accompagna all’ingresso di una chiesa.",
+  "eventEditorialV2.events.confirmation.image.2.alt": "Tavola da pranzo con piatti chiari e rami d’ulivo.",
+  "eventEditorialV2.events.confirmation.image.3.alt": "Tavolo in cortile con stuzzichini, caraffe e bicchieri."
+}

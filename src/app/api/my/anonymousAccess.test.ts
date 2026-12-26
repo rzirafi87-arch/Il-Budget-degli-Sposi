@@ -1,6 +1,8 @@
 /** @jest-environment node */
 /**
- * Contract: without a valid session, /api/my/* must answer 401.
+ * Contract: without a valid session, enabled /api/my/* must answer 401.
+ * Enable the isolated planners for this authentication probe; their disabled
+ * and Production 404 gates are checked in the individual route suites.
  * The only anonymous answers allowed are the documented public/demo reads,
  * and none of them may touch the database on behalf of an unknown user.
  * An authentication failure must never surface as 500, as a thrown
@@ -91,10 +93,17 @@ async function probe(): Promise<Result[]> {
 }
 
 let results: Result[];
+const priorPreview = process.env.CELEBRATION_PREVIEW, priorVercelEnv = process.env.VERCEL_ENV;
 beforeAll(async () => {
+  process.env.CELEBRATION_PREVIEW = '1';
+  delete process.env.VERCEL_ENV;
   process.env.NEXT_PUBLIC_SUPABASE_URL ??= "http://127.0.0.1:9";
   process.env.SUPABASE_SERVICE_ROLE_KEY ??= "test-only";
   results = await probe();
+});
+afterAll(() => {
+  if (priorPreview === undefined) delete process.env.CELEBRATION_PREVIEW; else process.env.CELEBRATION_PREVIEW = priorPreview;
+  if (priorVercelEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = priorVercelEnv;
 });
 
 describe("anonymous access to /api/my", () => {

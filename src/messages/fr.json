@@ -608,6 +608,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Enterrement de vie de garçon",
+    "bachelorette-party": "Enterrement de vie de jeune fille",
     "wedding": "Mariage",
     "baptism": "Baptême",
     "eighteenth": "18 ans",
