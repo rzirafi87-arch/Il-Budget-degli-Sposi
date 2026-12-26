@@ -17,6 +17,7 @@ import { Lightbulb, MessageCircle, Settings } from "lucide-react";
 import { buttonClasses } from "@/components/ui/AppButton";
 import UserMenu from "@/components/UserMenu";
 import { PrivateEventReturnLink } from "@/components/PrivateEventPreview";
+import BaptismEventNavigation from "@/components/BaptismEventNavigation";
 
 export default function ClientLayoutShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -93,7 +94,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
   }, [locale]);
 
   if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo" || normalizedPath === "/anteprima/feste") {
-    return <ToastProvider>{normalizedPath === "/battesimo" && <PrivateEventReturnLink />}{children}</ToastProvider>;
+    return <ToastProvider>{normalizedPath === "/battesimo" && <BaptismEventNavigation />}{children}</ToastProvider>;
   }
 
   return (
