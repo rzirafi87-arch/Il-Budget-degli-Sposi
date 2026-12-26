@@ -4,7 +4,7 @@
  * only after the user confirms; budget rows become quote expenses with no amount, so the
  * fictitious example amounts of the editorial package never reach a real event.
  */
-import { editorialPlans } from './editorialPlans.generated';
+import { editorialMessages, editorialPlans } from './editorialPlans.generated';
 import type { EditorialLabel, EditorialPlan, EditorialScenario, EditorialTask } from './editorialTypes';
 import type { CelebrationLocale, CelebrationPlan, CelebrationType } from './model';
 
@@ -67,4 +67,22 @@ export function programmeFromTemplate(plan: CelebrationPlan, scenario: Editorial
     if (m.time) last = Math.max(minutes(m.time) + shift, m.day === 0 && plan.startTime ? minutes(plan.startTime) : 0);
     return { id: `ed-${scenario.key}-${index + 1}`, title: editorialText(m.label, locale).slice(0, 160), at: stamp(plan.eventDate!, m.day, last) };
   });
+}
+
+/**
+ * Copyable reminder and thank-you messages of the editorial package. Only public plan fields
+ * (type, name, date, time, venue, address) are used: private notes, programme and payments never are.
+ * The reminder needs date, time and venue; otherwise it is null.
+ */
+export function celebrationFollowUps(plan: CelebrationPlan, locale: string): { reminder: string | null; thanks: string } | null {
+  const editorial = editorialPlanFor(plan.eventType);
+  if (!editorial) return null;
+  const lang = (['it', 'en', 'fr', 'es', 'de'].includes(locale) ? locale : 'it') as CelebrationLocale;
+  const eventTitle = [editorialText(editorial.title, lang), plan.celebrantName.trim()].filter(Boolean).join(' – ');
+  const fillIn = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '').replace(/\s+/g, ' ').trim();
+  const venue = [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(', ');
+  const reminder = plan.eventDate && plan.startTime && plan.venue.trim()
+    ? fillIn(editorialMessages.reminder[lang], { eventTitle, eventDate: new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${plan.eventDate}T12:00:00Z`)), startTime: plan.startTime, venue, publicDetails: '' })
+    : null;
+  return { reminder, thanks: fillIn(editorialMessages.thanks[lang], { eventTitle }) };
 }

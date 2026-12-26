@@ -7,5 +7,6 @@ export type EditorialScenario = {
   key: string; label: EditorialLabel; moments: EditorialMoment[];
   budget: { currency: string; cap: number; participants: number; rows: EditorialBudgetRow[] };
 };
-export type EditorialPlan = { scenarioMap: Record<string, string>; tasks: EditorialTask[]; scenarios: EditorialScenario[] };
+export type EditorialPlan = { title: EditorialLabel; scenarioMap: Record<string, string>; tasks: EditorialTask[]; scenarios: EditorialScenario[] };
 export type EditorialPlans = Record<string, EditorialPlan>;
+export type EditorialMessages = { reminder: EditorialLabel; thanks: EditorialLabel };

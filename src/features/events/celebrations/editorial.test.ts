@@ -1,5 +1,5 @@
 import { editorialPlans } from './editorialPlans.generated';
-import { editorialScenarioKey, editorialTasksFor, programmeFromTemplate } from './editorial';
+import { celebrationFollowUps, editorialScenarioKey, editorialTasksFor, programmeFromTemplate } from './editorial';
 import { celebrationChecklist, celebrationScenarios, emptyCelebrationPlan, parseCelebrationPlan, toggleCelebrationTask, type CelebrationType } from './model';
 import { expenseCategories, isGuidedCategory } from './categories';
 import { missingTemplateRows, templateCommands } from './BudgetTemplates';
@@ -85,5 +85,21 @@ describe('budget templates', () => {
       expect(command).toMatchObject({ kind: 'expense', amount: 0, stage: 'quote', supplier: '', share: 'common' });
       expect(parseWorkspaceRequest({ eventId: crypto.randomUUID(), requestId: crypto.randomUUID(), revision: 3, command })).not.toBeNull();
     }
+  });
+});
+
+describe('follow-up messages', () => {
+  it('builds reminder and thanks from public fields only', () => {
+    const plan = { ...emptyCelebrationPlan('retirement'), celebrantName: 'Anna', eventDate: '2030-09-20', startTime: '19:30', venue: 'Trattoria', address: 'Via Roma 1', privateNotes: 'PRIVATE' };
+    const messages = celebrationFollowUps(plan, 'it')!;
+    expect(messages.reminder).toContain('20 settembre 2030');
+    expect(messages.reminder).toContain('Trattoria, Via Roma 1');
+    expect(messages.reminder).toContain('Anna');
+    expect(JSON.stringify(messages)).not.toContain('PRIVATE');
+    expect(messages.thanks).toMatch(/^Grazie/);
+  });
+  it('waits for date, time and venue before the reminder; birthday has no package', () => {
+    expect(celebrationFollowUps(emptyCelebrationPlan('corporate'), 'de')!.reminder).toBeNull();
+    expect(celebrationFollowUps(emptyCelebrationPlan('birthday'), 'it')).toBeNull();
   });
 });

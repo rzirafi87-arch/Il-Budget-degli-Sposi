@@ -1,4 +1,4 @@
-import { familyShares, guestCounts, parseWorkspaceRequest, workspaceTotals, type Expense, type Guest, type Workspace } from './workspace';
+import { familyShares, guestCounts, parseWorkspaceRequest, perPersonShare, sharedCost, workspaceTotals, type Expense, type Guest, type Workspace } from './workspace';
 import { workspaceCopies } from './workspaceCopy';
 const id = '99160000-0000-4000-8000-000000000001';
 const request = (command: unknown) => ({ eventId: id, requestId: id, revision: 1, command });
@@ -42,4 +42,17 @@ it('counts ceremony replies and meals only for guests coming to the party', () =
 it('splits shared committed costs in half between the two families, cent exact', () => {
   const expenses = [{ amount: 100.01, status: 'pending', share: 'common' }, { amount: 50, status: 'approved', share: 'family_a' }, { amount: 30, status: 'pending', share: 'family_b' }, { amount: 999, status: 'quote', share: 'family_a' }] as Expense[];
   expect(familyShares(expenses)).toEqual({ familyA: 100.01, familyB: 80 });
+});
+
+describe('per-person share', () => {
+  it('splits the committed cost among confirmed participants, rounding up to the cent', () => {
+    expect(perPersonShare(100, 3)).toBe(33.34);
+    expect(perPersonShare(120, 4)).toBe(30);
+    expect(perPersonShare(100, 0)).toBe(0);
+  });
+  it('applies to pre-wedding parties and retirement only', () => {
+    expect(sharedCost('bachelor-party')).toBe(true);
+    expect(sharedCost('retirement')).toBe(true);
+    expect(sharedCost('communion')).toBe(false);
+  });
 });
