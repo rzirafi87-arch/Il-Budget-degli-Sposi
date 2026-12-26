@@ -34,6 +34,7 @@ it.each([
   ["fifty", "/it/anteprima/feste?type=fifty"],
   ["bachelor-party", "/it/anteprima/feste?type=bachelor-party"],
   ["bachelorette-party", "/it/anteprima/feste?type=bachelorette-party"],
+  ["anniversary", "/it/anteprima/feste?type=anniversary"],
   ["baptism", "/it/battesimo"],
 ])("opens the %s planner when the celebrations are published", async (slug, route) => {
   renderPage(true);
@@ -45,7 +46,7 @@ it.each([
   expect(window.localStorage.getItem("eventType")).toBeNull();
 });
 
-it.each(["anniversary", "gender-reveal", "retirement", "baby-shower"])("keeps %s coming soon", async slug => {
+it.each(["gender-reveal", "retirement", "baby-shower"])("keeps %s coming soon", async slug => {
   renderPage(true);
   const button = (await screen.findByText(`events.${slug}`)).closest("button")!;
   expect(button).toBeDisabled();
