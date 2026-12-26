@@ -40,9 +40,9 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
 
     {eventType === 'graduation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.proclamation}</legend><p className="text-sm">{t.proclamationHint}</p>
       {(() => { const p = d.proclamation ?? { date: null, time: '', place: '' }; return <>
-        <label className="grid gap-1">{t.date}<input className={input} type="date" value={p.date ?? ''} onChange={e => set({ proclamation: { ...p, date: e.target.value || null } })} /></label>
-        <label className="grid gap-1">{t.time}<input className={input} type="time" value={p.time} onChange={e => set({ proclamation: { ...p, time: e.target.value } })} /></label>
-        <label className="grid gap-1">{t.place}<input className={input} maxLength={200} value={p.place} onChange={e => set({ proclamation: { ...p, place: e.target.value } })} /></label>
+        <label className="grid gap-1">{t.procDate}<input className={input} type="date" value={p.date ?? ''} onChange={e => set({ proclamation: { ...p, date: e.target.value || null } })} /></label>
+        <label className="grid gap-1">{t.procTime}<input className={input} type="time" value={p.time} onChange={e => set({ proclamation: { ...p, time: e.target.value } })} /></label>
+        <label className="grid gap-1">{t.procPlace}<input className={input} maxLength={200} value={p.place} onChange={e => set({ proclamation: { ...p, place: e.target.value } })} /></label>
       </>; })()}
     </fieldset>}
 

@@ -2,7 +2,7 @@ import type { CelebrationLocale } from './model';
 
 const it = {
   title: 'Dettagli di questo evento', saveHint: 'Si salvano con il pulsante Salva in fondo alla pagina.',
-  proclamation: 'Proclamazione', proclamationHint: 'Data, ora e luogo della proclamazione, indipendenti dalla festa. Compaiono nell’invito.', date: 'Data', time: 'Ora', place: 'Luogo',
+  proclamation: 'Proclamazione', proclamationHint: 'Data, ora e luogo della proclamazione, indipendenti dalla festa. Compaiono nell’invito.', date: 'Data', time: 'Ora', place: 'Luogo', procDate: 'Data della proclamazione', procTime: 'Ora della proclamazione', procPlace: 'Luogo della proclamazione',
   sponsor: 'Padrino o madrina', sponsorName: 'Nome', godfather: 'Padrino', godmother: 'Madrina', sponsorHint: 'Resta privato: non compare nell’invito.',
   families: 'Famiglie e rimborsi', advancedBy: 'Chi anticipa i pagamenti ai fornitori', familyA: 'Famiglia A', familyB: 'Famiglia B',
   paidShare: 'Quota dei pagamenti già fatti', reimbursed: 'Rimborsato finora', owes: '{family} deve ancora rimborsare', settled: 'Le due famiglie sono in pari.', overpaid: 'Rimborsato oltre la quota',
@@ -18,7 +18,7 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
   it,
   en: {
     title: 'Details of this event', saveHint: 'They are saved with the Save button at the bottom of the page.',
-    proclamation: 'Graduation ceremony', proclamationHint: 'Date, time and place of the graduation ceremony, separate from the party. They appear on the invitation.', date: 'Date', time: 'Time', place: 'Place',
+    proclamation: 'Graduation ceremony', proclamationHint: 'Date, time and place of the graduation ceremony, separate from the party. They appear on the invitation.', date: 'Date', time: 'Time', place: 'Place', procDate: 'Ceremony date', procTime: 'Ceremony time', procPlace: 'Ceremony place',
     sponsor: 'Sponsor (godfather or godmother)', sponsorName: 'Name', godfather: 'Godfather', godmother: 'Godmother', sponsorHint: 'Stays private: not on the invitation.',
     families: 'Families and reimbursements', advancedBy: 'Who pays suppliers up front', familyA: 'Family A', familyB: 'Family B',
     paidShare: 'Share of payments made', reimbursed: 'Reimbursed so far', owes: '{family} still has to reimburse', settled: 'The two families are even.', overpaid: 'Reimbursed beyond the share',
@@ -31,7 +31,7 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
   },
   fr: {
     title: 'Détails de cet événement', saveHint: 'Ils sont enregistrés avec le bouton Enregistrer en bas de la page.',
-    proclamation: 'Proclamation', proclamationHint: 'Date, heure et lieu de la proclamation, indépendants de la fête. Ils figurent sur l’invitation.', date: 'Date', time: 'Heure', place: 'Lieu',
+    proclamation: 'Proclamation', proclamationHint: 'Date, heure et lieu de la proclamation, indépendants de la fête. Ils figurent sur l’invitation.', date: 'Date', time: 'Heure', place: 'Lieu', procDate: 'Date de la proclamation', procTime: 'Heure de la proclamation', procPlace: 'Lieu de la proclamation',
     sponsor: 'Parrain ou marraine', sponsorName: 'Nom', godfather: 'Parrain', godmother: 'Marraine', sponsorHint: 'Reste privé : n’apparaît pas sur l’invitation.',
     families: 'Familles et remboursements', advancedBy: 'Qui avance les paiements aux prestataires', familyA: 'Famille A', familyB: 'Famille B',
     paidShare: 'Part des paiements effectués', reimbursed: 'Remboursé jusqu’ici', owes: '{family} doit encore rembourser', settled: 'Les deux familles sont à égalité.', overpaid: 'Remboursé au-delà de la part',
@@ -44,7 +44,7 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
   },
   es: {
     title: 'Detalles de este evento', saveHint: 'Se guardan con el botón Guardar al final de la página.',
-    proclamation: 'Acto de graduación', proclamationHint: 'Fecha, hora y lugar del acto, independientes de la fiesta. Aparecen en la invitación.', date: 'Fecha', time: 'Hora', place: 'Lugar',
+    proclamation: 'Acto de graduación', proclamationHint: 'Fecha, hora y lugar del acto, independientes de la fiesta. Aparecen en la invitación.', date: 'Fecha', time: 'Hora', place: 'Lugar', procDate: 'Fecha del acto', procTime: 'Hora del acto', procPlace: 'Lugar del acto',
     sponsor: 'Padrino o madrina', sponsorName: 'Nombre', godfather: 'Padrino', godmother: 'Madrina', sponsorHint: 'Es privado: no aparece en la invitación.',
     families: 'Familias y reembolsos', advancedBy: 'Quién adelanta los pagos a proveedores', familyA: 'Familia A', familyB: 'Familia B',
     paidShare: 'Parte de los pagos realizados', reimbursed: 'Reembolsado hasta ahora', owes: '{family} aún debe reembolsar', settled: 'Las dos familias están en paz.', overpaid: 'Reembolsado por encima de su parte',
@@ -57,7 +57,7 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
   },
   de: {
     title: 'Details dieser Veranstaltung', saveHint: 'Sie werden mit der Schaltfläche Speichern unten auf der Seite gespeichert.',
-    proclamation: 'Abschlussfeier', proclamationHint: 'Datum, Uhrzeit und Ort der Abschlussfeier, unabhängig von der Party. Sie stehen in der Einladung.', date: 'Datum', time: 'Uhrzeit', place: 'Ort',
+    proclamation: 'Abschlussfeier', proclamationHint: 'Datum, Uhrzeit und Ort der Abschlussfeier, unabhängig von der Party. Sie stehen in der Einladung.', date: 'Datum', time: 'Uhrzeit', place: 'Ort', procDate: 'Datum der Abschlussfeier', procTime: 'Uhrzeit der Abschlussfeier', procPlace: 'Ort der Abschlussfeier',
     sponsor: 'Pate oder Patin', sponsorName: 'Name', godfather: 'Pate', godmother: 'Patin', sponsorHint: 'Bleibt privat: steht nicht in der Einladung.',
     families: 'Familien und Erstattungen', advancedBy: 'Wer die Dienstleister vorab bezahlt', familyA: 'Familie A', familyB: 'Familie B',
     paidShare: 'Anteil an den geleisteten Zahlungen', reimbursed: 'Bisher erstattet', owes: '{family} muss noch erstatten', settled: 'Beide Familien sind quitt.', overpaid: 'Mehr als der Anteil erstattet',
