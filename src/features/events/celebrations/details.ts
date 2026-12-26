@@ -5,7 +5,9 @@
  * - confirmation: sponsor (godfather or godmother);
  * - communion: who advanced supplier payments and the reimbursements between the two families;
  * - corporate: organizing team with roles and the budget approval;
- * - charity-gala: sponsorships, pledges and amounts received, kept apart from expenses.
+ * - charity-gala: sponsorships, pledges and amounts received, kept apart from expenses;
+ * - baby-shower: games to prepare and a private gift list;
+ * - retirement: group gift with its cost and each contributor's share.
  * None of these fields enters invitations except the graduation proclamation.
  * The database validator (private.valid_celebration_party_plan) applies the same rules.
  */
@@ -19,15 +21,22 @@ export type Reimbursement = { id: string; from: Family; amount: number; date: st
 export type TeamMember = { id: string; name: string; role: 'lead' | 'organizer' | 'approver' | 'contributor' };
 export type Approval = { status: 'draft' | 'pending' | 'approved' | 'rejected'; by: string; date: string | null; note: string };
 export type Fund = { id: string; kind: 'sponsorship' | 'pledge' | 'received'; source: string; amount: number; date: string | null; note: string };
+export type Game = { id: string; name: string; note: string };
+export type Gift = { id: string; item: string; giver: string; status: 'wanted' | 'promised' | 'received' };
+export type GroupGift = { description: string; target: number | null };
+export type Contribution = { id: string; name: string; amount: number; paid: boolean };
 export type CelebrationDetails = {
   proclamation?: Proclamation; sponsor?: Sponsor;
   advancedBy?: Family; reimbursements?: Reimbursement[];
   team?: TeamMember[]; approval?: Approval;
   funds?: Fund[];
+  games?: Game[]; gifts?: Gift[];
+  groupGift?: GroupGift; contributions?: Contribution[];
 };
 export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
   graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
   corporate: ['team', 'approval'], 'charity-gala': ['funds'],
+  'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
 };
 export const LIST_LIMIT = 100;
 
@@ -66,6 +75,10 @@ export function parseDetails(type: CelebrationType, value: unknown): Celebration
   if ('team' in v && !list(v.team, ['id', 'name', 'role'], m => text(m.name, 120, true) && ['lead', 'organizer', 'approver', 'contributor'].includes(m.role as string))) return null;
   if ('approval' in v) { const a = v.approval; if (!plain(a) || !exact(a, ['status', 'by', 'date', 'note']) || !['draft', 'pending', 'approved', 'rejected'].includes(a.status as string) || !text(a.by, 120) || (a.date !== null && !validDay(a.date)) || !text(a.note, 300)) return null; }
   if ('funds' in v && !list(v.funds, ['id', 'kind', 'source', 'amount', 'date', 'note'], f => ['sponsorship', 'pledge', 'received'].includes(f.kind as string) && text(f.source, 200, true) && money(f.amount) && (f.date === null || validDay(f.date)) && text(f.note, 300))) return null;
+  if ('games' in v && !list(v.games, ['id', 'name', 'note'], g => text(g.name, 120, true) && text(g.note, 300))) return null;
+  if ('gifts' in v && !list(v.gifts, ['id', 'item', 'giver', 'status'], g => text(g.item, 200, true) && text(g.giver, 120) && ['wanted', 'promised', 'received'].includes(g.status as string))) return null;
+  if ('groupGift' in v) { const g = v.groupGift; if (!plain(g) || !exact(g, ['description', 'target']) || !text(g.description, 200) || (g.target !== null && !money(g.target))) return null; }
+  if ('contributions' in v && !list(v.contributions, ['id', 'name', 'amount', 'paid'], c => text(c.name, 120, true) && money(c.amount) && typeof c.paid === 'boolean')) return null;
   return JSON.parse(JSON.stringify(v)) as CelebrationDetails;
 }
 
@@ -95,4 +108,12 @@ export function fundTotals(funds: readonly Fund[], paidExpenses: number) {
 /** Corporate: the approval no longer covers the budget once committed costs exceed it. */
 export function approvalCovers(approval: Approval | undefined, totalBudget: number, committed: number) {
   return approval?.status === 'approved' && cents(committed) <= cents(totalBudget);
+}
+
+/** Retirement group gift: shares paid, shares only promised, and what is still missing for the gift cost. */
+export function groupGiftTotals(gift: GroupGift | undefined, contributions: readonly Contribution[]) {
+  const paid = contributions.filter(c => c.paid).reduce((n, c) => n + cents(c.amount), 0);
+  const promised = contributions.filter(c => !c.paid).reduce((n, c) => n + cents(c.amount), 0);
+  const missing = gift?.target ? Math.max(0, cents(gift.target) - paid - promised) : null;
+  return { paid: paid / 100, promised: promised / 100, missing: missing === null ? null : missing / 100 };
 }

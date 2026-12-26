@@ -12,6 +12,9 @@ const it = {
   approvalOk: 'Il budget approvato copre le spese impegnate.', approvalExceeded: 'Le spese impegnate superano il budget approvato: serve una nuova approvazione.',
   funds: 'Sponsor, promesse e somme ricevute', fundHint: 'Tenuti separati dalle spese. L’app non incassa né invia pagamenti.', kind: 'Tipo', kinds: { sponsorship: 'Sponsorizzazione', pledge: 'Promessa', received: 'Somma ricevuta' }, source: 'Da chi', addFund: 'Aggiungi voce',
   net: 'Saldo (sponsor e somme ricevute meno spese pagate)', pledgesOpen: 'Promesse da incassare', limit: 'Hai raggiunto il numero massimo di voci.', summaryError: 'Riepilogo non disponibile: ricarica la pagina.',
+  games: 'Giochi', gameHint: 'Elenco dei giochi da preparare per la festa.', game: 'Gioco', addGame: 'Aggiungi gioco',
+  gifts: 'Lista regali', giftHint: 'Cosa serve e chi lo regala. Resta privata.', giftItem: 'Regalo', giver: 'Chi lo regala', giftStatus: 'Stato del regalo', giftStatuses: { wanted: 'Da regalare', promised: 'Prenotato', received: 'Ricevuto' }, addGift: 'Aggiungi regalo',
+  collective: 'Regalo collettivo', collectiveHint: 'Quote di chi partecipa. L’app non incassa né invia pagamenti.', giftDescription: 'Regalo scelto', target: 'Costo del regalo', contributor: 'Chi partecipa', paidQuota: 'Quota versata', addContribution: 'Aggiungi partecipante', collected: 'Raccolto', promisedQuota: 'Quote promesse', missing: 'Manca per il regalo',
 };
 type DetailsCopy = typeof it;
 const copies: Record<CelebrationLocale, DetailsCopy> = {
@@ -28,6 +31,9 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
     approvalOk: 'The approved budget covers the committed costs.', approvalExceeded: 'Committed costs exceed the approved budget: a new approval is needed.',
     funds: 'Sponsors, pledges and amounts received', fundHint: 'Kept apart from expenses. The app does not collect or send payments.', kind: 'Type', kinds: { sponsorship: 'Sponsorship', pledge: 'Pledge', received: 'Amount received' }, source: 'From', addFund: 'Add item',
     net: 'Balance (sponsors and amounts received minus paid expenses)', pledgesOpen: 'Pledges still to collect', limit: 'You have reached the maximum number of items.', summaryError: 'Summary unavailable: reload the page.',
+    games: 'Games', gameHint: 'List of games to prepare for the party.', game: 'Game', addGame: 'Add game',
+    gifts: 'Gift list', giftHint: 'What is needed and who gives it. Kept private.', giftItem: 'Gift', giver: 'Given by', giftStatus: 'Gift status', giftStatuses: { wanted: 'Still needed', promised: 'Reserved', received: 'Received' }, addGift: 'Add gift',
+    collective: 'Group gift', collectiveHint: 'Shares of those taking part. The app does not collect or send payments.', giftDescription: 'Chosen gift', target: 'Gift cost', contributor: 'Contributor', paidQuota: 'Share paid', addContribution: 'Add contributor', collected: 'Collected', promisedQuota: 'Promised shares', missing: 'Still missing for the gift',
   },
   fr: {
     title: 'Détails de cet événement', saveHint: 'Ils sont enregistrés avec le bouton Enregistrer en bas de la page.',
@@ -41,6 +47,9 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
     approvalOk: 'Le budget approuvé couvre les dépenses engagées.', approvalExceeded: 'Les dépenses engagées dépassent le budget approuvé : une nouvelle approbation est nécessaire.',
     funds: 'Sponsors, promesses et sommes reçues', fundHint: 'Séparés des dépenses. L’application n’encaisse ni n’envoie de paiements.', kind: 'Type', kinds: { sponsorship: 'Parrainage', pledge: 'Promesse', received: 'Somme reçue' }, source: 'De la part de', addFund: 'Ajouter',
     net: 'Solde (sponsors et sommes reçues moins dépenses payées)', pledgesOpen: 'Promesses à encaisser', limit: 'Nombre maximal d’éléments atteint.', summaryError: 'Récapitulatif indisponible : rechargez la page.',
+    games: 'Jeux', gameHint: 'Liste des jeux à préparer pour la fête.', game: 'Jeu', addGame: 'Ajouter un jeu',
+    gifts: 'Liste de cadeaux', giftHint: 'Ce qu’il faut et qui l’offre. Reste privée.', giftItem: 'Cadeau', giver: 'Offert par', giftStatus: 'État du cadeau', giftStatuses: { wanted: 'À offrir', promised: 'Réservé', received: 'Reçu' }, addGift: 'Ajouter un cadeau',
+    collective: 'Cadeau commun', collectiveHint: 'Parts des participants. L’app n’encaisse ni n’envoie de paiements.', giftDescription: 'Cadeau choisi', target: 'Coût du cadeau', contributor: 'Participant', paidQuota: 'Part versée', addContribution: 'Ajouter un participant', collected: 'Collecté', promisedQuota: 'Parts promises', missing: 'Manque pour le cadeau',
   },
   es: {
     title: 'Detalles de este evento', saveHint: 'Se guardan con el botón Guardar al final de la página.',
@@ -54,6 +63,9 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
     approvalOk: 'El presupuesto aprobado cubre los gastos comprometidos.', approvalExceeded: 'Los gastos comprometidos superan el presupuesto aprobado: hace falta una nueva aprobación.',
     funds: 'Patrocinios, promesas y sumas recibidas', fundHint: 'Separados de los gastos. La app no cobra ni envía pagos.', kind: 'Tipo', kinds: { sponsorship: 'Patrocinio', pledge: 'Promesa', received: 'Suma recibida' }, source: 'De quién', addFund: 'Añadir',
     net: 'Saldo (patrocinios y sumas recibidas menos gastos pagados)', pledgesOpen: 'Promesas por cobrar', limit: 'Has alcanzado el número máximo de elementos.', summaryError: 'Resumen no disponible: recarga la página.',
+    games: 'Juegos', gameHint: 'Lista de juegos para preparar la fiesta.', game: 'Juego', addGame: 'Añadir juego',
+    gifts: 'Lista de regalos', giftHint: 'Lo que hace falta y quién lo regala. Es privada.', giftItem: 'Regalo', giver: 'Quién lo regala', giftStatus: 'Estado del regalo', giftStatuses: { wanted: 'Por regalar', promised: 'Reservado', received: 'Recibido' }, addGift: 'Añadir regalo',
+    collective: 'Regalo colectivo', collectiveHint: 'Cuotas de quienes participan. La app no cobra ni envía pagos.', giftDescription: 'Regalo elegido', target: 'Coste del regalo', contributor: 'Participante', paidQuota: 'Cuota pagada', addContribution: 'Añadir participante', collected: 'Recaudado', promisedQuota: 'Cuotas prometidas', missing: 'Falta para el regalo',
   },
   de: {
     title: 'Details dieser Veranstaltung', saveHint: 'Sie werden mit der Schaltfläche Speichern unten auf der Seite gespeichert.',
@@ -67,6 +79,9 @@ const copies: Record<CelebrationLocale, DetailsCopy> = {
     approvalOk: 'Das freigegebene Budget deckt die gebuchten Kosten.', approvalExceeded: 'Die gebuchten Kosten übersteigen das freigegebene Budget: Eine neue Freigabe ist nötig.',
     funds: 'Sponsoren, Zusagen und erhaltene Beträge', fundHint: 'Getrennt von den Ausgaben. Die App zieht keine Zahlungen ein und sendet keine.', kind: 'Art', kinds: { sponsorship: 'Sponsoring', pledge: 'Zusage', received: 'Erhaltener Betrag' }, source: 'Von wem', addFund: 'Hinzufügen',
     net: 'Saldo (Sponsoren und erhaltene Beträge minus bezahlte Ausgaben)', pledgesOpen: 'Offene Zusagen', limit: 'Die Höchstzahl an Einträgen ist erreicht.', summaryError: 'Übersicht nicht verfügbar: Seite neu laden.',
+    games: 'Spiele', gameHint: 'Liste der Spiele für die Party.', game: 'Spiel', addGame: 'Spiel hinzufügen',
+    gifts: 'Geschenkliste', giftHint: 'Was gebraucht wird und wer es schenkt. Bleibt privat.', giftItem: 'Geschenk', giver: 'Geschenkt von', giftStatus: 'Status des Geschenks', giftStatuses: { wanted: 'Noch offen', promised: 'Reserviert', received: 'Erhalten' }, addGift: 'Geschenk hinzufügen',
+    collective: 'Gemeinschaftsgeschenk', collectiveHint: 'Anteile der Beteiligten. Die App zieht keine Zahlungen ein und sendet keine.', giftDescription: 'Gewähltes Geschenk', target: 'Kosten des Geschenks', contributor: 'Beteiligte Person', paidQuota: 'Anteil bezahlt', addContribution: 'Person hinzufügen', collected: 'Gesammelt', promisedQuota: 'Zugesagte Anteile', missing: 'Fehlt noch für das Geschenk',
   },
 };
 export function detailsCopy(locale: string): DetailsCopy {

@@ -14,7 +14,8 @@ begin
  if jsonb_typeof(d) is distinct from 'object' or octet_length(d::text)>40000 then return false;end if;
  allowed:=case t when 'graduation' then array['proclamation'] when 'confirmation' then array['sponsor']
   when 'communion' then array['advancedBy','reimbursements'] when 'corporate' then array['team','approval']
-  when 'charity-gala' then array['funds'] else array[]::text[] end;
+  when 'charity-gala' then array['funds'] when 'baby-shower' then array['games','gifts']
+  when 'retirement' then array['groupGift','contributions'] else array[]::text[] end;
  for k in select jsonb_object_keys(d) loop
   if not k=any(allowed) then return false;end if;
  end loop;
@@ -37,7 +38,13 @@ begin
    or coalesce(x->>'status','') not in ('draft','pending','approved','rejected') or not private.valid_celebration_text(x->'by',120,false)
    or (x->'date'<>'null'::jsonb and not private.valid_celebration_day(x->'date')) or not private.valid_celebration_text(x->'note',300,false) then return false;end if;
  end if;
- foreach k in array array['reimbursements','team','funds'] loop
+ if d ? 'groupGift' then
+  x:=d->'groupGift';
+  if jsonb_typeof(x) is distinct from 'object' or (select array_agg(j order by j) from jsonb_object_keys(x) j)<>array['description','target']
+   or not private.valid_celebration_text(x->'description',200,false)
+   or (x->'target'<>'null'::jsonb and not private.valid_celebration_amount(x->'target')) then return false;end if;
+ end if;
+ foreach k in array array['reimbursements','team','funds','games','gifts','contributions'] loop
   if d ? k then
    if jsonb_typeof(d->k) is distinct from 'array' or jsonb_array_length(d->k)>100 then return false;end if;
    ids:=array[]::text[];
@@ -53,6 +60,14 @@ begin
      or coalesce(x->>'kind','') not in ('sponsorship','pledge','received') or not private.valid_celebration_text(x->'source',200,true)
      or not private.valid_celebration_amount(x->'amount') or (x->'date'<>'null'::jsonb and not private.valid_celebration_day(x->'date'))
      or not private.valid_celebration_text(x->'note',300,false)) then return false;end if;
+    if k='games' and ((select array_agg(j order by j) from jsonb_object_keys(x) j)<>array['id','name','note']
+     or not private.valid_celebration_text(x->'name',120,true) or not private.valid_celebration_text(x->'note',300,false)) then return false;end if;
+    if k='gifts' and ((select array_agg(j order by j) from jsonb_object_keys(x) j)<>array['giver','id','item','status']
+     or not private.valid_celebration_text(x->'item',200,true) or not private.valid_celebration_text(x->'giver',120,false)
+     or coalesce(x->>'status','') not in ('wanted','promised','received')) then return false;end if;
+    if k='contributions' and ((select array_agg(j order by j) from jsonb_object_keys(x) j)<>array['amount','id','name','paid']
+     or not private.valid_celebration_text(x->'name',120,true) or not private.valid_celebration_amount(x->'amount')
+     or jsonb_typeof(x->'paid') is distinct from 'boolean') then return false;end if;
    end loop;
   end if;
  end loop;

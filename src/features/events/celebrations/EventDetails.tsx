@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { CelebrationPlan, CelebrationType } from './model';
-import { approvalCovers, detailKeys, familyBalance, fundTotals, LIST_LIMIT, type CelebrationDetails, type Family, type Fund, type Reimbursement, type TeamMember } from './details';
+import { approvalCovers, detailKeys, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
@@ -107,6 +107,44 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
         <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ funds: d.funds!.filter(x => x.id !== f.id) })}>{t.remove} {i + 1}</button>
       </div>; })}
       <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.funds?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ funds: [...(d.funds ?? []), { id: newId(), kind: 'sponsorship', source: '', amount: 0, date: null, note: '' }] })}>{t.addFund}</button>
+    </fieldset>}
+    {eventType === 'baby-shower' && <>
+      <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.games}</legend><p className="text-sm">{t.gameHint}</p>
+        {(d.games ?? []).map((g, i) => { const update = (patch: Partial<Game>) => set({ games: d.games!.map(x => x.id === g.id ? { ...x, ...patch } : x) }); return <div key={g.id} className={row}>
+          <label className="grid gap-1">{t.game} {i + 1}<input className={input} required maxLength={120} value={g.name} onChange={e => update({ name: e.target.value })} /></label>
+          <label className="grid gap-1">{t.note} {i + 1}<input className={input} maxLength={300} value={g.note} onChange={e => update({ note: e.target.value })} /></label>
+          <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ games: d.games!.filter(x => x.id !== g.id) })}>{t.remove} {i + 1}</button>
+        </div>; })}
+        <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.games?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ games: [...(d.games ?? []), { id: newId(), name: '', note: '' }] })}>{t.addGame}</button>
+      </fieldset>
+      <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.gifts}</legend><p className="text-sm">{t.giftHint}</p>
+        {(d.gifts ?? []).map((g, i) => { const update = (patch: Partial<Gift>) => set({ gifts: d.gifts!.map(x => x.id === g.id ? { ...x, ...patch } : x) }); return <div key={g.id} className={row}>
+          <label className="grid gap-1">{t.giftItem} {i + 1}<input className={input} required maxLength={200} value={g.item} onChange={e => update({ item: e.target.value })} /></label>
+          <label className="grid gap-1">{t.giver} {i + 1}<input className={input} maxLength={120} value={g.giver} onChange={e => update({ giver: e.target.value })} /></label>
+          <label className="grid gap-1">{t.giftStatus} {i + 1}<select className={input} value={g.status} onChange={e => update({ status: e.target.value as Gift['status'] })}>{(Object.keys(t.giftStatuses) as Gift['status'][]).map(k => <option key={k} value={k}>{t.giftStatuses[k]}</option>)}</select></label>
+          <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ gifts: d.gifts!.filter(x => x.id !== g.id) })}>{t.remove} {i + 1}</button>
+        </div>; })}
+        <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.gifts?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ gifts: [...(d.gifts ?? []), { id: newId(), item: '', giver: '', status: 'wanted' }] })}>{t.addGift}</button>
+      </fieldset>
+    </>}
+
+    {eventType === 'retirement' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.collective}</legend><p className="text-sm">{t.collectiveHint}</p>
+      {(() => { const g = d.groupGift ?? { description: '', target: null }, c = d.contributions ?? [], totals = groupGiftTotals(g, c); return <>
+        <label className="grid gap-1">{t.giftDescription}<input className={input} maxLength={200} value={g.description} onChange={e => set({ groupGift: { ...g, description: e.target.value } })} /></label>
+        <label className="grid gap-1">{t.target}<input className={input} type="number" min="0.01" max="99999999.99" step="0.01" value={g.target ?? ''} onChange={e => set({ groupGift: { ...g, target: e.target.value ? num(e.target.value) || null : null } })} /></label>
+        <dl className="grid grid-cols-2 gap-2">
+          <div className={row}><dt className="text-sm">{t.collected}</dt><dd className="font-semibold">{money(totals.paid)}</dd></div>
+          <div className={row}><dt className="text-sm">{t.promisedQuota}</dt><dd className="font-semibold">{money(totals.promised)}</dd></div>
+          {totals.missing !== null && <div className={row}><dt className="text-sm">{t.missing}</dt><dd className="font-semibold">{money(totals.missing)}</dd></div>}
+        </dl>
+        {c.map((x, i) => { const update = (patch: Partial<Contribution>) => set({ contributions: c.map(y => y.id === x.id ? { ...y, ...patch } : y) }); return <div key={x.id} className={row}>
+          <label className="grid gap-1">{t.contributor} {i + 1}<input className={input} required maxLength={120} value={x.name} onChange={e => update({ name: e.target.value })} /></label>
+          <label className="grid gap-1">{t.amount} {i + 1}<input className={input} type="number" min="0.01" max="99999999.99" step="0.01" value={x.amount || ''} onChange={e => update({ amount: num(e.target.value) })} /></label>
+          <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={x.paid} onChange={e => update({ paid: e.target.checked })} />{t.paidQuota} {i + 1}</label>
+          <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ contributions: c.filter(y => y.id !== x.id) })}>{t.remove} {i + 1}</button>
+        </div>; })}
+        <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || c.length >= LIST_LIMIT} onClick={() => set({ contributions: [...c, { id: newId(), name: '', amount: 0, paid: false }] })}>{t.addContribution}</button>
+      </>; })()}
     </fieldset>}
     {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}
   </section>;

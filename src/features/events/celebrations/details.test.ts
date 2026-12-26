@@ -1,4 +1,4 @@
-import { approvalCovers, familyBalance, fundTotals } from './details';
+import { approvalCovers, familyBalance, fundTotals, groupGiftTotals } from './details';
 import { celebrationChecklist, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
 
 const base = (type: CelebrationPlan['eventType'], details?: unknown): CelebrationPlan => ({ ...emptyCelebrationPlan(type), ...(details === undefined ? {} : { details }) } as CelebrationPlan);
@@ -12,6 +12,8 @@ describe('event details', () => {
       ['confirmation', { sponsor: { name: 'Zia', role: 'godmother' } }],
       ['corporate', { team: [{ id: 'a', name: 'Ada', role: 'approver' }], approval: { status: 'approved', by: 'Ada', date: '2030-01-01', note: '' } }],
       ['charity-gala', { funds: [{ id: 'f', kind: 'pledge', source: 'Banca', amount: 1000, date: null, note: '' }] }],
+      ['baby-shower', { games: [{ id: 'g', name: 'Indovina la data', note: '' }], gifts: [{ id: 'x', item: 'Passeggino', giver: '', status: 'wanted' }] }],
+      ['retirement', { groupGift: { description: 'Viaggio', target: null }, contributions: [{ id: 'c', name: 'Ufficio', amount: 20, paid: true }] }],
     ] as const) expect([type, parseCelebrationPlan(base(type, details)).ok]).toEqual([type, true]);
   });
   it('rejects details of another type, bad amounts, dates and duplicate ids (same rules as the database)', () => {
@@ -26,6 +28,12 @@ describe('event details', () => {
       ['charity-gala', { funds: [{ id: 'f', kind: 'loan', source: 'B', amount: 1, date: null, note: '' }] }],
       ['graduation', { proclamation: { date: null, time: '25:00', place: '' } }],
       ['birthday', { proclamation: { date: null, time: '', place: '' } }],
+      ['baby-shower', { gifts: [{ id: 'x', item: 'Culla', giver: '', status: 'lost' }] }],
+      ['baby-shower', { games: [{ id: 'g', name: '', note: '' }] }],
+      ['retirement', { contributions: [{ id: 'c', name: 'A', amount: 0, paid: false }] }],
+      ['retirement', { contributions: [{ id: 'c', name: 'A', amount: 5, paid: 'yes' }] }],
+      ['retirement', { groupGift: { description: '', target: -1 } }],
+      ['baby-shower', { groupGift: { description: '', target: null } }],
     ] as const) expect([type, JSON.stringify(details), parseCelebrationPlan(base(type, details)).ok]).toEqual([type, JSON.stringify(details), false]);
   });
   it('puts the proclamation in the graduation invitation and counts ceremony tasks from it', () => {
@@ -61,5 +69,11 @@ describe('gala funds and corporate approval', () => {
     expect(approvalCovers(approval, 1000, 900)).toBe(true);
     expect(approvalCovers(approval, 1000, 1000.01)).toBe(false);
     expect(approvalCovers({ ...approval, status: 'pending' }, 1000, 1)).toBe(false);
+  });
+  it('sums the retirement group gift: paid, promised and still missing', () => {
+    const c = [{ id: 'a', name: 'A', amount: 25.5, paid: true }, { id: 'b', name: 'B', amount: 20, paid: false }];
+    expect(groupGiftTotals({ description: 'Bici', target: 100 }, c)).toEqual({ paid: 25.5, promised: 20, missing: 54.5 });
+    expect(groupGiftTotals({ description: '', target: null }, c).missing).toBeNull();
+    expect(groupGiftTotals({ description: '', target: 10 }, c).missing).toBe(0);
   });
 });

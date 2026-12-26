@@ -23,6 +23,10 @@ begin
  if not private.valid_celebration_party_plan(base||'{"eventType":"corporate","scenario":"hall","details":{"team":[{"id":"a","name":"Ada","role":"approver"}],"approval":{"status":"approved","by":"Ada","date":"2030-01-01","note":""}}}') then raise exception 'CORPORATE_REJECTED';end if;
  if not private.valid_celebration_party_plan(base||'{"eventType":"charity-gala","scenario":"hall","details":{"funds":[{"id":"f","kind":"pledge","source":"Banca","amount":1000,"date":null,"note":""}]}}') then raise exception 'GALA_REJECTED';end if;
  if private.valid_celebration_party_plan(base||'{"eventType":"birthday","details":{"funds":[]}}') then raise exception 'BIRTHDAY_DETAILS_ACCEPTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"baby-shower","scenario":"hall","details":{"games":[{"id":"g","name":"Quiz","note":""}],"gifts":[{"id":"x","item":"Culla","giver":"","status":"promised"}]}}') then raise exception 'BABY_SHOWER_REJECTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"baby-shower","scenario":"hall","details":{"gifts":[{"id":"x","item":"Culla","giver":"","status":"lost"}]}}') then raise exception 'GIFT_STATUS_ACCEPTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"retirement","scenario":"dinner","details":{"groupGift":{"description":"Bici","target":300},"contributions":[{"id":"c","name":"Ufficio","amount":20,"paid":true}]}}') then raise exception 'RETIREMENT_REJECTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"retirement","scenario":"dinner","details":{"contributions":[{"id":"c","name":"Ufficio","amount":20,"paid":"yes"}]}}') then raise exception 'PAID_FLAG_ACCEPTED';end if;
  raise notice 'PASS_CELEBRATION_EVENT_DETAILS';
 end $$;
 rollback;
