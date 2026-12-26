@@ -6,7 +6,8 @@
 export const celebrationEditorialStatus = 'proposal_pending_review' as const;
 import { getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
 import { getAnniversaryCopy } from './anniversaryCopy';
-export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary'] as const;
+import { getNewEventCopy, isNewEventType, newEventDefinitions, newEventTypes } from './newEventsCopy';
+export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
 export type CelebrationType = typeof celebrationTypes[number];
 export function isCelebrationType(value: unknown): value is CelebrationType {
   return typeof value === 'string' && (celebrationTypes as readonly string[]).includes(value);
@@ -38,6 +39,7 @@ export function celebrationScenarios(type: CelebrationType): readonly Celebratio
   if (type === 'communion') return ['undecided', 'home', 'restaurant'];
   if (type === 'confirmation') return ['undecided', 'ceremony', 'lunch', 'aperitif'];
   if (type === 'anniversary') return ['undecided', 'dinner', 'family', 'vows'];
+  if (isNewEventType(type)) return ['undecided', ...newEventDefinitions[type].scenarios];
   return isPreweddingType(type) ? ['undecided', 'restaurant', 'day-out', 'weekend'] : ['undecided', 'home', 'restaurant', 'hall'];
 }
 export function emptyCelebrationPlan(eventType: CelebrationType): CelebrationPlan {
@@ -132,6 +134,8 @@ export function celebrationInvitation(input: CelebrationPlan, locale: Celebratio
       ? getCeremonyCopy(lang)[plan.eventType].invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
       : plan.eventType === 'anniversary'
       ? getAnniversaryCopy(lang).invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
+      : isNewEventType(plan.eventType)
+      ? getNewEventCopy(lang, plan.eventType).invite[plan.role === 'celebrant' ? 0 : 1].replace('{name}', plan.celebrantName.trim())
       : plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
     `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
     [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),

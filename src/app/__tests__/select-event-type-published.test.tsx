@@ -35,6 +35,15 @@ it.each([
   ["bachelor-party", "/it/anteprima/feste?type=bachelor-party"],
   ["bachelorette-party", "/it/anteprima/feste?type=bachelorette-party"],
   ["anniversary", "/it/anteprima/feste?type=anniversary"],
+  ["gender-reveal", "/it/anteprima/feste?type=gender-reveal"],
+  ["baby-shower", "/it/anteprima/feste?type=baby-shower"],
+  ["retirement", "/it/anteprima/feste?type=retirement"],
+  ["engagement-party", "/it/anteprima/feste?type=engagement-party"],
+  ["proposal", "/it/anteprima/feste?type=proposal"],
+  ["corporate", "/it/anteprima/feste?type=corporate"],
+  ["bar-mitzvah", "/it/anteprima/feste?type=bar-mitzvah"],
+  ["quinceanera", "/it/anteprima/feste?type=quinceanera"],
+  ["charity-gala", "/it/anteprima/feste?type=charity-gala"],
   ["baptism", "/it/battesimo"],
 ])("opens the %s planner when the celebrations are published", async (slug, route) => {
   renderPage(true);
@@ -46,11 +55,11 @@ it.each([
   expect(window.localStorage.getItem("eventType")).toBeNull();
 });
 
-it.each(["gender-reveal", "retirement", "baby-shower"])("keeps %s coming soon", async slug => {
+it("leaves no published event type coming soon except the 18th without its flag", async () => {
   renderPage(true);
-  const button = (await screen.findByText(`events.${slug}`)).closest("button")!;
-  expect(button).toBeDisabled();
-  expect(button).toHaveTextContent(/coming soon/i);
+  await screen.findByText("events.wedding");
+  const soon = screen.getAllByRole("button").filter(button => /coming soon/i.test(button.textContent || ""));
+  expect(soon.map(button => button.textContent)).toEqual([expect.stringContaining("events.eighteenth")]);
 });
 
 it("keeps the planners closed when the celebrations are not published", async () => {

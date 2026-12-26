@@ -132,6 +132,20 @@ try {
   await rejected(()=>save(id,actor,2,{...p,age:200}),'INVALID_CELEBRATION_PLAN');checks++;
   await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
  }
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261226190000_new_event_types_celebration_support.sql',import.meta.url),'utf8'));
+ for (const [index,[kind,scenario,other,name]] of [['gender-reveal','home','day-out',"Gender reveal"],['baby-shower','home','lunch',"Baby shower"],['retirement','aperitif','dinner',"Festa di pensionamento"],['engagement-party','home','dinner',"Festa di fidanzamento"],['proposal','home','dinner',"Proposta di matrimonio"],['corporate','day-out','hall',"Evento aziendale"],['bar-mitzvah','ceremony','lunch',"Bar/Bat Mitzvah"],['quinceanera','family','ceremony',"Quinceañera"],['charity-gala','aperitif','dinner',"Evento culturale, benefico o gala"]].entries()) {
+  const id=`99262000-0000-4000-8000-0000000000${String(index+1).padStart(2,'0')}`;
+  const p={...plan,eventType:kind,role:'organizer',scenario,celebrantName:'Synthetic'};
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal((await db.query('select name from public.events where id=$1',[id])).rows[0].name,name);checks++;
+  assert.equal(await save(id,actor,1,{...p,scenario:other,role:'celebrant'}),2);checks++;
+  await rejected(()=>save(id,stranger,2,p),'EVENT_UNAVAILABLE');checks++;
+  await rejected(()=>save(id,actor,2,{...p,scenario:'vows'}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
+ }
+ // Anniversary rules survive the replacement.
+ await rejected(()=>save('99261000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'anniversary',scenario:'weekend',celebrantName:'Synthetic couple'}),'INVALID_CELEBRATION_PLAN');checks++;
  // Ceremony rules survive the replacement: no age, no anniversary formats.
  await rejected(()=>save('99230000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'graduation',role:'organizer',scenario:'toast',celebrantName:'Synthetic',age:8}),'INVALID_CELEBRATION_PLAN');checks++;
  await rejected(()=>save('99230000-0000-4000-8000-000000000002',actor,2,{...plan,eventType:'communion',role:'organizer',scenario:'vows',celebrantName:'Synthetic'}),'INVALID_CELEBRATION_PLAN');checks++;
