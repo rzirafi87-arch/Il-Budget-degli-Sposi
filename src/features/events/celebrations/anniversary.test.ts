@@ -1,3 +1,4 @@
+import { editorialPlans } from './editorialPlans.generated';
 import { celebrationChecklist, celebrationInvitation, celebrationScenarios, emptyCelebrationPlan, isCelebrationType, parseCelebrationPlan, type CelebrationPlan } from './model';
 import { celebrationTaskCopy, getCelebrationCopy } from './copy';
 import { anniversaryCopies } from './anniversaryCopy';
@@ -35,7 +36,7 @@ it('labels type, roles, scenarios, tasks and categories in five languages', () =
   expect(getCelebrationCopy('it', 'anniversary').age).toBe('Anni di matrimonio (facoltativo)');
   expect(celebrationTaskCopy('it', 'prepare', 'vows', 'anniversary')).toBe('Concorda tempi e luogo del rinnovo delle promesse.');
   expect(celebrationTaskCopy('it', 'prepare', 'dinner', 'anniversary')).toBe('Concorda la formula e prenota il tavolo o lo spazio scelto.');
-  expect(celebrationChecklist(plan({})).map(t => t.id)).toEqual(['prepare', 'invite', 'replies', 'final', 'party', 'close']);
+  expect(celebrationChecklist(plan({})).map(t => t.id)).toEqual(editorialPlans.anniversary.tasks.map(t => t.id));
 });
 it('uses the invitation openings of the materials without private notes', () => {
   const own = celebrationInvitation(plan({ role: 'celebrant', privateNotes: 'PRIVATE', age: 25 }), 'it');

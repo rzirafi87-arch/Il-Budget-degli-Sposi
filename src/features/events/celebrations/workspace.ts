@@ -66,3 +66,13 @@ export function familyShares(expenses: Expense[]) {
   }
   return { familyA: a / 100, familyB: b / 100 };
 }
+
+/** Events whose cost is usually split among participants: pre-wedding parties and the retirement collective gift. */
+export function sharedCost(type: CelebrationType): boolean {
+  return type === 'bachelor-party' || type === 'bachelorette-party' || type === 'retirement';
+}
+/** Committed cost per confirmed participant, rounded up to the cent so the quotas cover the total. */
+export function perPersonShare(committed: number, confirmed: number): number {
+  if (!(confirmed > 0)) return 0;
+  return Math.ceil(Math.round(committed * 100) / confirmed) / 100;
+}

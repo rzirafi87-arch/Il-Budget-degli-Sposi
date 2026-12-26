@@ -1,3 +1,4 @@
+import { editorialPlans } from './editorialPlans.generated';
 import { celebrationChecklist, celebrationInvitation, celebrationScenarios, emptyCelebrationPlan, isCelebrationType, parseCelebrationPlan, type CelebrationPlan } from './model';
 import { celebrationTaskCopy, getCelebrationCopy } from './copy';
 import { newEventDefinitions, newEventTypes } from './newEventsCopy';
@@ -35,7 +36,7 @@ describe.each(newEventTypes)('%s', type => {
       expect(own.invite[1]).toContain('{name}');
       expect(own.invite.join(' ')).not.toMatch(/\{(?!name\})/);
     }
-    expect(celebrationChecklist(plan(type)).map(t => t.id)).toEqual([...taskIds]);
+    expect(celebrationChecklist(plan(type)).map(t => t.id)).toEqual(editorialPlans[type].tasks.map(t => t.id));
   });
   it('writes the invitation without private notes', () => {
     for (const locale of locales) {
