@@ -8,6 +8,7 @@ import { getCelebrationCopy } from './copy';
 import { usePrivateEventPreview } from '@/components/PrivateEventPreview';
 import { privateCreationDestination } from '@/lib/eventDestination';
 import { eventLabel } from './navigationCopy';
+import CelebrationGallery from './CelebrationGallery';
 
 export const startCopy = {
   it: { title: 'Organizza una festa', type: 'Quale festa?', country: 'Nazione', create: 'Crea la festa', error: 'Creazione non riuscita. Riprova: la richiesta precedente non creerà duplicati.', auth: 'Accedi per creare la tua festa.', login: 'Accedi', uncertain: 'La richiesta precedente ha esito incerto. Ripristina i dati e riprova per evitare una seconda festa.', restore: 'Ripristina richiesta precedente' },
@@ -65,6 +66,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
   }
   const regions = new Intl.DisplayNames([lang], { type: 'region' });
   return <main className="mx-auto max-w-xl space-y-6 p-4"><h1 className="text-3xl font-serif">{s.title}</h1><p>{c.intro}</p>
+    <CelebrationGallery type={type} scenario={scenario} locale={lang} />
     <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void create(); }}><fieldset disabled={busy} className="grid min-w-0 gap-4">
       <label className="grid gap-1">{s.type}<select className="min-h-11 rounded-lg border p-3" value={type} onChange={e => {
         const next = e.target.value;
