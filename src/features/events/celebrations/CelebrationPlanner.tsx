@@ -51,7 +51,7 @@ export default function CelebrationPlanner({eventId,eventType,locale='it',onDirt
  <label className="grid gap-1">{c.role}<select value={plan.role} onChange={e=>update({role:e.target.value as CelebrationPlan['role']})}>{(['celebrant','organizer'] as const).map(v=><option key={v} value={v}>{c[v]}</option>)}</select></label>
  <label className="grid gap-1">{c.scenario}<select value={plan.scenario} onChange={e=>update({scenario:e.target.value as CelebrationPlan['scenario']})}>{celebrationScenarios(eventType).map(v=><option key={v} value={v}>{c[v]}</option>)}</select></label>
  {field('celebrantName',c.name,'text',120)}
- {eventType==='birthday'&&<label className="grid gap-1">{c.age}<input type="number" min={0} max={130} step={1} value={plan.age??''} onChange={e=>update({age:e.target.value===''?null:Number(e.target.value)})}/></label>}
+ {(eventType==='birthday'||eventType==='anniversary')&&<label className="grid gap-1">{c.age}<input type="number" min={0} max={130} step={1} value={plan.age??''} onChange={e=>update({age:e.target.value===''?null:Number(e.target.value)})}/></label>}
  <label className="grid gap-1">{c.date}<input type="date" value={plan.eventDate??''} onChange={e=>update({eventDate:e.target.value||null})}/><small>{c.dateHint}</small></label>
  {field('startTime',c.time,'time')}{field('venue',c.venue)}{field('address',c.address,'text',300)}
  <label className="grid gap-1">{c.replyBy}<input type="date" value={plan.replyBy??''} onChange={e=>update({replyBy:e.target.value||null})}/></label>
