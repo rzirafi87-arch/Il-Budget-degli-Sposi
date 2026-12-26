@@ -36,13 +36,13 @@ describe('ProgrammeTemplates', () => {
 
 describe('BudgetTemplates', () => {
   it('adds the missing items as quotes without amounts after confirmation', async () => {
-    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(true), onApply = jest.fn(async () => undefined);
+    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(true), onApply = jest.fn(async (_commands: unknown[]) => undefined);
     const existing = [{ category: 'food' }] as Expense[];
     render(<BudgetTemplates eventType="retirement" locale="it" expenses={existing} disabled={false} onApply={onApply} />);
     const t = editorialCopy('it');
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t.addRows.replace('({count})', '')) }));
     await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
-    const commands = onApply.mock.calls[0][0] as { category: string; amount: number; stage: string }[];
+    const commands = onApply.mock.calls[0][0] as unknown as { category: string; amount: number; stage: string }[];
     expect(commands.length).toBeGreaterThan(0);
     expect(commands.some(c => c.category === 'food')).toBe(false);
     expect(commands.every(c => c.amount === 0 && c.stage === 'quote')).toBe(true);
