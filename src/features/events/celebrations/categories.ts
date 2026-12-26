@@ -16,7 +16,24 @@ const communionCategories = ['venue', 'adultMeal', 'childMeal', 'cake', 'decor',
 const confirmationCategories = ['ceremony', 'outfit', 'venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'transport', 'gifts', 'invites', OTHER_CATEGORY] as const;
 // Anniversary keys follow the three budgets of docs/eventi/materiali_20261223/eventi/anniversary/budget.
 const anniversaryCategories = ['venue', 'food', 'cake', 'decor', 'photo', 'music', 'transport', 'invites', 'ceremony', OTHER_CATEGORY] as const;
-type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number];
+/**
+ * Basic expenses of the event types that were still "coming soon". Each list merges the
+ * budget rows of docs/eventi/materiali_20261223/eventi/<type>/budget with the cost items
+ * that event-planning budget guides list as basic for that kind of event (research of
+ * 26 December 2026: for example drinks, favours, the ring, insurance and permits, ticketing).
+ */
+const newEventCategories = {
+  'gender-reveal': ['venue', 'food', 'drinks', 'cake', 'decor', 'reveal', 'photo', 'invites', 'favors', OTHER_CATEGORY],
+  'baby-shower': ['venue', 'food', 'drinks', 'cake', 'decor', 'activity', 'favors', 'photo', 'invites', OTHER_CATEGORY],
+  retirement: ['venue', 'food', 'drinks', 'cake', 'decor', 'present', 'music', 'photo', 'invites', OTHER_CATEGORY],
+  'engagement-party': ['venue', 'food', 'drinks', 'cake', 'decor', 'music', 'photo', 'outfit', 'invites', OTHER_CATEGORY],
+  proposal: ['ring', 'venue', 'food', 'decor', 'music', 'photo', 'transport', 'outfit', OTHER_CATEGORY],
+  corporate: ['venue', 'food', 'drinks', 'audio', 'speakers', 'staff', 'decor', 'materials', 'transport', 'permits', OTHER_CATEGORY],
+  'bar-mitzvah': ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', 'transport', OTHER_CATEGORY],
+  quinceanera: ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', OTHER_CATEGORY],
+  'charity-gala': ['venue', 'food', 'drinks', 'program', 'audio', 'decor', 'staff', 'invites', 'ticketing', 'permits', OTHER_CATEGORY],
+} as const;
+type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number] | typeof newEventCategories[keyof typeof newEventCategories][number];
 
 const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   venue: { it: 'Location', en: 'Venue', fr: 'Lieu', es: 'Lugar', de: 'Veranstaltungsort' },
@@ -39,6 +56,15 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   childMeal: { it: 'Pasti bambini', en: 'Children’s meals', fr: 'Repas enfants', es: 'Menús infantiles', de: 'Kinderessen' },
   laurel: { it: 'Corona d’alloro', en: 'Laurel wreath', fr: 'Couronne de laurier', es: 'Corona de laurel', de: 'Lorbeerkranz' },
   ceremony: { it: 'Cerimonia e offerta', en: 'Ceremony and offering', fr: 'Cérémonie et offrande', es: 'Ceremonia y donativo', de: 'Zeremonie und Spende' },
+  reveal: { it: 'Momento dell’annuncio', en: 'Reveal moment', fr: 'Moment de la révélation', es: 'Momento de la revelación', de: 'Moment der Enthüllung' },
+  ring: { it: 'Anello', en: 'Ring', fr: 'Bague', es: 'Anillo', de: 'Ring' },
+  present: { it: 'Regalo per chi festeggia', en: 'Gift for the guest of honour', fr: 'Cadeau pour la personne fêtée', es: 'Regalo para quien celebra', de: 'Geschenk für die gefeierte Person' },
+  audio: { it: 'Audio, video e luci', en: 'Audio, video and lighting', fr: 'Son, vidéo et lumière', es: 'Sonido, vídeo e iluminación', de: 'Ton, Video und Licht' },
+  speakers: { it: 'Relatori e ospiti', en: 'Speakers and guests', fr: 'Intervenants et invités', es: 'Ponentes e invitados', de: 'Referenten und Gäste' },
+  staff: { it: 'Personale e accoglienza', en: 'Staff and welcome desk', fr: 'Personnel et accueil', es: 'Personal y recepción', de: 'Personal und Empfang' },
+  program: { it: 'Programma e artisti', en: 'Programme and performers', fr: 'Programme et artistes', es: 'Programa y artistas', de: 'Programm und Künstler' },
+  ticketing: { it: 'Biglietti e raccolta fondi', en: 'Tickets and fundraising', fr: 'Billetterie et collecte de fonds', es: 'Entradas y recaudación', de: 'Tickets und Spendensammlung' },
+  permits: { it: 'Permessi, SIAE e assicurazione', en: 'Permits, music licences and insurance', fr: 'Autorisations, droits musicaux et assurance', es: 'Permisos, derechos musicales y seguro', de: 'Genehmigungen, Musikrechte und Versicherung' },
   gifts: { it: 'Bomboniere e ricordi', en: 'Keepsakes and favours', fr: 'Dragées et souvenirs', es: 'Recordatorios y detalles', de: 'Gastgeschenke und Andenken' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
@@ -48,6 +74,7 @@ export function expenseCategories(type: CelebrationType): readonly CategoryKey[]
   if (type === 'communion') return communionCategories;
   if (type === 'confirmation') return confirmationCategories;
   if (type === 'anniversary') return anniversaryCategories;
+  if (Object.hasOwn(newEventCategories, type)) return newEventCategories[type as keyof typeof newEventCategories];
   return isPreweddingType(type) ? preweddingCategories : partyCategories;
 }
 export function isGuidedCategory(type: CelebrationType, value: string): boolean {

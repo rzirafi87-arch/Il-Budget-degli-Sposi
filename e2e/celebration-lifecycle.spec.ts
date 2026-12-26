@@ -3,10 +3,11 @@ import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { getCelebrationCopy } from '../src/features/events/celebrations/copy';
 import { workspaceCopy } from '../src/features/events/celebrations/workspaceCopy';
-import { isCelebrationType, isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
+import { celebrationScenarios, isCelebrationType, isPreweddingType, type CelebrationLocale, type CelebrationType } from '../src/features/events/celebrations/model';
 import { startCopy } from '../src/features/events/celebrations/CelebrationStart';
 import { navigationCopy } from '../src/features/events/celebrations/navigationCopy';
 import { expenseCategories } from '../src/features/events/celebrations/categories';
+import { isNewEventType, newEventTypes } from '../src/features/events/celebrations/newEventsCopy';
 import { isCeremonyType } from '../src/features/events/celebrations/ceremonyCopy';
 import { ceremonyWorkspaceCopy } from '../src/features/events/celebrations/ceremonyWorkspaceCopy';
 import { blankPlan } from '../src/features/events/baptism/model';
@@ -34,14 +35,17 @@ const editor = (page: Page, locale: string) => page.getByRole('form', { name: wo
 async function saveEditor(page: Page, locale: string) { const form = editor(page, locale); await form.getByRole('button', { name: workspaceCopy(locale).save, exact: true }).click(); await expect(form).toHaveCount(0); await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible(); }
 async function createParty(page: Page, locale: CelebrationLocale, type: CelebrationType, name: string) {
   const p = getCelebrationCopy(locale, type), s = startCopy[locale];
-  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : ({ birthday: 'home', graduation: 'dinner', communion: 'restaurant', confirmation: 'lunch', anniversary: 'family' } as Record<string, string>)[type] ?? 'restaurant'); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
+  await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(isPreweddingType(type) ? 'weekend' : ({ birthday: 'home', graduation: 'dinner', communion: 'restaurant', confirmation: 'lunch', anniversary: 'family' } as Record<string, string>)[type] ?? (isNewEventType(type) ? celebrationScenarios(type)[1] : 'restaurant')); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
   await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
   await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible();
   return new URL(page.url()).searchParams.get('eventId')!;
 }
-for (const locale of ['it', 'en', 'fr', 'es', 'de'] as const) for (const type of ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary'] as const) {
+// The nine newer event types share the anniversary code path: one locale each keeps the browser run proportionate.
+const lifecycleCases = [...(['it', 'en', 'fr', 'es', 'de'] as const).flatMap(locale => (['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary'] as const).map(type => [locale, type] as const)),
+  ...newEventTypes.map((type, index) => [(['it', 'en', 'fr', 'es', 'de'] as const)[index % 5], type] as const)];
+for (const [locale, type] of lifecycleCases) {
   test(`${type} authenticated lifecycle ${locale}`, async ({ page }) => {
     const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale, type);
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
