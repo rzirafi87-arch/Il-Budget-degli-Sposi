@@ -144,7 +144,9 @@
     "province": "Provinz",
     "region": "Region",
     "verification": "Überprüfung",
-    "all": "Alle"
+    "all": "Alle",
+    "sponsored": "Hervorgehoben",
+    "sponsoredHint": "Bezahlter hervorgehobener Eintrag"
   },
   "ceremonyPage": {
     "eyebrow": "Trauung",

@@ -32,6 +32,7 @@ type Church = {
   region: string;
   country_code: string;
   latitude: number | null;
+  sponsored?: boolean;
   longitude: number | null;
   phone: string | null;
   email: string | null;
@@ -249,7 +250,7 @@ export default function ChiesePage() {
             return (
               <AppCard key={church.id} interactive onClick={() => setSelectedId(church.id)} className={`flex h-full flex-col gap-4 ${selectedId === church.id ? "ring-2 ring-[#8d3f63]" : ""}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <div><p className="text-xs font-semibold uppercase tracking-wide text-[#66745f]">{t(`catalog.types.${placeTypeKey(church.place_type)}` as "catalog.types.church")}</p><h2 className="text-xl font-bold text-gray-900">{church.name}</h2></div>
+                  <div><p className="text-xs font-semibold uppercase tracking-wide text-[#66745f]">{t(`catalog.types.${placeTypeKey(church.place_type)}` as "catalog.types.church")}</p><h2 className="text-xl font-bold text-gray-900">{church.name}</h2>{church.sponsored===true&&<span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900" title={geo("sponsoredHint")}>{geo("sponsored")}</span>}</div>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${church.verification_status === "VERIFIED" ? "bg-green-100 text-green-800" : church.verification_status === "PROBABLE" ? "bg-amber-100 text-amber-800" : "bg-gray-100 text-gray-700"}`}>{badge}</span>
                 </div>
                 <div className="space-y-2 text-sm text-gray-700">

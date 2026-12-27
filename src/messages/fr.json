@@ -858,7 +858,9 @@
     "province": "Province",
     "region": "Région",
     "verification": "Vérification",
-    "all": "Tous"
+    "all": "Tous",
+    "sponsored": "En vedette",
+    "sponsoredHint": "Fiche mise en avant payante"
   },
   "howItWorks": {
     "title": "📖 Comment ça marche",

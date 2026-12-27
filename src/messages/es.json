@@ -144,7 +144,9 @@
     "province": "Provincia",
     "region": "Región",
     "verification": "Verificación",
-    "all": "Todos"
+    "all": "Todos",
+    "sponsored": "Destacado",
+    "sponsoredHint": "Ficha destacada de pago"
   },
   "ceremonyPage": {
     "eyebrow": "Ceremonia",
