@@ -9,10 +9,10 @@ import { isPreweddingType, type CelebrationLocale, type CelebrationType } from '
  * confirmation keys; party keys follow the birthday and fifty budget references. "other" lets the user type a custom category.
  */
 export const OTHER_CATEGORY = 'other';
-const partyCategories = ['venue', 'food', 'drinks', 'cake', 'decor', 'music', 'photo', 'invites', 'favors', 'outfit', OTHER_CATEGORY] as const;
+const partyCategories = ['venue', 'food', 'drinks', 'cake', 'decor', 'music', 'kids', 'photo', 'invites', 'favors', 'outfit', 'transport', OTHER_CATEGORY] as const;
 const preweddingCategories = ['meal', 'activity', 'transport', 'accommodation', 'materials', 'extras', OTHER_CATEGORY] as const;
-const graduationCategories = ['venue', 'food', 'adultMeal', 'drinks', 'cake', 'laurel', 'photo', 'music', 'invites', OTHER_CATEGORY] as const;
-const communionCategories = ['venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'gifts', 'outfit', 'invites', OTHER_CATEGORY] as const;
+const graduationCategories = ['venue', 'food', 'adultMeal', 'drinks', 'cake', 'laurel', 'papyrus', 'photo', 'music', 'invites', 'transport', OTHER_CATEGORY] as const;
+const communionCategories = ['venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'kids', 'photo', 'gifts', 'outfit', 'invites', OTHER_CATEGORY] as const;
 const confirmationCategories = ['ceremony', 'outfit', 'venue', 'adultMeal', 'childMeal', 'cake', 'decor', 'photo', 'transport', 'gifts', 'invites', OTHER_CATEGORY] as const;
 // Anniversary keys follow the three budgets of docs/eventi/materiali_20261223/eventi/anniversary/budget.
 const anniversaryCategories = ['venue', 'food', 'cake', 'decor', 'photo', 'music', 'transport', 'invites', 'ceremony', OTHER_CATEGORY] as const;
@@ -21,6 +21,8 @@ const anniversaryCategories = ['venue', 'food', 'cake', 'decor', 'photo', 'music
  * budget rows of docs/eventi/materiali_20261223/eventi/<type>/budget with the cost items
  * that event-planning budget guides list as basic for that kind of event (research of
  * 26 December 2026: for example drinks, favours, the ring, insurance and permits, ticketing).
+ * 27 December 2026: transport, children's entertainment, first aid, fireworks and other items
+ * that the per-event analysis of that day found missing.
  */
 const newEventCategories = {
   'gender-reveal': ['venue', 'food', 'drinks', 'cake', 'decor', 'reveal', 'photo', 'invites', 'favors', OTHER_CATEGORY],
@@ -28,18 +30,18 @@ const newEventCategories = {
   retirement: ['venue', 'food', 'drinks', 'cake', 'decor', 'present', 'music', 'photo', 'invites', OTHER_CATEGORY],
   'engagement-party': ['venue', 'food', 'drinks', 'cake', 'decor', 'music', 'photo', 'outfit', 'invites', OTHER_CATEGORY],
   proposal: ['ring', 'venue', 'food', 'cake', 'decor', 'music', 'photo', 'transport', 'outfit', 'invites', OTHER_CATEGORY],
-  corporate: ['venue', 'food', 'drinks', 'audio', 'speakers', 'staff', 'activity', 'music', 'decor', 'materials', 'invites', 'transport', 'permits', OTHER_CATEGORY],
+  corporate: ['venue', 'food', 'drinks', 'audio', 'speakers', 'staff', 'activity', 'music', 'decor', 'materials', 'invites', 'transport', 'accommodation', 'permits', OTHER_CATEGORY],
   'bar-mitzvah': ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', 'transport', OTHER_CATEGORY],
-  quinceanera: ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', OTHER_CATEGORY],
+  quinceanera: ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', 'transport', OTHER_CATEGORY],
   'charity-gala': ['venue', 'food', 'drinks', 'program', 'audio', 'decor', 'staff', 'invites', 'ticketing', 'permits', OTHER_CATEGORY],
   // Organised events (26 December 2026 request): typical cost items of club nights, concerts,
   // fairs, re-enactments, municipal events and food festivals. Proposal pending review.
-  'club-night': ['venue', 'music', 'audio', 'drinks', 'security', 'staff', 'decor', 'promotion', 'permits', OTHER_CATEGORY],
-  concert: ['venue', 'stage', 'audio', 'artists', 'hospitality', 'security', 'staff', 'promotion', 'ticketing', 'permits', 'utilities', OTHER_CATEGORY],
-  fair: ['venue', 'stands', 'audio', 'utilities', 'security', 'staff', 'promotion', 'program', 'permits', OTHER_CATEGORY],
-  'historical-reenactment': ['costumes', 'stage', 'audio', 'food', 'security', 'volunteers', 'promotion', 'transport', 'permits', OTHER_CATEGORY],
-  'municipal-event': ['venue', 'stage', 'audio', 'speakers', 'food', 'security', 'staff', 'promotion', 'permits', OTHER_CATEGORY],
-  'food-festival': ['ingredients', 'stands', 'utilities', 'drinks', 'music', 'audio', 'volunteers', 'security', 'promotion', 'permits', OTHER_CATEGORY],
+  'club-night': ['venue', 'music', 'audio', 'drinks', 'security', 'staff', 'decor', 'promotion', 'ticketing', 'transport', 'permits', OTHER_CATEGORY],
+  concert: ['venue', 'stage', 'audio', 'artists', 'hospitality', 'security', 'medical', 'staff', 'promotion', 'ticketing', 'transport', 'permits', 'utilities', OTHER_CATEGORY],
+  fair: ['venue', 'stands', 'audio', 'utilities', 'security', 'medical', 'staff', 'promotion', 'program', 'permits', OTHER_CATEGORY],
+  'historical-reenactment': ['costumes', 'animals', 'stage', 'audio', 'food', 'security', 'medical', 'volunteers', 'promotion', 'transport', 'permits', OTHER_CATEGORY],
+  'municipal-event': ['venue', 'stage', 'audio', 'speakers', 'food', 'security', 'medical', 'staff', 'promotion', 'fireworks', 'permits', OTHER_CATEGORY],
+  'food-festival': ['ingredients', 'stands', 'utilities', 'drinks', 'music', 'audio', 'volunteers', 'security', 'medical', 'promotion', 'fireworks', 'permits', OTHER_CATEGORY],
 } as const;
 type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number] | typeof newEventCategories[keyof typeof newEventCategories][number];
 
@@ -84,6 +86,11 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   costumes: { it: 'Costumi e figuranti', en: 'Costumes and performers', fr: 'Costumes et figurants', es: 'Trajes y figurantes', de: 'Kostüme und Darsteller' },
   volunteers: { it: 'Volontari e rimborsi', en: 'Volunteers and expenses', fr: 'Bénévoles et défraiements', es: 'Voluntarios y reembolsos', de: 'Freiwillige und Auslagen' },
   ingredients: { it: 'Materie prime', en: 'Ingredients', fr: 'Matières premières', es: 'Materias primas', de: 'Zutaten' },
+  kids: { it: 'Animazione bambini', en: 'Children’s entertainment', fr: 'Animation enfants', es: 'Animación infantil', de: 'Kinderanimation' },
+  papyrus: { it: 'Papiro e goliardia', en: 'Graduation poster and pranks', fr: 'Affiche de diplôme et farces', es: 'Pergamino y bromas', de: 'Abschlussplakat und Späße' },
+  medical: { it: 'Soccorso sanitario', en: 'First aid and ambulance', fr: 'Secours et ambulance', es: 'Asistencia sanitaria', de: 'Sanitätsdienst' },
+  fireworks: { it: 'Fuochi d’artificio', en: 'Fireworks', fr: 'Feux d’artifice', es: 'Fuegos artificiales', de: 'Feuerwerk' },
+  animals: { it: 'Cavalli e veterinario', en: 'Horses and vet', fr: 'Chevaux et vétérinaire', es: 'Caballos y veterinario', de: 'Pferde und Tierarzt' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
 
