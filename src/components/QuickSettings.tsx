@@ -1,6 +1,8 @@
 "use client";
 
 import CurrentEventSelector from "@/components/CurrentEventSelector";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+import { plannerCreationRoute } from "@/lib/eventDestination";
 import { AppButton } from "@/components/ui/AppButton";
 import { COUNTRIES, LANGS } from "@/lib/loadConfigs";
 import { getEventTypeCapability, normalizeEventType } from "@/lib/eventTypeCapabilities";
@@ -27,6 +29,8 @@ export default function QuickSettings({ showTrigger = true }: { showTrigger?: bo
   const triggerRef = React.useRef<HTMLButtonElement>(null);
 
   const capability = getEventTypeCapability(eventType);
+  const published = usePrivateEventPreview();
+  const available = capability.availabilityStatus === "READY" || (published && !!plannerCreationRoute("", capability.slug));
 
   React.useEffect(() => {
     const cookie = (name: string) =>
@@ -174,11 +178,11 @@ export default function QuickSettings({ showTrigger = true }: { showTrigger?: bo
               <div className="app-input flex items-center justify-between gap-3 bg-muted/50" aria-readonly="true">
                 <span className="truncate font-semibold">{eventType}</span>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${
-                  capability.availabilityStatus === "READY"
+                  available
                     ? "bg-emerald-50 text-emerald-700"
                     : "bg-amber-50 text-amber-800"
                 }`}>
-                  {capability.availabilityStatus === "READY" ? "READY" : "COMING SOON"}
+                  {available ? "READY" : "COMING SOON"}
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-fg">{t("locked")}</p>
