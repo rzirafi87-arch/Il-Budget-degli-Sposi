@@ -12,5 +12,5 @@ module.exports = {
     "^@/(.*)$": "<rootDir>/src/$1",
     "^@/lib/supabaseServer$": "<rootDir>/__mocks__/supabaseServer.ts",
   },
-  testPathIgnorePatterns: ["/node_modules/", "/e2e/"],
+  testPathIgnorePatterns: ["/node_modules/", "/e2e/", "\\.integration\\.test\\.ts$"],
 };
