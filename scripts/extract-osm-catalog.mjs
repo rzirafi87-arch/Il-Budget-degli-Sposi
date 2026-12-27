@@ -145,12 +145,17 @@ export function toRecords(elements, regionName, extractedAt) {
   return out;
 }
 
+const ENDPOINTS = [ENDPOINT, "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+
 async function fetchRegion(iso) {
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
-    const response = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "catalog-extract/1.0 (github actions)" }, body: new URLSearchParams({ data: regionQuery(iso) }) });
-    if (response.ok) { const json = await response.json(); if (json.remark && /runtime error|timed out|out of memory/i.test(json.remark)) throw new Error(`${iso}: ${json.remark}`); return json.elements; }
-    console.error(`${iso}: HTTP ${response.status}, attempt ${attempt}`);
-    await new Promise((resolve) => setTimeout(resolve, 60_000 * attempt));
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
+    const endpoint = ENDPOINTS[(attempt - 1) % ENDPOINTS.length];
+    try {
+      const response = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "catalog-extract/1.0 (github actions)" }, body: new URLSearchParams({ data: regionQuery(iso) }) });
+      if (response.ok) { const json = await response.json(); if (json.remark && /runtime error|timed out|out of memory/i.test(json.remark)) throw new Error(json.remark); return json.elements; }
+      console.error(`${iso}: HTTP ${response.status} from ${endpoint}, attempt ${attempt}`);
+    } catch (error) { console.error(`${iso}: ${error.message} from ${endpoint}, attempt ${attempt}`); }
+    await new Promise((resolve) => setTimeout(resolve, 30_000 * attempt));
   }
   throw new Error(`${iso}: Overpass failed`);
 }
