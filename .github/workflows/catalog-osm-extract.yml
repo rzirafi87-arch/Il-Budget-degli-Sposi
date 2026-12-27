@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      OSM_REGIONS: "IT-67"
+      OSM_REGIONS: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
           node-version: 20
       - run: npm install --no-save --ignore-scripts pg@8
       - name: Extract from Overpass (no database access)
-        run: node scripts/extract-osm-catalog.mjs --out=tmp/osm --regions="$OSM_REGIONS"
+        run: node scripts/extract-osm-catalog.mjs --out=tmp/osm ${OSM_REGIONS:+--regions=$OSM_REGIONS}
       - name: Quality report and dry-run import (memory only)
         run: node scripts/osm-catalog-report.mjs tmp/osm
       - name: Print datasets (gzip base64)

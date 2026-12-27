@@ -168,6 +168,7 @@ async function main() {
     const elements = await fetchRegion(iso);
     const records = toRecords(elements, name, extractedAt);
     for (const key of Object.keys(all)) all[key].push(...records[key]);
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
     console.log(`REGION ${iso} ${name}: church=${records.church.length} location=${records.location.length} supplier=${records.supplier.length} seconds=${Math.round((Date.now() - started) / 1000)}`);
   }
   const license = { source_type: "openstreetmap", license_note: "OpenStreetMap data © OpenStreetMap contributors, available under ODbL 1.0. Source element URLs and IDs are retained per record.", license_url: "https://www.openstreetmap.org/copyright" };
