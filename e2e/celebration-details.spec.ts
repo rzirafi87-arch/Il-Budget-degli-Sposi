@@ -22,12 +22,12 @@ const cases: Case[] = [
     await d.getByLabel(t.sponsorName, { exact: true }).fill('Zia Anna');
   } },
   { type: 'communion', expected: { advancedBy: 'family_a', reimbursements: [{ from: 'family_b', amount: 150, note: 'Fiori' }] }, fill: async d => {
-    await d.getByLabel(t.advancedBy, { exact: true }).selectOption('family_a');
+    await d.getByLabel(t.advancedBy, { exact: false }).selectOption('family_a');
     await d.getByRole('button', { name: t.addReimbursement, exact: true }).click(); await d.getByLabel(`${t.amount} 1`, { exact: true }).fill('150'); await d.getByLabel(`${t.note} 1`, { exact: true }).fill('Fiori');
   } },
   { type: 'baby-shower', expected: { games: [{ name: 'Indovina la data', note: '' }], gifts: [{ item: 'Passeggino', giver: 'Nonni', status: 'promised' }] }, fill: async d => {
     await d.getByRole('button', { name: t.addGame, exact: true }).click(); await d.getByLabel(`${t.game} 1`, { exact: true }).fill('Indovina la data');
-    await d.getByRole('button', { name: t.addGift, exact: true }).click(); await d.getByLabel(`${t.giftItem} 1`, { exact: true }).fill('Passeggino'); await d.getByLabel(`${t.giver} 1`, { exact: true }).fill('Nonni'); await d.getByLabel(`${t.giftStatus} 1`, { exact: true }).selectOption('promised');
+    await d.getByRole('button', { name: t.addGift, exact: true }).click(); await d.getByLabel(`${t.giftItem} 1`, { exact: true }).fill('Passeggino'); await d.getByLabel(`${t.giver} 1`, { exact: true }).fill('Nonni'); await d.getByLabel(`${t.giftStatus} 1`, { exact: false }).selectOption('promised');
   } },
   { type: 'retirement', expected: { groupGift: { description: 'Bicicletta', target: 300 }, contributions: [{ name: 'Ufficio', amount: 120, paid: true }, { name: 'Amici', amount: 80, paid: false }] }, fill: async d => {
     await d.getByLabel(t.giftDescription, { exact: true }).fill('Bicicletta'); await d.getByLabel(t.target, { exact: true }).fill('300');
@@ -38,11 +38,11 @@ const cases: Case[] = [
     await expect(d.getByText(t.missing)).toBeVisible();
   } },
   { type: 'corporate', expected: { team: [{ name: 'Ada', role: 'approver' }], approval: { status: 'approved', by: 'Ada', note: '' } }, fill: async d => {
-    await d.getByRole('button', { name: t.addMember, exact: true }).click(); await d.getByLabel(`${t.member} 1`, { exact: true }).fill('Ada'); await d.getByLabel(`${t.role} 1`, { exact: true }).selectOption('approver');
-    await d.getByLabel(t.status, { exact: true }).selectOption('approved'); await d.getByLabel(t.approvedBy, { exact: true }).fill('Ada');
+    await d.getByRole('button', { name: t.addMember, exact: true }).click(); await d.getByLabel(`${t.member} 1`, { exact: true }).fill('Ada'); await d.getByLabel(`${t.role} 1`, { exact: false }).selectOption('approver');
+    await d.getByLabel(t.status, { exact: false }).selectOption('approved'); await d.getByLabel(t.approvedBy, { exact: true }).fill('Ada');
   } },
   { type: 'charity-gala', expected: { funds: [{ kind: 'pledge', source: 'Banca', amount: 1000, note: '' }] }, fill: async d => {
-    await d.getByRole('button', { name: t.addFund, exact: true }).click(); await d.getByLabel(`${t.kind} 1`, { exact: true }).selectOption('pledge'); await d.getByLabel(`${t.source} 1`, { exact: true }).fill('Banca'); await d.getByLabel(`${t.amount} 1`, { exact: true }).fill('1000');
+    await d.getByRole('button', { name: t.addFund, exact: true }).click(); await d.getByLabel(`${t.kind} 1`, { exact: false }).selectOption('pledge'); await d.getByLabel(`${t.source} 1`, { exact: true }).fill('Banca'); await d.getByLabel(`${t.amount} 1`, { exact: true }).fill('1000');
   } },
 ];
 
