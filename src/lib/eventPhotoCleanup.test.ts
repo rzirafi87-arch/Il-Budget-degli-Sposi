@@ -50,4 +50,15 @@ describe("cleanupEventPhotos", () => {
       .mockResolvedValueOnce({ data: [{ id: "late", name: "late.jpg" }], error: null });
     await expect(cleanupEventPhotos(eventId)).resolves.toBe(false);
   });
+
+  it("has nothing to clean where the photo tables were never installed", async () => {
+    mockUpdateEq.mockResolvedValue({ error: { code: "PGRST205", message: "relation not found" } });
+    await expect(cleanupEventPhotos(eventId)).resolves.toBe(true);
+    expect(mockList).not.toHaveBeenCalled();
+  });
+
+  it("keeps the event when pausing the link fails for another reason", async () => {
+    mockUpdateEq.mockResolvedValue({ error: { code: "57014", message: "timeout" } });
+    await expect(cleanupEventPhotos(eventId)).resolves.toBe(false);
+  });
 });
