@@ -1,7 +1,7 @@
 "use client";
 
 import ImageCarousel from "@/components/ImageCarousel";
-import { CatalogMap } from "@/components/catalog/CatalogMap";
+import { CatalogDataAttribution, CatalogMap } from "@/components/catalog/CatalogMap";
 import ContributionPanel from "@/components/catalog/ContributionPanel";
 import { CurrentPosition, NearMeButton } from "@/components/catalog/NearMeButton";
 import { useToast } from "@/components/ToastProvider";
@@ -239,6 +239,8 @@ export default function ChiesePage() {
       </AppCard>
 
       <CatalogMap results={churches.map((item): CatalogSearchResult => ({ id:item.id,entityType:"church",name:item.name,category:item.place_type,city:item.city,province:item.province,region:item.region,country:item.country_code,latitude:item.latitude,longitude:item.longitude,distanceKm:item.distance_km ?? null,verificationStatus:item.verification_status,confidenceScore:0,relevanceScore:0 }))} selectedId={selectedId} onSelect={setSelectedId} />
+
+      <CatalogDataAttribution />
 
       {loading ? <LoadingState label={t("loading")} cards={6} /> : error ? (
         <AppCard><p role="alert" className="text-red-700">{error}</p><AppButton className="mt-4" onClick={() => void loadChurches()}>{t("catalog.retry")}</AppButton></AppCard>

@@ -3,7 +3,8 @@
     "map": {
       "loading": "Chargement de la carte",
       "results": "Carte des résultats du catalogue",
-      "dataAttribution": "Données cartographiques"
+      "dataAttribution": "Données cartographiques",
+      "catalogAttribution": "Données des lieux en partie issues de"
     },
     "favoriteActions": {
       "loadError": "Impossible de charger les favoris",

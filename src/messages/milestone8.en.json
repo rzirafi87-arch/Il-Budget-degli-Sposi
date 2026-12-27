@@ -3,7 +3,8 @@
     "map": {
       "loading": "Loading map",
       "results": "Catalog results map",
-      "dataAttribution": "Map data"
+      "dataAttribution": "Map data",
+      "catalogAttribution": "Place data partly from"
     },
     "favoriteActions": {
       "loadError": "Unable to load favourites",

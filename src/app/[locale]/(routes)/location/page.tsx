@@ -2,7 +2,7 @@
 
 import { translator as baptismTranslator } from "@/features/events/baptism/model";
 import ImageCarousel from "@/components/ImageCarousel";
-import { CatalogMap } from "@/components/catalog/CatalogMap";
+import { CatalogDataAttribution, CatalogMap } from "@/components/catalog/CatalogMap";
 import ContributionPanel from "@/components/catalog/ContributionPanel";
 import { CurrentPosition, NearMeButton } from "@/components/catalog/NearMeButton";
 import { useToast } from "@/components/ToastProvider";
@@ -183,6 +183,7 @@ export default function LocationsPage() {
       <div className="md:col-span-2 xl:col-span-4"><NearMeButton onPosition={(next) => { setPosition(next); setPagination((p) => ({ ...p, page: 1 })); }} label={geo("nearMe")} unavailableLabel={geo("positionUnavailable")} /></div>
     </form></AppCard>
     <CatalogMap results={locations.map((item): CatalogSearchResult => ({ id:item.id,entityType:"location",name:item.name,category:item.venue_type,city:item.city,province:item.province,region:item.region,country:item.country_code,latitude:item.latitude,longitude:item.longitude,distanceKm:item.distance_km ?? null,verificationStatus:item.verification_status,confidenceScore:0,relevanceScore:0 }))} selectedId={selectedId} onSelect={setSelectedId} />
+    <CatalogDataAttribution />
     {loading ? <LoadingState label={t("loading")} cards={6} /> : error ? <AppCard><p role="alert" className="text-red-700">{error}</p></AppCard> : locations.length === 0 ? <AppCard><p>{t("empty")}</p></AppCard> : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{locations.map((location) => {
       const item = saved[location.id];
       return <AppCard key={location.id} interactive onClick={() => setSelectedId(location.id)} className={`flex h-full flex-col gap-4 ${selectedId === location.id ? "ring-2 ring-[#8d3f63]" : ""}`}><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-[#66745f]">{t(`types.${venueTypeKey(location.venue_type, location.subtype)}`)}</p><h2 className="text-xl font-bold">{location.name}</h2>{location.sponsored===true&&<span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900" title={geo("sponsoredHint")}>{geo("sponsored")}</span>}</div><span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold">{t(location.verification_status === "VERIFIED" ? "verified" : location.verification_status === "PROBABLE" ? "probable" : "toCheck")}</span></div>
