@@ -61,7 +61,7 @@ it('rejects a response for another event without changing the selection', async 
   await screen.findByRole('alert'); expect(mockReplace).not.toHaveBeenCalled(); expect(localStorage.getItem('eventType')).toBeNull();
 });
 it.each(['en', 'fr', 'es', 'de'])('offers creation in %s without Italian action text', locale => {
-  render(<CelebrationStart locale={locale} />); expect(screen.queryByText('Crea la festa')).not.toBeInTheDocument(); expect(screen.getByRole('button')).toBeEnabled();
+  render(<CelebrationStart locale={locale} />); expect(screen.queryByText('Crea la festa')).not.toBeInTheDocument(); expect(screen.getAllByRole('button').find(b => b.getAttribute('type') === 'submit')).toBeEnabled();
 });
 it.each(['bachelor-party', 'bachelorette-party'] as const)('creates %s for friends/witnesses with a weekend scenario', async initialType => {
   render(<CelebrationStart locale="it" initialType={initialType} />);

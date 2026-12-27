@@ -4,7 +4,7 @@ import type { CelebrationLocale, CelebrationPlan, CelebrationType } from './mode
  * Photographs of docs/eventi/materiali_20261223/eventi/<type>/immagini/manifest.json
  * (AI-generated, already in public/images/events). Three scenes per event, in the order of
  * the event's formats; the first communion scene (the celebration) has no format of its own.
- * Birthday and fifty have no photographs in the materials.
+ * Birthday and fifty photographs were added on 27 Dec 2026 (home, restaurant, hall).
  */
 export type CelebrationImage = { scenario: CelebrationPlan['scenario']; wide: string; mobile: string; width: number; height: number; alt: Record<CelebrationLocale, string> };
 export const celebrationImages: Partial<Record<CelebrationType, readonly CelebrationImage[]>> = {
@@ -665,6 +665,94 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
     "fr": "Salle en soirée avec des tables et une scène éclairée.",
     "es": "Salón nocturno con mesas y un escenario iluminado.",
     "de": "Abendlicher Saal mit Tischen und beleuchteter Bühne."
+   }
+  }
+ ],
+ "birthday": [
+  {
+   "scenario": "home",
+   "wide": "/images/events/birthday/birthday-1-wide.webp",
+   "mobile": "/images/events/birthday/birthday-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici applaudono una torta con le candeline sulla tavola di casa.",
+    "en": "Friends applaud a cake with candles on the table at home.",
+    "fr": "Des amis applaudissent un gâteau aux bougies sur la table de la maison.",
+    "es": "Amigos aplauden una tarta con velas en la mesa de casa.",
+    "de": "Freunde applaudieren einer Torte mit Kerzen auf dem Tisch zu Hause."
+   }
+  },
+  {
+   "scenario": "restaurant",
+   "wide": "/images/events/birthday/birthday-2-wide.webp",
+   "mobile": "/images/events/birthday/birthday-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici brindano con i calici a cena in un ristorante.",
+    "en": "Friends raise their glasses at dinner in a restaurant.",
+    "fr": "Des amis trinquent pendant un dîner au restaurant.",
+    "es": "Amigos brindan durante una cena en un restaurante.",
+    "de": "Freunde stoßen beim Abendessen im Restaurant an."
+   }
+  },
+  {
+   "scenario": "hall",
+   "wide": "/images/events/birthday/birthday-3-wide.webp",
+   "mobile": "/images/events/birthday/birthday-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Invitati ballano in una sala con palloncini e tavolo dei dolci.",
+    "en": "Guests dance in a hall with balloons and a dessert table.",
+    "fr": "Des invités dansent dans une salle avec ballons et table des desserts.",
+    "es": "Invitados bailan en un salón con globos y mesa de dulces.",
+    "de": "Gäste tanzen in einem Saal mit Luftballons und Dessertbuffet."
+   }
+  }
+ ],
+ "fifty": [
+  {
+   "scenario": "home",
+   "wide": "/images/events/fifty/fifty-1-wide.webp",
+   "mobile": "/images/events/fifty/fifty-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Palloncini dorati con il numero 50 e torta sulla tavola di casa.",
+    "en": "Gold number 50 balloons and a cake on the table at home.",
+    "fr": "Ballons dorés en forme de 50 et gâteau sur la table de la maison.",
+    "es": "Globos dorados con el número 50 y tarta en la mesa de casa.",
+    "de": "Goldene Zahlenballons 50 und Torte auf dem Tisch zu Hause."
+   }
+  },
+  {
+   "scenario": "restaurant",
+   "wide": "/images/events/fifty/fifty-2-wide.webp",
+   "mobile": "/images/events/fifty/fifty-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Familiari a cena su una terrazza tra gli ulivi al tramonto.",
+    "en": "Family at dinner on a terrace among olive trees at sunset.",
+    "fr": "Des proches dînent sur une terrasse parmi les oliviers au coucher du soleil.",
+    "es": "Familiares cenan en una terraza entre olivos al atardecer.",
+    "de": "Familie beim Abendessen auf einer Terrasse unter Olivenbäumen bei Sonnenuntergang."
+   }
+  },
+  {
+   "scenario": "hall",
+   "wide": "/images/events/fifty/fifty-3-wide.webp",
+   "mobile": "/images/events/fifty/fifty-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Tavoli apparecchiati in una sala elegante con musica dal vivo.",
+    "en": "Set tables in an elegant hall with live music.",
+    "fr": "Tables dressées dans une salle élégante avec musique live.",
+    "es": "Mesas preparadas en un salón elegante con música en directo.",
+    "de": "Gedeckte Tische in einem eleganten Saal mit Livemusik."
    }
   }
  ]

@@ -12,6 +12,6 @@ it('shows the photo of the chosen format first and moves through the others', ()
   expect(screen.getByRole('img')).toHaveAttribute('alt', images[1].alt.it);
 });
 it('renders nothing for events without photos', () => {
-  const { container } = render(<CelebrationGallery type="birthday" locale="en" />);
+  const { container } = render(<CelebrationGallery type="concert" locale="en" />);
   expect(container).toBeEmptyDOMElement();
 });
