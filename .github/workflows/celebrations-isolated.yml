@@ -20,6 +20,8 @@ on:
       - 'supabase/migrations/20261226190000_new_event_types_celebration_support.sql'
       - 'supabase/migrations/20261226220000_editorial_celebration_checklists.sql'
       - 'database/tests/editorial_checklists.sql'
+      - 'supabase/migrations/20261227090000_celebration_event_details.sql'
+      - 'database/tests/celebration_event_details.sql'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
@@ -33,6 +35,7 @@ on:
       - 'scripts/tests/celebration-workspace-concurrency.mjs'
       - 'scripts/tests/celebration-stack-probe.mjs'
       - 'e2e/celebration-lifecycle.spec.ts'
+      - 'e2e/celebration-details.spec.ts'
       - 'playwright.celebrations.config.ts'
       - '.github/workflows/celebrations-isolated.yml'
       - 'scripts/rollback/**'
@@ -135,6 +138,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226150000_anniversary_celebration_support.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226190000_new_event_types_celebration_support.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226220000_editorial_celebration_checklists.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261227090000_celebration_event_details.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
@@ -151,6 +155,8 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/new_event_types_celebrations.sql
       - name: Verify editorial checklist ids
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/editorial_checklists.sql
+      - name: Verify event-specific details
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_event_details.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
@@ -184,13 +190,14 @@ jobs:
             20261215153635_celebration_preview_create 20261215175000_celebration_workspace \
             20261221090000_prewedding_celebration_support 20261223190000_ceremony_celebration_support \
             20261224090000_ceremony_guest_details 20261226150000_anniversary_celebration_support \
-            20261226190000_new_event_types_celebration_support 20261226220000_editorial_celebration_checklists; do
+            20261226190000_new_event_types_celebration_support 20261226220000_editorial_celebration_checklists 20261227090000_celebration_event_details; do
             psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f "supabase/migrations/$m.sql"
           done
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/anniversary_celebrations.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/new_event_types_celebrations.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/editorial_checklists.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_event_details.sql
       - name: New event types rollback restores the anniversary functions
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226150000_anniversary_celebration_support.sql
@@ -205,6 +212,13 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/anniversary_rollback.sql
           echo "Anniversary rollback restores the previous functions."
+      - name: Print event-details screenshots (base64, for reviewers without artifact access)
+        if: always()
+        run: |
+          for f in test-results/details-screenshots/*.png; do
+            test -f "$f" || continue
+            echo "DETAILS_SCREENSHOT_BEGIN $(basename "$f")"; base64 -w0 "$f"; echo; echo "DETAILS_SCREENSHOT_END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -212,6 +226,7 @@ jobs:
           path: |
             celebration-isolated-results.json
             test-results/**/error-context.md
+            test-results/details-screenshots/*.png
           retention-days: 7
       - name: Destroy disposable stack
         if: always()

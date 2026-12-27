@@ -89,3 +89,9 @@ CI su #115: vedi la PR (stack Supabase isolato, test SQL `database/tests/editori
 4. Con il sì esplicito di Rocco: merge di #115 su main → deploy Production e migrazione applicata in automatico.
 5. Controlli dopo il rilascio: 72 migrazioni in Production, conteggi utenti/eventi/spese invariati, pagina feste 200.
 6. Rollback: codice al deploy precedente; DB rieseguendo la funzione di `20261226190000`.
+
+## 7. Aggiornamento 26 dicembre, 23:10 (ora italiana)
+
+- PR #115 pubblicata con il sì di Rocco: main 21eae89, deploy Production `dpl_2gFoYW3ZgQCmtrko7izugGSuK16K` READY, pagina feste 200. Production: 72 migrazioni (head 20261226220000), dati invariati (16 utenti, 27 eventi, 764 spese, 0 invitati, 0 piani). Rollback codice: `dpl_CSpFM3BzSMC5okTTZVCfoHHxrqiC` (ead1eb2).
+- PR #76 chiusa su richiesta di Rocco (non tocca il catalogo online); ramo conservato.
+- In corso, ramo `claude/feste-funzioni-specifiche` (049eedf, non pubblicato): dettagli per evento salvati nel piano (chiave facoltativa `details`): proclamazione Laurea, padrino/madrina Cresima, rimborsi tra famiglie della Comunione, squadra e approvazione del budget dell'evento aziendale, sponsor/promesse/somme ricevute del gala. Migrazione `20261227090000_celebration_event_details` (solo funzioni di validazione). Test Jest e SQL scritti, PGlite PASS; manca la CI e la revisione con Rocco.

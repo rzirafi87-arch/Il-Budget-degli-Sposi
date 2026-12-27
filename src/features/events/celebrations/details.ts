@@ -1,0 +1,119 @@
+/**
+ * Event-specific details saved inside the celebration plan (optional "details" key, additive:
+ * plans saved before have none). Each key belongs to one event type:
+ * - graduation: proclamation with its own date, time and place (the party keeps the plan date);
+ * - confirmation: sponsor (godfather or godmother);
+ * - communion: who advanced supplier payments and the reimbursements between the two families;
+ * - corporate: organizing team with roles and the budget approval;
+ * - charity-gala: sponsorships, pledges and amounts received, kept apart from expenses;
+ * - baby-shower: games to prepare and a private gift list;
+ * - retirement: group gift with its cost and each contributor's share.
+ * None of these fields enters invitations except the graduation proclamation.
+ * The database validator (private.valid_celebration_party_plan) applies the same rules.
+ */
+import type { CelebrationType } from './model';
+import type { Expense } from './workspace';
+
+export type Family = 'family_a' | 'family_b';
+export type Proclamation = { date: string | null; time: string; place: string };
+export type Sponsor = { name: string; role: 'godfather' | 'godmother' };
+export type Reimbursement = { id: string; from: Family; amount: number; date: string; note: string };
+export type TeamMember = { id: string; name: string; role: 'lead' | 'organizer' | 'approver' | 'contributor' };
+export type Approval = { status: 'draft' | 'pending' | 'approved' | 'rejected'; by: string; date: string | null; note: string };
+export type Fund = { id: string; kind: 'sponsorship' | 'pledge' | 'received'; source: string; amount: number; date: string | null; note: string };
+export type Game = { id: string; name: string; note: string };
+export type Gift = { id: string; item: string; giver: string; status: 'wanted' | 'promised' | 'received' };
+export type GroupGift = { description: string; target: number | null };
+export type Contribution = { id: string; name: string; amount: number; paid: boolean };
+export type CelebrationDetails = {
+  proclamation?: Proclamation; sponsor?: Sponsor;
+  advancedBy?: Family; reimbursements?: Reimbursement[];
+  team?: TeamMember[]; approval?: Approval;
+  funds?: Fund[];
+  games?: Game[]; gifts?: Gift[];
+  groupGift?: GroupGift; contributions?: Contribution[];
+};
+export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
+  graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
+  corporate: ['team', 'approval'], 'charity-gala': ['funds'],
+  'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
+};
+export const LIST_LIMIT = 100;
+
+const plain = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object' && !Array.isArray(x) && [Object.prototype, null].includes(Object.getPrototypeOf(x));
+const exact = (x: Record<string, unknown>, keys: string[]) => Object.keys(x).sort().join(',') === [...keys].sort().join(',');
+const text = (x: unknown, max: number, required = false) => typeof x === 'string' && x.length <= max && !/[\u0000-\u001F\u007F]/.test(x) && (!required || !!x.trim());
+const id = (x: unknown) => typeof x === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x);
+const money = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && x > 0 && x <= 99_999_999.99 && Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;
+export const validDay = (x: unknown): x is string => {
+  if (typeof x !== 'string' || !/^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(x)) return false;
+  const d = new Date(`${x}T12:00:00Z`);
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === x;
+};
+const time = (x: unknown) => typeof x === 'string' && (x === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+const family = (x: unknown): x is Family => x === 'family_a' || x === 'family_b';
+function list(x: unknown, keys: string[], item: (v: Record<string, unknown>) => boolean) {
+  if (!Array.isArray(x) || x.length > LIST_LIMIT) return false;
+  const ids = new Set<string>();
+  for (const v of x) {
+    if (!plain(v) || !exact(v, keys) || !id(v.id) || ids.has(v.id as string) || !item(v)) return false;
+    ids.add(v.id as string);
+  }
+  return true;
+}
+
+/** Validates details for an event type; returns a deep copy or null. */
+export function parseDetails(type: CelebrationType, value: unknown): CelebrationDetails | null {
+  if (!plain(value)) return null;
+  const allowed = detailKeys[type] ?? [];
+  if (Object.keys(value).some(k => !(allowed as readonly string[]).includes(k))) return null;
+  const v = value as Record<string, unknown>;
+  if ('proclamation' in v) { const p = v.proclamation; if (!plain(p) || !exact(p, ['date', 'time', 'place']) || (p.date !== null && !validDay(p.date)) || !time(p.time) || !text(p.place, 200)) return null; }
+  if ('sponsor' in v) { const s = v.sponsor; if (!plain(s) || !exact(s, ['name', 'role']) || !text(s.name, 120) || !['godfather', 'godmother'].includes(s.role as string)) return null; }
+  if ('advancedBy' in v && !family(v.advancedBy)) return null;
+  if ('reimbursements' in v && !list(v.reimbursements, ['id', 'from', 'amount', 'date', 'note'], r => family(r.from) && money(r.amount) && validDay(r.date) && text(r.note, 300))) return null;
+  if ('team' in v && !list(v.team, ['id', 'name', 'role'], m => text(m.name, 120, true) && ['lead', 'organizer', 'approver', 'contributor'].includes(m.role as string))) return null;
+  if ('approval' in v) { const a = v.approval; if (!plain(a) || !exact(a, ['status', 'by', 'date', 'note']) || !['draft', 'pending', 'approved', 'rejected'].includes(a.status as string) || !text(a.by, 120) || (a.date !== null && !validDay(a.date)) || !text(a.note, 300)) return null; }
+  if ('funds' in v && !list(v.funds, ['id', 'kind', 'source', 'amount', 'date', 'note'], f => ['sponsorship', 'pledge', 'received'].includes(f.kind as string) && text(f.source, 200, true) && money(f.amount) && (f.date === null || validDay(f.date)) && text(f.note, 300))) return null;
+  if ('games' in v && !list(v.games, ['id', 'name', 'note'], g => text(g.name, 120, true) && text(g.note, 300))) return null;
+  if ('gifts' in v && !list(v.gifts, ['id', 'item', 'giver', 'status'], g => text(g.item, 200, true) && text(g.giver, 120) && ['wanted', 'promised', 'received'].includes(g.status as string))) return null;
+  if ('groupGift' in v) { const g = v.groupGift; if (!plain(g) || !exact(g, ['description', 'target']) || !text(g.description, 200) || (g.target !== null && !money(g.target))) return null; }
+  if ('contributions' in v && !list(v.contributions, ['id', 'name', 'amount', 'paid'], c => text(c.name, 120, true) && money(c.amount) && typeof c.paid === 'boolean')) return null;
+  return JSON.parse(JSON.stringify(v)) as CelebrationDetails;
+}
+
+const cents = (n: number) => Math.round(n * 100);
+/**
+ * Communion: each family's share of what suppliers were already paid (shared costs split in
+ * half, the odd cent on family A), and what the family that did not advance still owes after
+ * the reimbursements recorded so far. Negative "owed" means it reimbursed too much.
+ */
+export function familyBalance(expenses: readonly Pick<Expense, 'paid' | 'share' | 'status'>[], details: CelebrationDetails) {
+  let a = 0, b = 0;
+  for (const e of expenses) {
+    const paid = cents(e.paid);
+    if (e.share === 'family_a') a += paid; else if (e.share === 'family_b') b += paid; else { const half = Math.floor(paid / 2); a += paid - half; b += half; }
+  }
+  const advancedBy: Family = details.advancedBy ?? 'family_a', debtor: Family = advancedBy === 'family_a' ? 'family_b' : 'family_a';
+  const reimbursed = (details.reimbursements ?? []).reduce((n, r) => n + (r.from === debtor ? cents(r.amount) : -cents(r.amount)), 0);
+  const due = debtor === 'family_b' ? b : a;
+  return { paidShareA: a / 100, paidShareB: b / 100, advancedBy, debtor, reimbursed: reimbursed / 100, owed: (due - reimbursed) / 100 };
+}
+/** Gala: sponsorships and received amounts are money in; pledges are promised and not yet received. */
+export function fundTotals(funds: readonly Fund[], paidExpenses: number) {
+  const sum = (kind: Fund['kind']) => funds.filter(f => f.kind === kind).reduce((n, f) => n + cents(f.amount), 0);
+  const sponsorship = sum('sponsorship'), pledge = sum('pledge'), received = sum('received');
+  return { sponsorship: sponsorship / 100, pledge: pledge / 100, received: received / 100, net: (sponsorship + received - cents(paidExpenses)) / 100 };
+}
+/** Corporate: the approval no longer covers the budget once committed costs exceed it. */
+export function approvalCovers(approval: Approval | undefined, totalBudget: number, committed: number) {
+  return approval?.status === 'approved' && cents(committed) <= cents(totalBudget);
+}
+
+/** Retirement group gift: shares paid, shares only promised, and what is still missing for the gift cost. */
+export function groupGiftTotals(gift: GroupGift | undefined, contributions: readonly Contribution[]) {
+  const paid = contributions.filter(c => c.paid).reduce((n, c) => n + cents(c.amount), 0);
+  const promised = contributions.filter(c => !c.paid).reduce((n, c) => n + cents(c.amount), 0);
+  const missing = gift?.target ? Math.max(0, cents(gift.target) - paid - promised) : null;
+  return { paid: paid / 100, promised: promised / 100, missing: missing === null ? null : missing / 100 };
+}

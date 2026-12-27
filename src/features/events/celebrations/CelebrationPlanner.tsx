@@ -6,6 +6,7 @@ import {getCelebrationCopy,celebrationTaskCopy} from './copy';
 import {workspaceCopy} from './workspaceCopy';
 import ProgrammeTemplates from './ProgrammeTemplates';
 import FollowUps from './FollowUps';
+import EventDetails from './EventDetails';
 import {editorialCopy} from './editorialCopy';
 type Props={eventId:string;eventType:CelebrationType;locale?:string;onDirty?:(dirty:boolean)=>void;onSaved?:()=>void};
 type Snapshot={eventId:string;eventType:CelebrationType;revision:number;plan:CelebrationPlan};
@@ -60,6 +61,7 @@ export default function CelebrationPlanner({eventId,eventType,locale='it',onDirt
  <label className="grid gap-1">{c.replyBy}<input type="date" value={plan.replyBy??''} onChange={e=>update({replyBy:e.target.value||null})}/></label>
  {field('replyContact',c.replyContact)}{field('theme',c.theme,'text',120)}
  <label className="grid gap-1">{c.notes}<textarea rows={3} maxLength={4000} value={plan.privateNotes} onChange={e=>update({privateNotes:e.target.value})}/></label>
+ <EventDetails plan={plan} eventId={eventId} eventType={eventType} locale={locale} disabled={busy} onChange={details=>update({details})}/>
  <ProgrammeTemplates plan={plan} eventType={eventType} locale={locale} disabled={busy} onApply={programme=>update({programme})}/>
  <section className="grid gap-3"><h2>{c.programme}</h2>{plan.programme.map((item,index)=><div key={item.id} className="grid min-w-0 gap-2 rounded-xl border p-3"><label>{c.activity} {index+1}<input maxLength={160} value={item.title} onChange={e=>update({programme:plan.programme.map(p=>p.id===item.id?{...p,title:e.target.value}:p)})}/></label><label>{c.at} {index+1}<input type="datetime-local" value={item.at} onChange={e=>update({programme:plan.programme.map(p=>p.id===item.id?{...p,at:e.target.value}:p)})}/></label><button type="button" onClick={()=>update({programme:plan.programme.filter(p=>p.id!==item.id)})}>{c.remove} {index+1}</button></div>)}<button type="button" disabled={plan.programme.length>=40} onClick={()=>update({programme:[...plan.programme,{id:crypto.randomUUID(),title:'',at:plan.eventDate?`${plan.eventDate}T${plan.startTime||'12:00'}`:''}]})}>{c.add}</button></section>
  <section className="grid gap-3"><h2>{c.checklist}</h2>{celebrationChecklist(plan,locale).map(task=><label key={task.id} className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={task.completed} onChange={e=>update({completed:toggleCelebrationTask(plan,task.id,e.target.checked)})}/><span>{task.label??celebrationTaskCopy(locale,task.id as Parameters<typeof celebrationTaskCopy>[1],plan.scenario,eventType)}<small className="block">{task.due?new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(`${task.due}T12:00:00Z`)):task.offset===null?editorialCopy(locale).manualDate:c.noDate}</small></span></label>)}</section>

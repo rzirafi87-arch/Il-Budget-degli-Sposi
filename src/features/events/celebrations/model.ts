@@ -7,6 +7,7 @@ export const celebrationEditorialStatus = 'proposal_pending_review' as const;
 import { getCeremonyCopy, isCeremonyType } from './ceremonyCopy';
 import { getAnniversaryCopy } from './anniversaryCopy';
 import { getNewEventCopy, isNewEventType, newEventDefinitions, newEventTypes } from './newEventsCopy';
+import { parseDetails, type CelebrationDetails } from './details';
 import { editorialTasksFor, editorialText, isKnownTaskId, legacyTaskId } from './editorial';
 export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
 export type CelebrationType = typeof celebrationTypes[number];
@@ -34,6 +35,8 @@ export type CelebrationPlan = {
   privateNotes: string;
   programme: { id: string; title: string; at: string }[];
   completed: Record<string, boolean>;
+  /** Optional event-specific details (see details.ts); absent in plans saved before. */
+  details?: CelebrationDetails;
 };
 export function celebrationScenarios(type: CelebrationType): readonly CelebrationPlan['scenario'][] {
   if (type === 'graduation') return ['undecided', 'toast', 'dinner', 'hall'];
@@ -63,7 +66,7 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
   if (!object(value)) return fail('PLAN_INVALID');
   const keys = Object.keys(emptyCelebrationPlan('birthday'));
-  if (Object.keys(value).some(key => !keys.includes(key)) || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
+  if (Object.keys(value).some(key => !keys.includes(key) && key !== 'details') || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
   if (value.version !== 1 || !isCelebrationType(value.eventType)) return fail('EVENT_TYPE_INVALID');
   if (!['celebrant', 'organizer'].includes(value.role as string)) return fail('ROLE_INVALID');
   if (!celebrationScenarios(value.eventType).includes(value.scenario as CelebrationPlan['scenario'])) return fail('SCENARIO_INVALID');
@@ -92,8 +95,10 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   }
   const completed = value.completed;
   if (!object(completed) || Object.keys(completed).length > 80 || Object.keys(completed).some(key => !isKnownTaskId(value.eventType as CelebrationType, key) || typeof completed[key] !== 'boolean')) return fail('CHECKLIST_INVALID');
+  let details: CelebrationDetails | undefined;
+  if (Object.hasOwn(value, 'details')) { details = parseDetails(value.eventType as CelebrationType, value.details) ?? undefined; if (!details) return fail('DETAILS_INVALID'); }
   // Reconstruct nested containers; no shared references with caller input.
-  const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed } } as CelebrationPlan;
+  const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed }, ...(details ? { details } : {}) } as CelebrationPlan;
   return { ok: true, plan };
 }
 export function celebrationDue(day: string | null, offset: number): string | null {
@@ -113,7 +118,9 @@ export function celebrationChecklist(plan: CelebrationPlan, locale = 'it'): Cele
   const editorial = editorialTasksFor(plan.eventType, plan.scenario);
   if (editorial) return editorial.map(task => {
     const legacy = legacyTaskId(task.id);
-    return { id: task.id, offset: task.offset, due: task.offset === null ? null : celebrationDue(plan.eventDate, task.offset), titleKey: '', label: editorialText(task.label, locale),
+    // Graduation tasks anchored to the ceremony count from the proclamation date when it is set.
+    const anchor = task.anchor === 'ceremony' && plan.details?.proclamation?.date ? plan.details.proclamation.date : plan.eventDate;
+    return { id: task.id, offset: task.offset, due: task.offset === null ? null : celebrationDue(anchor, task.offset), titleKey: '', label: editorialText(task.label, locale),
       completed: plan.completed[task.id] ?? (legacy ? plan.completed[legacy] === true : false) };
   });
   return taskDefinitions.map(([id, offset]) => ({ id, offset, due: celebrationDue(plan.eventDate, offset), label: null,
@@ -159,7 +166,16 @@ export function celebrationInvitation(input: CelebrationPlan, locale: Celebratio
       : plan.role === 'celebrant' ? w[plan.eventType][0] : `${w[plan.eventType][1]} ${plan.celebrantName.trim()}!`,
     `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
     [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),
+    proclamationLine(plan, lang, format, w.at),
     plan.theme.trim() ? `${w.theme}: ${plan.theme.trim()}` : '',
     `${w.reply} ${format(plan.replyBy!)} · ${plan.replyContact.trim()}`,
   ].filter(Boolean).join('\n') };
+}
+
+const proclamationLabel = { it: 'Proclamazione', en: 'Graduation ceremony', fr: 'Proclamation', es: 'Acto de graduación', de: 'Abschlussfeier' } as const;
+/** Graduation: the proclamation has its own date, time and place; the only detail that enters the invitation. */
+function proclamationLine(plan: CelebrationPlan, lang: CelebrationLocale, format: (day: string) => string, at: string): string {
+  const p = plan.eventType === 'graduation' ? plan.details?.proclamation : undefined;
+  if (!p?.date) return '';
+  return `${proclamationLabel[lang]}: ${format(p.date)}${p.time ? ` ${at} ${p.time}` : ''}${p.place.trim() ? ` · ${p.place.trim()}` : ''}`;
 }
