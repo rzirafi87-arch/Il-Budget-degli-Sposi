@@ -305,6 +305,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Charity/Gala",
+    "club-night": "Club night",
+    "concert": "Concert",
+    "fair": "Fair",
+    "historical-reenactment": "Historical re-enactment",
+    "municipal-event": "Municipal event",
+    "food-festival": "Food festival",
     "engagement-party": "Engagement Party"
   },
   "header": {
@@ -1759,7 +1765,11 @@
         "basilica": "Basilica",
         "sanctuary": "Sanctuary",
         "chapel": "Chapel",
-        "placeOfWorship": "Place of worship"
+        "placeOfWorship": "Place of worship",
+        "town_hall": "Town hall (civil ceremony)",
+        "synagogue": "Synagogue",
+        "mosque": "Mosque",
+        "temple": "Temple"
       }
     }
   },

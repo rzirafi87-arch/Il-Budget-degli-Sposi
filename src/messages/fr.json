@@ -630,6 +630,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Événement caritatif/Gala",
+    "club-night": "Soirée en discothèque",
+    "concert": "Concert",
+    "fair": "Foire",
+    "historical-reenactment": "Reconstitution historique",
+    "municipal-event": "Événement de la commune",
+    "food-festival": "Fête gastronomique",
     "engagement-party": "Fête de fiançailles",
     "babyshower": "Douche de bébé"
   },
@@ -852,7 +858,9 @@
     "province": "Province",
     "region": "Région",
     "verification": "Vérification",
-    "all": "Tous"
+    "all": "Tous",
+    "sponsored": "En vedette",
+    "sponsoredHint": "Fiche mise en avant payante"
   },
   "howItWorks": {
     "title": "📖 Comment ça marche",
@@ -2456,7 +2464,11 @@
         "basilica": "Basilique",
         "sanctuary": "Sanctuaire",
         "chapel": "Chapelle",
-        "placeOfWorship": "Lieu de culte"
+        "placeOfWorship": "Lieu de culte",
+        "town_hall": "Mairie (cérémonie civile)",
+        "synagogue": "Synagogue",
+        "mosque": "Mosquée",
+        "temple": "Temple"
       }
     }
   },
@@ -2620,7 +2632,10 @@
       "estate": "Domaine",
       "beach": "Lieu de plage",
       "panoramic": "Lieu pittoresque",
-      "other": "Autre"
+      "other": "Autre",
+      "events_venue": "Salle d'événements",
+      "community_centre": "Centre communautaire",
+      "conference_centre": "Centre de congrès"
     }
   },
   "branch50Financial": {

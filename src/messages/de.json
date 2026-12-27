@@ -144,7 +144,9 @@
     "province": "Provinz",
     "region": "Region",
     "verification": "Überprüfung",
-    "all": "Alle"
+    "all": "Alle",
+    "sponsored": "Hervorgehoben",
+    "sponsoredHint": "Bezahlter hervorgehobener Eintrag"
   },
   "ceremonyPage": {
     "eyebrow": "Trauung",
@@ -684,6 +686,12 @@
     "bar-mitzvah": "Bar Mizwa",
     "quinceanera": "Quinceañera",
     "charity-gala": "Wohltätigkeitsveranstaltung/Gala",
+    "club-night": "Party im Club",
+    "concert": "Konzert",
+    "fair": "Messe",
+    "historical-reenactment": "Historisches Fest",
+    "municipal-event": "Veranstaltung der Gemeinde",
+    "food-festival": "Dorf- und Genussfest",
     "engagement-party": "Verlobungsfeier"
   },
   "home": {
@@ -2257,7 +2265,11 @@
         "basilica": "Basilika",
         "sanctuary": "Zuflucht",
         "chapel": "Kapelle",
-        "placeOfWorship": "Kultstätte"
+        "placeOfWorship": "Kultstätte",
+        "town_hall": "Rathaus (standesamtlich)",
+        "synagogue": "Synagoge",
+        "mosque": "Moschee",
+        "temple": "Tempel"
       }
     }
   },
@@ -2581,7 +2593,10 @@
       "estate": "Anwesen",
       "beach": "Veranstaltungsort am Strand",
       "panoramic": "Szenischer Veranstaltungsort",
-      "other": "Andere"
+      "other": "Andere",
+      "events_venue": "Veranstaltungsort",
+      "community_centre": "Gemeindezentrum",
+      "conference_centre": "Kongresszentrum"
     }
   },
   "onboarding": {

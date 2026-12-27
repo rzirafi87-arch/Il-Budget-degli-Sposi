@@ -306,6 +306,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Evento culturale/Charity/Gala",
+    "club-night": "Festa in discoteca",
+    "concert": "Concerto",
+    "fair": "Fiera",
+    "historical-reenactment": "Rievocazione storica",
+    "municipal-event": "Evento del Comune",
+    "food-festival": "Sagra",
     "engagement-party": "Festa di fidanzamento"
   },
   "home": {
@@ -1956,7 +1962,11 @@
         "basilica": "Basilica",
         "sanctuary": "Santuario",
         "chapel": "Cappella",
-        "placeOfWorship": "Luogo di culto"
+        "placeOfWorship": "Luogo di culto",
+        "town_hall": "Municipio (rito civile)",
+        "synagogue": "Sinagoga",
+        "mosque": "Moschea",
+        "temple": "Tempio"
       }
     }
   },

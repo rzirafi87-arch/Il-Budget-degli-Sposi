@@ -167,11 +167,18 @@ export function celebrationInvitation(input: CelebrationPlan, locale: Celebratio
     `${format(plan.eventDate!)} ${w.at} ${plan.startTime}`,
     [plan.venue.trim(), plan.address.trim()].filter(Boolean).join(' · '),
     proclamationLine(plan, lang, format, w.at),
+    bookingLine(plan, lang),
     plan.theme.trim() ? `${w.theme}: ${plan.theme.trim()}` : '',
     `${w.reply} ${format(plan.replyBy!)} · ${plan.replyContact.trim()}`,
   ].filter(Boolean).join('\n') };
 }
 
+const bookingLabel = { it: 'Prenotazioni', en: 'Bookings', fr: 'Réservations', es: 'Reservas', de: 'Reservierungen' } as const;
+/** Club night: the booking link of the venue's own site enters the invitation; the app takes no payments. */
+function bookingLine(plan: CelebrationPlan, lang: CelebrationLocale): string {
+  const url = plan.eventType === 'club-night' ? plan.details?.booking?.url.trim() : '';
+  return url ? `${bookingLabel[lang]}: ${url}` : '';
+}
 const proclamationLabel = { it: 'Proclamazione', en: 'Graduation ceremony', fr: 'Proclamation', es: 'Acto de graduación', de: 'Abschlussfeier' } as const;
 /** Graduation: the proclamation has its own date, time and place; the only detail that enters the invitation. */
 function proclamationLine(plan: CelebrationPlan, lang: CelebrationLocale, format: (day: string) => string, at: string): string {

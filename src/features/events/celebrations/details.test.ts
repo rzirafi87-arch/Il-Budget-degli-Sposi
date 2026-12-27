@@ -76,4 +76,16 @@ describe('gala funds and corporate approval', () => {
     expect(groupGiftTotals({ description: '', target: null }, c).missing).toBeNull();
     expect(groupGiftTotals({ description: '', target: 10 }, c).missing).toBe(0);
   });
+  it('keeps club-night bookings on the venue site: only an http(s) link and a note, shown in the invitation', () => {
+    const ok = { booking: { url: 'https://example.com/prenota', note: 'Tavoli fino alle 23' } };
+    expect(parseCelebrationPlan(base('club-night', ok)).ok).toBe(true);
+    expect(parseCelebrationPlan(base('club-night', { booking: { url: '', note: '' } })).ok).toBe(true);
+    for (const booking of [{ url: 'javascript:alert(1)', note: '' }, { url: 'ftp://example.com', note: '' }, { url: 'https://example.com', note: 'x'.repeat(301) }, { url: 'https://example.com' }, { url: 'https://example.com', note: '', price: 10 }])
+      expect(parseCelebrationPlan(base('club-night', { booking })).ok).toBe(false);
+    expect(parseCelebrationPlan(base('concert', ok)).ok).toBe(false);
+    const plan = { ...base('club-night', ok), celebrantName: 'Notte bianca', eventDate: '2030-12-31', startTime: '23:00', venue: 'Club', replyBy: '2030-12-20', replyContact: 'Ada' } as CelebrationPlan;
+    const invitation = celebrationInvitation(plan, 'it');
+    expect(invitation.text).toContain('Prenotazioni: https://example.com/prenota');
+    expect(invitation.text).not.toContain('Tavoli');
+  });
 });

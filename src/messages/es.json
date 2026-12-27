@@ -144,7 +144,9 @@
     "province": "Provincia",
     "region": "Región",
     "verification": "Verificación",
-    "all": "Todos"
+    "all": "Todos",
+    "sponsored": "Destacado",
+    "sponsoredHint": "Ficha destacada de pago"
   },
   "ceremonyPage": {
     "eyebrow": "Ceremonia",
@@ -684,6 +686,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Evento benéfico/Gala",
+    "club-night": "Fiesta en discoteca",
+    "concert": "Concierto",
+    "fair": "Feria",
+    "historical-reenactment": "Recreación histórica",
+    "municipal-event": "Evento del ayuntamiento",
+    "food-festival": "Fiesta gastronómica",
     "engagement-party": "Fiesta de compromiso"
   },
   "home": {
@@ -2253,7 +2261,11 @@
         "basilica": "Basílica",
         "sanctuary": "Santuario",
         "chapel": "Capilla",
-        "placeOfWorship": "Lugar de culto"
+        "placeOfWorship": "Lugar de culto",
+        "town_hall": "Ayuntamiento (ceremonia civil)",
+        "synagogue": "Sinagoga",
+        "mosque": "Mezquita",
+        "temple": "Templo"
       }
     }
   },
@@ -2577,7 +2589,10 @@
       "estate": "Bienes",
       "beach": "Lugar de playa",
       "panoramic": "Lugar escénico",
-      "other": "Otro"
+      "other": "Otro",
+      "events_venue": "Sala de eventos",
+      "community_centre": "Centro comunitario",
+      "conference_centre": "Centro de congresos"
     }
   },
   "onboarding": {

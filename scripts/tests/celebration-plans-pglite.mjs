@@ -144,6 +144,23 @@ try {
   await rejected(()=>save(id,actor,2,{...p,scenario:'vows'}),'INVALID_CELEBRATION_PLAN');checks++;
   await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
  }
+ // Organised events (20261227120000), applied after the editorial and details migrations.
+ for (const file of ['20261226220000_editorial_celebration_checklists.sql','20261227090000_celebration_event_details.sql','20261227120000_organized_events_celebration_support.sql']) await db.exec(await readFile(new URL(`../../supabase/migrations/${file}`,import.meta.url),'utf8'));
+ for (const [index,[kind,scenario,other,name]] of [['club-night','hall','aperitif','Festa in discoteca'],['concert','day-out','hall','Concerto'],['fair','hall','weekend','Fiera'],['historical-reenactment','day-out','dinner','Rievocazione storica'],['municipal-event','ceremony','hall','Evento del Comune'],['food-festival','day-out','weekend','Sagra']].entries()) {
+  const id=`99271200-0000-4000-8000-0000000000${String(index+1).padStart(2,'0')}`;
+  const p={...plan,eventType:kind,role:'organizer',scenario,celebrantName:'Synthetic'};
+  assert.equal(await create(id,actor,p),id);checks++;
+  assert.equal((await db.query('select name from public.events where id=$1',[id])).rows[0].name,name);checks++;
+  assert.equal(await save(id,actor,1,{...p,scenario:other,role:'celebrant'}),2);checks++;
+  await rejected(()=>save(id,actor,2,{...p,scenario:'vows'}),'INVALID_CELEBRATION_PLAN');checks++;
+  await rejected(()=>save(id,stranger,2,p),'EVENT_UNAVAILABLE');checks++;
+  if (kind==='club-night') {
+   assert.equal(await save(id,actor,2,{...p,details:{booking:{url:'https://example.com/prenota',note:'Tavoli fino alle 23'}}}),3);checks++;
+   assert.equal(await save(id,actor,3,{...p,details:{booking:{url:'',note:''}}}),4);checks++;
+   for (const bad of [{url:'javascript:alert(1)',note:''},{url:'ftp://example.com',note:''},{url:'https://example.com',note:'x'.repeat(301)},{url:'https://example.com'},{url:'https://example.com',note:'',price:10}])
+    { await rejected(()=>save(id,actor,4,{...p,details:{booking:bad}}),'INVALID_CELEBRATION_PLAN');checks++; }
+  } else { await rejected(()=>save(id,actor,2,{...p,details:{booking:{url:'',note:''}}}),'INVALID_CELEBRATION_PLAN');checks++; }
+ }
  // Anniversary rules survive the replacement.
  await rejected(()=>save('99261000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'anniversary',scenario:'weekend',celebrantName:'Synthetic couple'}),'INVALID_CELEBRATION_PLAN');checks++;
  // Ceremony rules survive the replacement: no age, no anniversary formats.

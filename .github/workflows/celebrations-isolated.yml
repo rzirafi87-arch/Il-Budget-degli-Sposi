@@ -22,6 +22,8 @@ on:
       - 'database/tests/editorial_checklists.sql'
       - 'supabase/migrations/20261227090000_celebration_event_details.sql'
       - 'database/tests/celebration_event_details.sql'
+      - 'supabase/migrations/20261227120000_organized_events_celebration_support.sql'
+      - 'database/tests/organized_events_celebrations.sql'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
@@ -139,6 +141,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226190000_new_event_types_celebration_support.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226220000_editorial_celebration_checklists.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261227090000_celebration_event_details.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261227120000_organized_events_celebration_support.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
@@ -157,6 +160,8 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/editorial_checklists.sql
       - name: Verify event-specific details
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_event_details.sql
+      - name: Verify organised event types
+        run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/organized_events_celebrations.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
@@ -190,7 +195,8 @@ jobs:
             20261215153635_celebration_preview_create 20261215175000_celebration_workspace \
             20261221090000_prewedding_celebration_support 20261223190000_ceremony_celebration_support \
             20261224090000_ceremony_guest_details 20261226150000_anniversary_celebration_support \
-            20261226190000_new_event_types_celebration_support 20261226220000_editorial_celebration_checklists 20261227090000_celebration_event_details; do
+            20261226190000_new_event_types_celebration_support 20261226220000_editorial_celebration_checklists 20261227090000_celebration_event_details \
+            20261227120000_organized_events_celebration_support; do
             psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f "supabase/migrations/$m.sql"
           done
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
@@ -198,6 +204,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/new_event_types_celebrations.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/editorial_checklists.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_event_details.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/organized_events_celebrations.sql
       - name: New event types rollback restores the anniversary functions
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261226150000_anniversary_celebration_support.sql

@@ -75,7 +75,7 @@ describe("event type capabilities", () => {
       expect(isEventTypeReady(slug)).toBe(false);
       expect(capability.enabledModules).toEqual([]);
     }
-    expect(publicEventTypeCapabilities()).toHaveLength(20);
+    expect(publicEventTypeCapabilities()).toHaveLength(26);
   });
 
   it("is the authoritative registration guard", () => {
