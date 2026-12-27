@@ -10,6 +10,8 @@ function usePathname() {
   return nextUsePathname();
 }
 import React from "react";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+import { plannerCreationRoute } from "@/lib/eventDestination";
 import { isSelectableLocale } from "@/i18n/languageCapabilities";
 import { pushLocalizedRoute } from "@/i18n/runtimeRouting";
 
@@ -146,6 +148,8 @@ export default function TopBarSelector() {
   const currentLang = LANGS.find((l) => l.slug === lang);
   const currentCountry = COUNTRIES.find((c) => c.code === country);
   const currentEvent = EVENTS.find((e) => e.slug === eventType);
+  const published = usePrivateEventPreview();
+  const comingSoon = currentEvent?.available === false && !(published && plannerCreationRoute("", currentEvent.slug));
   const languageFlag = getLanguageFlag(lang, currentLang?.locale);
   const countryFlag = getCountryFlag(currentCountry?.code || country);
   const eventEmoji = EVENT_EMOJIS[currentEvent?.slug ?? eventType] || "🎉";
@@ -214,7 +218,7 @@ export default function TopBarSelector() {
             <Label
               title={t("runtimeUi.shared.event")}
               value={`${eventLabel}${
-                currentEvent?.available === false
+                comingSoon
                   ? ` · ${t("comingSoon", { fallback: "In arrivo" })}`
                   : ""
               }`}

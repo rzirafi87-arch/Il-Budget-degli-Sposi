@@ -7,6 +7,8 @@ import { generatePublicId } from "@/lib/publicId";
 import { parseEighteenthSetup } from "@/lib/eighteenthSetup";
 import { validateEventTypeForRegistration } from "@/lib/eventTypeCapabilities";
 import { safeInternalPath } from "@/lib/auth";
+import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
+import { isPlannerCreationPath } from "@/lib/eventDestination";
 import { randomUUID } from "node:crypto";
 export const runtime = "nodejs";
 
@@ -132,8 +134,12 @@ export async function POST(req: NextRequest) {
     const next = safeInternalPath("next" in body && typeof body.next === "string" ? body.next : null, "/it/dashboard");
     const locale = (next.match(/^\/(it|en|es|fr|de)(?:\/|$)/)?.[1] || "it") as EmailLocale;
     const invitationSignup = /^\/(it|en|es|fr|de)\/invitation\?token=[A-Za-z0-9_-]{32,}$/.test(next);
+    // A published planner creates its own event after confirmation: the sign-up
+    // only creates the account, with the same branded confirmation email.
+    const plannerSignup = privateEventPreviewEnabled() && isPlannerCreationPath(next);
+    const accountOnly = invitationSignup || plannerSignup;
     const eventTypeDecision = validateEventTypeForRegistration(
-      "eventType" in body ? body.eventType : "wedding",
+      plannerSignup ? "wedding" : "eventType" in body ? body.eventType : "wedding",
     );
 
     if (!eventTypeDecision.ok) {
@@ -206,7 +212,7 @@ export async function POST(req: NextRequest) {
     confirmationUrl.searchParams.set("token_hash", ownerRes.properties.hashed_token);
     confirmationUrl.searchParams.set("type", "signup");
 
-    if (invitationSignup) {
+    if (accountOnly) {
       try {
         await sendMail(primaryEmail, confirmationSubject(locale), confirmationTemplate(confirmationUrl.href, locale));
       } catch {

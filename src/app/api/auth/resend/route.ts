@@ -3,6 +3,8 @@ import { checkAuthRateLimit } from "@/lib/authRateLimit";
 import { rateLimitResponse } from "@/lib/publicApiGuard";
 import { getServiceClient } from "@/lib/supabaseServer";
 import { NextRequest, NextResponse } from "next/server";
+import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
+import { isPlannerCreationPath } from "@/lib/eventDestination";
 
 export const runtime = "nodejs";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +31,10 @@ export async function POST(req: NextRequest) {
   if (EMAIL.test(email)) {
     const db = getServiceClient();
     const locale = emailLocaleFromRequest(req);
-    const redirectTo = `${siteUrl(req)}/auth/callback?next=/${locale}/dashboard`;
+    // Keep a published planner's creation page as the landing page after a resend.
+    const requested = typeof body?.next === "string" ? body.next : "";
+    const next = privateEventPreviewEnabled() && isPlannerCreationPath(requested) ? requested : `/${locale}/dashboard`;
+    const redirectTo = `${siteUrl(req)}/auth/callback?next=${encodeURIComponent(next)}`;
     const user = await findUserByEmail(db, email);
     if (user && !user.email_confirmed_at) {
       const result = await db.auth.admin.generateLink({ type: "magiclink", email, options: { redirectTo } });

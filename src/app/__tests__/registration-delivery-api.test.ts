@@ -146,13 +146,14 @@ function createHarness(options: {
   return { db, deleteUser, events, memberships, preexistingId, profiles, users };
 }
 
-async function register() {
+async function register(extra: Record<string, unknown> = {}) {
   const { POST } = await import("../api/auth/register/route");
   return POST({
     json: async () => ({
       primaryEmail: "qa@example.com",
       password: "valid-pass-123",
       eventType: "wedding",
+      ...extra,
     }),
   } as unknown as import("next/server").NextRequest);
 }
@@ -271,5 +272,33 @@ describe("registration delivery compensation", () => {
     });
     expect(JSON.stringify(errorSpy.mock.calls)).toContain("REGISTRATION_COMPENSATION_FAILED");
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain("provider failure");
+  });
+
+  describe("published planner sign-up", () => {
+    const prior = process.env.CELEBRATIONS_PUBLIC;
+    afterEach(() => { if (prior === undefined) delete process.env.CELEBRATIONS_PUBLIC; else process.env.CELEBRATIONS_PUBLIC = prior; });
+
+    it("creates only the account and sends the branded email to the planner page", async () => {
+      process.env.CELEBRATIONS_PUBLIC = "1";
+      const harness = createHarness();
+      mockGetServiceClient.mockReturnValue(harness.db);
+      const response = await register({ eventType: "communion", next: "/it/anteprima/feste?type=communion" });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true, confirmationRequired: true });
+      expect(harness.users.size).toBe(1);
+      expect(harness.events.size).toBe(0);
+      expect(mockSendMail).toHaveBeenCalledTimes(1);
+      expect(mockSendMail.mock.calls[0]?.[2]).toContain("next=%2Fit%2Fanteprima%2Ffeste%3Ftype%3Dcommunion");
+    });
+
+    it("still refuses the planner types when the celebrations are not published", async () => {
+      delete process.env.CELEBRATIONS_PUBLIC;
+      const harness = createHarness();
+      mockGetServiceClient.mockReturnValue(harness.db);
+      const response = await register({ eventType: "communion", next: "/it/anteprima/feste?type=communion" });
+      expect(response.status).toBe(409);
+      expect(harness.users.size).toBe(0);
+      expect(mockSendMail).not.toHaveBeenCalled();
+    });
   });
 });

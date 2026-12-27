@@ -10,8 +10,7 @@ import {
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
-import { isCelebrationType } from "@/features/events/celebrations/model";
-import { privateCreationDestination } from "@/lib/eventDestination";
+import { plannerCreationRoute } from "@/lib/eventDestination";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -169,9 +168,7 @@ export default function SelectEventTypePage() {
 
   // Published celebrations and the baptism have their own planners: open them
   // instead of the wedding-style setup, which still accepts only READY types.
-  const plannerRoute = (slug: string) => !privatePreview ? null
-    : isCelebrationType(slug) ? `/${locale}/anteprima/feste?type=${slug}`
-    : slug === "baptism" ? privateCreationDestination(locale, slug) : null;
+  const plannerRoute = (slug: string) => privatePreview ? plannerCreationRoute(locale, slug) : null;
 
   const visibleEvents = events.filter(event => normalizeSearch(`${event.label} ${event.slug}`).includes(normalizeSearch(query)));
 
