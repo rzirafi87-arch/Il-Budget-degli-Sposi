@@ -684,6 +684,12 @@
     "bar-mitzvah": "Bar Mizwa",
     "quinceanera": "Quinceañera",
     "charity-gala": "Wohltätigkeitsveranstaltung/Gala",
+    "club-night": "Party im Club",
+    "concert": "Konzert",
+    "fair": "Messe",
+    "historical-reenactment": "Historisches Fest",
+    "municipal-event": "Veranstaltung der Gemeinde",
+    "food-festival": "Dorf- und Genussfest",
     "engagement-party": "Verlobungsfeier"
   },
   "home": {

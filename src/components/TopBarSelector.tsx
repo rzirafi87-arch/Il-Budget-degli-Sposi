@@ -34,6 +34,12 @@ const EVENT_EMOJIS: Record<string, string> = {
   quinceanera: "👑",
   corporate: "🏢",
   "charity-gala": "🎗️",
+  "club-night": "🪩",
+  concert: "🎤",
+  fair: "🎪",
+  "historical-reenactment": "🏰",
+  "municipal-event": "🏛️",
+  "food-festival": "🍝",
 };
 
 const LANGUAGE_REGION_FALLBACK: Record<string, string> = {

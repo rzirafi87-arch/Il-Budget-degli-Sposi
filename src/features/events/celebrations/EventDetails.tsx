@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { CelebrationPlan, CelebrationType } from './model';
-import { approvalCovers, detailKeys, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
+import { approvalCovers, detailKeys, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
@@ -144,6 +144,14 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
           <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ contributions: c.filter(y => y.id !== x.id) })}>{t.remove} {i + 1}</button>
         </div>; })}
         <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || c.length >= LIST_LIMIT} onClick={() => set({ contributions: [...c, { id: newId(), name: '', amount: 0, paid: false }] })}>{t.addContribution}</button>
+      </>; })()}
+    </fieldset>}
+    {eventType === 'club-night' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.bookings}</legend><p className="text-sm">{t.bookingHint}</p>
+      {(() => { const b = d.booking ?? { url: '', note: '' }, valid = validBookingUrl(b.url.trim()); return <>
+        <label className="grid gap-1">{t.bookingUrl}<input className={input} type="url" inputMode="url" maxLength={500} placeholder="https://" aria-invalid={!valid} value={b.url} onChange={e => set({ booking: { ...b, url: e.target.value.trim() } })} /></label>
+        {!valid && <p role="alert" className="text-sm">{t.bookingInvalid}</p>}
+        <label className="grid gap-1">{t.bookingNote}<input className={input} maxLength={300} value={b.note} onChange={e => set({ booking: { ...b, note: e.target.value } })} /></label>
+        {valid && b.url && <a className="app-button app-button--outline min-h-11 w-fit" href={b.url} target="_blank" rel="noopener noreferrer">{t.openBooking}</a>}
       </>; })()}
     </fieldset>}
     {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}

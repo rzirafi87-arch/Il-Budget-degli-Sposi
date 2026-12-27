@@ -2,6 +2,7 @@ import { editorialPlans } from './editorialPlans.generated';
 import { celebrationChecklist, celebrationInvitation, celebrationScenarios, emptyCelebrationPlan, isCelebrationType, parseCelebrationPlan, type CelebrationPlan } from './model';
 import { celebrationTaskCopy, getCelebrationCopy } from './copy';
 import { newEventDefinitions, newEventTypes } from './newEventsCopy';
+import { organizedEventTypes } from './organizedEventsCopy';
 import { categoryLabel, expenseCategories, OTHER_CATEGORY } from './categories';
 import { eventLabel } from './navigationCopy';
 
@@ -36,7 +37,9 @@ describe.each(newEventTypes)('%s', type => {
       expect(own.invite[1]).toContain('{name}');
       expect(own.invite.join(' ')).not.toMatch(/\{(?!name\})/);
     }
-    expect(celebrationChecklist(plan(type)).map(t => t.id)).toEqual(editorialPlans[type].tasks.map(t => t.id));
+    // Organised events have no editorial materials yet: they use the six base tasks.
+    const expected = (organizedEventTypes as readonly string[]).includes(type) ? [...taskIds] : (editorialPlans as Record<string, { tasks: { id: string }[] }>)[type].tasks.map(t => t.id);
+    expect(celebrationChecklist(plan(type)).map(t => t.id)).toEqual(expected);
   });
   it('writes the invitation without private notes', () => {
     for (const locale of locales) {

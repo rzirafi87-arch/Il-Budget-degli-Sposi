@@ -684,6 +684,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Evento benéfico/Gala",
+    "club-night": "Fiesta en discoteca",
+    "concert": "Concierto",
+    "fair": "Feria",
+    "historical-reenactment": "Recreación histórica",
+    "municipal-event": "Evento del ayuntamiento",
+    "food-festival": "Fiesta gastronómica",
     "engagement-party": "Fiesta de compromiso"
   },
   "home": {

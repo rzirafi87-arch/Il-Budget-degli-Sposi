@@ -1,4 +1,5 @@
 import type { CelebrationLocale, CelebrationPlan } from './model';
+import { organizedEventDefinitions, organizedEventTypes } from './organizedEventsCopy';
 
 /**
  * Copy for the event types that were still "coming soon": gender reveal, baby shower,
@@ -11,7 +12,7 @@ import type { CelebrationLocale, CelebrationPlan } from './model';
  * placeholders the planner does not collect. Formats reuse the stored scenario keys of the
  * existing celebrations, with event-specific labels.
  */
-export const newEventTypes = ['gender-reveal', 'baby-shower', 'retirement', 'engagement-party', 'proposal', 'corporate', 'bar-mitzvah', 'quinceanera', 'charity-gala'] as const;
+export const newEventTypes = ['gender-reveal', 'baby-shower', 'retirement', 'engagement-party', 'proposal', 'corporate', 'bar-mitzvah', 'quinceanera', 'charity-gala', ...organizedEventTypes] as const;
 export type NewEventType = typeof newEventTypes[number];
 export function isNewEventType(value: unknown): value is NewEventType {
   return typeof value === 'string' && (newEventTypes as readonly string[]).includes(value);
@@ -26,7 +27,7 @@ export type NewEventCopy = {
 };
 type NewEventDefinition = { scenarios: readonly CelebrationPlan['scenario'][]; copy: Record<CelebrationLocale, NewEventCopy> };
 
-export const newEventDefinitions: Record<NewEventType, NewEventDefinition> = {
+const comingSoonDefinitions = {
  "gender-reveal": {
   "scenarios": [
    "home",
@@ -1188,7 +1189,8 @@ export const newEventDefinitions: Record<NewEventType, NewEventDefinition> = {
    }
   }
  }
-} as unknown as Record<NewEventType, NewEventDefinition>;
+} as unknown as Record<Exclude<NewEventType, typeof organizedEventTypes[number]>, NewEventDefinition>;
+export const newEventDefinitions: Record<NewEventType, NewEventDefinition> = { ...comingSoonDefinitions, ...organizedEventDefinitions };
 
 const scenarioQuestion: Record<CelebrationLocale, string> = {
   it: 'Che formula preferite?', en: 'Which format do you prefer?', fr: 'Quelle formule préférez-vous ?', es: '¿Qué formato preferís?', de: 'Welches Format bevorzugt ihr?',

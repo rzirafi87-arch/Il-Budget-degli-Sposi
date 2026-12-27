@@ -305,6 +305,12 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Charity/Gala",
+    "club-night": "Club night",
+    "concert": "Concert",
+    "fair": "Fair",
+    "historical-reenactment": "Historical re-enactment",
+    "municipal-event": "Municipal event",
+    "food-festival": "Food festival",
     "engagement-party": "Engagement Party"
   },
   "header": {

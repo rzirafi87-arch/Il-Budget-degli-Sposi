@@ -32,6 +32,14 @@ const newEventCategories = {
   'bar-mitzvah': ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', 'transport', OTHER_CATEGORY],
   quinceanera: ['ceremony', 'outfit', 'venue', 'food', 'cake', 'music', 'decor', 'photo', 'invites', 'gifts', OTHER_CATEGORY],
   'charity-gala': ['venue', 'food', 'drinks', 'program', 'audio', 'decor', 'staff', 'invites', 'ticketing', 'permits', OTHER_CATEGORY],
+  // Organised events (26 December 2026 request): typical cost items of club nights, concerts,
+  // fairs, re-enactments, municipal events and food festivals. Proposal pending review.
+  'club-night': ['venue', 'music', 'audio', 'drinks', 'security', 'staff', 'decor', 'promotion', 'permits', OTHER_CATEGORY],
+  concert: ['venue', 'stage', 'audio', 'artists', 'hospitality', 'security', 'staff', 'promotion', 'ticketing', 'permits', 'utilities', OTHER_CATEGORY],
+  fair: ['venue', 'stands', 'audio', 'utilities', 'security', 'staff', 'promotion', 'program', 'permits', OTHER_CATEGORY],
+  'historical-reenactment': ['costumes', 'stage', 'audio', 'food', 'security', 'volunteers', 'promotion', 'transport', 'permits', OTHER_CATEGORY],
+  'municipal-event': ['venue', 'stage', 'audio', 'speakers', 'food', 'security', 'staff', 'promotion', 'permits', OTHER_CATEGORY],
+  'food-festival': ['ingredients', 'stands', 'utilities', 'drinks', 'music', 'audio', 'volunteers', 'security', 'promotion', 'permits', OTHER_CATEGORY],
 } as const;
 type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number] | typeof newEventCategories[keyof typeof newEventCategories][number];
 
@@ -66,6 +74,16 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   ticketing: { it: 'Biglietti e raccolta fondi', en: 'Tickets and fundraising', fr: 'Billetterie et collecte de fonds', es: 'Entradas y recaudación', de: 'Tickets und Spendensammlung' },
   permits: { it: 'Permessi, SIAE e assicurazione', en: 'Permits, music licences and insurance', fr: 'Autorisations, droits musicaux et assurance', es: 'Permisos, derechos musicales y seguro', de: 'Genehmigungen, Musikrechte und Versicherung' },
   gifts: { it: 'Bomboniere e ricordi', en: 'Keepsakes and favours', fr: 'Dragées et souvenirs', es: 'Recordatorios y detalles', de: 'Gastgeschenke und Andenken' },
+  security: { it: 'Sicurezza e steward', en: 'Security and stewards', fr: 'Sécurité et stewards', es: 'Seguridad y auxiliares', de: 'Sicherheit und Ordner' },
+  promotion: { it: 'Promozione e grafica', en: 'Promotion and design', fr: 'Promotion et graphisme', es: 'Promoción y diseño', de: 'Werbung und Grafik' },
+  stage: { it: 'Palco e strutture', en: 'Stage and structures', fr: 'Scène et structures', es: 'Escenario y estructuras', de: 'Bühne und Aufbauten' },
+  artists: { it: 'Artisti e compensi', en: 'Performers and fees', fr: 'Artistes et cachets', es: 'Artistas y cachés', de: 'Künstler und Gagen' },
+  hospitality: { it: 'Ospitalità artisti', en: 'Performer hospitality', fr: 'Accueil des artistes', es: 'Hospitalidad de artistas', de: 'Künstlerbetreuung' },
+  stands: { it: 'Stand e allestimenti', en: 'Stands and fittings', fr: 'Stands et aménagements', es: 'Stands y montaje', de: 'Stände und Aufbau' },
+  utilities: { it: 'Allacci, servizi igienici e pulizie', en: 'Utilities, toilets and cleaning', fr: 'Raccordements, sanitaires et nettoyage', es: 'Suministros, aseos y limpieza', de: 'Anschlüsse, Toiletten und Reinigung' },
+  costumes: { it: 'Costumi e figuranti', en: 'Costumes and performers', fr: 'Costumes et figurants', es: 'Trajes y figurantes', de: 'Kostüme und Darsteller' },
+  volunteers: { it: 'Volontari e rimborsi', en: 'Volunteers and expenses', fr: 'Bénévoles et défraiements', es: 'Voluntarios y reembolsos', de: 'Freiwillige und Auslagen' },
+  ingredients: { it: 'Materie prime', en: 'Ingredients', fr: 'Matières premières', es: 'Materias primas', de: 'Zutaten' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
 

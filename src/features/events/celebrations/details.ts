@@ -7,7 +7,8 @@
  * - corporate: organizing team with roles and the budget approval;
  * - charity-gala: sponsorships, pledges and amounts received, kept apart from expenses;
  * - baby-shower: games to prepare and a private gift list;
- * - retirement: group gift with its cost and each contributor's share.
+ * - retirement: group gift with its cost and each contributor's share;
+ * - club-night: link to the bookings page on the venue's own website (no payments in the app).
  * None of these fields enters invitations except the graduation proclamation.
  * The database validator (private.valid_celebration_party_plan) applies the same rules.
  */
@@ -25,6 +26,9 @@ export type Game = { id: string; name: string; note: string };
 export type Gift = { id: string; item: string; giver: string; status: 'wanted' | 'promised' | 'received' };
 export type GroupGift = { description: string; target: number | null };
 export type Contribution = { id: string; name: string; amount: number; paid: boolean };
+/** Bookings stay on the venue's site: only an http(s) link and a short note are stored. */
+export type Booking = { url: string; note: string };
+export const validBookingUrl = (x: unknown): x is string => typeof x === 'string' && (x === '' || (x.length <= 500 && !/[\u0000-\u001F\u007F]/.test(x) && /^https?:\/\/[^\s/?#]+\.[^\s]+$/i.test(x)));
 export type CelebrationDetails = {
   proclamation?: Proclamation; sponsor?: Sponsor;
   advancedBy?: Family; reimbursements?: Reimbursement[];
@@ -32,11 +36,13 @@ export type CelebrationDetails = {
   funds?: Fund[];
   games?: Game[]; gifts?: Gift[];
   groupGift?: GroupGift; contributions?: Contribution[];
+  booking?: Booking;
 };
 export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
   graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
   corporate: ['team', 'approval'], 'charity-gala': ['funds'],
   'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
+  'club-night': ['booking'],
 };
 export const LIST_LIMIT = 100;
 
@@ -79,6 +85,7 @@ export function parseDetails(type: CelebrationType, value: unknown): Celebration
   if ('gifts' in v && !list(v.gifts, ['id', 'item', 'giver', 'status'], g => text(g.item, 200, true) && text(g.giver, 120) && ['wanted', 'promised', 'received'].includes(g.status as string))) return null;
   if ('groupGift' in v) { const g = v.groupGift; if (!plain(g) || !exact(g, ['description', 'target']) || !text(g.description, 200) || (g.target !== null && !money(g.target))) return null; }
   if ('contributions' in v && !list(v.contributions, ['id', 'name', 'amount', 'paid'], c => text(c.name, 120, true) && money(c.amount) && typeof c.paid === 'boolean')) return null;
+  if ('booking' in v) { const b = v.booking; if (!plain(b) || !exact(b, ['url', 'note']) || !validBookingUrl(b.url) || !text(b.note, 300)) return null; }
   return JSON.parse(JSON.stringify(v)) as CelebrationDetails;
 }
 
