@@ -3,7 +3,8 @@
     "map": {
       "loading": "Caricamento mappa",
       "results": "Mappa dei risultati del catalogo",
-      "dataAttribution": "Dati della mappa"
+      "dataAttribution": "Dati della mappa",
+      "catalogAttribution": "Dati dei luoghi in parte da"
     },
     "favoriteActions": {
       "loadError": "Impossibile caricare i preferiti",
