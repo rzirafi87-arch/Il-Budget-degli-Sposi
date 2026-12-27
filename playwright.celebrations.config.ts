@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 import { browserProcessEnv } from './playwright.browser-env';
 export default defineConfig({
-  testDir: './e2e', testMatch: 'celebration-lifecycle.spec.ts', timeout: 180000,
+  testDir: './e2e', testMatch: ['celebration-lifecycle.spec.ts', 'celebration-details.spec.ts'], timeout: 180000,
   expect: { timeout: 15000 }, fullyParallel: false, maxFailures: 1, workers: 1, retries: 0, forbidOnly: true,
   reporter: [['list'], ['json', { outputFile: 'celebration-isolated-results.json' }]],
   use: { baseURL: 'http://127.0.0.1:3000', actionTimeout: 15000, navigationTimeout: 20000, browserName: 'chromium', trace: 'off', screenshot: 'off', video: 'off', launchOptions: { env: browserProcessEnv() } },

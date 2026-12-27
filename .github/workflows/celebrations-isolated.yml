@@ -35,6 +35,7 @@ on:
       - 'scripts/tests/celebration-workspace-concurrency.mjs'
       - 'scripts/tests/celebration-stack-probe.mjs'
       - 'e2e/celebration-lifecycle.spec.ts'
+      - 'e2e/celebration-details.spec.ts'
       - 'playwright.celebrations.config.ts'
       - '.github/workflows/celebrations-isolated.yml'
       - 'scripts/rollback/**'
@@ -218,6 +219,7 @@ jobs:
           path: |
             celebration-isolated-results.json
             test-results/**/error-context.md
+            test-results/details-screenshots/*.png
           retention-days: 7
       - name: Destroy disposable stack
         if: always()
