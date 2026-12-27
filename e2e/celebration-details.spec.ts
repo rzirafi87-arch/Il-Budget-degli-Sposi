@@ -54,11 +54,12 @@ for (const { type, fill, expected } of cases) {
     const uid = created.data.user!.id, errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
     try {
       await page.goto('/it/anteprima/feste');
-      await page.getByLabel(c.email, { exact: true }).fill(email); await page.getByLabel(c.password, { exact: true }).fill(password); await page.getByRole('button', { name: c.login, exact: true }).click();
+      await page.getByLabel(c.email, { exact: true }).fill(email); await page.getByLabel(c.password, { exact: true }).fill(password); await page.getByRole('button', { name: c.login, exact: true }).click(); await expect(page.getByRole('button', { name: c.logout, exact: true })).toBeVisible();
       const p = getCelebrationCopy('it', type);
       await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption('organizer');
       await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(celebrationScenarios(type)[1]); await page.getByLabel(p.name, { exact: true }).fill(`Prova ${type}`); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
-      await page.getByRole('button', { name: s.create, exact: true }).click(); await page.waitForURL(/eventId=/);
+      const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
+      await page.getByRole('button', { name: s.create, exact: true }).click(); const res = await creation; expect(res.status(), `celebration-create: ${await res.text()}`).toBe(200); await page.waitForURL(/eventId=/);
       const eventId = new URL(page.url()).searchParams.get('eventId')!;
       const section = page.getByRole('region', { name: t.title, exact: true });
       await expect(section).toBeVisible(); await fill(section);

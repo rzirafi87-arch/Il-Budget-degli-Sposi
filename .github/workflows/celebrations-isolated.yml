@@ -212,6 +212,13 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/ceremony_guest_details.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/anniversary_rollback.sql
           echo "Anniversary rollback restores the previous functions."
+      - name: Print event-details screenshots (base64, for reviewers without artifact access)
+        if: always()
+        run: |
+          for f in test-results/details-screenshots/*.png; do
+            test -f "$f" || continue
+            echo "DETAILS_SCREENSHOT_BEGIN $(basename "$f")"; base64 -w0 "$f"; echo; echo "DETAILS_SCREENSHOT_END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
