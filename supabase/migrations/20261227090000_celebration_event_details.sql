@@ -1,7 +1,8 @@
 begin;
 -- Event-specific details in the celebration plan: optional "details" key (plans saved before have none).
 -- graduation: proclamation {date,time,place}; confirmation: sponsor {name,role};
--- communion: advancedBy + reimbursements[]; corporate: team[] + approval; charity-gala: funds[].
+-- communion: advancedBy + reimbursements[]; corporate: team[] + approval; charity-gala: funds[];
+-- baby-shower: games[] + gifts[]; retirement: groupGift + contributions[].
 -- Adds private.valid_celebration_details and replaces private.valid_celebration_party_plan
 -- (body of 20261226220000 plus the optional key). No table, column or row changes.
 -- Rollback: re-run 20261226220000_editorial_celebration_checklists.sql, then

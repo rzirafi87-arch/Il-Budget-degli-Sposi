@@ -52,7 +52,7 @@ it('lets the user type a custom category and shows saved spending by category', 
   ] }));
   render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
   expect(await screen.findByText('Spese per categoria')).toBeInTheDocument();
-  expect(screen.getByRole('alert')).toHaveTextContent('Hai superato il budget di');
+  expect(screen.getByRole('alert')).toHaveTextContent('Spese oltre il budget: 50,00');
   expect(screen.getByText('Torta e dolci', { selector: 'span' })).toBeInTheDocument();
   expect(screen.getByText('Animazione bimbi', { selector: 'span' })).toBeInTheDocument();
   expect(screen.getByText('Animazione bimbi · Mago · Mago Zeta')).toBeInTheDocument();
@@ -99,4 +99,10 @@ it('asks which family pays a First Communion expense and keeps other events unch
   fireEvent.click(await screen.findByRole('button', { name: 'Aggiungi spesa o preventivo' }));
   expect(screen.queryByRole('combobox', { name: 'Chi paga' })).not.toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Presenze e pasti' })).not.toBeInTheDocument();
+});
+it('asks to set the budget instead of warning about overspending while the budget is still 0', async () => {
+  fetcher.mockResolvedValue(response({ ...state, expenses: [{ id: '99160000-0000-4000-8000-000000000004', category: 'venue', subcategory: '', description: 'Sala', supplier: '', amount: 500, paid: 0, status: 'committed', savedSupplierId: null, installments: [] }] }));
+  render(<CelebrationWorkspace eventId={id} eventType="birthday" locale="it" onDirty={() => {}} refreshKey={0} />);
+  expect(await screen.findByText('Imposta il budget totale per vedere quanto ti resta da spendere.')).toBeInTheDocument();
+  expect(screen.queryByText(/Spese oltre il budget/)).not.toBeInTheDocument();
 });
