@@ -2253,7 +2253,11 @@
         "basilica": "Basílica",
         "sanctuary": "Santuario",
         "chapel": "Capilla",
-        "placeOfWorship": "Lugar de culto"
+        "placeOfWorship": "Lugar de culto",
+        "town_hall": "Ayuntamiento (ceremonia civil)",
+        "synagogue": "Sinagoga",
+        "mosque": "Mezquita",
+        "temple": "Templo"
       }
     }
   },
@@ -2577,7 +2581,10 @@
       "estate": "Bienes",
       "beach": "Lugar de playa",
       "panoramic": "Lugar escénico",
-      "other": "Otro"
+      "other": "Otro",
+      "events_venue": "Sala de eventos",
+      "community_centre": "Centro comunitario",
+      "conference_centre": "Centro de congresos"
     }
   },
   "onboarding": {

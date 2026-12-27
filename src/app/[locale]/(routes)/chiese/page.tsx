@@ -55,7 +55,7 @@ type SavedChurch = {
 type Pagination = { page: number; limit: number; total: number; totalPages: number };
 
 function placeTypeKey(placeType: string) {
-  const keys = new Set(["church", "cathedral", "basilica", "sanctuary", "chapel"]);
+  const keys = new Set(["church", "cathedral", "basilica", "sanctuary", "chapel", "town_hall", "synagogue", "mosque", "temple"]);
   return keys.has(placeType) ? placeType : "placeOfWorship";
 }
 

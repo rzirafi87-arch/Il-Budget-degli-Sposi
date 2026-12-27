@@ -2257,7 +2257,11 @@
         "basilica": "Basilika",
         "sanctuary": "Zuflucht",
         "chapel": "Kapelle",
-        "placeOfWorship": "Kultstätte"
+        "placeOfWorship": "Kultstätte",
+        "town_hall": "Rathaus (standesamtlich)",
+        "synagogue": "Synagoge",
+        "mosque": "Moschee",
+        "temple": "Tempel"
       }
     }
   },
@@ -2581,7 +2585,10 @@
       "estate": "Anwesen",
       "beach": "Veranstaltungsort am Strand",
       "panoramic": "Szenischer Veranstaltungsort",
-      "other": "Andere"
+      "other": "Andere",
+      "events_venue": "Veranstaltungsort",
+      "community_centre": "Gemeindezentrum",
+      "conference_centre": "Kongresszentrum"
     }
   },
   "onboarding": {

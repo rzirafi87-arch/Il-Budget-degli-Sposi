@@ -1956,7 +1956,11 @@
         "basilica": "Basilica",
         "sanctuary": "Santuario",
         "chapel": "Cappella",
-        "placeOfWorship": "Luogo di culto"
+        "placeOfWorship": "Luogo di culto",
+        "town_hall": "Municipio (rito civile)",
+        "synagogue": "Sinagoga",
+        "mosque": "Moschea",
+        "temple": "Tempio"
       }
     }
   },
