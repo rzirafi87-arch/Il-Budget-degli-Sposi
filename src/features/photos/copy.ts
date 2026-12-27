@@ -41,6 +41,7 @@ const it = {
   unlike: 'Togli mi piace',
   likes: '{count} mi piace',
   loginToLike: 'Accedi per mettere mi piace',
+  facebook: 'Facebook', instagram: 'Instagram', followUs: 'Seguici su',
 };
 type PhotoCopy = typeof it;
 
@@ -58,6 +59,7 @@ const en: PhotoCopy = {
   publicHint: 'Public photos are visible to anyone with the link and can be liked by registered users.', remove: 'Delete', confirmRemove: 'Delete this photo? It cannot be recovered.',
   by: 'by {name}', error: 'Something went wrong. Please retry.',
   galleryTitle: 'Public photos', galleryEmpty: 'No public photos yet.', like: 'Like', unlike: 'Remove like', likes: '{count} likes', loginToLike: 'Sign in to like',
+  facebook: 'Facebook', instagram: 'Instagram', followUs: 'Follow us on',
 };
 const fr: PhotoCopy = {
   uploadTitle: 'Envoyez vos photos', uploadIntro: 'Les photos arrivent en privé aux organisateurs, qui peuvent choisir d’en rendre certaines publiques.',
@@ -73,6 +75,7 @@ const fr: PhotoCopy = {
   publicHint: 'Les photos publiques sont visibles par toute personne ayant le lien et peuvent être aimées par les utilisateurs inscrits.', remove: 'Supprimer', confirmRemove: 'Supprimer cette photo ? Elle ne pourra pas être récupérée.',
   by: 'de {name}', error: 'Opération impossible. Réessayez.',
   galleryTitle: 'Photos publiques', galleryEmpty: 'Aucune photo publique pour le moment.', like: 'J’aime', unlike: 'Retirer le j’aime', likes: '{count} j’aime', loginToLike: 'Connectez-vous pour aimer',
+  facebook: 'Facebook', instagram: 'Instagram', followUs: 'Suivez-nous sur',
 };
 const es: PhotoCopy = {
   uploadTitle: 'Sube tus fotos', uploadIntro: 'Las fotos llegan en privado a los organizadores, que pueden decidir hacer públicas algunas.',
@@ -88,6 +91,7 @@ const es: PhotoCopy = {
   publicHint: 'Las fotos públicas las ve quien tenga el enlace y pueden recibir me gusta de usuarios registrados.', remove: 'Eliminar', confirmRemove: '¿Eliminar esta foto? No se podrá recuperar.',
   by: 'de {name}', error: 'No se pudo completar. Inténtalo de nuevo.',
   galleryTitle: 'Fotos públicas', galleryEmpty: 'Todavía no hay fotos públicas.', like: 'Me gusta', unlike: 'Quitar me gusta', likes: '{count} me gusta', loginToLike: 'Inicia sesión para dar me gusta',
+  facebook: 'Facebook', instagram: 'Instagram', followUs: 'Síguenos en',
 };
 const de: PhotoCopy = {
   uploadTitle: 'Lade deine Fotos hoch', uploadIntro: 'Die Fotos gehen privat an die Organisatoren, die einige davon öffentlich machen können.',
@@ -103,6 +107,7 @@ const de: PhotoCopy = {
   publicHint: 'Öffentliche Fotos sieht jeder mit dem Link, registrierte Nutzer können sie liken.', remove: 'Löschen', confirmRemove: 'Dieses Foto löschen? Es kann nicht wiederhergestellt werden.',
   by: 'von {name}', error: 'Vorgang fehlgeschlagen. Bitte erneut versuchen.',
   galleryTitle: 'Öffentliche Fotos', galleryEmpty: 'Noch keine öffentlichen Fotos.', like: 'Gefällt mir', unlike: 'Gefällt mir entfernen', likes: '{count} Likes', loginToLike: 'Anmelden, um zu liken',
+  facebook: 'Facebook', instagram: 'Instagram', followUs: 'Folge uns auf',
 };
 
 const copies = { it, en, fr, es, de };

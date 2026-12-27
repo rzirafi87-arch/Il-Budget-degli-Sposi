@@ -3,6 +3,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { fill, getPhotoCopy } from './copy';
 
+// Official social pages. Links stay hidden until the pages exist and these are set.
+const SOCIAL = [
+  { key: 'facebook', url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL },
+  { key: 'instagram', url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL },
+].filter((item): item is { key: 'facebook' | 'instagram'; url: string } => Boolean(item.url && /^https:\/\//.test(item.url)));
+
 type GalleryPhoto = { id: string; uploaderName: string | null; url: string | null; likes: number; liked: boolean };
 
 async function authHeaders(): Promise<Record<string, string>> {
@@ -53,6 +59,7 @@ export default function PublicGallery({ token, locale }: { token: string; locale
           <span className="text-xs">{fill(t.likes, { count: photo.likes })}</span>
           {signedIn && <button type="button" aria-pressed={photo.liked} disabled={pending === photo.id} className="min-h-9 rounded-lg border px-2 text-xs" onClick={() => void toggle(photo)}>{photo.liked ? `♥ ${t.unlike}` : `♡ ${t.like}`}</button>}
         </div>
+        {SOCIAL.length > 0 && <p className="text-xs">{t.followUs} {SOCIAL.map((item, index) => <span key={item.key}>{index > 0 && ' · '}<a className="underline" href={item.url} target="_blank" rel="noopener noreferrer">{t[item.key]}</a></span>)}</p>}
       </li>)}</ul>
     </>}
   </section>;
