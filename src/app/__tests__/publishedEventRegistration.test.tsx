@@ -14,7 +14,7 @@ function open(published: boolean) {
 const option = (slug: string) => screen.getByRole('option', { name: new RegExp(`^events\\.${slug}`) }) as HTMLOptionElement;
 
 it('lets a published celebration be chosen at sign-up and lands on its planner', async () => {
-  mockSignUp.mockResolvedValue({ data: { session: null }, error: null });
+  mockFetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true, confirmationRequired: true }) });
   open(true);
   expect(option('communion')).not.toBeDisabled();
   expect(option('communion').textContent).not.toMatch(/comingSoon/);
@@ -24,8 +24,10 @@ it('lets a published celebration be chosen at sign-up and lands on its planner',
   fireEvent.change(screen.getByLabelText('email'), { target: { value: 'qa@example.invalid' } });
   fireEvent.change(screen.getByLabelText('label'), { target: { value: 'example-password' } });
   fireEvent.submit(screen.getByRole('button', { name: 'register' }).closest('form')!);
-  await waitFor(() => expect(mockSignUp).toHaveBeenCalledWith({ email: 'qa@example.invalid', password: 'example-password', options: { emailRedirectTo: window.location.origin + '/it/anteprima/feste?type=communion' } }));
-  expect(mockFetch).not.toHaveBeenCalled();
+  await waitFor(() => expect(mockFetch).toHaveBeenCalledTimes(1));
+  expect(mockFetch.mock.calls[0][0]).toBe('/api/auth/register');
+  expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({ primaryEmail: 'qa@example.invalid', password: 'example-password', eventType: 'communion', next: '/it/anteprima/feste?type=communion' });
+  expect(mockSignUp).not.toHaveBeenCalled();
 });
 
 it('keeps them coming soon when the celebrations are not published', () => {

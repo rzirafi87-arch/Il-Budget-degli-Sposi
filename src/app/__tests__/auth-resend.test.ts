@@ -75,4 +75,17 @@ describe("confirmation resend", () => {
     expect(mockListUsers).toHaveBeenNthCalledWith(2, { page: 2, perPage: 200 });
     expect(mockSendMail).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps a published planner page as the landing page, and only that", async () => {
+    const prior = process.env.CELEBRATIONS_PUBLIC;
+    process.env.CELEBRATIONS_PUBLIC = "1";
+    mockListUsers.mockResolvedValue({ data: { users: [{ email: "target@example.com", email_confirmed_at: null }] }, error: null });
+    const { POST } = await import("../api/auth/resend/route");
+    const send = (next: string) => POST({ json: async () => ({ email: "target@example.com", next }) } as unknown as import("next/server").NextRequest);
+    await send("/it/anteprima/feste?type=communion");
+    await send("/it/profilo");
+    if (prior === undefined) delete process.env.CELEBRATIONS_PUBLIC; else process.env.CELEBRATIONS_PUBLIC = prior;
+    expect(mockSendMail.mock.calls[0]?.[2]).toContain("next=%2Fit%2Fanteprima%2Ffeste%3Ftype%3Dcommunion");
+    expect(mockSendMail.mock.calls[1]?.[2]).toContain("next=%2Fit%2Fdashboard");
+  });
 });
