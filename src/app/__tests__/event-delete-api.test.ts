@@ -5,6 +5,8 @@ const mockDocuments = jest.fn();
 const mockRpc = jest.fn();
 const mockRemove = jest.fn();
 const mockStorageList = jest.fn();
+const mockCleanupPhotos = jest.fn(async () => true);
+jest.mock("@/lib/eventPhotoCleanup", () => ({ cleanupEventPhotos: (...args: unknown[]) => mockCleanupPhotos(...(args as [])) }));
 
 jest.mock("@/lib/supabaseServer", () => ({ getServiceClient: () => ({
   from: () => ({ select: () => ({ eq: () => ({ limit: mockDocuments }) }) }),
@@ -114,6 +116,17 @@ describe("canonical event deletion", () => {
     const response = await DELETE(request({ eventId: EVENT_A, confirmationName: "Nozze A" }));
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "EVENT_DELETE_CLEANUP_PENDING", retryable: true });
+  });
+  it("keeps the event when guest photos are not yet removed", async () => {
+    mockCleanupPhotos.mockResolvedValueOnce(false);
+    const response = await DELETE(request({ eventId: EVENT_A, confirmationName: "Nozze A" }));
+    expect(response.status).toBe(503);
+    expect(mockCleanupPhotos).toHaveBeenCalledWith(EVENT_A);
+    expect(mockMaybeSingle).not.toHaveBeenCalled();
+  });
+  it("returns retryable cleanup when a guest photo races the final cascade", async () => {
+    mockMaybeSingle.mockResolvedValue({ data: null, error: { code: "55000", message: "EVENT_PHOTO_CLEANUP_REQUIRED" } });
+    expect((await DELETE(request({ eventId: EVENT_A, confirmationName: "Nozze A" }))).status).toBe(503);
   });
   it("removes untracked nested Storage objects before cascading", async () => {
     mockStorageList.mockResolvedValueOnce({ data: [{ name: "reservation", id: null }], error: null })
