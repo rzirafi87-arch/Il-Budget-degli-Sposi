@@ -27,6 +27,7 @@ export default function AuthPage() {
   const [brideBudget, setBrideBudget] = useState("");
   const [groomBudget, setGroomBudget] = useState("");
   const [eventType, setEventType] = useState("wedding");
+  const [signupTarget, setSignupTarget] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -53,11 +54,15 @@ export default function AuthPage() {
   async function signUp() {
     setError(null); setMessage(null); setLoading(true);
     try {
-      const plannerTarget = baptismIntent ? returnPath : plannerRoute(eventType);
-      if (plannerTarget) {
-        const { data, error: signupError } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: window.location.origin + plannerTarget } });
+      const plannerTarget = plannerRoute(eventType);
+      setSignupTarget(plannerTarget);
+      if (baptismIntent) {
+        const { data, error: signupError } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: window.location.origin + returnPath } });
         if (signupError) throw signupError;
-        if (data?.session) { window.location.assign(plannerTarget); return; }
+        if (data?.session) { window.location.assign(returnPath); return; }
+      } else if (plannerTarget) {
+        // Account only, through the branded confirmation email; the planner creates the event.
+        await request("/api/auth/register", { primaryEmail: email, password, eventType, next: plannerTarget });
       } else await request("/api/auth/register", { primaryEmail: email, password, eventType, ...(eventType === "eighteenth" ? {name: partyName, date: partyDate, budget: Number(brideBudget)} : {}), partnerEmail: partnerEmail || undefined, weddingDate: weddingDate || undefined, brideBudget: brideBudget ? Number(brideBudget) : undefined, groomBudget: groomBudget ? Number(groomBudget) : undefined, totalBudget: eventType !== "wedding" && brideBudget ? Number(brideBudget) : undefined, next: returnPath });
       setMode("waiting"); setCooldown(AUTH_RESEND_COOLDOWN_SECONDS);
     } catch (e) { setError(t(`errors.${authErrorKey(e instanceof Error ? e.message : undefined)}`)); }
@@ -77,7 +82,7 @@ export default function AuthPage() {
   async function resend() {
     if (cooldown || loading) return;
     setError(null); setLoading(true);
-    try { if (baptismIntent) { const { error: resendError } = await supabase.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: window.location.origin + returnPath } }); if (resendError) throw resendError; } else await request("/api/auth/resend", { email }); setMessage(journeyT("emailSent")); setCooldown(AUTH_RESEND_COOLDOWN_SECONDS); }
+    try { if (baptismIntent) { const { error: resendError } = await supabase.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: window.location.origin + returnPath } }); if (resendError) throw resendError; } else await request("/api/auth/resend", signupTarget ? { email, next: signupTarget } : { email }); setMessage(journeyT("emailSent")); setCooldown(AUTH_RESEND_COOLDOWN_SECONDS); }
     catch (e) { setError(t(`errors.${authErrorKey(e instanceof Error ? e.message : undefined)}`)); }
     finally { setLoading(false); }
   }
