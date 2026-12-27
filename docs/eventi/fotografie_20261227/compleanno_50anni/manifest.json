@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-27",
+  "source": "Fotografie fotorealistiche generate per Il Budget degli Sposi",
+  "status": "Pronte per integrazione e anteprima",
+  "count": 12,
+  "dimensions": {
+    "orizzontale": [
+      1672,
+      941
+    ],
+    "verticale": [
+      1122,
+      1402
+    ]
+  },
+  "assets": [
+    {
+      "file": "50anni-1-orizzontale.png",
+      "scene": "50anni-1",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2111590,
+      "sha256": "6b14ae16daac3dad3011ff8758ce381f4125efaeff0ddc2a2465915b101b4d32",
+      "alt_it": "Festa dei 50 anni in casa con torta e palloncini dorati"
+    },
+    {
+      "file": "50anni-1-verticale.png",
+      "scene": "50anni-1",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2176036,
+      "sha256": "11a4dd47e77d453083e781ab84ac3909115dd05ba16bbb3518f858c575474ab8",
+      "alt_it": "Festa dei 50 anni in casa con torta e palloncini dorati"
+    },
+    {
+      "file": "50anni-2-orizzontale.png",
+      "scene": "50anni-2",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2744782,
+      "sha256": "607926087fea2641cf7e6cfefe83b929a3aca1d5d9f4b24a590dccc0ec1c725e",
+      "alt_it": "Cena di famiglia all’aperto al tramonto con tre generazioni"
+    },
+    {
+      "file": "50anni-2-verticale.png",
+      "scene": "50anni-2",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2831005,
+      "sha256": "80e7f5dc8fc25e162ce0178835c43b68d6ca3b0e51d6acec835eeb1c9b8d61bf",
+      "alt_it": "Cena di famiglia all’aperto al tramonto con tre generazioni"
+    },
+    {
+      "file": "50anni-3-orizzontale.png",
+      "scene": "50anni-3",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2387515,
+      "sha256": "0dc0ee6d2c7a2c6fd73184dba5b536991dcd10759eab99013dd2672db336f51b",
+      "alt_it": "Festa dei 50 anni in sala con tavoli oro e bianco e musica dal vivo"
+    },
+    {
+      "file": "50anni-3-verticale.png",
+      "scene": "50anni-3",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2305381,
+      "sha256": "a31cd92ac584c2a3897cea66ce8889160d87bfcb3b98fc832c5119a5b65813a9",
+      "alt_it": "Festa dei 50 anni in sala con tavoli oro e bianco e musica dal vivo"
+    },
+    {
+      "file": "compleanno-1-orizzontale.png",
+      "scene": "compleanno-1",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1995894,
+      "sha256": "9065d68497e534186b92dd64a3e6f2b6e49a28bbdfdd0a75f9ef31c08d63d883",
+      "alt_it": "Compleanno in casa con torta e amici che applaudono"
+    },
+    {
+      "file": "compleanno-1-verticale.png",
+      "scene": "compleanno-1",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 1978728,
+      "sha256": "edecf8aff0d04200bd997956428d8cb53f4421907bc3d8efd2d49667ca3ea65e",
+      "alt_it": "Compleanno in casa con torta e amici che applaudono"
+    },
+    {
+      "file": "compleanno-2-orizzontale.png",
+      "scene": "compleanno-2",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2036133,
+      "sha256": "6693cea12ecdcb24279fea7782e4d9ebfd9a514a98feb8f6b7b974cbeee932fc",
+      "alt_it": "Brindisi di compleanno al ristorante"
+    },
+    {
+      "file": "compleanno-2-verticale.png",
+      "scene": "compleanno-2",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2224126,
+      "sha256": "775722722049a44ee233a7d7b2d9279498629c972ce7e76aa26f9f9382376a3d",
+      "alt_it": "Brindisi di compleanno al ristorante"
+    },
+    {
+      "file": "compleanno-3-orizzontale.png",
+      "scene": "compleanno-3",
+      "orientation": "orizzontale",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2210329,
+      "sha256": "441ea2731f3ca6dc76374061b3dca866bc36f69c7739194680448af2dfdbf974",
+      "alt_it": "Festa di compleanno in sala con tavolo dei dolci"
+    },
+    {
+      "file": "compleanno-3-verticale.png",
+      "scene": "compleanno-3",
+      "orientation": "verticale",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2399093,
+      "sha256": "6dfe89952713085ea28159b58c507aa511ed96427315ab36580bf4412de9de81",
+      "alt_it": "Festa di compleanno in sala con tavolo dei dolci"
+    }
+  ]
+}
