@@ -11,6 +11,13 @@ import { parseDetails, type CelebrationDetails } from './details';
 import { editorialTasksFor, editorialText, isKnownTaskId, legacyTaskId } from './editorial';
 export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
 export type CelebrationType = typeof celebrationTypes[number];
+
+/** Groups for the "Which celebration?" menu, so the long list stays readable on a phone. */
+export const celebrationTypeGroups = [
+  { id: 'private', types: ['birthday', 'fifty', 'anniversary', 'bachelor-party', 'bachelorette-party', 'engagement-party', 'proposal', 'gender-reveal', 'baby-shower', 'retirement', 'quinceanera'] },
+  { id: 'ceremonies', types: ['graduation', 'communion', 'confirmation', 'bar-mitzvah'] },
+  { id: 'organized', types: ['corporate', 'charity-gala', 'club-night', 'concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival'] },
+] as const satisfies readonly { id: string; types: readonly CelebrationType[] }[];
 export function isCelebrationType(value: unknown): value is CelebrationType {
   return typeof value === 'string' && (celebrationTypes as readonly string[]).includes(value);
 }
