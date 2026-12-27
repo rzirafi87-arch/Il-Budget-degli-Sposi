@@ -2,6 +2,7 @@ export const runtime = "nodejs";
 
 import { randomUUID } from "node:crypto";
 import { cleanUploaderName, guestPhotosEnabled, isPhotoToken, MAX_PHOTO_BYTES, PHOTO_BUCKET, PHOTO_EXTENSION, sniffPhoto } from "@/lib/guestPhotos";
+import { openPhotoLink } from "@/lib/guestPhotoLink";
 import { logger } from "@/lib/logger";
 import { checkPublicRateLimit, rateLimitResponse } from "@/lib/publicApiGuard";
 import { getServiceClient } from "@/lib/supabaseServer";
@@ -9,23 +10,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
-async function openLink(token: string) {
-  const db = getServiceClient();
-  const link = await db.from("event_photo_links").select("event_id,enabled").eq("token", token).maybeSingle();
-  if (link.error) return { error: "PHOTO_LINK_READ_FAILED" as const };
-  if (!link.data || !link.data.enabled) return { closed: true as const };
-  const event = await db.from("events").select("id,name,event_type").eq("id", link.data.event_id).maybeSingle();
-  if (event.error || !event.data) return { closed: true as const };
-  return { eventId: event.data.id as string, eventName: (event.data.name as string | null) || null, eventType: (event.data.event_type as string | null) || null };
-}
-
 export async function GET(req: NextRequest, context: { params: Promise<{ token: string }> }) {
   if (!guestPhotosEnabled()) return json({ error: "NOT_FOUND" }, 404);
   const limit = checkPublicRateLimit(req, "photo-upload-read");
   if (!limit.allowed) return rateLimitResponse(limit.resetAt);
   const { token } = await context.params;
   if (!isPhotoToken(token)) return json({ error: "LINK_CLOSED" }, 404);
-  const link = await openLink(token);
+  const link = await openPhotoLink(token);
   if ("error" in link) return json({ error: link.error }, 503);
   if ("closed" in link) return json({ error: "LINK_CLOSED" }, 404);
   return json({ eventName: link.eventName, eventType: link.eventType, maxBytes: MAX_PHOTO_BYTES });
@@ -50,7 +41,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ token:
   const mime = sniffPhoto(bytes);
   if (!mime) return json({ error: "PHOTO_TYPE_NOT_ALLOWED" }, 415);
 
-  const link = await openLink(token);
+  const link = await openPhotoLink(token);
   if ("error" in link) return json({ error: link.error }, 503);
   if ("closed" in link) return json({ error: "LINK_CLOSED" }, 404);
 

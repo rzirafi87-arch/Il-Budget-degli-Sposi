@@ -4,7 +4,7 @@ import { celebrationHeaders } from '@/features/events/celebrations/CelebrationWo
 import { fill, getPhotoCopy } from './copy';
 
 type Link = { token: string; enabled: boolean; maxPhotos: number };
-type Photo = { id: string; uploaderName: string | null; visibility: 'private' | 'public'; createdAt: string; url: string | null };
+type Photo = { id: string; uploaderName: string | null; visibility: 'private' | 'public'; createdAt: string; url: string | null; likes: number };
 type State = { link: Link | null; photos: Photo[] };
 
 /** Organiser view: the private guest link and the photos received. Hidden when the feature is off. */
@@ -51,7 +51,7 @@ export default function GuestPhotos({ eventId, locale }: { eventId: string; loca
     {state.photos.length === 0 ? <p className="text-sm">{t.empty}</p> : <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">{state.photos.map(photo => <li key={photo.id} className="space-y-1 rounded-xl border p-2">
       {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URLs, not optimisable */}
       {photo.url && <a href={photo.url} target="_blank" rel="noopener noreferrer"><img src={photo.url} alt={photo.uploaderName ? fill(t.by, { name: photo.uploaderName }) : t.sectionTitle} loading="lazy" className="aspect-square w-full rounded-lg object-cover" /></a>}
-      <p className="text-xs">{photo.visibility === 'public' ? t.public : t.private}{photo.uploaderName ? ` · ${fill(t.by, { name: photo.uploaderName })}` : ''}</p>
+      <p className="text-xs">{photo.visibility === 'public' ? `${t.public} · ${fill(t.likes, { count: photo.likes })}` : t.private}{photo.uploaderName ? ` · ${fill(t.by, { name: photo.uploaderName })}` : ''}</p>
       <div className="flex flex-wrap gap-1">
         <button type="button" disabled={busy} className="min-h-9 rounded-lg border px-2 text-xs" onClick={() => void setVisibility(photo)}>{photo.visibility === 'public' ? t.makePrivate : t.makePublic}</button>
         <button type="button" disabled={busy} className="min-h-9 rounded-lg border px-2 text-xs text-red-700" onClick={() => remove(photo)}>{t.remove}</button>

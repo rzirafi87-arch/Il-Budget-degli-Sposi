@@ -25,7 +25,11 @@ export async function GET(req: NextRequest) {
     if (link.error || photos.error) return json({ error: "PHOTOS_READ_FAILED" }, 503);
     const rows = (photos.data || []) as PhotoRow[];
     let urls: Record<string, string> = {};
+    const likes = new Map<string, number>();
     if (rows.length) {
+      const counted = await db.from("event_photo_likes").select("photo_id").in("photo_id", rows.map((row) => row.id));
+      if (counted.error) return json({ error: "PHOTOS_READ_FAILED" }, 503);
+      for (const like of (counted.data || []) as Array<{ photo_id: string }>) likes.set(like.photo_id, (likes.get(like.photo_id) || 0) + 1);
       const signed = await db.storage.from(PHOTO_BUCKET).createSignedUrls(rows.map((row) => row.object_path), SIGNED_URL_SECONDS);
       if (signed.error) return json({ error: "PHOTOS_READ_FAILED" }, 503);
       urls = Object.fromEntries((signed.data || []).filter((item) => item.path && item.signedUrl).map((item) => [item.path as string, item.signedUrl]));
@@ -33,7 +37,7 @@ export async function GET(req: NextRequest) {
     return json({
       eventId: currentEvent.eventId,
       link: link.data ? { token: link.data.token, enabled: link.data.enabled, maxPhotos: link.data.max_photos } : null,
-      photos: rows.map((row) => ({ id: row.id, uploaderName: row.uploader_name, visibility: row.visibility, createdAt: row.created_at, url: urls[row.object_path] || null })),
+      photos: rows.map((row) => ({ id: row.id, uploaderName: row.uploader_name, visibility: row.visibility, createdAt: row.created_at, url: urls[row.object_path] || null, likes: likes.get(row.id) || 0 })),
     });
   } catch (error) {
     return apiSecurityErrorResponse(error, "PHOTOS_READ_FAILED");

@@ -15,7 +15,7 @@ jest.mock("@/lib/supabaseServer", () => ({
   getServiceClient: () => ({
     from: (table: string) => {
       const builder = {
-        select: () => builder, eq: () => builder, order: () => builder, limit: async () => results[`${table}:list`],
+        select: () => builder, eq: () => builder, order: () => builder, in: async () => ({ data: [{ photo_id: "p1" }, { photo_id: "p1" }], error: null }), limit: async () => results[`${table}:list`],
         maybeSingle: async () => results[table],
         update: (values: unknown) => { mockUpdate(table, values); return builder; },
       };
@@ -51,7 +51,7 @@ describe("organiser photo routes", () => {
   it("returns the link and signed photo URLs for the selected event", async () => {
     const body = await (await GET(req(`?eventId=${eventId}`))).json();
     expect(body.link).toEqual({ token: "t".repeat(43), enabled: true, maxPhotos: 200 });
-    expect(body.photos[0]).toMatchObject({ id: "p1", visibility: "private", url: `https://signed/${eventId}/p1.jpg` });
+    expect(body.photos[0]).toMatchObject({ id: "p1", visibility: "private", url: `https://signed/${eventId}/p1.jpg`, likes: 2 });
   });
 
   it("only accepts private or public as visibility", async () => {
