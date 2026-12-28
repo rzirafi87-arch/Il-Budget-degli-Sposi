@@ -1,4 +1,4 @@
--- Trip with friends and shared expenses (20261228220000).
+-- Trip with friends and shared expenses (20261228220000), on every celebration since 20261229000000.
 do $$
 declare p jsonb:='{"version":1,"eventType":"friends-trip","role":"organizer","scenario":"undecided","celebrantName":"Synthetic","age":null,"eventDate":null,"startTime":"","venue":"","address":"","replyBy":null,"replyContact":"","theme":"","privateNotes":"","programme":[],"completed":{}}';
  good jsonb:='{"people":[{"id":"a1","name":"Anna"},{"id":"b2","name":"Bruno"},{"id":"c3","name":"Carla"}],
@@ -16,9 +16,12 @@ begin
   if not private.valid_celebration_party_plan(p||jsonb_build_object('eventType',t,'scenario','undecided','details',jsonb_build_object('split',good))||case when t='fifty' then '{"age":50}'::jsonb else '{}'::jsonb end) then raise exception 'SPLIT_REJECTED %',t;end if;
  end loop;
  if not private.valid_celebration_party_plan(p||'{"details":{"split":{"people":[],"expenses":[],"transfers":[]}}}') then raise exception 'EMPTY_SPLIT_REJECTED';end if;
- foreach t in array array['graduation','retirement','fair','wedding'] loop
-  if private.valid_celebration_party_plan(p||jsonb_build_object('eventType',t,'details',jsonb_build_object('split',good))) then raise exception 'SPLIT_ACCEPTED_ON %',t;end if;
+ foreach t in array array['retirement','corporate','baby-shower','anniversary','food-festival'] loop
+  if not private.valid_celebration_party_plan(p||jsonb_build_object('eventType',t,'details',jsonb_build_object('split',good))) then raise exception 'SPLIT_REJECTED_ON %',t;end if;
  end loop;
+ if not private.valid_celebration_party_plan(p||jsonb_build_object('eventType','graduation','details',jsonb_build_object('split',good,'proclamation','{"date":null,"time":"","place":""}'::jsonb))) then raise exception 'SPLIT_WITH_PROCLAMATION_REJECTED';end if;
+ if private.valid_celebration_party_plan(p||jsonb_build_object('eventType','wedding','details',jsonb_build_object('split',good))) then raise exception 'SPLIT_ACCEPTED_ON_WEDDING';end if;
+ if private.valid_celebration_party_plan(p||jsonb_build_object('eventType','retirement','details',jsonb_build_object('split',good,'booking','{"url":"","note":""}'::jsonb))) then raise exception 'BOOKING_ACCEPTED_ON_RETIREMENT';end if;
  -- Every reference must point to a person of the group; no payment fields.
  foreach t in array array[
   '{"people":[{"id":"a1","name":"Anna"}],"expenses":[{"id":"e1","description":"Casa","amount":10,"paidBy":"zz","among":[],"date":null}],"transfers":[]}',
