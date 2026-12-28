@@ -19,10 +19,10 @@ describe("signup event type guard", () => {
 
     const selector = screen.getByRole("combobox", { name: "eventType" });
     const options = Array.from(selector.querySelectorAll("option"));
-    expect(options).toHaveLength(26);
+    expect(options).toHaveLength(27);
     expect(options[0]).toHaveValue("wedding");
     expect(options[0]).toBeEnabled();
-    expect(options.slice(1)).toHaveLength(25);
+    expect(options.slice(1)).toHaveLength(26);
     for (const option of options.slice(1)) {
       expect(option).toBeDisabled();
       expect(option).toHaveTextContent(/comingSoon/);

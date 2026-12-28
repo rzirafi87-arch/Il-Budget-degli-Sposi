@@ -5,6 +5,8 @@ import { approvalCovers, detailKeys, familyBalance, fundTotals, groupGiftTotals,
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
+import SplitExpenses from './SplitExpenses';
+import { emptySplit } from './split';
 
 type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void };
 const newId = () => crypto.randomUUID();
@@ -14,7 +16,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function EventDetails({ plan, eventId, eventType, locale, disabled, refreshKey = 0, onChange }: Props) {
   const keys = detailKeys[eventType];
   const t = detailsCopy(locale), d = plan.details ?? {};
-  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala';
+  // Split expenses only need the event currency, once someone has been added.
+  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (!!keys?.includes('split') && !!d.split?.people.length);
   const [workspace, setWorkspace] = useState<Workspace | null>(null), [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!needsWorkspace) return;
@@ -154,6 +157,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
         {valid && b.url && <a className="app-button app-button--outline min-h-11 w-fit" href={b.url} target="_blank" rel="noopener noreferrer">{t.openBooking}</a>}
       </>; })()}
     </fieldset>}
+    {keys.includes('split') && <SplitExpenses split={d.split ?? emptySplit()} locale={locale} currency={workspace?.currency ?? 'EUR'} disabled={disabled} onChange={split => set({ split })} />}
     {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}
   </section>;
 }

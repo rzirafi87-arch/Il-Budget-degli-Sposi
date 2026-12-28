@@ -42,6 +42,8 @@ const newEventCategories = {
   'historical-reenactment': ['costumes', 'animals', 'stage', 'audio', 'food', 'security', 'medical', 'volunteers', 'promotion', 'transport', 'permits', OTHER_CATEGORY],
   'municipal-event': ['venue', 'stage', 'audio', 'speakers', 'food', 'security', 'medical', 'staff', 'promotion', 'fireworks', 'permits', OTHER_CATEGORY],
   'food-festival': ['ingredients', 'stands', 'utilities', 'drinks', 'music', 'audio', 'volunteers', 'security', 'medical', 'promotion', 'fireworks', 'permits', OTHER_CATEGORY],
+  // Trip with friends (28 December 2026): the usual items of a group trip budget.
+  'friends-trip': ['transport', 'fuel', 'localTransport', 'accommodation', 'meal', 'groceries', 'activity', 'nightlife', 'insurance', OTHER_CATEGORY],
 } as const;
 type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number] | typeof newEventCategories[keyof typeof newEventCategories][number];
 
@@ -91,6 +93,11 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   medical: { it: 'Soccorso sanitario', en: 'First aid and ambulance', fr: 'Secours et ambulance', es: 'Asistencia sanitaria', de: 'Sanitätsdienst' },
   fireworks: { it: 'Fuochi d’artificio', en: 'Fireworks', fr: 'Feux d’artifice', es: 'Fuegos artificiales', de: 'Feuerwerk' },
   animals: { it: 'Cavalli e veterinario', en: 'Horses and vet', fr: 'Chevaux et vétérinaire', es: 'Caballos y veterinario', de: 'Pferde und Tierarzt' },
+  fuel: { it: 'Carburante, pedaggi e parcheggi', en: 'Fuel, tolls and parking', fr: 'Carburant, péages et parking', es: 'Combustible, peajes y aparcamiento', de: 'Sprit, Maut und Parken' },
+  localTransport: { it: 'Spostamenti sul posto', en: 'Getting around', fr: 'Déplacements sur place', es: 'Desplazamientos en destino', de: 'Unterwegs vor Ort' },
+  groceries: { it: 'Spesa e colazioni', en: 'Groceries and breakfasts', fr: 'Courses et petits-déjeuners', es: 'Compra y desayunos', de: 'Einkäufe und Frühstück' },
+  nightlife: { it: 'Serate e locali', en: 'Nights out', fr: 'Soirées et sorties', es: 'Noches y locales', de: 'Abende und Ausgehen' },
+  insurance: { it: 'Assicurazione di viaggio', en: 'Travel insurance', fr: 'Assurance voyage', es: 'Seguro de viaje', de: 'Reiseversicherung' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
 

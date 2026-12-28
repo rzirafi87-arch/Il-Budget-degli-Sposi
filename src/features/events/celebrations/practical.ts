@@ -156,6 +156,18 @@ const reminders = {
     fr: 'Vérifiez la taille de la bague et pensez à l’assurer.',
     es: 'Comprueba la talla del anillo y valora asegurarlo.',
     de: 'Ringgröße prüfen und eine Versicherung überlegen.' } },
+  documents: { offset: -30, text: {
+    it: 'Controlla che carta d’identità o passaporto di tutti siano validi per la meta; in Europa porta la tessera sanitaria.',
+    en: 'Check that everyone’s ID card or passport is valid for the destination; in Europe bring the health insurance card (EHIC).',
+    fr: 'Vérifiez que la carte d’identité ou le passeport de chacun est valable pour la destination ; en Europe emportez la carte européenne d’assurance maladie.',
+    es: 'Comprueba que el DNI o el pasaporte de todos sean válidos para el destino; en Europa lleva la tarjeta sanitaria europea.',
+    de: 'Prüft, ob Ausweis oder Reisepass aller für das Ziel gültig sind; in Europa die Europäische Krankenversicherungskarte mitnehmen.' } },
+  deposits: { offset: -21, text: {
+    it: 'Prima di versare caparre per alloggio o trasporti, leggi le condizioni di cancellazione e decidi come dividerle se qualcuno rinuncia.',
+    en: 'Before paying deposits for the stay or transport, read the cancellation terms and agree how to split them if someone drops out.',
+    fr: 'Avant de verser des acomptes pour l’hébergement ou les transports, lisez les conditions d’annulation et décidez comment les partager si quelqu’un renonce.',
+    es: 'Antes de pagar señales de alojamiento o transporte, lee las condiciones de cancelación y decidid cómo repartirlas si alguien se baja.',
+    de: 'Vor Anzahlungen für Unterkunft oder Anreise die Stornobedingungen lesen und klären, wie sie geteilt werden, wenn jemand absagt.' } },
   allergies: { offset: -10, text: {
     it: 'Chiedi agli invitati allergie e intolleranze e comunicale al catering o al locale.',
     en: 'Ask guests about allergies and intolerances and tell the caterer or venue.',
@@ -218,6 +230,7 @@ const byType: Partial<Record<CelebrationType, { reminders: ReminderId[]; warning
   'historical-reenactment': { reminders: [...publicEvent, 'publicLand', 'weapons', 'horses', 'stage'], warnings: ['weather', 'drone'] },
   'municipal-event': { reminders: ['approval', ...publicEvent, 'publicLand', 'stage', 'artists', 'noise', 'fireworks'], warnings: ['weather', 'drone'] },
   'food-festival': { reminders: [...publicEvent, 'publicLand', 'food', 'noise', 'lottery', 'fireworks'], warnings: ['weather', 'alcohol'] },
+  'friends-trip': { reminders: ['documents', 'deposits'], warnings: [] },
 };
 
 export type PracticalReminder = { id: string; offset: number; due: string | null; text: string };

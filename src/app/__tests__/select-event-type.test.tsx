@@ -69,7 +69,7 @@ describe("SelectEventTypePage", () => {
 
     await screen.findByText("events.wedding");
     const eventButtons = screen.getAllByRole("button");
-    expect(eventButtons).toHaveLength(26);
+    expect(eventButtons).toHaveLength(27);
     expect(eventButtons[0]).toBeEnabled();
     for (const button of eventButtons.slice(1)) {
       expect(button).toBeDisabled();

@@ -14,7 +14,7 @@ export type CelebrationType = typeof celebrationTypes[number];
 
 /** Groups for the "Which celebration?" menu, so the long list stays readable on a phone. */
 export const celebrationTypeGroups = [
-  { id: 'private', types: ['birthday', 'fifty', 'anniversary', 'bachelor-party', 'bachelorette-party', 'engagement-party', 'proposal', 'gender-reveal', 'baby-shower', 'retirement', 'quinceanera'] },
+  { id: 'private', types: ['birthday', 'fifty', 'anniversary', 'bachelor-party', 'bachelorette-party', 'friends-trip', 'engagement-party', 'proposal', 'gender-reveal', 'baby-shower', 'retirement', 'quinceanera'] },
   { id: 'ceremonies', types: ['graduation', 'communion', 'confirmation', 'bar-mitzvah'] },
   { id: 'organized', types: ['corporate', 'charity-gala', 'club-night', 'concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival'] },
 ] as const satisfies readonly { id: string; types: readonly CelebrationType[] }[];

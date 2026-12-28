@@ -42,6 +42,7 @@ const EVENT_EMOJIS: Record<string, string> = {
   "historical-reenactment": "🏰",
   "municipal-event": "🏛️",
   "food-festival": "🍝",
+  "friends-trip": "🧳",
 };
 
 const LANGUAGE_REGION_FALLBACK: Record<string, string> = {

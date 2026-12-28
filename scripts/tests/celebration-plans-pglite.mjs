@@ -145,8 +145,8 @@ try {
   await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
  }
  // Organised events (20261227120000), applied after the editorial and details migrations.
- for (const file of ['20261226220000_editorial_celebration_checklists.sql','20261227090000_celebration_event_details.sql','20261227120000_organized_events_celebration_support.sql']) await db.exec(await readFile(new URL(`../../supabase/migrations/${file}`,import.meta.url),'utf8'));
- for (const [index,[kind,scenario,other,name]] of [['club-night','hall','aperitif','Festa in discoteca'],['concert','day-out','hall','Concerto'],['fair','hall','weekend','Fiera'],['historical-reenactment','day-out','dinner','Rievocazione storica'],['municipal-event','ceremony','hall','Evento del Comune'],['food-festival','day-out','weekend','Sagra']].entries()) {
+ for (const file of ['20261226220000_editorial_celebration_checklists.sql','20261227090000_celebration_event_details.sql','20261227120000_organized_events_celebration_support.sql','20261228220000_friends_trip_split_expenses.sql']) await db.exec(await readFile(new URL(`../../supabase/migrations/${file}`,import.meta.url),'utf8'));
+ for (const [index,[kind,scenario,other,name]] of [['club-night','hall','aperitif','Festa in discoteca'],['concert','day-out','hall','Concerto'],['fair','hall','weekend','Fiera'],['historical-reenactment','day-out','dinner','Rievocazione storica'],['municipal-event','ceremony','hall','Evento del Comune'],['food-festival','day-out','weekend','Sagra'],['friends-trip','weekend','family','Viaggio con gli amici']].entries()) {
   const id=`99271200-0000-4000-8000-0000000000${String(index+1).padStart(2,'0')}`;
   const p={...plan,eventType:kind,role:'organizer',scenario,celebrantName:'Synthetic'};
   assert.equal(await create(id,actor,p),id);checks++;
@@ -160,6 +160,12 @@ try {
    for (const bad of [{url:'javascript:alert(1)',note:''},{url:'ftp://example.com',note:''},{url:'https://example.com',note:'x'.repeat(301)},{url:'https://example.com'},{url:'https://example.com',note:'',price:10}])
     { await rejected(()=>save(id,actor,4,{...p,details:{booking:bad}}),'INVALID_CELEBRATION_PLAN');checks++; }
   } else { await rejected(()=>save(id,actor,2,{...p,details:{booking:{url:'',note:''}}}),'INVALID_CELEBRATION_PLAN');checks++; }
+  if (kind==='friends-trip') {
+   const split={people:[{id:'a1',name:'Anna'},{id:'b2',name:'Bruno'}],expenses:[{id:'e1',description:'Casa',amount:200,paidBy:'a1',among:[],date:'2027-07-01'}],transfers:[{id:'t1',from:'b2',to:'a1',amount:100,date:null}]};
+   assert.equal(await save(id,actor,2,{...p,details:{split}}),3);checks++;
+   await rejected(()=>save(id,actor,3,{...p,details:{split:{...split,expenses:[{...split.expenses[0],paidBy:'zz'}]}}}),'INVALID_CELEBRATION_PLAN');checks++;
+   await rejected(()=>save(id,actor,3,{...p,details:{split:{...split,transfers:[{...split.transfers[0],to:'b2'}]}}}),'INVALID_CELEBRATION_PLAN');checks++;
+  }
  }
  // Anniversary rules survive the replacement.
  await rejected(()=>save('99261000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'anniversary',scenario:'weekend',celebrantName:'Synthetic couple'}),'INVALID_CELEBRATION_PLAN');checks++;

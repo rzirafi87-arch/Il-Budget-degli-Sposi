@@ -7,8 +7,10 @@ import type { NewEventCopy } from './newEventsCopy';
  * festivals ("sagre"). New proposals pending editorial review: no reference material exists yet.
  * Formats reuse the stored scenario keys of the existing celebrations, with event-specific labels.
  * Club-night bookings only link to the venue's own site: the app never takes payments.
+ * 28 December 2026: trip with friends, with shared expenses between the travellers (details.ts,
+ * "split"). Like the organised events it has no editorial package or photographs yet.
  */
-export const organizedEventTypes = ['club-night', 'concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival'] as const;
+export const organizedEventTypes = ['club-night', 'concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival', 'friends-trip'] as const;
 export type OrganizedEventType = typeof organizedEventTypes[number];
 type Definition = { scenarios: readonly CelebrationPlan['scenario'][]; copy: Record<CelebrationLocale, NewEventCopy> };
 
@@ -460,6 +462,81 @@ export const organizedEventDefinitions: Record<OrganizedEventType, Definition> =
           close: 'Erfasst Einnahmen und Zahlungen, zählt Reste und dankt den Freiwilligen.',
         },
         invite: ['Wir erwarten dich beim Fest.', 'Wir erwarten dich bei {name}.'],
+      },
+    },
+  },
+  'friends-trip': {
+    scenarios: ['day-out', 'weekend', 'family'],
+    copy: {
+      it: {
+        title: 'Viaggio con gli amici', intro: 'Organizza una gita, un weekend o una vacanza con amici e amiche: budget del gruppo e spese divise, con chi deve quanto a chi.',
+        name: 'Nome del viaggio', celebrant: 'Organizzo io il viaggio', organizer: 'Organizzo per il gruppo',
+        scenarios: { 'day-out': 'Gita di un giorno', weekend: 'Weekend fuori', family: 'Vacanza di più giorni' },
+        tasks: {
+          prepare: 'Decidi meta, date e budget a testa. Confronta trasporti e alloggi.',
+          invite: 'Condividi date e budget con il gruppo e raccogli le adesioni.',
+          replies: 'Conferma chi viene, prenota alloggio e trasporti e dividi le caparre.',
+          final: 'Controlla documenti, assicurazione, orari e cosa portare.',
+          party: 'Buon viaggio: segna ogni spesa e chi l’ha pagata.',
+          close: 'Fai i conti finali e salda i debiti tra amici.',
+        },
+        invite: ['Partiamo insieme!', 'Partiamo per {name}!'],
+      },
+      en: {
+        title: 'Trip with friends', intro: 'Plan a day out, a weekend or a holiday with friends: group budget and shared expenses, showing who owes whom.',
+        name: 'Name of the trip', celebrant: 'I am organising the trip', organizer: 'I am organising for the group',
+        scenarios: { 'day-out': 'Day trip', weekend: 'Weekend away', family: 'Holiday of several days' },
+        tasks: {
+          prepare: 'Choose destination, dates and budget per person. Compare transport and stays.',
+          invite: 'Share dates and budget with the group and collect who is in.',
+          replies: 'Confirm who is coming, book the stay and transport and split the deposits.',
+          final: 'Check documents, insurance, times and what to pack.',
+          party: 'Have a good trip: record each expense and who paid it.',
+          close: 'Do the final sums and settle up between friends.',
+        },
+        invite: ['Let’s travel together!', 'Off to {name}!'],
+      },
+      fr: {
+        title: 'Voyage entre amis', intro: 'Organisez une sortie, un week-end ou des vacances entre amis : budget du groupe et dépenses partagées, avec qui doit combien à qui.',
+        name: 'Nom du voyage', celebrant: 'J’organise le voyage', organizer: 'J’organise pour le groupe',
+        scenarios: { 'day-out': 'Sortie d’une journée', weekend: 'Week-end', family: 'Vacances de plusieurs jours' },
+        tasks: {
+          prepare: 'Choisissez destination, dates et budget par personne. Comparez transports et hébergements.',
+          invite: 'Partagez dates et budget avec le groupe et recueillez les inscriptions.',
+          replies: 'Confirmez qui vient, réservez hébergement et transports et partagez les acomptes.',
+          final: 'Vérifiez documents, assurance, horaires et bagages.',
+          party: 'Bon voyage : notez chaque dépense et qui l’a payée.',
+          close: 'Faites les comptes finaux et réglez les dettes entre amis.',
+        },
+        invite: ['Partons ensemble !', 'En route pour {name} !'],
+      },
+      es: {
+        title: 'Viaje con amigos', intro: 'Organiza una excursión, un fin de semana o unas vacaciones con amigos y amigas: presupuesto del grupo y gastos compartidos, con quién debe cuánto a quién.',
+        name: 'Nombre del viaje', celebrant: 'Organizo yo el viaje', organizer: 'Organizo para el grupo',
+        scenarios: { 'day-out': 'Excursión de un día', weekend: 'Fin de semana fuera', family: 'Vacaciones de varios días' },
+        tasks: {
+          prepare: 'Elige destino, fechas y presupuesto por persona. Compara transportes y alojamientos.',
+          invite: 'Comparte fechas y presupuesto con el grupo y recoge quién se apunta.',
+          replies: 'Confirma quién viene, reserva alojamiento y transporte y reparte las señales.',
+          final: 'Revisa documentos, seguro, horarios y qué llevar.',
+          party: 'Buen viaje: apunta cada gasto y quién lo pagó.',
+          close: 'Haz las cuentas finales y salda las deudas entre amigos.',
+        },
+        invite: ['¡Nos vamos juntos!', '¡Rumbo a {name}!'],
+      },
+      de: {
+        title: 'Reise mit Freunden', intro: 'Plant einen Ausflug, ein Wochenende oder einen Urlaub mit Freundinnen und Freunden: Gruppenbudget und geteilte Ausgaben, mit wer wem wie viel schuldet.',
+        name: 'Name der Reise', celebrant: 'Ich organisiere die Reise', organizer: 'Ich organisiere für die Gruppe',
+        scenarios: { 'day-out': 'Tagesausflug', weekend: 'Wochenende weg', family: 'Urlaub über mehrere Tage' },
+        tasks: {
+          prepare: 'Wählt Ziel, Daten und Budget pro Person. Vergleicht Anreise und Unterkünfte.',
+          invite: 'Teilt Daten und Budget mit der Gruppe und sammelt Zusagen.',
+          replies: 'Bestätigt, wer mitkommt, bucht Unterkunft und Anreise und teilt die Anzahlungen.',
+          final: 'Prüft Ausweise, Versicherung, Zeiten und Gepäck.',
+          party: 'Gute Reise: tragt jede Ausgabe ein und wer sie bezahlt hat.',
+          close: 'Macht die Schlussabrechnung und gleicht die Schulden untereinander aus.',
+        },
+        invite: ['Lasst uns zusammen losfahren!', 'Auf nach {name}!'],
       },
     },
   },

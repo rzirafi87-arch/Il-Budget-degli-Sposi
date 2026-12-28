@@ -154,6 +154,7 @@ export const EVENT_TYPE_CAPABILITIES: Record<string, EventTypeCapability> = {
   "historical-reenactment": comingSoon("historical-reenactment"),
   "municipal-event": comingSoon("municipal-event"),
   "food-festival": comingSoon("food-festival"),
+  "friends-trip": comingSoon("friends-trip"),
   // Reserved for non-public lifecycle testing and future internal previews. It is
   // deliberately absent from every selector and can never create an event.
   "internal-preview": {
