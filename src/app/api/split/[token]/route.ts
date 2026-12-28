@@ -15,15 +15,15 @@ const kind = (value: string) => (value === "BIRTHDAY" ? "birthday" : value === "
 /** Opens the link and the celebration plan behind it; friends only ever receive the shared expenses. */
 async function load(token: string) {
   const link = await openSplitLink(token);
-  if ("error" in link) return { response: json({ error: link.error }, 503) };
-  if ("closed" in link) return { response: json({ error: "LINK_CLOSED" }, 404) };
+  if ("error" in link) return { ok: false as const, response: json({ error: link.error }, 503) };
+  if ("closed" in link) return { ok: false as const, response: json({ error: "LINK_CLOSED" }, 404) };
   const eventType = kind(link.eventType);
-  if (!isCelebrationType(eventType)) return { response: json({ error: "LINK_CLOSED" }, 404) };
+  if (!isCelebrationType(eventType)) return { ok: false as const, response: json({ error: "LINK_CLOSED" }, 404) };
   const { data, error } = await getServiceClient().from("celebration_party_plans").select("revision,plan").eq("event_id", link.eventId).maybeSingle();
-  if (error) return { response: json({ error: "SPLIT_READ_FAILED" }, 503) };
+  if (error) return { ok: false as const, response: json({ error: "SPLIT_READ_FAILED" }, 503) };
   const parsed = parseCelebrationPlan(data?.plan ?? emptyCelebrationPlan(eventType as CelebrationType));
-  if (!parsed.ok || parsed.plan.eventType !== eventType) return { response: json({ error: "SPLIT_READ_FAILED" }, 503) };
-  return { link, plan: parsed.plan, revision: (data?.revision as number | undefined) ?? 0 };
+  if (!parsed.ok || parsed.plan.eventType !== eventType) return { ok: false as const, response: json({ error: "SPLIT_READ_FAILED" }, 503) };
+  return { ok: true as const, link, plan: parsed.plan, revision: (data?.revision as number | undefined) ?? 0 };
 }
 
 export async function GET(req: NextRequest, context: { params: Promise<{ token: string }> }) {
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ token: 
   const { token } = await context.params;
   if (!isSplitToken(token)) return json({ error: "LINK_CLOSED" }, 404);
   const opened = await load(token);
-  if ("response" in opened) return opened.response;
+  if (!opened.ok) return opened.response;
   const { link, plan, revision } = opened;
   return json({
     eventName: plan.celebrantName.trim() || link.eventName, eventType: plan.eventType, currency: link.currency,
@@ -56,7 +56,7 @@ export async function PUT(req: NextRequest, context: { params: Promise<{ token: 
   if (Object.keys(input).sort().join(",") !== "revision,split" || !Number.isSafeInteger(input.revision) || (input.revision as number) < 0 || (input.revision as number) >= 2147483647) return json({ error: "INVALID_REQUEST" }, 400);
   if (!validSplit(input.split)) return json({ error: "SPLIT_INVALID" }, 400);
   const opened = await load(token);
-  if ("response" in opened) return opened.response;
+  if (!opened.ok) return opened.response;
   const { link, plan, revision } = opened;
   if (input.revision !== revision) return json({ error: "SPLIT_CONFLICT" }, 409);
   // Only the shared expenses change; the rest of the plan is the one already saved.
