@@ -6,6 +6,7 @@ import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
 import SplitExpenses from './SplitExpenses';
+import SplitLinkShare from './SplitLinkShare';
 import { emptySplit } from './split';
 
 type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void };
@@ -159,6 +160,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </>; })()}
     </fieldset>}
     {split && <SplitExpenses split={d.split ?? emptySplit()} locale={locale} currency={workspace?.currency ?? 'EUR'} disabled={disabled} onChange={split => set({ split })} />}
+    {split && <SplitLinkShare eventId={eventId} locale={locale} disabled={disabled} />}
     {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}
   </section>;
 }

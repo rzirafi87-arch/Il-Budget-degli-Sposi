@@ -9,6 +9,8 @@ const it = {
   getsBack: 'deve ricevere', owes: 'deve dare', even: 'in pari',
   settle: 'Per pareggiare i conti', settleLine: '{from} dà {amount} a {to}', markSettled: 'Segna come fatto', allSettled: 'Siete tutti in pari.',
   transfers: 'Rimborsi già fatti', from: 'Chi ha dato', to: 'A chi', addTransfer: 'Aggiungi rimborso',
+  shareTitle: 'Invita il gruppo', shareHint: 'Chi ha il link vede e aggiorna solo le spese divise, senza account. Condividilo solo con il gruppo.', createLink: 'Crea il link del gruppo', copyLink: 'Copia il link', copied: 'Link copiato', disableLink: 'Disattiva il link', enableLink: 'Riattiva il link', rotateLink: 'Crea un link nuovo (il vecchio smette di funzionare)', linkOff: 'Il link è disattivato.', shareError: 'Operazione non riuscita: riprova.',
+  pageTitle: 'Spese divise del gruppo', save: 'Salva le spese', saving: 'Salvataggio…', saved: 'Salvato', conflict: 'Qualcuno ha appena salvato: ho ricaricato le spese, rifai l’ultima modifica.', closed: 'Questo link non è più attivo. Chiedi un link nuovo a chi organizza.', loadError: 'Non riesco a caricare le spese: riprova.', invalid: 'Controlla che ogni persona e ogni spesa abbia nome e importo.', unsaved: 'Hai modifiche non salvate.',
   limit: 'Hai raggiunto il numero massimo di voci.',
 };
 type SplitCopy = typeof it;
@@ -23,6 +25,8 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
     getsBack: 'gets back', owes: 'owes', even: 'even',
     settle: 'To settle up', settleLine: '{from} gives {amount} to {to}', markSettled: 'Mark as done', allSettled: 'Everyone is even.',
     transfers: 'Repayments made', from: 'Who gave', to: 'To whom', addTransfer: 'Add repayment',
+    shareTitle: 'Invite the group', shareHint: 'Anyone with the link sees and updates only the shared expenses, without an account. Share it only with the group.', createLink: 'Create the group link', copyLink: 'Copy link', copied: 'Link copied', disableLink: 'Turn off the link', enableLink: 'Turn the link back on', rotateLink: 'Create a new link (the old one stops working)', linkOff: 'The link is turned off.', shareError: 'That did not work: please try again.',
+    pageTitle: 'Group shared expenses', save: 'Save expenses', saving: 'Saving…', saved: 'Saved', conflict: 'Someone just saved: the expenses were reloaded, please redo your last change.', closed: 'This link is no longer active. Ask the organiser for a new one.', loadError: 'Could not load the expenses: please try again.', invalid: 'Check that every person and expense has a name and amount.', unsaved: 'You have unsaved changes.',
     limit: 'You have reached the maximum number of items.',
   },
   fr: {
@@ -34,6 +38,8 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
     getsBack: 'doit recevoir', owes: 'doit donner', even: 'à l’équilibre',
     settle: 'Pour équilibrer les comptes', settleLine: '{from} donne {amount} à {to}', markSettled: 'Marquer comme fait', allSettled: 'Tout le monde est à l’équilibre.',
     transfers: 'Remboursements effectués', from: 'Qui a donné', to: 'À qui', addTransfer: 'Ajouter un remboursement',
+    shareTitle: 'Inviter le groupe', shareHint: 'Qui a le lien voit et met à jour seulement les dépenses partagées, sans compte. Partagez-le seulement avec le groupe.', createLink: 'Créer le lien du groupe', copyLink: 'Copier le lien', copied: 'Lien copié', disableLink: 'Désactiver le lien', enableLink: 'Réactiver le lien', rotateLink: 'Créer un nouveau lien (l’ancien ne marche plus)', linkOff: 'Le lien est désactivé.', shareError: 'Échec : réessayez.',
+    pageTitle: 'Dépenses partagées du groupe', save: 'Enregistrer les dépenses', saving: 'Enregistrement…', saved: 'Enregistré', conflict: 'Quelqu’un vient d’enregistrer : les dépenses ont été rechargées, refaites votre dernière modification.', closed: 'Ce lien n’est plus actif. Demandez un nouveau lien à l’organisateur.', loadError: 'Impossible de charger les dépenses : réessayez.', invalid: 'Vérifiez que chaque personne et dépense a un nom et un montant.', unsaved: 'Modifications non enregistrées.',
     limit: 'Vous avez atteint le nombre maximal d’éléments.',
   },
   es: {
@@ -45,6 +51,8 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
     getsBack: 'debe recibir', owes: 'debe dar', even: 'en paz',
     settle: 'Para cuadrar las cuentas', settleLine: '{from} da {amount} a {to}', markSettled: 'Marcar como hecho', allSettled: 'Estáis todos en paz.',
     transfers: 'Reembolsos hechos', from: 'Quién dio', to: 'A quién', addTransfer: 'Añadir reembolso',
+    shareTitle: 'Invitar al grupo', shareHint: 'Quien tenga el enlace ve y actualiza solo los gastos compartidos, sin cuenta. Compártelo solo con el grupo.', createLink: 'Crear el enlace del grupo', copyLink: 'Copiar enlace', copied: 'Enlace copiado', disableLink: 'Desactivar el enlace', enableLink: 'Reactivar el enlace', rotateLink: 'Crear un enlace nuevo (el anterior deja de funcionar)', linkOff: 'El enlace está desactivado.', shareError: 'No se pudo: inténtalo de nuevo.',
+    pageTitle: 'Gastos compartidos del grupo', save: 'Guardar gastos', saving: 'Guardando…', saved: 'Guardado', conflict: 'Alguien acaba de guardar: los gastos se han recargado, repite tu último cambio.', closed: 'Este enlace ya no está activo. Pide uno nuevo a quien organiza.', loadError: 'No se pudieron cargar los gastos: inténtalo de nuevo.', invalid: 'Comprueba que cada persona y gasto tenga nombre e importe.', unsaved: 'Tienes cambios sin guardar.',
     limit: 'Has alcanzado el número máximo de elementos.',
   },
   de: {
@@ -56,6 +64,8 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
     getsBack: 'bekommt', owes: 'schuldet', even: 'ausgeglichen',
     settle: 'Zum Ausgleichen', settleLine: '{from} gibt {to} {amount}', markSettled: 'Als erledigt markieren', allSettled: 'Alle sind ausgeglichen.',
     transfers: 'Erfolgte Rückzahlungen', from: 'Wer gegeben hat', to: 'An wen', addTransfer: 'Rückzahlung hinzufügen',
+    shareTitle: 'Gruppe einladen', shareHint: 'Wer den Link hat, sieht und ändert nur die geteilten Ausgaben, ohne Konto. Teilt ihn nur mit der Gruppe.', createLink: 'Gruppenlink erstellen', copyLink: 'Link kopieren', copied: 'Link kopiert', disableLink: 'Link ausschalten', enableLink: 'Link wieder einschalten', rotateLink: 'Neuen Link erstellen (der alte funktioniert nicht mehr)', linkOff: 'Der Link ist ausgeschaltet.', shareError: 'Hat nicht geklappt: bitte erneut versuchen.',
+    pageTitle: 'Geteilte Ausgaben der Gruppe', save: 'Ausgaben speichern', saving: 'Speichern…', saved: 'Gespeichert', conflict: 'Jemand hat gerade gespeichert: Die Ausgaben wurden neu geladen, bitte die letzte Änderung wiederholen.', closed: 'Dieser Link ist nicht mehr aktiv. Fragt die Organisation nach einem neuen.', loadError: 'Ausgaben konnten nicht geladen werden: bitte erneut versuchen.', invalid: 'Prüft, dass jede Person und Ausgabe Name und Betrag hat.', unsaved: 'Es gibt ungespeicherte Änderungen.',
     limit: 'Ihr habt die maximale Anzahl an Einträgen erreicht.',
   },
 };
