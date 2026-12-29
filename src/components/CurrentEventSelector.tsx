@@ -91,11 +91,11 @@ export default function CurrentEventSelector() {
     }}>{feedback("retry")}</button>
   </div>;
   if (!payload) return null;
-  const addEvent = <a className="app-button app-button--outline mt-2" href={celebrationPreview ? `/${locale}/anteprima/feste` : `/${locale}/select-event-type?new=1`}>{t("add")}</a>;
-  if (payload.events.length === 0) return <div><p className="text-sm text-muted-fg">{t("none")}</p>{addEvent}</div>;
+  const addEvent = <a className="app-button app-button--outline app-button--sm min-h-10 shrink-0" href={celebrationPreview ? `/${locale}/anteprima/feste` : `/${locale}/select-event-type?new=1`}>{t("add")}</a>;
+  if (payload.events.length === 0) return <div className="flex flex-wrap items-center gap-2"><p className="text-sm text-muted-fg">{t("none")}</p>{addEvent}</div>;
   if (payload.events.length === 1 && payload.status === "RESOLVED") {
     const only = payload.events[0];
-    return <div><p className="text-sm font-semibold text-fg">{only.name || only.eventType}{only.date ? ` · ${only.date.slice(0, 10)}` : ""}</p>{addEvent}</div>;
+    return <div className="flex flex-wrap items-center gap-2"><p className="min-w-0 flex-1 text-sm font-semibold text-fg">{only.name || only.eventType}{only.date ? ` · ${only.date.slice(0, 10)}` : ""}</p>{addEvent}</div>;
   }
 
   const value = payload.currentEvent?.eventId || "";
@@ -132,11 +132,12 @@ export default function CurrentEventSelector() {
   return (
     <div className="min-w-0">
       <label className="block text-sm" htmlFor={id}>{t("change")}</label>
+      <div className="mt-1 flex flex-wrap items-center gap-2">
       <select
         ref={selectRef}
         id={id}
         aria-label={`${t("label")}. ${t("change")}`}
-        className="min-h-10 w-full rounded-xl border border-border bg-card px-3 text-sm font-semibold text-fg shadow-soft-sm focus-ring-sage disabled:cursor-wait disabled:opacity-60"
+        className="min-h-10 min-w-[12rem] flex-1 rounded-xl border border-border bg-card px-3 text-sm font-semibold text-fg shadow-soft-sm focus-ring-sage disabled:cursor-wait disabled:opacity-60"
         value={value}
         disabled={switching}
         onChange={(event) => {
@@ -153,14 +154,15 @@ export default function CurrentEventSelector() {
         ))}
       </select>
       {addEvent}
+      </div>
       {pendingEvent && (
         <div className="fixed inset-0 z-[80] grid place-items-center bg-black/45 p-4" role="presentation">
           <section className="w-full max-w-md rounded-2xl border border-border bg-bg p-5 text-fg shadow-2xl" role="dialog" aria-modal="true" aria-labelledby={`${id}-switch-title`}>
             <h2 id={`${id}-switch-title`} className="text-lg font-semibold">{t("confirmTitle")}</h2>
             <p className="mt-2 text-sm text-muted-fg">{t("confirmDescription", { event: pendingEvent.name || pendingEvent.eventType })}</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button ref={cancelRef} type="button" className="app-button app-button-ghost" disabled={switching} onClick={() => { setPendingEventId(null); requestAnimationFrame(() => selectRef.current?.focus()); }}>{t("cancel")}</button>
-              <button type="button" className="app-button app-button-primary" disabled={switching} onClick={confirmSwitch}>{switching ? t("switching") : t("confirm")}</button>
+              <button ref={cancelRef} type="button" className="app-button app-button--ghost" disabled={switching} onClick={() => { setPendingEventId(null); requestAnimationFrame(() => selectRef.current?.focus()); }}>{t("cancel")}</button>
+              <button type="button" className="app-button app-button--primary" disabled={switching} onClick={confirmSwitch}>{switching ? t("switching") : t("confirm")}</button>
             </div>
           </section>
         </div>

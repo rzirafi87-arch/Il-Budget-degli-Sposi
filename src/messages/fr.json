@@ -647,10 +647,12 @@
         "Dati modificabili in ogni momento",
         "Nessuna installazione richiesta"
       ],
-      "eyebrow": "Votre espace de planification de mariage",
-      "title": "Votre mariage.",
+      "eyebrow": "Une app pour chaque fête",
+      "title": "Votre événement.",
       "highlight": "Tout est sous contrôle.",
-      "description": "Budget, invités, fournisseurs, tâches et documents dans un seul espace organisé, conçu pour vous accompagner jusqu'au grand jour."
+      "events": "Événements à organiser",
+      "more": "et bien d'autres",
+      "description": "Mariage, baptême, anniversaire, remise de diplôme ou voyage entre amis : budget, invités, prestataires et échéances au même endroit, aux couleurs de votre fête."
     },
     "features": {
       "items": [
@@ -695,7 +697,7 @@
       "steps": [
         {
           "title": "Crea il tuo progetto",
-          "description": "Accedi o registrati e inserisci le prime informazioni sul matrimonio."
+          "description": "Connectez-vous ou inscrivez-vous, choisissez le type d'événement et ajoutez les premières informations."
         },
         {
           "title": "Organizza ciò che conta",
@@ -756,8 +758,8 @@
       "description": "Les essentiels à connaître avant de commencer."
     },
     "seo": {
-      "title": "Le Budget des Sposi | Planifiez votre mariage, votre budget et vos invités",
-      "description": "Planifiez votre mariage en un seul endroit : gardez votre budget, vos invités, vos fournisseurs, vos délais et vos documents sous contrôle."
+      "title": "ILMIOBUDGET | Organisez le budget de chaque événement",
+      "description": "Mariage, baptême, anniversaire, remise de diplôme, voyage entre amis et bien d'autres événements : budget, invités, prestataires et échéances au même endroit."
     },
     "nav": {
       "label": "Navigation principale",
@@ -774,9 +776,9 @@
     },
     "preview": {
       "label": "Aperçu du tableau de bord illustratif",
-      "app": "Tableau de bord de mariage",
-      "eyebrow": "Votre espace de travail",
-      "title": "Bonjour futurs mariés",
+      "app": "Tableau de bord de votre événement",
+      "eyebrow": "Votre espace",
+      "title": "Votre fête, bien organisée",
       "budget": "Budget prévu",
       "guests": "Invités confirmés",
       "tasks": "Tâches terminées"

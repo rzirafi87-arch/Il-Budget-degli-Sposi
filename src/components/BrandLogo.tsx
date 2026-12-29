@@ -11,14 +11,14 @@ const SLICE = "M39.6,36L39.6,0A36,36 0 0 1 75.6,36Z";
 const ICON_PIE = "M30.92,33.08L52.43,33.08A21.5,21.5 0 1 1 30.92,11.57Z";
 const ICON_SLICE = "M33.08,30.92L33.08,9.42A21.5,21.5 0 0 1 54.58,30.92Z";
 
-type Props = { className?: string; title?: string };
+type Props = { className?: string; title?: string; sliceColor?: string };
 
 /** Horizontal logo: pie + ilmiobudget. Size it with a height class (width follows). */
-export function BrandLogo({ className, title = BRAND_NAME }: Props) {
+export function BrandLogo({ className, title = BRAND_NAME, sliceColor = "var(--event-primary, #e64a2e)" }: Props) {
   return (
     <svg viewBox="0 0 667.68 99.6" className={className} role="img" aria-label={title} focusable="false">
       <path d={PIE} fill="currentColor" />
-      <path d={SLICE} fill="var(--event-primary, #e64a2e)" />
+      <path d={SLICE} fill={sliceColor} />
       <path d={WORD} fill="currentColor" />
     </svg>
   );
