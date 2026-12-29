@@ -160,7 +160,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
           <div className={row}><dt className="text-sm">{t.committedCosts}</dt><dd className="font-semibold">{money(x.committed)}</dd></div>
           <div className={row}><dt className="text-sm">{t.expectedResult}</dt><dd className="font-semibold">{money(x.result)}</dd></div>
         </dl>
-        <p role="status">{x.missing > 0 ? t.breakEvenMissing.replace('{amount}', money(x.missing)) : t.breakEvenOk}</p>
+        <p className="font-semibold">{x.missing > 0 ? t.breakEvenMissing.replace('{amount}', money(x.missing)) : t.breakEvenOk}</p>
       </>; })()}
       {(d.income ?? []).map((x, i) => { const update = (patch: Partial<Income>) => set({ income: d.income!.map(y => y.id === x.id ? { ...y, ...patch } : y) }); return <div key={x.id} className={row}>
         <label className="grid gap-1">{t.incomeKind} {i + 1}<select className={input} value={x.kind} onChange={e => update({ kind: e.target.value as Income['kind'] })}>{incomeKinds.map(k => <option key={k} value={k}>{t.incomeKinds[k]}</option>)}</select></label>
