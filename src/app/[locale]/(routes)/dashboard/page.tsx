@@ -15,6 +15,7 @@ import { AppButton, AppButtonLink } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { eventLabel } from "@/features/events/celebrations/navigationCopy";
 import PageInfoNote from "@/components/PageInfoNote";
 import { getOnboardingStatus, OnboardingError } from "@/lib/onboardingClient";
 import { onboardingDestination } from "@/lib/onboardingRouting";
@@ -325,7 +326,7 @@ export default function DashboardPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow={t("eyebrow")}
+        eyebrow={eventLabel(locale, effectiveEventType)}
         title={t("title")}
         description={t("description")}
         icon={<LayoutDashboard size={24} aria-hidden />}

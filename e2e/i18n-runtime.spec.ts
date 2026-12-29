@@ -10,7 +10,7 @@ const copy = {
     send: "Invia istruzioni",
     backToLogin: "Torna al login",
     showPassword: "Mostra password",
-    home: ["Il tuo matrimonio.", "Tutto sotto controllo.", "Inizia gratuitamente"],
+    home: ["Il tuo evento.", "Tutto sotto controllo.", "Inizia gratuitamente"],
   },
   en: {
     source: "it",
@@ -21,7 +21,7 @@ const copy = {
     send: "Send instructions",
     backToLogin: "Back to sign in",
     showPassword: "Show password",
-    home: ["Your wedding.", "Everything under control.", "Start for free"],
+    home: ["Your event.", "Everything under control.", "Start for free"],
   },
   es: {
     source: "it",
@@ -32,7 +32,7 @@ const copy = {
     send: "Enviar instrucciones",
     backToLogin: "Volver al acceso",
     showPassword: "Mostrar contraseña",
-    home: ["Tu boda.", "Todo bajo control.", "Empieza gratis"],
+    home: ["Tu evento.", "Todo bajo control.", "Empieza gratis"],
   },
   fr: {
     source: "it",
@@ -43,7 +43,7 @@ const copy = {
     send: "Envoyer les instructions",
     backToLogin: "Retour à la connexion",
     showPassword: "Afficher le mot de passe",
-    home: ["Votre mariage.", "Tout est sous contrôle.", "Commencez gratuitement"],
+    home: ["Votre événement.", "Tout est sous contrôle.", "Commencez gratuitement"],
   },
   de: {
     source: "it",
@@ -54,7 +54,7 @@ const copy = {
     send: "Anweisungen senden",
     backToLogin: "Zurück zur Anmeldung",
     showPassword: "Passwort anzeigen",
-    home: ["Ihre Hochzeit.", "Alles unter Kontrolle.", "Starten Sie kostenlos"],
+    home: ["Ihr Event.", "Alles unter Kontrolle.", "Starten Sie kostenlos"],
   },
 } as const;
 
@@ -175,7 +175,7 @@ test("runtime locale switch preserves route state and loads the selected diction
   await expect(page.locator("html")).toHaveAttribute("data-runtime-locale", locale);
   for (const distinctive of expected.home) await expect(page.locator("body")).toContainText(distinctive);
   if (locale !== "it") {
-    await expect(page.locator("body")).not.toContainText("Il tuo matrimonio. Tutto sotto controllo.");
+    await expect(page.locator("body")).not.toContainText("Il tuo evento. Tutto sotto controllo.");
     await expect(page.locator("body")).not.toContainText("Utilizzabile da smartphone");
   }
 

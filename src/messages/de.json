@@ -2389,8 +2389,8 @@
   },
   "landing": {
     "seo": {
-      "title": "ILMIOBUDGET | Planen Sie Ihre Hochzeit, Ihr Budget und Ihre Gäste",
-      "description": "Planen Sie Ihre Hochzeit an einem Ort: Behalten Sie Ihr Budget, Ihre Gäste, Lieferanten, Fristen und Dokumente unter Kontrolle."
+      "title": "ILMIOBUDGET | Planen Sie das Budget jedes Events",
+      "description": "Hochzeit, Taufe, Geburtstag, Abschlussfeier, Reise mit Freunden und viele weitere Events: Budget, Gäste, Dienstleister und Fristen an einem Ort."
     },
     "nav": {
       "label": "Hauptnavigation",
@@ -2406,10 +2406,12 @@
       "discover": "Sehen Sie, wie es funktioniert"
     },
     "hero": {
-      "eyebrow": "Ihr Raum für die Hochzeitsplanung",
-      "title": "Ihre Hochzeit.",
+      "eyebrow": "Eine App für jedes Fest",
+      "title": "Ihr Event.",
       "highlight": "Alles unter Kontrolle.",
-      "description": "Budget, Gäste, Lieferanten, Aufgaben und Dokumente in einem organisierten Bereich, der Sie bis zum großen Tag unterstützt.",
+      "events": "Events, die Sie planen können",
+      "more": "und viele mehr",
+      "description": "Hochzeit, Taufe, Geburtstag, Abschlussfeier oder Reise mit Freunden: Budget, Gäste, Dienstleister und Fristen an einem Ort, in den Farben Ihres Festes.",
       "proofs": [
         "Utilizzabile da smartphone",
         "Dati modificabili in ogni momento",
@@ -2418,9 +2420,9 @@
     },
     "preview": {
       "label": "Illustrative Dashboard-Vorschau",
-      "app": "Hochzeits-Dashboard",
-      "eyebrow": "Ihr Arbeitsbereich",
-      "title": "Guten Morgen, zukünftiges Brautpaar",
+      "app": "Dashboard Ihres Events",
+      "eyebrow": "Ihr Bereich",
+      "title": "Ihr Fest, gut geplant",
       "budget": "Geplantes Budget",
       "guests": "Bestätigte Gäste",
       "tasks": "Abgeschlossene Aufgaben"
@@ -2471,7 +2473,7 @@
       "steps": [
         {
           "title": "Crea il tuo progetto",
-          "description": "Accedi o registrati e inserisci le prime informazioni sul matrimonio."
+          "description": "Melden Sie sich an oder registrieren Sie sich, wählen Sie die Art des Events und geben Sie die ersten Angaben ein."
         },
         {
           "title": "Organizza ciò che conta",

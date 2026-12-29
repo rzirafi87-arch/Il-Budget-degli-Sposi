@@ -1,4 +1,5 @@
 import { BRAND_NAME } from "@/config/brand";
+import { BrandLogo } from "@/components/BrandLogo";
 import { EVENT_THEMES, eventThemeSlug } from "@/lib/eventThemes";
 
 /**
@@ -17,7 +18,8 @@ export default function EventHero({ title, eventType }: { title: string; eventTy
           <span aria-hidden="true" className="event-hero__shape event-hero__shape--three" />
         </>
       )}
-      <p className="event-hero__brand">{BRAND_NAME}</p>
+      {/* On a coloured band the slice takes the accent, otherwise it would vanish into the background. */}
+      <BrandLogo className="event-hero__logo" title={BRAND_NAME} sliceColor={mood === "calm" ? "var(--event-primary, #e64a2e)" : "var(--event-accent, #ffffff)"} />
       <h1 className="event-hero__title">{title}</h1>
     </div>
   );

@@ -115,7 +115,7 @@ export default function NavTabs() {
                 active ? "text-white shadow-soft-sm" : "hover:bg-muted"
               )}
               style={active
-                ? { background: "var(--accent-sage-700)", borderColor: "var(--accent-sage-700)" }
+                ? { background: "var(--accent-sage-700)", borderColor: "var(--accent-sage-700)", color: "#ffffff" }
                 : { background: "var(--surface-elevated)", borderColor: "var(--border-soft)", color: "var(--text-secondary)" }}
             >
               <Icon size={17} strokeWidth={2} aria-hidden />
@@ -163,7 +163,7 @@ export default function NavTabs() {
                       active ? "text-white" : ""
                     )}
                     style={active
-                      ? { background: "var(--accent-sage-700)" }
+                      ? { background: "var(--accent-sage-700)", color: "#ffffff" }
                       : { background: "var(--surface-primary)", color: "var(--text-secondary)" }}
                   >
                     <span className="flex items-center gap-3">

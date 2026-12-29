@@ -12,7 +12,11 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ComponentType } from "react";
 import PublicMobileMenu from "./PublicMobileMenu";
+import { EVENT_THEMES } from "@/lib/eventThemes";
+import { eventLabel } from "@/features/events/celebrations/navigationCopy";
 
+/** A sample of the events, each in its own colours (src/lib/eventThemes.ts). */
+const SHOWCASE_EVENTS = ["wedding", "baptism", "birthday", "graduation", "anniversary", "friends-trip", "bachelorette-party", "corporate"] as const;
 const featureIcons = [PiggyBank, Users, Store, MapPin, Landmark, CalendarCheck, ClipboardCheck, FileText];
 type Translator = Awaited<ReturnType<typeof getTranslations>>;
 
@@ -56,6 +60,18 @@ export default async function PublicLanding({ locale }: { locale: Locale }) {
               </div>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-muted-fg">
                 {[0, 1, 2].map((index) => <span key={index} className="inline-flex items-center gap-2"><Check size={16} className="text-primary" aria-hidden />{t(`hero.proofs.${index}`)}</span>)}
+              </div>
+              <div className="mt-9">
+                <p className="text-xs font-bold uppercase tracking-[.16em] text-muted-fg">{t("hero.events")}</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {SHOWCASE_EVENTS.map((slug) => (
+                    <li key={slug} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-[var(--surface-primary)] py-1.5 pl-2 pr-3.5 text-sm font-semibold text-fg shadow-soft-sm">
+                      <span aria-hidden className="h-4 w-4 rounded-full" style={{ background: EVENT_THEMES[slug].primary, boxShadow: `inset -5px -5px 0 ${EVENT_THEMES[slug].accent}` }} />
+                      {eventLabel(locale, slug)}
+                    </li>
+                  ))}
+                  <li className="inline-flex min-h-9 items-center px-2 text-sm font-semibold text-muted-fg">{t("hero.more")}</li>
+                </ul>
               </div>
             </div>
             <DashboardPreview t={t} />

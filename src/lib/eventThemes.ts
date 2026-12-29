@@ -47,6 +47,37 @@ export const EVENT_THEMES: Record<string, EventTheme> = {
   fair: t("calm", "#0e7490", "#f59e0b", "#f1f8fa"),
 };
 
+/** Line under the ILMIOBUDGET logo, in Italian. Other languages use the event's name. */
+export const EVENT_SUBTITLES_IT: Record<string, string> = {
+  wedding: "Il Budget degli Sposi",
+  anniversary: "Il budget del vostro anniversario",
+  "engagement-party": "Il budget del fidanzamento",
+  proposal: "Il budget della proposta",
+  baptism: "Il budget del Battesimo",
+  communion: "Il budget della Prima Comunione",
+  confirmation: "Il budget della Cresima",
+  "bar-mitzvah": "Il budget del Bar/Bat Mitzvah",
+  "baby-shower": "Il budget del baby shower",
+  "gender-reveal": "Il budget del gender reveal",
+  graduation: "Il budget della tua laurea",
+  fifty: "Il budget dei tuoi 50 anni",
+  retirement: "Il budget della festa di pensione",
+  birthday: "Il budget del tuo compleanno",
+  eighteenth: "Il budget dei tuoi 18 anni",
+  "bachelor-party": "Il budget dell'addio al celibato",
+  "bachelorette-party": "Il budget dell'addio al nubilato",
+  quinceanera: "Il budget della Quinceañera",
+  "club-night": "Il budget della serata",
+  concert: "Il budget del concerto",
+  "friends-trip": "Il budget del viaggio",
+  "food-festival": "Il budget della sagra",
+  "historical-reenactment": "Il budget della rievocazione",
+  corporate: "Il budget dell'evento aziendale",
+  "charity-gala": "Il budget del gala",
+  "municipal-event": "Il budget dell'evento del Comune",
+  fair: "Il budget della fiera",
+};
+
 export function eventThemeSlug(value: string | null | undefined): string | null {
   if (!value) return null;
   let decoded = value;
@@ -69,7 +100,11 @@ export function eventThemeCss(slug: string | null): string {
   // Solid colour behind the text; the accent appears only as shapes (see .event-hero in globals.css).
   const hero = mood === "calm" ? "var(--surface-primary)" : p;
   const heroFg = mood === "calm" ? "var(--text-primary)" : "#ffffff";
-  const base = `:root{--event-primary:${p};--event-accent:${a};--event-hero-bg:${hero};--event-hero-fg:${heroFg};${MOOD_VARS[mood]}}`;
+  // Page titles (PageHeader on every app page) follow the same mood as the event band.
+  const header = mood === "calm"
+    ? `--event-header-bg:var(--surface-primary);--event-header-fg:var(--text-primary);--event-header-muted:var(--text-muted);--event-header-eyebrow:var(--accent-sage-700);--event-header-mark:inset 0 4px 0 ${p};`
+    : `--event-header-bg:${mood === "dynamic" ? `radial-gradient(circle at calc(100% + 1.75rem) -1.75rem, ${a} 0 5.25rem, transparent 5.3rem), ${p}` : p};--event-header-fg:#ffffff;--event-header-muted:rgba(255,255,255,0.9);--event-header-eyebrow:rgba(255,255,255,0.92);--event-header-mark:${mood === "balanced" ? `inset 0 -6px 0 ${a}` : "none"};--event-header-border:transparent;--event-header-chip-bg:rgba(255,255,255,0.18);--event-header-chip-fg:#ffffff;--event-header-action-bg:#ffffff;--event-header-action-fg:${p};--event-header-pad-right:${mood === "dynamic" ? "5.5rem" : "1.5rem"};`;
+  const base = `:root{--event-primary:${p};--event-accent:${a};--event-hero-bg:${hero};--event-hero-fg:${heroFg};${MOOD_VARS[mood]}${header}}`;
   // The wedding palette is the app's hand-tuned default (globals.css): written out so it
   // also wins over another event's style earlier on the page.
   if (slug === "wedding") return base + WEDDING_DEFAULTS;
