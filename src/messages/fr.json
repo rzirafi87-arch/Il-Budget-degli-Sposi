@@ -334,7 +334,7 @@
   "emailAriaLabel": "Entrez votre email",
   "subscribeBtn": "S'abonner",
   "thankYouMsg": "Merci pour votre inscription ! Vérifiez votre email.",
-  "aboutTitle": "Budget de Mariage",
+  "aboutTitle": "ILMIOBUDGET",
   "aboutDesc": "La plateforme italienne pour planifier le budget de votre mariage. Simple, complète et gratuite.",
   "toolsTitle": "Outils",
   "expenses": "Gestion des Dépenses",
@@ -732,7 +732,7 @@
     "faq": {
       "items": [
         {
-          "question": "Cos'è Il Budget degli Sposi?",
+          "question": "Cos'è ILMIOBUDGET?",
           "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio."
         },
         {
@@ -1680,7 +1680,7 @@
       "s14": {
         "title": "14. Contacts du responsable de la confidentialité",
         "p1": "Pour toute question ou demande relative à la confidentialité :",
-        "authName": "Responsable de la confidentialité — Il Budget degli Sposi",
+        "authName": "Responsable de la confidentialité — ILMIOBUDGET",
         "email": "E-mail : Privacy@ilbudgetdeglisposi.it"
       },
       "s15": {
@@ -1698,7 +1698,7 @@
       },
       "s2": {
         "title": "2. Description des services",
-        "p1": "Il Budget degli Sposi est une plateforme en ligne gratuite qui vous permet de :",
+        "p1": "ILMIOBUDGET est une plateforme en ligne gratuite qui vous permet de :",
         "items": {
           "i1": "Planifiez et gérez votre budget de mariage",
           "i2": "Suivre les dépenses et les revenus",
@@ -2542,7 +2542,7 @@
     "emailAriaLabel": "Entrez votre email",
     "subscribeBtn": "S'abonner",
     "thankYouMsg": "Merci de vous être abonné ! Vérifiez votre courrier électronique.",
-    "aboutTitle": "Budget de mariage",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "La plateforme italienne pour planifier votre budget de mariage. Simple, complet et gratuit.",
     "toolsTitle": "Outils",
     "expenses": "Gestion des dépenses",
@@ -2747,7 +2747,7 @@
       "logout": "Se déconnecter",
       "loggingOut": "Déconnexion…",
       "logoutFailed": "Impossible de vous déconnecter. Réessayez.",
-      "brandName": "Budget de Mariage",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Idée de Budget",
       "openSettings": "Ouvrir les paramètres",
       "settings": "Paramètres",
