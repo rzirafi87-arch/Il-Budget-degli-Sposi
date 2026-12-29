@@ -9,7 +9,7 @@ import { AppButton } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getUserCountrySafe } from "@/constants/geo";
+import { GEO, getUserCountrySafe } from "@/constants/geo";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import { getPageImages } from "@/lib/pageImages";
 import type { CatalogSearchResult } from "@/lib/catalogSearch";
@@ -187,7 +187,8 @@ export default function ChiesePage() {
     }
   }
 
-  const locationOptions = useMemo(() => Array.from(new Set(churches.map((church) => church.region).filter(Boolean))).sort(), [churches]);
+  // Every region of the country, plus any other region found in the current results.
+  const locationOptions = useMemo(() => Array.from(new Set([...(GEO[country]?.regions.map((item) => item.name) ?? []), ...churches.map((church) => church.region).filter(Boolean)])).sort((a, b) => a.localeCompare(b)), [churches, country]);
   const churchDecision = Object.values(saved).some((item) => item.selected) ? "selected" : "undecided";
 
   return (
