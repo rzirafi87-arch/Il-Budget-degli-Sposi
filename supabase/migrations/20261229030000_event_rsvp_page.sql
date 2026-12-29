@@ -100,7 +100,8 @@ begin
   end if;
   v_adults := (p_payload->>'adults')::numeric;
   v_children := (p_payload->>'children')::numeric;
-  v_dietary := btrim(regexp_replace(p_payload->>'dietary', '[[:cntrl:]]', ' ', 'g'));
+  -- Someone who is not coming has no meal: allergies are kept only for guests who attend.
+  v_dietary := case when v_attending then btrim(regexp_replace(p_payload->>'dietary', '[[:cntrl:]]', ' ', 'g')) else '' end;
   v_message := btrim(regexp_replace(p_payload->>'message', '[[:cntrl:]]', ' ', 'g'));
   if length(v_name) not between 1 and 120 or length(v_dietary) > 300 or length(v_message) > 500
     or v_children not between 0 and 20

@@ -40,12 +40,12 @@ export default function EventRsvp({ eventId, locale, onReplies }: { eventId: str
     <h2 id="event-rsvp-title" className="text-xl font-semibold">{t.sectionTitle}</h2>
     <p className="text-sm">{t.sectionIntro}</p>
     <p className="text-sm">{t.notGroupLink}</p>
-    {!state.link && <button type="button" disabled={busy} className="app-button app-button-primary min-h-11" onClick={() => void action('create')}>{t.createLink}</button>}
+    {!state.link && <button type="button" disabled={busy} className="app-button app-button--primary min-h-11" onClick={() => void action('create')}>{t.createLink}</button>}
     {state.link && <div className="space-y-2">
       {state.link.enabled
         ? <><input readOnly aria-label={t.copyLink} className="app-input min-h-11 w-full text-sm" value={url} onFocus={(e) => e.currentTarget.select()} />
           <div className="flex flex-wrap gap-2">
-            <a className="app-button app-button-primary min-h-11" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(fill(t.whatsappText, { url }))}`}>{t.whatsapp}</a>
+            <a className="app-button app-button--primary min-h-11" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(fill(t.whatsappText, { url }))}`}>{t.whatsapp}</a>
             <button type="button" disabled={busy} className="app-button app-button--outline min-h-11" onClick={() => { void navigator.clipboard?.writeText(url).then(() => setCopied(true)); }}>{copied ? t.copied : t.copyLink}</button>
             <a className="app-button app-button--outline min-h-11" target="_blank" rel="noopener noreferrer" href={url}>{t.open}</a>
             <button type="button" disabled={busy} className="app-button app-button--outline min-h-11" title={t.rotateHint} onClick={() => void action('rotate')}>{t.rotate}</button>

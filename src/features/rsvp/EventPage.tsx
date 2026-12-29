@@ -50,7 +50,7 @@ export default function EventPage({ token, locale }: { token: string; locale: st
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError('');
-    const body: Reply = { ...reply, name: reply.name.trim(), adults: reply.attending ? reply.adults : 0, children: reply.attending ? reply.children : 0 };
+    const body: Reply = { ...reply, name: reply.name.trim(), adults: reply.attending ? reply.adults : 0, children: reply.attending ? reply.children : 0, dietary: reply.attending ? reply.dietary.trim() : '' };
     if (!info?.ceremony) delete body.ceremonyAttending;
     if (!body.name || (body.attending && body.adults < 1) || (info?.ceremony && typeof body.ceremonyAttending !== 'boolean')) { setError(t.invalid); return; }
     setBusy(true);
@@ -99,7 +99,7 @@ export default function EventPage({ token, locale }: { token: string; locale: st
       <p className="text-sm">{t.privacy}</p>
       {error && <p role="alert" className="font-semibold text-red-700">{error}</p>}
       {done && saved && <p role="status" className="rounded-xl bg-sage-50 p-3 font-semibold">{saved.reply.attending ? fill(t.thanksYes, { name: saved.reply.name, count }) : fill(t.thanksNo, { name: saved.reply.name })} {t.changeHint}</p>}
-      <button type="submit" disabled={busy} className="app-button app-button-primary min-h-11 w-full">{busy ? t.sending : saved ? t.update : t.send}</button>
+      <button type="submit" disabled={busy} className="app-button app-button--primary min-h-11 w-full">{busy ? t.sending : saved ? t.update : t.send}</button>
     </form>
     {info.replyContact && <p className="break-words text-sm">{fill(t.contact, { contact: info.replyContact })}</p>}
     <p className="text-center text-xs"><a className="underline" href={`/${locale}`}>{t.poweredBy}</a></p>

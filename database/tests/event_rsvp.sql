@@ -29,6 +29,7 @@ begin
  r2:=public.submit_event_rsvp(tok,(r->>'responseId')::uuid,h,'{"name":"Anna Rossi","attending":false,"adults":0,"children":0,"dietary":"","message":"Purtroppo no"}');
  if (select count(*) from public.guests where event_id=bday)<>1 or (select attending from public.guests where id=known) then raise exception 'RSVP_EDIT_WRONG';end if;
  if (select count(*) from public.event_rsvp_responses where event_id=bday)<>1 then raise exception 'RSVP_EDIT_DUPLICATED';end if;
+ if (select allergies_intolerances from public.guests where id=known)<>'' then raise exception 'RSVP_DECLINE_KEEPS_DIETARY';end if;
  -- Another device cannot change it.
  begin perform public.submit_event_rsvp(tok,(r->>'responseId')::uuid,h2,'{"name":"X","attending":false,"adults":0,"children":0,"dietary":"","message":""}');
   raise exception 'RSVP_FOREIGN_EDIT_ACCEPTED'; exception when sqlstate '42501' then null; end;
