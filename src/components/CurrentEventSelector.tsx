@@ -159,8 +159,8 @@ export default function CurrentEventSelector() {
             <h2 id={`${id}-switch-title`} className="text-lg font-semibold">{t("confirmTitle")}</h2>
             <p className="mt-2 text-sm text-muted-fg">{t("confirmDescription", { event: pendingEvent.name || pendingEvent.eventType })}</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button ref={cancelRef} type="button" className="app-button app-button-ghost" disabled={switching} onClick={() => { setPendingEventId(null); requestAnimationFrame(() => selectRef.current?.focus()); }}>{t("cancel")}</button>
-              <button type="button" className="app-button app-button-primary" disabled={switching} onClick={confirmSwitch}>{switching ? t("switching") : t("confirm")}</button>
+              <button ref={cancelRef} type="button" className="app-button app-button--ghost" disabled={switching} onClick={() => { setPendingEventId(null); requestAnimationFrame(() => selectRef.current?.focus()); }}>{t("cancel")}</button>
+              <button type="button" className="app-button app-button--primary" disabled={switching} onClick={confirmSwitch}>{switching ? t("switching") : t("confirm")}</button>
             </div>
           </section>
         </div>

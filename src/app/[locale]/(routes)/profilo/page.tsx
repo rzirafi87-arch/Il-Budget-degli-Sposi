@@ -152,7 +152,7 @@ export default function ProfilePage() {
         </select>
       </label>
       <button
-        className="app-button app-button-primary"
+        className="app-button app-button--primary"
         disabled={busy || !name.trim()}
         onClick={save}
       >
@@ -201,7 +201,7 @@ export default function ProfilePage() {
         </label>
         {deletionPending ? (
           <button
-            className="app-button app-button-ghost"
+            className="app-button app-button--ghost"
             disabled={busy}
             onClick={cancelDeletion}
           >
