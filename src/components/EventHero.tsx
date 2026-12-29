@@ -18,8 +18,12 @@ export default function EventHero({ title, eventType }: { title: string; eventTy
           <span aria-hidden="true" className="event-hero__shape event-hero__shape--three" />
         </>
       )}
-      {/* On a coloured band the slice takes the accent, otherwise it would vanish into the background. */}
-      <BrandLogo className="event-hero__logo" title={BRAND_NAME} sliceColor={mood === "calm" ? "var(--event-primary, #e64a2e)" : "var(--event-accent, #ffffff)"} />
+      {/* On a coloured band the logo uses the hero colours from eventThemes.ts, otherwise "mio" and the slice would vanish. */}
+      {mood === "calm" ? (
+        <BrandLogo className="event-hero__logo" title={BRAND_NAME} />
+      ) : (
+        <BrandLogo className="event-hero__logo" title={BRAND_NAME} accentColor="var(--event-logo-hero, #ffffff)" inkColor="var(--event-logo-hero-ink, #ffffff)" />
+      )}
       <h1 className="event-hero__title">{title}</h1>
     </div>
   );
