@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       return error ? json({ error: 'CATALOG_READ_FAILED' }, 503) : json({ eventId: currentEvent.eventId, results: data });
     }
     const { data, error } = await db.rpc('read_celebration_workspace', { p_event: currentEvent.eventId, p_actor: userId });
-    return error || data?.eventId !== currentEvent.eventId ? json({ error: 'WORKSPACE_READ_FAILED' }, 503) : json(data);
+    return error || data?.eventId !== currentEvent.eventId ? json({ error: 'WORKSPACE_READ_FAILED' }, 503) : json({ ...data, country: currentEvent.country });
   } catch (error) { return financialErrorResponse(error); }
 }
 export async function POST(req: NextRequest) {

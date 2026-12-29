@@ -4,13 +4,14 @@ import { PrivateEventPreviewProvider } from "@/components/PrivateEventPreview";
 import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import EventModuleGuard from "@/components/EventModuleGuard";
+import EventThemeStyle from "@/components/EventThemeStyle";
 import ConsentAwareAnalytics from "@/components/ConsentAwareAnalytics";
 import { OrganizationSchema, WebsiteSchema } from "@/components/StructuredData";
 import { BRAND_NAME, getSiteUrl } from "@/config/brand";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { getOpenGraphLocale } from "@/i18n/localeFormat";
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages as getIntlMessages, getTranslations } from "next-intl/server";
 import "../globals.css";
@@ -94,11 +95,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const locale = resolveLocale(rawLocale);
   const messages = await getIntlMessages({ locale });
   if (!messages || Object.keys(messages).length === 0) throw new Error(`Missing translations for locale ${locale}`);
+  // Server-side first paint with the saved event's colours; the client keeps it in sync.
+  const savedEventType = (await cookies()).get("eventType")?.value ?? null;
 
   return (
     <>
       <WebsiteSchema />
       <OrganizationSchema />
+      <EventThemeStyle initialType={savedEventType} />
       <ThemeProvider>
         <AppSettingsProvider initialLocale={locale}>
           <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Rome">
