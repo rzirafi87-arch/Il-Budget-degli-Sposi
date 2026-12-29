@@ -2,7 +2,6 @@ import { isCelebrationType } from '@/features/events/celebrations/model';
 import { notFound } from 'next/navigation';
 import CelebrationHub from '@/features/events/celebrations/CelebrationHub';
 import { privateEventPreviewEnabled } from '@/lib/privateEventPreview';
-import EventThemeStyle from '@/components/EventThemeStyle';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Anteprima feste', robots: { index: false, follow: false } };
@@ -17,9 +16,9 @@ export default async function CelebrationPreview({ params, searchParams }: {
   const { locale } = await params;
   const { eventId, type } = await searchParams;
   if (eventId === undefined && (type === undefined || isCelebrationType(type))) {
-    return <><EventThemeStyle initialType={type ?? null} fixed /><CelebrationHub locale={locale} initialType={type} /></>;
+    return <CelebrationHub locale={locale} initialType={type} />;
   }
   if (!eventId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId)
     || !isCelebrationType(type)) notFound();
-  return <><EventThemeStyle initialType={type} fixed /><CelebrationHub eventId={eventId} eventType={type} locale={locale} /></>;
+  return <CelebrationHub eventId={eventId} eventType={type} locale={locale} />;
 }
