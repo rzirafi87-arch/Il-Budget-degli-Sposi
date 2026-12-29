@@ -395,6 +395,26 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
   line-height: 1.65;
 }
 
+/* Page title band in the chosen event's mood (variables written by src/lib/eventThemes.ts).
+   Without an event the header keeps the plain look above. */
+.app-page-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--event-header-bg, transparent);
+  color: var(--event-header-fg, inherit);
+  box-shadow: var(--event-header-mark, none);
+}
+:root:has(style[data-event-theme]:not([data-event-theme="none"])) .app-page-header {
+  padding: 1.35rem var(--event-header-pad-right, 1.5rem) 1.45rem 1.5rem;
+  border: 1px solid var(--event-header-border, var(--border-soft));
+  border-radius: var(--event-radius, var(--radius-lg));
+}
+.app-page-header .app-page-title { color: var(--event-header-fg, var(--text-primary)); }
+.app-page-header .app-page-description { color: var(--event-header-muted, var(--text-muted)); }
+.app-page-header .app-eyebrow { color: var(--event-header-eyebrow, var(--accent-sage-700)); }
+.app-page-header .app-page-header__icon { background: var(--event-header-chip-bg, var(--accent-sage-200)); color: var(--event-header-chip-fg, var(--accent-sage-700)); }
+.app-page-header .app-button--primary { background: var(--event-header-action-bg, var(--primary)); color: var(--event-header-action-fg, var(--primary-fg)); }
+
 .app-page-header__icon {
   display: inline-flex;
   width: 2.75rem;
@@ -957,6 +977,8 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
   text-transform: uppercase;
   opacity: 0.88;
 }
+.event-hero__logo { position: relative; display: block; height: 1.35rem; width: auto; color: inherit; }
+.event-hero[data-mood="calm"] .event-hero__logo { color: var(--text-primary); }
 .event-hero[data-mood="calm"] .event-hero__brand { color: var(--accent-sage-700); opacity: 1; }
 .event-hero__title {
   position: relative;
@@ -1026,3 +1048,18 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
 }
 .event-hero__shape { animation: none; }
 }
+
+/* Bar under the app header to go back to the list of events or switch event */
+.event-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--event-radius, var(--radius-lg));
+  background: var(--surface-primary);
+}
+.event-switcher__select { min-width: 0; flex: 0 1 30rem; }
+@media (max-width: 640px) { .event-switcher__select { flex-basis: 100%; } }
