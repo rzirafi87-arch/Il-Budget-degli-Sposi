@@ -35,7 +35,7 @@ async function deliveredConfirmation(startedAt: number, recipient: string, expec
     requireDelivered: true,
     requireLink: true,
     startedAt,
-    subject: "Conferma il tuo account – Il Budget degli Sposi",
+    subject: "Conferma il tuo account – ILMIOBUDGET",
     timeoutMs: 120_000,
   });
   const rawLinks = transactionalEmailLinks(message.body);

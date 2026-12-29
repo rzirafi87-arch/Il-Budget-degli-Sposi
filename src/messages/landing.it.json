@@ -1,7 +1,7 @@
 {
   "landing": {
     "seo": {
-      "title": "Il Budget degli Sposi | Organizza matrimonio, budget e invitati",
+      "title": "ILMIOBUDGET | Organizza matrimonio, budget e invitati",
       "description": "Organizza il matrimonio in un unico spazio: budget, invitati, fornitori, scadenze e documenti sempre sotto controllo."
     },
     "nav": { "label": "Navigazione principale", "skip": "Vai al contenuto", "features": "Funzionalità", "how": "Come funziona", "benefits": "Perché usarlo", "openMenu": "Apri il menu" },
@@ -45,7 +45,7 @@
     "faq": {
       "title": "Domande frequenti", "description": "Le informazioni essenziali prima di iniziare.",
       "items": [
-        { "question": "Cos'è Il Budget degli Sposi?", "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio." },
+        { "question": "Cos'è ILMIOBUDGET?", "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio." },
         { "question": "Devo installare qualcosa?", "answer": "No. Puoi utilizzarla direttamente dal browser su computer, tablet e smartphone." },
         { "question": "Posso modificare i dati dopo averli inseriti?", "answer": "Sì. Le informazioni del progetto possono essere aggiornate durante tutta l'organizzazione." },
         { "question": "Posso gestire budget e invitati nello stesso posto?", "answer": "Sì. Budget, invitati e le altre aree disponibili fanno parte dello stesso spazio di lavoro." },

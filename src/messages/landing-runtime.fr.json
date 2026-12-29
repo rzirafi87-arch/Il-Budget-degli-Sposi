@@ -35,7 +35,7 @@
     },
     "faq": {
       "items": [
-        { "question": "Qu’est-ce que Il Budget degli Sposi ?", "answer": "C’est une application web qui permet d’organiser le budget, les invités, les tâches, les prestataires et les documents liés à votre mariage." },
+        { "question": "Qu’est-ce que ILMIOBUDGET ?", "answer": "C’est une application web qui permet d’organiser le budget, les invités, les tâches, les prestataires et les documents liés à votre mariage." },
         { "question": "Dois-je installer quelque chose ?", "answer": "Non. Vous pouvez l’utiliser directement dans le navigateur sur ordinateur, tablette et smartphone." },
         { "question": "Puis-je modifier les informations plus tard ?", "answer": "Oui. Les informations du projet peuvent être mises à jour pendant toute la préparation." },
         { "question": "Puis-je gérer le budget et les invités au même endroit ?", "answer": "Oui. Le budget, les invités et les autres espaces disponibles font partie du même espace de travail." },

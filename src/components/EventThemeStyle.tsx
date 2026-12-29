@@ -5,7 +5,7 @@ import { eventThemeCss, eventThemeSlug } from "@/lib/eventThemes";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-/** Pages that keep the neutral BudgetEvento look whatever event was chosen last. */
+/** Pages that keep the neutral ILMIOBUDGET look whatever event was chosen last. */
 const NEUTRAL_PREFIXES = ["/select-event-type", "/select-event", "/select-language", "/select-country", "/welcome", "/auth", "/wizard"];
 
 export function isNeutralThemePath(pathname: string | null): boolean {

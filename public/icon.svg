@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Il Budget degli Sposi">
-  <rect width="64" height="64" rx="16" fill="#456f5c"/>
-  <path d="M19 16h15c9 0 14 4 14 11 0 4-2 7-6 9 5 1 8 5 8 10 0 8-6 12-16 12H19V16Zm10 9v8h5c3 0 5-1 5-4s-2-4-5-4h-5Zm0 16v8h6c4 0 6-1 6-4s-2-4-6-4h-6Z" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ilmiobudget"><title>ilmiobudget</title><rect width="1024" height="1024" rx="230.4" fill="#1b2330"/><path d="M497.66,526.34L784.38,526.34A286.72,286.72 0 1 1 497.66,239.62Z" fill="#ffffff"/><path d="M526.34,497.66L526.34,210.94A286.72,286.72 0 0 1 813.06,497.66Z" fill="#e64a2e"/></svg>
