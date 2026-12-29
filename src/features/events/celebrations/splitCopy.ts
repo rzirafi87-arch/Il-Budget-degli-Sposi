@@ -2,7 +2,7 @@ import type { CelebrationLocale } from './model';
 
 const it = {
   title: 'Spese divise', hint: 'Segna chi ha pagato e per chi: l’app calcola chi deve quanto a chi. Nessun pagamento passa dall’app.',
-  friends: 'Chi partecipa', friend: 'Nome', addFriend: 'Aggiungi persona', inUse: 'Non si può rimuovere: compare in una spesa o in un rimborso.',
+  friends: 'Chi partecipa', friend: 'Nome', addFriend: 'Aggiungi partecipante', inUse: 'Non si può rimuovere: compare in una spesa o in un rimborso.',
   expenses: 'Spese del gruppo', description: 'Cosa', amount: 'Importo', paidBy: 'Pagato da', date: 'Data', sharedBy: 'Diviso tra', everyone: 'Tutto il gruppo',
   addExpense: 'Aggiungi spesa', needFriends: 'Aggiungi prima almeno due persone.', remove: 'Rimuovi',
   summary: 'Riepilogo', total: 'Totale speso dal gruppo', paid: 'Ha pagato', share: 'Sua quota', balance: 'Saldo',
@@ -18,7 +18,7 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
   it,
   en: {
     title: 'Shared expenses', hint: 'Record who paid and for whom: the app works out who owes whom. No payment goes through the app.',
-    friends: 'Who is taking part', friend: 'Name', addFriend: 'Add person', inUse: 'Cannot be removed: they appear in an expense or a repayment.',
+    friends: 'Who is taking part', friend: 'Name', addFriend: 'Add participant', inUse: 'Cannot be removed: they appear in an expense or a repayment.',
     expenses: 'Group expenses', description: 'What', amount: 'Amount', paidBy: 'Paid by', date: 'Date', sharedBy: 'Split between', everyone: 'Whole group',
     addExpense: 'Add expense', needFriends: 'Add at least two people first.', remove: 'Remove',
     summary: 'Summary', total: 'Total spent by the group', paid: 'Paid', share: 'Their share', balance: 'Balance',
@@ -31,7 +31,7 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
   },
   fr: {
     title: 'Dépenses partagées', hint: 'Notez qui a payé et pour qui : l’app calcule qui doit combien à qui. Aucun paiement ne passe par l’app.',
-    friends: 'Participants', friend: 'Nom', addFriend: 'Ajouter une personne', inUse: 'Impossible à retirer : figure dans une dépense ou un remboursement.',
+    friends: 'Participants', friend: 'Nom', addFriend: 'Ajouter un participant', inUse: 'Impossible à retirer : figure dans une dépense ou un remboursement.',
     expenses: 'Dépenses du groupe', description: 'Quoi', amount: 'Montant', paidBy: 'Payé par', date: 'Date', sharedBy: 'Partagé entre', everyone: 'Tout le groupe',
     addExpense: 'Ajouter une dépense', needFriends: 'Ajoutez d’abord au moins deux personnes.', remove: 'Retirer',
     summary: 'Récapitulatif', total: 'Total dépensé par le groupe', paid: 'A payé', share: 'Sa part', balance: 'Solde',
@@ -44,7 +44,7 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
   },
   es: {
     title: 'Gastos compartidos', hint: 'Apunta quién pagó y para quién: la app calcula quién debe cuánto a quién. Ningún pago pasa por la app.',
-    friends: 'Quién participa', friend: 'Nombre', addFriend: 'Añadir persona', inUse: 'No se puede quitar: aparece en un gasto o en un reembolso.',
+    friends: 'Quién participa', friend: 'Nombre', addFriend: 'Añadir participante', inUse: 'No se puede quitar: aparece en un gasto o en un reembolso.',
     expenses: 'Gastos del grupo', description: 'Qué', amount: 'Importe', paidBy: 'Pagado por', date: 'Fecha', sharedBy: 'Dividido entre', everyone: 'Todo el grupo',
     addExpense: 'Añadir gasto', needFriends: 'Añade primero al menos dos personas.', remove: 'Quitar',
     summary: 'Resumen', total: 'Total gastado por el grupo', paid: 'Ha pagado', share: 'Su parte', balance: 'Saldo',
@@ -57,7 +57,7 @@ const copies: Record<CelebrationLocale, SplitCopy> = {
   },
   de: {
     title: 'Geteilte Ausgaben', hint: 'Tragt ein, wer bezahlt hat und für wen: Die App rechnet aus, wer wem wie viel schuldet. Keine Zahlung läuft über die App.',
-    friends: 'Wer dabei ist', friend: 'Name', addFriend: 'Person hinzufügen', inUse: 'Kann nicht entfernt werden: kommt in einer Ausgabe oder Rückzahlung vor.',
+    friends: 'Wer dabei ist', friend: 'Name', addFriend: 'Teilnehmer hinzufügen', inUse: 'Kann nicht entfernt werden: kommt in einer Ausgabe oder Rückzahlung vor.',
     expenses: 'Ausgaben der Gruppe', description: 'Wofür', amount: 'Betrag', paidBy: 'Bezahlt von', date: 'Datum', sharedBy: 'Geteilt zwischen', everyone: 'Ganze Gruppe',
     addExpense: 'Ausgabe hinzufügen', needFriends: 'Fügt zuerst mindestens zwei Personen hinzu.', remove: 'Entfernen',
     summary: 'Übersicht', total: 'Gesamtausgaben der Gruppe', paid: 'Hat bezahlt', share: 'Eigener Anteil', balance: 'Saldo',
