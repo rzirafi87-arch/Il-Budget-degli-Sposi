@@ -36,7 +36,7 @@ export default async function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <img src={BRAND_LOGO_DATA_URI} width={logoWidth} height={Math.round(logoWidth / BRAND_LOGO_RATIO)} alt={BRAND_NAME} style={{ marginLeft: -17 }} />
+        <img src={BRAND_LOGO_DATA_URI} width={logoWidth} height={Math.round(logoWidth / BRAND_LOGO_RATIO)} alt={BRAND_NAME} style={{ marginLeft: -20 }} />
         <div style={{ marginTop: 40, fontSize: 60, lineHeight: 1.1, color: "#1b2330", maxWidth: 1000, fontWeight: 700 }}>{title}</div>
         <div style={{ marginTop: 20, fontSize: 30, color: "#5b6470" }}>{subtitle}</div>
       </div>
