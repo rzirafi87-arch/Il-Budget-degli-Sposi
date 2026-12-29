@@ -1,0 +1,103 @@
+/**
+ * Colours and atmosphere for each kind of event (proposal approved by Rocco on 29 Dec 2026).
+ * The app keeps one layout; only CSS variables change. Every primary colour keeps
+ * white text at 4.5:1 or more, and the event background stays light so body text keeps its contrast.
+ */
+import { normalizeEventType } from "@/lib/eventTypeCapabilities";
+
+export type EventMood = "calm" | "balanced" | "dynamic";
+export type EventTheme = { mood: EventMood; primary: string; accent: string; background: string };
+
+const t = (mood: EventMood, primary: string, accent: string, background: string): EventTheme => ({ mood, primary, accent, background });
+
+export const EVENT_THEMES: Record<string, EventTheme> = {
+  // Romantico ed elegante
+  wedding: t("calm", "#456f5c", "#c08a8a", "#f7f4ef"),
+  anniversary: t("calm", "#7a3b48", "#b98748", "#f8f1ee"),
+  "engagement-party": t("calm", "#a4566a", "#d9a48f", "#fbf3f3"),
+  proposal: t("calm", "#8a4a66", "#c9a35b", "#faf2f5"),
+  // Spirituale e luminoso
+  baptism: t("calm", "#3f6f91", "#c9a35b", "#f3f7fa"),
+  communion: t("calm", "#7d6535", "#7a9cb8", "#faf7ef"),
+  confirmation: t("calm", "#5e4f86", "#c9a35b", "#f6f4fa"),
+  "bar-mitzvah": t("calm", "#2c5a87", "#c9a35b", "#f3f6fa"),
+  // Tenero e dolce
+  "baby-shower": t("calm", "#3a746b", "#e8b4a0", "#f2f8f6"),
+  "gender-reveal": t("calm", "#a8506f", "#4f86b8", "#f7f5fa"),
+  // Traguardi
+  graduation: t("balanced", "#a11d21", "#2f6b3a", "#fbf6f2"),
+  fifty: t("balanced", "#a35a0b", "#3b3a36", "#fdf8ef"),
+  retirement: t("balanced", "#36667f", "#c9a35b", "#f4f7f6"),
+  // Festa ed energia
+  birthday: t("dynamic", "#c2185b", "#ff9f1c", "#fff6f9"),
+  eighteenth: t("dynamic", "#6d28d9", "#ec4899", "#f7f3ff"),
+  "bachelor-party": t("dynamic", "#c2410c", "#0f766e", "#fff7f0"),
+  "bachelorette-party": t("dynamic", "#be185d", "#f59e0b", "#fff4f8"),
+  quinceanera: t("dynamic", "#a21caf", "#f59e0b", "#fdf4ff"),
+  "club-night": t("dynamic", "#7c3aed", "#22d3ee", "#f6f3ff"),
+  concert: t("dynamic", "#c81e1e", "#facc15", "#fdf5f4"),
+  // Avventura e sapori
+  "friends-trip": t("dynamic", "#0369a1", "#f97362", "#f0f8fd"),
+  "food-festival": t("dynamic", "#b4410f", "#4d7c0f", "#fdf6ef"),
+  "historical-reenactment": t("dynamic", "#6f4320", "#a11d21", "#f7f1e8"),
+  // Professionale e istituzionale
+  corporate: t("calm", "#1f3a5f", "#3fa7a0", "#f5f7fa"),
+  "charity-gala": t("calm", "#1c1917", "#b08d57", "#f8f5ef"),
+  "municipal-event": t("calm", "#24538a", "#2f7d4f", "#f4f6fa"),
+  fair: t("calm", "#0e7490", "#f59e0b", "#f1f8fa"),
+};
+
+export function eventThemeSlug(value: string | null | undefined): string | null {
+  if (!value) return null;
+  let decoded = value;
+  try { decoded = decodeURIComponent(value); } catch { /* keep raw */ }
+  const slug = normalizeEventType(decoded);
+  return EVENT_THEMES[slug] ? slug : null;
+}
+
+const MOOD_VARS: Record<EventMood, string> = {
+  calm: "--event-heading-font:var(--font-serif);--event-heading-weight:600;--event-heading-tracking:0;--event-radius:18px;--event-button-radius:12px;",
+  balanced: "--event-heading-font:var(--font-display);--event-heading-weight:700;--event-heading-tracking:-0.01em;--event-radius:18px;--event-button-radius:12px;",
+  dynamic: "--event-heading-font:var(--font-display);--event-heading-weight:800;--event-heading-tracking:-0.02em;--event-radius:24px;--event-button-radius:999px;",
+};
+
+/** CSS for one event. Colours apply to the light theme only; the dark theme keeps its own palette. */
+export function eventThemeCss(slug: string | null): string {
+  const theme = slug ? EVENT_THEMES[slug] : null;
+  if (!theme) return "";
+  const { primary: p, accent: a, background: bg, mood } = theme;
+  // Solid colour behind the text; the accent appears only as shapes (see .event-hero in globals.css).
+  const hero = mood === "calm" ? "var(--surface-primary)" : p;
+  const heroFg = mood === "calm" ? "var(--text-primary)" : "#ffffff";
+  const base = `:root{--event-primary:${p};--event-accent:${a};--event-hero-bg:${hero};--event-hero-fg:${heroFg};${MOOD_VARS[mood]}}`;
+  // The wedding palette is the app's hand-tuned default (globals.css): written out so it
+  // also wins over another event's style earlier on the page.
+  if (slug === "wedding") return base + WEDDING_DEFAULTS;
+  return [
+    base,
+    `:root:not([data-theme="dark"]){`,
+    `--background:${bg};`,
+    `--surface-elevated:color-mix(in srgb, ${bg} 45%, #ffffff);`,
+    `--surface-muted:color-mix(in srgb, ${p} 6%, ${bg});`,
+    `--surface-highlight:color-mix(in srgb, ${p} 11%, ${bg});`,
+    `--border-soft:color-mix(in srgb, ${p} 16%, #e4ddd5);`,
+    `--accent-sage-700:color-mix(in srgb, ${p} 82%, #000000);`,
+    `--accent-sage-600:${p};`,
+    `--accent-sage-500:color-mix(in srgb, ${p} 85%, #ffffff);`,
+    `--accent-sage-200:color-mix(in srgb, ${p} 15%, #ffffff);`,
+    `--color-sage:${p};`,
+    `--color-sage-light:color-mix(in srgb, ${p} 55%, #ffffff);`,
+    `--accent:${a};`,
+    `}`,
+    // Dark theme: keep its dark surfaces, but buttons and focus rings take the event colour.
+    `:root[data-theme="dark"]{--primary:color-mix(in srgb, ${p} 85%, #111111);--ring:color-mix(in srgb, ${p} 55%, #ffffff);}`,
+  ].join("");
+}
+
+const WEDDING_DEFAULTS = [
+  `:root:not([data-theme="dark"]){`,
+  "--background:#f7f4ef;--surface-elevated:#fcfaf7;--surface-muted:#f0ece6;--surface-highlight:#f6eee8;--border-soft:#e1d9d0;",
+  "--accent-sage-700:#355b4a;--accent-sage-600:#456f5c;--accent-sage-500:#5a836f;--accent-sage-200:#dce9e1;",
+  "--color-sage:#456f5c;--color-sage-light:#8fb49b;--accent:#b69a6a;",
+  "}",
+].join("");
