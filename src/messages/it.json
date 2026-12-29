@@ -1131,7 +1131,7 @@
       "s14": {
         "title": "14. Contatti del Responsabile Privacy",
         "p1": "Per qualsiasi domanda o richiesta sulla privacy:",
-        "authName": "Responsabile Privacy — Il Budget degli Sposi",
+        "authName": "Responsabile Privacy — ILMIOBUDGET",
         "email": "Email: privacy@ilbudgetdeglisposi.it"
       },
       "s15": {
@@ -1149,7 +1149,7 @@
       },
       "s2": {
         "title": "2. Descrizione del Servizio",
-        "p1": "Il Budget degli Sposi è una piattaforma online gratuita che permette di:",
+        "p1": "ILMIOBUDGET è una piattaforma online gratuita che permette di:",
         "items": {
           "i1": "Pianificare e gestire il budget del proprio matrimonio",
           "i2": "Tenere traccia di spese ed entrate",
@@ -2040,7 +2040,7 @@
     "emailAriaLabel": "Inserisci la tua email",
     "subscribeBtn": "Iscriviti",
     "thankYouMsg": "Grazie per esserti iscritto! Controlla la tua email.",
-    "aboutTitle": "Il Budget degli Sposi",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "La piattaforma italiana per pianificare il budget del tuo matrimonio. Semplice, completa e gratuita.",
     "toolsTitle": "Strumenti",
     "expenses": "Gestione Spese",
@@ -2192,7 +2192,7 @@
       "logout": "Esci",
       "loggingOut": "Uscita in corso…",
       "logoutFailed": "Non è stato possibile uscire. Riprova.",
-      "brandName": "Il Budget degli Sposi",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Idea di Budget",
       "openSettings": "Apri impostazioni",
       "settings": "Impostazioni",

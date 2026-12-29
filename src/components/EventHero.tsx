@@ -1,3 +1,4 @@
+import { BRAND_NAME } from "@/config/brand";
 import { EVENT_THEMES, eventThemeSlug } from "@/lib/eventThemes";
 
 /**
@@ -16,7 +17,7 @@ export default function EventHero({ title, eventType }: { title: string; eventTy
           <span aria-hidden="true" className="event-hero__shape event-hero__shape--three" />
         </>
       )}
-      <p className="event-hero__brand">BudgetEvento</p>
+      <p className="event-hero__brand">{BRAND_NAME}</p>
       <h1 className="event-hero__title">{title}</h1>
     </div>
   );
