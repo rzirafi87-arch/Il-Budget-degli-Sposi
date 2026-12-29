@@ -10,7 +10,7 @@ import { AppButton } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getUserCountrySafe } from "@/constants/geo";
+import { GEO, getUserCountrySafe } from "@/constants/geo";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import { getPageImages } from "@/lib/pageImages";
 import type { CatalogSearchResult } from "@/lib/catalogSearch";
@@ -176,7 +176,7 @@ export default function LocationsPage() {
       <label className="space-y-1 text-sm font-semibold"><span>{t("search")}</span><input value={query} onChange={(e) => setQuery(e.target.value)} className="w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
       <label className="space-y-1 text-sm font-semibold"><span>{t("city")}</span><input value={city} onChange={(e) => { setCity(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
       <label className="space-y-1 text-sm font-semibold"><span>{geo("province")}</span><input value={province} onChange={(e) => { setProvince(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
-      <label className="space-y-1 text-sm font-semibold"><span>{geo("region")}</span><input value={region} onChange={(e) => { setRegion(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+      <label className="space-y-1 text-sm font-semibold"><span>{geo("region")}</span><input list="location-regions" value={region} onChange={(e) => { setRegion(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2" /><datalist id="location-regions">{(GEO[country]?.regions ?? []).map((item) => <option key={item.name} value={item.name} />)}</datalist></label>
       <label className="space-y-1 text-sm font-semibold"><span>{t("type")}</span><select value={type} onChange={(e) => { setType(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="">{t("all")}</option>{VENUE_TYPES.map((value) => <option key={value} value={value}>{t(`types.${value}`)}</option>)}</select></label>
       <label className="space-y-1 text-sm font-semibold"><span>{t("verification")}</span><select value={verification} onChange={(e) => { setVerification(e.target.value); setPagination((p) => ({ ...p, page: 1 })); }} className="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="">{t("all")}</option><option value="VERIFIED">{t("verified")}</option><option value="PROBABLE">{t("probable")}</option><option value="TO_CHECK">{t("toCheck")}</option></select></label>
       <AppButton type="submit" className="self-end"><Search size={17} aria-hidden />{t("searchButton")}</AppButton>
