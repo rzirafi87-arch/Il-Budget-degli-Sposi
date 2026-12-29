@@ -19,6 +19,7 @@ const branch52IsolatedSpecs = [
   "baptism-mobile.spec.ts",
   "celebration-lifecycle.spec.ts",
   "celebration-details.spec.ts",
+  "event-rsvp.spec.ts",
   "i18n-runtime.spec.ts",
 ];
 

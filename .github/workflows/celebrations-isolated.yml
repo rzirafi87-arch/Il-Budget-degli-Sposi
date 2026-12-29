@@ -27,6 +27,14 @@ on:
       - 'supabase/migrations/20261228220000_friends_trip_split_expenses.sql'
       - 'database/tests/friends_trip_split.sql'
       - 'supabase/migrations/20261229000000_split_expenses_all_celebrations.sql'
+      - 'supabase/migrations/20261229030000_event_rsvp_page.sql'
+      - 'database/tests/event_rsvp.sql'
+      - 'scripts/rollback/event-rsvp-rollback.sql'
+      - 'src/features/rsvp/**'
+      - 'e2e/event-rsvp.spec.ts'
+      - 'src/app/api/rsvp/**'
+      - 'src/app/api/my/rsvp/**'
+      - 'src/lib/eventRsvp.ts'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
@@ -169,6 +177,11 @@ jobs:
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/organized_events_celebrations.sql
       - name: Verify trip with friends and shared expenses
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/friends_trip_split.sql
+      - name: Verify the event page with online RSVP
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_rsvp.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
@@ -181,6 +194,9 @@ jobs:
         run: npx playwright test --config=playwright.celebrations.config.ts
       - name: Roll the database back with data present and compare with the Production schema
         run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
+          test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_rsvp%'")" = 0
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/seed-before-rollback.sql
           q="select (select count(*) from public.events)||'/'||(select count(*) from public.expenses)||'/'||(select count(*) from public.guests)||'/'||(select count(*) from auth.users)"
           before=$(psql "$LOCAL_DATABASE_URL" -At -c "$q")
