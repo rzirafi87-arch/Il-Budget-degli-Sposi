@@ -1,5 +1,5 @@
 import { celebrationTypes } from "@/features/events/celebrations/model";
-import { EVENT_THEMES, eventThemeCss, eventThemeSlug } from "@/lib/eventThemes";
+import { EVENT_THEMES, contrastRatio, eventLogoColors, eventThemeCss, eventThemeSlug } from "@/lib/eventThemes";
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -38,5 +38,14 @@ describe("event themes", () => {
   it("keeps the wedding palette identical to the app default", () => {
     expect(eventThemeCss("wedding")).toContain("--accent-sage-600:#456f5c");
     expect(eventThemeCss("wedding")).toContain("--background:#f7f4ef");
+  });
+});
+
+describe("ILMIOBUDGET logo colours per event", () => {
+  it.each(Object.entries(EVENT_THEMES))("%s: \"mio\" and the slice stand out on the page and from the dark ink", (_slug, theme) => {
+    const c = eventLogoColors(theme);
+    expect(contrastRatio(c.logo, theme.background)).toBeGreaterThanOrEqual(2.5);
+    expect(contrastRatio(c.logo, "#1b2330")).toBeGreaterThanOrEqual(1.5);
+    if (c.hero !== "#ffffff") expect(contrastRatio(c.hero, theme.primary)).toBeGreaterThanOrEqual(2.5);
   });
 });

@@ -2385,8 +2385,8 @@
   },
   "landing": {
     "seo": {
-      "title": "ILMIOBUDGET | Planifica tu boda, presupuesto e invitados",
-      "description": "Planifica tu boda en un solo lugar: mantén bajo control tu presupuesto, invitados, proveedores, plazos y documentos."
+      "title": "ILMIOBUDGET | Organiza el presupuesto de cada evento",
+      "description": "Boda, bautizo, cumpleaños, graduación, viaje con amigos y muchos otros eventos: presupuesto, invitados, proveedores y plazos en un solo lugar."
     },
     "nav": {
       "label": "Navegación principal",
@@ -2402,10 +2402,12 @@
       "discover": "Mira como funciona"
     },
     "hero": {
-      "eyebrow": "Tu espacio para la planificación de bodas",
-      "title": "Tu boda.",
+      "eyebrow": "Una app para cada celebración",
+      "title": "Tu evento.",
       "highlight": "Todo bajo control.",
-      "description": "Presupuesto, invitados, proveedores, tareas y documentos en un espacio organizado, diseñado para acompañarte hasta el gran día.",
+      "events": "Eventos que puedes organizar",
+      "more": "y muchos más",
+      "description": "Boda, bautizo, cumpleaños, graduación o un viaje con amigos: presupuesto, invitados, proveedores y plazos en un solo lugar, con los colores de tu celebración.",
       "proofs": [
         "Utilizzabile da smartphone",
         "Dati modificabili in ogni momento",
@@ -2414,9 +2416,9 @@
     },
     "preview": {
       "label": "Vista previa ilustrativa del panel",
-      "app": "Panel de control de bodas",
-      "eyebrow": "Tu espacio de trabajo",
-      "title": "Buenos días futuros novios.",
+      "app": "Panel de tu evento",
+      "eyebrow": "Tu espacio",
+      "title": "Tu celebración, en orden",
       "budget": "Presupuesto planificado",
       "guests": "Invitados confirmados",
       "tasks": "Tareas completadas"
@@ -2467,7 +2469,7 @@
       "steps": [
         {
           "title": "Crea il tuo progetto",
-          "description": "Accedi o registrati e inserisci le prime informazioni sul matrimonio."
+          "description": "Inicia sesión o regístrate, elige el tipo de evento y añade los primeros datos."
         },
         {
           "title": "Organizza ciò che conta",

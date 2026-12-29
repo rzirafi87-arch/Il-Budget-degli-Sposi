@@ -10,8 +10,11 @@ import { PrivateEventReturnLink, usePrivateEventPreview } from '@/components/Pri
  */
 export default function EventNavigation() {
   if (!usePrivateEventPreview()) return null;
-  return <div className="mx-auto grid w-full max-w-7xl gap-1 sm:grid-cols-[auto_minmax(0,20rem)] sm:items-end sm:justify-between">
-    <PrivateEventReturnLink />
-    <div className="min-w-0 px-4 sm:py-3"><CurrentEventSelector /></div>
+  // One bar aligned with the page content: back to the list on the left, the switcher on the right.
+  return <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+    <div className="event-switcher">
+      <PrivateEventReturnLink inline />
+      <div className="event-switcher__select"><CurrentEventSelector /></div>
+    </div>
   </div>;
 }
