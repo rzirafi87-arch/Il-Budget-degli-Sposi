@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { CelebrationPlan, CelebrationType } from './model';
-import { approvalCovers, detailKeys, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
+import { approvalCovers, detailKeys, showsSplit, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
 import SplitExpenses from './SplitExpenses';
+import SplitLinkShare from './SplitLinkShare';
 import { emptySplit } from './split';
 
 type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void };
@@ -16,8 +17,9 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function EventDetails({ plan, eventId, eventType, locale, disabled, refreshKey = 0, onChange }: Props) {
   const keys = detailKeys[eventType];
   const t = detailsCopy(locale), d = plan.details ?? {};
+  const split = showsSplit(plan);
   // Split expenses only need the event currency, once someone has been added.
-  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (!!keys?.includes('split') && !!d.split?.people.length);
+  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (split && !!d.split?.people.length);
   const [workspace, setWorkspace] = useState<Workspace | null>(null), [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!needsWorkspace) return;
@@ -31,7 +33,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [eventId, needsWorkspace, refreshKey]);
-  if (!keys) return null;
+  if (!keys && !split) return null;
   const set = (patch: CelebrationDetails) => onChange({ ...d, ...patch });
   const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: workspace?.currency ?? 'EUR' }).format(value);
   const input = 'app-input min-h-11 w-full min-w-0';
@@ -157,7 +159,8 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
         {valid && b.url && <a className="app-button app-button--outline min-h-11 w-fit" href={b.url} target="_blank" rel="noopener noreferrer">{t.openBooking}</a>}
       </>; })()}
     </fieldset>}
-    {keys.includes('split') && <SplitExpenses split={d.split ?? emptySplit()} locale={locale} currency={workspace?.currency ?? 'EUR'} disabled={disabled} onChange={split => set({ split })} />}
+    {split && <SplitExpenses split={d.split ?? emptySplit()} locale={locale} currency={workspace?.currency ?? 'EUR'} disabled={disabled} onChange={split => set({ split })} />}
+    {split && <SplitLinkShare eventId={eventId} locale={locale} disabled={disabled} />}
     {needsWorkspace && failed && <p role="alert">{t.summaryError}</p>}
   </section>;
 }

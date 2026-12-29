@@ -145,7 +145,7 @@ try {
   await rejected(()=>save(id,actor,2,{...p,eventType:'birthday',scenario:'home'}),'EVENT_UNAVAILABLE');checks++;
  }
  // Organised events (20261227120000), applied after the editorial and details migrations.
- for (const file of ['20261226220000_editorial_celebration_checklists.sql','20261227090000_celebration_event_details.sql','20261227120000_organized_events_celebration_support.sql','20261228220000_friends_trip_split_expenses.sql']) await db.exec(await readFile(new URL(`../../supabase/migrations/${file}`,import.meta.url),'utf8'));
+ for (const file of ['20261226220000_editorial_celebration_checklists.sql','20261227090000_celebration_event_details.sql','20261227120000_organized_events_celebration_support.sql','20261228220000_friends_trip_split_expenses.sql','20261229000000_split_expenses_all_celebrations.sql']) await db.exec(await readFile(new URL(`../../supabase/migrations/${file}`,import.meta.url),'utf8'));
  for (const [index,[kind,scenario,other,name]] of [['club-night','hall','aperitif','Festa in discoteca'],['concert','day-out','hall','Concerto'],['fair','hall','weekend','Fiera'],['historical-reenactment','day-out','dinner','Rievocazione storica'],['municipal-event','ceremony','hall','Evento del Comune'],['food-festival','day-out','weekend','Sagra'],['friends-trip','weekend','family','Viaggio con gli amici']].entries()) {
   const id=`99271200-0000-4000-8000-0000000000${String(index+1).padStart(2,'0')}`;
   const p={...plan,eventType:kind,role:'organizer',scenario,celebrantName:'Synthetic'};

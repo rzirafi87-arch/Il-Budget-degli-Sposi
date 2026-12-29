@@ -47,7 +47,7 @@ const newEventCategories = {
 } as const;
 type CategoryKey = typeof partyCategories[number] | typeof preweddingCategories[number] | typeof graduationCategories[number] | typeof communionCategories[number] | typeof confirmationCategories[number] | typeof anniversaryCategories[number] | typeof newEventCategories[keyof typeof newEventCategories][number];
 
-const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
+const labels: Record<CategoryKey | 'honeymoon', Record<CelebrationLocale, string>> = {
   venue: { it: 'Location', en: 'Venue', fr: 'Lieu', es: 'Lugar', de: 'Veranstaltungsort' },
   food: { it: 'Cibo e catering', en: 'Food and catering', fr: 'Repas et traiteur', es: 'Comida y catering', de: 'Essen und Catering' },
   drinks: { it: 'Bevande', en: 'Drinks', fr: 'Boissons', es: 'Bebidas', de: 'Getränke' },
@@ -98,6 +98,7 @@ const labels: Record<CategoryKey, Record<CelebrationLocale, string>> = {
   groceries: { it: 'Spesa e colazioni', en: 'Groceries and breakfasts', fr: 'Courses et petits-déjeuners', es: 'Compra y desayunos', de: 'Einkäufe und Frühstück' },
   nightlife: { it: 'Serate e locali', en: 'Nights out', fr: 'Soirées et sorties', es: 'Noches y locales', de: 'Abende und Ausgehen' },
   insurance: { it: 'Assicurazione di viaggio', en: 'Travel insurance', fr: 'Assurance voyage', es: 'Seguro de viaje', de: 'Reiseversicherung' },
+  honeymoon: { it: 'Viaggio di nozze', en: 'Honeymoon', fr: 'Voyage de noces', es: 'Luna de miel', de: 'Flitterwochen' },
   other: { it: 'Altro', en: 'Other', fr: 'Autre', es: 'Otro', de: 'Sonstiges' },
 };
 
@@ -114,7 +115,7 @@ export function isGuidedCategory(type: CelebrationType, value: string): boolean 
 }
 /** Label for a stored category: guided keys are translated, custom text is returned as typed. */
 export function categoryLabel(value: string, locale: string): string {
-  const entry = Object.hasOwn(labels, value) ? labels[value as CategoryKey] : null;
+  const entry = Object.hasOwn(labels, value) ? labels[value as CategoryKey | 'honeymoon'] : null;
   return entry ? entry[(locale in entry ? locale : 'it') as CelebrationLocale] : value;
 }
 /** Totals by stored category, in the order of first appearance. Quotes and rejected rows are not committed. */

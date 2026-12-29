@@ -1,4 +1,5 @@
 import { emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
+import { showsSplit } from './details';
 import { addPerson, personInUse, settleUp, splitBalances, splitTotal, validSplit, type Split } from './split';
 
 const group: Split = {
@@ -38,10 +39,9 @@ describe('shared expenses between friends', () => {
     expect(personInUse(group, 'c')).toBe(true);
     expect(personInUse(next, 'd')).toBe(false);
   });
-  it('accepts the split only on the events that need it, with the same rules as the database', () => {
-    for (const type of ['friends-trip', 'bachelor-party', 'bachelorette-party', 'birthday', 'club-night', 'concert'] as const) expect([type, parseCelebrationPlan(plan(type, group)).ok]).toEqual([type, true]);
+  it('accepts the split on every celebration, with the same rules as the database', () => {
+    for (const type of ['friends-trip', 'bachelor-party', 'bachelorette-party', 'birthday', 'club-night', 'concert', 'graduation', 'retirement', 'fair'] as const) expect([type, parseCelebrationPlan(plan(type, group)).ok]).toEqual([type, true]);
     expect(parseCelebrationPlan({ ...plan('fifty', group), age: 50 }).ok).toBe(true);
-    for (const type of ['graduation', 'retirement', 'fair'] as const) expect([type, parseCelebrationPlan(plan(type, group)).ok]).toEqual([type, false]);
     for (const bad of [
       { ...group, expenses: [{ ...group.expenses[0], paidBy: 'z' }] },
       { ...group, expenses: [{ ...group.expenses[0], among: ['a', 'a'] }] },
@@ -53,5 +53,14 @@ describe('shared expenses between friends', () => {
       { ...group, transfers: [{ id: 't', from: 'a', to: 'a', amount: 5, date: null }] },
       { people: [], expenses: [] },
     ]) expect([JSON.stringify(bad), validSplit(bad), parseCelebrationPlan(plan('friends-trip', bad)).ok]).toEqual([JSON.stringify(bad), false, false]);
+  });
+  it('shows the split on trips and pre-wedding parties, and when friends organise for the celebrant', () => {
+    const p = (eventType: CelebrationPlan['eventType'], role: CelebrationPlan['role'], details?: CelebrationPlan['details']) => ({ eventType, role, details });
+    expect(showsSplit(p('friends-trip', 'celebrant'))).toBe(true);
+    expect(showsSplit(p('bachelorette-party', 'celebrant'))).toBe(true);
+    expect(showsSplit(p('birthday', 'celebrant'))).toBe(false);
+    expect(showsSplit(p('birthday', 'organizer'))).toBe(true);
+    expect(showsSplit(p('retirement', 'organizer'))).toBe(true);
+    expect(showsSplit(p('graduation', 'celebrant', { split: group }))).toBe(true);
   });
 });
