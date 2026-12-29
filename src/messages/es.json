@@ -354,7 +354,7 @@
   "emailAriaLabel": "Introduce tu correo",
   "subscribeBtn": "Suscribirse",
   "thankYouMsg": "¡Gracias por suscribirte! Revisa tu correo.",
-  "aboutTitle": "Presupuesto de Boda",
+  "aboutTitle": "ILMIOBUDGET",
   "aboutDesc": "La plataforma italiana para planificar el presupuesto de tu boda. Simple, completa y gratuita.",
   "toolsTitle": "Herramientas",
   "expenses": "Gestión de Gastos",
@@ -1477,7 +1477,7 @@
       "s14": {
         "title": "14. Contactos del responsable de privacidad",
         "p1": "Para cualquier pregunta o solicitud de privacidad:",
-        "authName": "Responsable de privacidad — Il Budget degli Sposi",
+        "authName": "Responsable de privacidad — ILMIOBUDGET",
         "email": "Correo electrónico: privacidad@ilbudgetdeglisposi.it"
       },
       "s15": {
@@ -1495,7 +1495,7 @@
       },
       "s2": {
         "title": "2. Descripción del servicio",
-        "p1": "Il Budget degli Sposi es una plataforma en línea gratuita que le permite:",
+        "p1": "ILMIOBUDGET es una plataforma en línea gratuita que le permite:",
         "items": {
           "i1": "Planifica y gestiona el presupuesto de tu boda",
           "i2": "Seguimiento de gastos e ingresos",
@@ -2339,7 +2339,7 @@
     "emailAriaLabel": "Introduce tu correo electrónico",
     "subscribeBtn": "Suscribirse",
     "thankYouMsg": "¡Gracias por suscribirte! Revisa tu correo electrónico.",
-    "aboutTitle": "El presupuesto de los novios",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "La plataforma italiana para planificar el presupuesto de tu boda. Sencilla, completa y gratuita.",
     "toolsTitle": "Herramientas",
     "expenses": "Gestión de Gastos",
@@ -2385,7 +2385,7 @@
   },
   "landing": {
     "seo": {
-      "title": "Il Budget degli Sposi | Planifica tu boda, presupuesto e invitados",
+      "title": "ILMIOBUDGET | Planifica tu boda, presupuesto e invitados",
       "description": "Planifica tu boda en un solo lugar: mantén bajo control tu presupuesto, invitados, proveedores, plazos y documentos."
     },
     "nav": {
@@ -2503,7 +2503,7 @@
       "description": "Lo esencial que debes saber antes de comenzar.",
       "items": [
         {
-          "question": "Cos'è Il Budget degli Sposi?",
+          "question": "Cos'è ILMIOBUDGET?",
           "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio."
         },
         {
@@ -2747,7 +2747,7 @@
       "logout": "Cerrar sesión",
       "loggingOut": "Cerrando sesión…",
       "logoutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo.",
-      "brandName": "El Presupuesto de los Novios",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Idea de Presupuesto",
       "openSettings": "Abrir ajustes",
       "settings": "Ajustes",

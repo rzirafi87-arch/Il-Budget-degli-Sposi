@@ -933,7 +933,7 @@
         "s14": {
           "title": "14. Privacy Officer Contacts",
           "p1": "For any privacy question or request:",
-          "authName": "Privacy Officer — Il Budget degli Sposi",
+          "authName": "Privacy Officer — ILMIOBUDGET",
           "email": "Email: privacy@ilbudgetdeglisposi.it"
         },
         "s15": {
@@ -951,7 +951,7 @@
         },
         "s2": {
           "title": "2. Service Description",
-          "p1": "Il Budget degli Sposi is a free online platform that allows you to:",
+          "p1": "ILMIOBUDGET is a free online platform that allows you to:",
           "items": {
             "i1": "Plan and manage your wedding budget",
             "i2": "Track expenses and incomes",
@@ -2056,7 +2056,7 @@
     "emailAriaLabel": "Enter your email",
     "subscribeBtn": "Subscribe",
     "thankYouMsg": "Thank you for subscribing! Check your email.",
-    "aboutTitle": "Wedding Budget",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "The Italian platform for planning your wedding budget. Simple, complete and free.",
     "toolsTitle": "Tools",
     "expenses": "Expense Management",
@@ -2198,7 +2198,7 @@
       "logout": "Log out",
       "loggingOut": "Logging out…",
       "logoutFailed": "We could not log you out. Try again.",
-      "brandName": "Wedding Budget",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Budget Idea",
       "openSettings": "Open settings",
       "settings": "Settings",

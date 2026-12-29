@@ -27,6 +27,8 @@ export function proxy(req: NextRequest) {
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||
+    pathname === "/opengraph-image" ||
+    pathname === "/twitter-image" ||
     pathname.match(/\.(.*)$/)
   ) return NextResponse.next();
 

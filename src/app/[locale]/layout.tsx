@@ -48,7 +48,13 @@ export async function generateMetadata({ params }: MetadataParams): Promise<Meta
     title: { default: t("title"), template: `%s | ${BRAND_NAME}` },
     description: t("description"),
     manifest: "/manifest.webmanifest",
-    icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "48x48" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
     authors: [{ name: BRAND_NAME }],
     creator: BRAND_NAME,
     publisher: BRAND_NAME,
@@ -85,7 +91,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#3f7055",
+  themeColor: "#1b2330",
 };
 
 type LocaleLayoutProps = { children: React.ReactNode; params: Promise<{ locale?: string }> };

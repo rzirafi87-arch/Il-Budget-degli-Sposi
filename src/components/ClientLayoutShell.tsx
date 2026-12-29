@@ -1,6 +1,7 @@
 "use client";
 
-import { BRAND_NAME } from "@/config/brand";
+import { BRAND_NAME, WEDDING_SUBTITLE } from "@/config/brand";
+import { BrandLogo, BrandMark } from "@/components/BrandLogo";
 import Background from "@/components/Background";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DynamicHeader from "@/components/DynamicHeader";
@@ -105,12 +106,14 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
             <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <Link href={`/${locale}/dashboard`} className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl pr-2 focus-ring-sage">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-lg font-bold text-white shadow-soft-sm" aria-hidden>
-                    B
+                  <BrandMark className="h-10 w-10 shrink-0 sm:hidden" />
+                  <span className="hidden min-w-0 flex-col sm:flex">
+                    <BrandLogo className="h-7 w-auto text-fg" title={BRAND_NAME} />
+                    {eventType === "wedding" && (
+                      <span className="mt-1 truncate text-xs font-semibold text-muted-fg">{WEDDING_SUBTITLE}</span>
+                    )}
                   </span>
-                  <span className="hidden truncate text-lg font-serif font-bold text-fg sm:inline sm:text-xl">
-                  {locale === "it" ? BRAND_NAME : t("brandName")}
-                  </span>
+                  <span className="sr-only sm:hidden">{BRAND_NAME}</span>
                 </Link>
                 <div className="flex min-w-0 shrink-0 items-center gap-1.5 text-sm text-muted-fg">
                   {!isSaveTheDate && (
