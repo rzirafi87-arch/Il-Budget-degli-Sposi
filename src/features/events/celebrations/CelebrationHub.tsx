@@ -12,6 +12,8 @@ import type { CelebrationType } from './model';
 import CelebrationSectionNavigation from './CelebrationSectionNavigation';
 import GuestPhotos from '@/features/photos/GuestPhotos';
 import { eventLabel } from './navigationCopy';
+import EventHero from '@/components/EventHero';
+import EventThemeStyle from '@/components/EventThemeStyle';
 
 type Props = { locale: string; eventId?: string; eventType?: CelebrationType; initialType?: CelebrationType };
 type Event = { id: string; eventType: string; name: string | null };
@@ -87,7 +89,7 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
   }
   function navigate(url: string) { if (canLeave()) window.location.assign(url); }
   return <div className="mx-auto w-full max-w-3xl space-y-6 p-4 pb-20">
-    <nav className="grid min-w-0 gap-4 rounded-2xl border p-4" aria-label={c.events}><h1 className="text-2xl font-serif">{eventType ? planCopy[eventType] : c.events}</h1>
+    <EventThemeStyle initialType={eventType ?? initialType ?? null} fixed /><nav className="grid min-w-0 gap-4 rounded-2xl border p-4" aria-label={c.events}><EventHero title={eventType ? planCopy[eventType] : initialType ? planCopy[initialType] : c.events} eventType={eventType ?? initialType} />
       <label className="grid min-w-0 gap-1">{c.language}<select className="app-input min-h-11 w-full min-w-0" value={locale} onChange={e => navigate(destination(eventId && eventType ? { eventId, eventType } : undefined, e.target.value))}>{[['it', 'Italiano'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch']].map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
       {authenticated && <>{eventId && events?.find(e => e.id === eventId)?.name && <p className="break-words font-semibold">{events.find(e => e.id === eventId)!.name}</p>}<label className="grid min-w-0 gap-1">{c.events}<select className="app-input min-h-11 w-full min-w-0" value={eventId || ''} disabled={busy} onChange={e => void choose(e.target.value)}><option value="" disabled>—</option>{events?.map(e => <option key={e.id} value={e.id}>{e.name ? `${e.name} · ${eventLabel(locale, e.eventType)}` : eventLabel(locale, e.eventType)}</option>)}</select></label><div className="flex flex-wrap gap-2">{eventId && <button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => navigate(`/${locale}/anteprima/feste`)}>{c.events}</button>}<button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => navigate(`/${locale}/anteprima/feste`)}>{c.newEvent}</button><button className="app-button app-button--outline min-h-11" disabled={busy} onClick={() => void logout()}>{c.logout}</button></div></>}
     </nav>
