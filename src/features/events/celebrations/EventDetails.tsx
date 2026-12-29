@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { CelebrationPlan, CelebrationType } from './model';
-import { approvalCovers, detailKeys, showsSplit, familyBalance, fundTotals, groupGiftTotals, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Reimbursement, type TeamMember } from './details';
+import { approvalCovers, detailKeys, showsSplit, familyBalance, fundTotals, groupGiftTotals, incomeTotals, incomeKinds, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Income, type Reimbursement, type TeamMember } from './details';
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
@@ -19,7 +19,8 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
   const t = detailsCopy(locale), d = plan.details ?? {};
   const split = showsSplit(plan);
   // Split expenses only need the event currency, once someone has been added.
-  const needsWorkspace = eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (split && !!d.split?.people.length);
+  const hasIncome = !!keys?.includes('income');
+  const needsWorkspace = hasIncome || eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (split && !!d.split?.people.length);
   const [workspace, setWorkspace] = useState<Workspace | null>(null), [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!needsWorkspace) return;
@@ -150,6 +151,27 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
         </div>; })}
         <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || c.length >= LIST_LIMIT} onClick={() => set({ contributions: [...c, { id: newId(), name: '', amount: 0, paid: false }] })}>{t.addContribution}</button>
       </>; })()}
+    </fieldset>}
+    {hasIncome && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.income}</legend><p className="text-sm">{t.incomeHint}</p>
+      {workspace && (() => { const x = incomeTotals(d.income ?? [], workspaceTotals(workspace).committed); return <>
+        <dl className="grid grid-cols-2 gap-2">
+          <div className={row}><dt className="text-sm">{t.expectedIncome}</dt><dd className="font-semibold">{money(x.expected)}</dd></div>
+          <div className={row}><dt className="text-sm">{t.collectedIncome}</dt><dd className="font-semibold">{money(x.collected)}</dd></div>
+          <div className={row}><dt className="text-sm">{t.committedCosts}</dt><dd className="font-semibold">{money(x.committed)}</dd></div>
+          <div className={row}><dt className="text-sm">{t.expectedResult}</dt><dd className="font-semibold">{money(x.result)}</dd></div>
+        </dl>
+        <p className="font-semibold">{x.missing > 0 ? t.breakEvenMissing.replace('{amount}', money(x.missing)) : t.breakEvenOk}</p>
+      </>; })()}
+      {(d.income ?? []).map((x, i) => { const update = (patch: Partial<Income>) => set({ income: d.income!.map(y => y.id === x.id ? { ...y, ...patch } : y) }); return <div key={x.id} className={row}>
+        <label className="grid gap-1">{t.incomeKind} {i + 1}<select className={input} value={x.kind} onChange={e => update({ kind: e.target.value as Income['kind'] })}>{incomeKinds.map(k => <option key={k} value={k}>{t.incomeKinds[k]}</option>)}</select></label>
+        <label className="grid gap-1">{t.incomeSource} {i + 1}<input className={input} required maxLength={200} value={x.source} onChange={e => update({ source: e.target.value })} /></label>
+        <label className="grid gap-1">{t.amount} {i + 1}<input className={input} type="number" min="0.01" max="99999999.99" step="0.01" value={x.amount || ''} onChange={e => update({ amount: num(e.target.value) })} /></label>
+        <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={x.received} onChange={e => update({ received: e.target.checked })} />{t.incomeReceived} {i + 1}</label>
+        <label className="grid gap-1">{t.date} {i + 1}<input className={input} type="date" value={x.date ?? ''} onChange={e => update({ date: e.target.value || null })} /></label>
+        <label className="grid gap-1">{t.note} {i + 1}<input className={input} maxLength={300} value={x.note} onChange={e => update({ note: e.target.value })} /></label>
+        <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ income: d.income!.filter(y => y.id !== x.id) })}>{t.remove} {i + 1}</button>
+      </div>; })}
+      <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.income?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ income: [...(d.income ?? []), { id: newId(), kind: 'tickets', source: '', amount: 0, date: null, note: '', received: false }] })}>{t.addIncome}</button>
     </fieldset>}
     {eventType === 'club-night' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.bookings}</legend><p className="text-sm">{t.bookingHint}</p>
       {(() => { const b = d.booking ?? { url: '', note: '' }, valid = validBookingUrl(b.url.trim()); return <>
