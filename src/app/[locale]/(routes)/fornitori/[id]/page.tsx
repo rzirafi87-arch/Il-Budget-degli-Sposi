@@ -3,6 +3,7 @@
 import { AppButton } from "@/components/ui/AppButton";
 import { LocationSupplierAssociations } from "@/components/catalog/LocationSupplierAssociations";
 import { SupplierWorkSummary } from "@/components/suppliers/SupplierWorkSummary";
+import QuoteRequestBox from "@/features/quotes/QuoteRequestBox";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import type { SupplierDetail } from "@/lib/supplierContracts";
 import { ArrowLeft, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw } from "lucide-react";
@@ -173,6 +174,7 @@ export default function SupplierDetailPage() {
         </div>
 
         <aside className="space-y-6">
+          <QuoteRequestBox kind="supplier" targetId={supplier.id} city={supplier.city ?? null} locale={locale} />
           <section className="app-card app-card--md">
             <h2 className="font-semibold text-lg">{t("contacts")}</h2>
             <ul className="mt-3 space-y-2 text-sm">

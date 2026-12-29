@@ -4,7 +4,8 @@ import { flags } from "@/config/flags";
 import { formatCurrency, formatDate, formatDateTime } from "@/lib/locale";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import ReceivedQuotes from "@/features/quotes/ReceivedQuotes";
 import { useEffect, useState } from "react";
 
 type SupplierProfile = {
@@ -34,6 +35,7 @@ type Transaction = {
 
 export default function FornitoriDashboardPage() {
   const t = useTranslations("milestone9.runtime");
+  const locale = useLocale();
   const [profile, setProfile] = useState<SupplierProfile | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
@@ -148,6 +150,8 @@ export default function FornitoriDashboardPage() {
     <section className="pt-6">
       <div className="max-w-5xl mx-auto">
         <h1 className="font-serif text-3xl mb-6">{t("supplierDashboard.title")}</h1>
+
+        <div className="mb-6"><ReceivedQuotes locale={locale} /></div>
 
         {/* Profilo */}
         <div className="mb-6 p-6 rounded-2xl border border-gray-200 bg-white/70 shadow-sm">

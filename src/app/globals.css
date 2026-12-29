@@ -428,6 +428,12 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  /* Default size for buttons written without a size class (many in the celebrations pages),
+     so the text never touches the border. The size classes below override it. */
+  min-height: 2.75rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.9375rem;
+  text-align: center;
   border: 1px solid transparent;
   border-radius: var(--event-button-radius, var(--radius-md));
   font-family: var(--font-sans);
