@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import ExampleBudget from "@/features/events/celebrations/ExampleBudget";
 import Link from "next/link";
 import {partyText} from "@/features/events/eighteenth/copy";
 import PartyPayment from "@/features/events/eighteenth/PartyPayment";
@@ -11,7 +12,7 @@ const categories = ["venue", "catering", "cake", "dj", "photography", "decor", "
 type Entry = { id: string; category: string; committed: number; paid: number; status: string };
 type Party = { id: string; name: string; event_date: string; total_budget: number; currency: string | null };
 
-export default function PartyDashboard({ token }: { token: string }) {
+export default function PartyDashboard({ token, country = null }: { token: string; country?: string | null }) {
   const t = useTranslations("party18");
   const locale = useLocale();
   const tx=(text:string)=>partyText(locale,text);
@@ -75,6 +76,7 @@ export default function PartyDashboard({ token }: { token: string }) {
       <p>{t("first")}</p>
       <nav className="grid gap-2">{["invitati", "location", "fornitori", "timeline"].map(path =>
         <Link key={path} onClick={e=>{if((detailsDirty||paymentDirty||amount)&&!window.confirm(tx("Hai modifiche non salvate. Vuoi lasciarle?")))e.preventDefault();}} className="underline" href={`/${locale}/${path}`}>{t("links." + path)}</Link>)}</nav>
+      <ExampleBudget eventType="eighteenth" country={country} locale={locale} className="" />
       <dl>{Object.entries({budget: party.total_budget, paid, remaining: party.total_budget - paid, quotes}).map(([key, value]) =>
         <div className="flex flex-wrap justify-between gap-2" key={key}><dt>{t(key)}</dt><dd>{money.format(value)}</dd></div>)}</dl>
       <form className="grid gap-3" onSubmit={e => {

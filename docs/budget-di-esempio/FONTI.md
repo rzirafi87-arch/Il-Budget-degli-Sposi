@@ -15,6 +15,14 @@ prima per l'Italia e poi per gli altri paesi attivi. Dati in
 - Fascia mostrata: dal 60% al 160% del totale.
 - Nulla viene salvato: l'utente può solo aprire il modulo del budget già compilato con il totale.
 
+## Matrimonio, Battesimo e 18 anni
+
+Hanno pagine proprie: l'esempio è solo da leggere (niente tasto per copiarlo nel budget).
+Matrimonio 25.000 euro per 100 invitati, viaggio di nozze compreso (stampa 2025-2026: oltre
+23.000-25.000 euro, https://dilei.it/matrimonio/quanto-costa-sposarsi-italia-2026/2218856/).
+Battesimo 2.500 euro per 40 persone; 18 anni 2.500 euro per 60 persone in un locale.
+Il Battesimo prende il paese salvato nel browser (scelto nella pagina degli eventi).
+
 ## Riferimenti italiani usati
 
 - Prima Comunione: Federconsumatori (O.N.F.) 2017, 4.951-8.954 euro; ricevimento in agriturismo circa 30 euro a persona. https://www.investireoggi.it/comunione-quanto-costa-risparmiare/

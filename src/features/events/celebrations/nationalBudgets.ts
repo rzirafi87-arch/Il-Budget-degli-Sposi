@@ -14,8 +14,14 @@ import type { CelebrationType } from './model';
  */
 export type ExampleCountry = 'IT' | 'ES' | 'FR' | 'DE' | 'GB' | 'US' | 'AE' | 'JP' | 'MX' | 'BR' | 'IN';
 type Base = { guests: number; total: number; split: Record<string, number> };
+/** The 24 celebrations plus the three events with their own planners (29 December 2026). */
+export type ExampleEventType = CelebrationType | 'wedding' | 'baptism' | 'eighteenth';
 
-const base: Record<CelebrationType, Base> = {
+const base: Record<ExampleEventType, Base> = {
+  // Wedding: Italian press of 2025-2026 puts the average above 23,000-25,000 euros (DiLei, matrimonio.com).
+  wedding: { guests: 100, total: 25000, split: { venue: 10, food: 35, outfit: 10, photo: 8, decor: 6, music: 4, invites: 2, favors: 3, ring: 4, transport: 2, ceremony: 1, honeymoon: 15 } },
+  baptism: { guests: 40, total: 2500, split: { ceremony: 2, outfit: 6, venue: 5, adultMeal: 48, childMeal: 4, cake: 8, decor: 6, photo: 10, gifts: 10, invites: 1 } },
+  eighteenth: { guests: 60, total: 2500, split: { venue: 25, food: 30, drinks: 12, cake: 6, decor: 7, music: 12, photo: 5, invites: 1, outfit: 2 } },
   birthday: { guests: 30, total: 900, split: { venue: 20, food: 35, drinks: 12, cake: 8, decor: 7, music: 10, photo: 3, invites: 1, favors: 2, outfit: 2 } },
   fifty: { guests: 60, total: 3000, split: { venue: 20, food: 38, drinks: 10, cake: 6, decor: 7, music: 10, photo: 5, invites: 1, favors: 2, outfit: 1 } },
   'bachelor-party': { guests: 10, total: 3000, split: { meal: 30, activity: 25, transport: 15, accommodation: 20, materials: 5, extras: 5 } },
@@ -72,7 +78,7 @@ export function roundNice(value: number): number {
 
 export type ExampleBudget = { country: ExampleCountry; currency: string; guests: number; total: number; low: number; high: number; rows: { category: string; amount: number }[] };
 /** Example budget for the event's country; unknown or missing countries fall back to Italy. */
-export function exampleBudget(type: CelebrationType, country: string | null | undefined): ExampleBudget {
+export function exampleBudget(type: ExampleEventType, country: string | null | undefined): ExampleBudget {
   const code = (country || '').toUpperCase();
   const key: ExampleCountry = isExampleCountry(code) ? code : 'IT';
   const { currency, priceLevel, perEuro } = exampleCountries[key];
