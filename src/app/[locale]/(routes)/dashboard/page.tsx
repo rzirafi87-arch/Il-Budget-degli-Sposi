@@ -1,6 +1,7 @@
 "use client";
 
 import PartyDashboard from "@/components/dashboard/PartyDashboard";
+import ExampleBudget from "@/features/events/celebrations/ExampleBudget";
 import BudgetFocusHint, { BudgetFocus } from "@/components/dashboard/BudgetFocusHint";
 import BudgetItemsSection from "@/components/dashboard/BudgetItemsSection";
 import BudgetSummary from "@/components/dashboard/BudgetSummary";
@@ -319,7 +320,7 @@ export default function DashboardPage() {
     return <LoadingState label={t("loading")} cards={3} />;
   }
 
-  if (process.env.NEXT_PUBLIC_EIGHTEENTH_PREVIEW === "1" && effectiveEventType === "eighteenth" && accessToken) return <PartyDashboard token={accessToken} />;
+  if (process.env.NEXT_PUBLIC_EIGHTEENTH_PREVIEW === "1" && effectiveEventType === "eighteenth" && accessToken) return <PartyDashboard token={accessToken} country={countryState} />;
 
   return (
     <Page>
@@ -357,6 +358,7 @@ export default function DashboardPage() {
       />
 
       <BudgetAdvisor totalBudget={totalBudget} country={countryState} />
+      {(isWedding || effectiveEventType === "eighteenth" || effectiveEventType === "baptism") && <ExampleBudget eventType={effectiveEventType as "wedding" | "eighteenth" | "baptism"} country={countryState} locale={locale} className="mb-6" />}
 
       {isWedding && <section className="mb-8" aria-label={planningT("dashboard.label")}>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

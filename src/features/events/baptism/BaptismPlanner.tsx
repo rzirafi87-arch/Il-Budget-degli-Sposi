@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { logoutCurrentSession } from '@/lib/logout';
 import { rememberedBaptism, rememberBaptism } from './resume';
+import ExampleBudget from '@/features/events/celebrations/ExampleBudget';
 import { costSuggestionHint, costSuggestions, suggestedScope } from './costSuggestions';
 import { blankPlan, confirmedMenus, dueDate, hasReception, nextTask, localDay, invitation, round, scenarioKey, totals, translator, upgradePlan, validate, visibleTasks, type Cost, type Guest, type Plan, type Scenario } from './model';
 
@@ -27,6 +28,9 @@ export default function BaptismPlanner() {
  const operation=useRef(0);
  const saving=useRef(false);
  const [authReady,setAuthReady]=useState(false);
+ // Country saved by the dashboard and event picker; only the read-only national example uses it.
+ const [country,setCountry]=useState<string|null>(null);
+ useEffect(()=>{try{setCountry(localStorage.getItem('country'));}catch{/* storage blocked: Italy */}},[]);
  const loadErrorCopy=useRef(t('common.loadError'));
  loadErrorCopy.current=t('common.loadError');
  useEffect(()=>{
@@ -155,7 +159,7 @@ export default function BaptismPlanner() {
  {button(t('guests.add'),()=>change({guests:[...plan.guests,{id:crypto.randomUUID(),name:'',group:'',contact:'',kind:'adult',companionOf:'',ceremony:'pending',reception:'pending',menu:'pending',food:'',access:''}]}),true)}
  </>)}
  {view==='budget'&&card(t('budget.title'),<>
- {errors.costs&&<p role="alert" className="text-red-800">{t(errors.costs)}</p>}{field('budget',t('setup.limit'),'number')}{!plan.costs.length&&<p>{t('budget.empty')}</p>}<p id="baptism-cost-hint" className="text-sm">{costSuggestionHint(locale)}</p><datalist id="baptism-cost-suggestions">{costSuggestions(locale).map(item=><option key={item.name} value={item.name}/>)}</datalist>
+ {errors.costs&&<p role="alert" className="text-red-800">{t(errors.costs)}</p>}{field('budget',t('setup.limit'),'number')}<ExampleBudget eventType="baptism" country={country} locale={locale} className="" />{!plan.costs.length&&<p>{t('budget.empty')}</p>}<p id="baptism-cost-hint" className="text-sm">{costSuggestionHint(locale)}</p><datalist id="baptism-cost-suggestions">{costSuggestions(locale).map(item=><option key={item.name} value={item.name}/>)}</datalist>
  <p>{t('budget.forecast')} {money(summary.forecast)} · {t('budget.paid')} {money(summary.paid)} · {x[26]} {money(summary.unpaid)}</p>
  {plan.costs.map(c=>{const paid=c.payments.reduce((s,p)=>s+p.amount,0),forecast=c.enabled&&(c.scope!=='reception'||reception)?round(c.quantity*c.unitCost):0;return <section key={c.id} className="space-y-4 rounded-2xl border border-[#d4dfe3] p-4"><label className="grid gap-2">{x[4]}<input id={'baptism-cost-'+c.id} className="app-input min-h-12" list="baptism-cost-suggestions" aria-describedby="baptism-cost-hint" value={c.name} onChange={e=>{const scope=suggestedScope(locale,e.target.value);updateCost(c,scope?{name:e.target.value,scope}:{name:e.target.value});}}/></label><label className="flex min-h-12 gap-3"><input type="checkbox" checked={c.enabled} onChange={e=>updateCost(c,{enabled:e.target.checked})}/>{x[6]}</label><label className="grid gap-2">{t('dashboard.programme')}<select className="app-input min-h-12" value={c.scope} onChange={e=>updateCost(c,{scope:e.target.value as Cost['scope']})}><option value="ceremony">{t('dashboard.ceremony')}</option><option value="reception">{t('dashboard.reception')}</option></select></label>
  {c.scope==='reception'&&reception&&<div className="space-y-2"><p className="text-sm">{t('budget.confirmedMenusHelp',{pending:menus.pending})}</p><div className="flex flex-wrap gap-2">{(['adult','child','none'] as const).map(menu=>button(t('budget.useConfirmedMenus',{count:menus[menu],menu:t('guests.'+({adult:'menuAdult',child:'menuChild',none:'menuNone'}[menu]))}),()=>{const quantity=menus[menu];if(window.confirm(t('budget.confirmMenuQuantity',{name:c.name,before:c.quantity,after:quantity,total:money(round(quantity*c.unitCost))})))updateCost(c,{quantity});},false,!c.enabled,menu))}</div></div>}

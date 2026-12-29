@@ -8,7 +8,7 @@ export type Share = 'common' | 'family_a' | 'family_b';
 /** `rsvp` is the party or meal; `ceremonyRsvp` the celebration itself (ceremony events only). */
 export type Guest = { id: string; name: string; rsvp: Reply; notes: string; ceremonyRsvp: Reply; menu: Menu };
 export type Contact = { id: string; kind: 'supplier' | 'location'; name: string; address: string; phone: string; email: string; quote: number | null; selected: boolean; private: boolean; catalogId?: string };
-export type Workspace = { eventId: string; eventType: CelebrationType; revision: number; totalBudget: number; currency: string; expenses: Expense[]; guests: Guest[]; contacts: Contact[] };
+export type Workspace = { eventId: string; eventType: CelebrationType; revision: number; totalBudget: number; currency: string; expenses: Expense[]; guests: Guest[]; contacts: Contact[]; country?: string | null };
 export type Command =
   | { kind: 'budget'; totalBudget: number; currency: string }
   | { kind: 'expense'; id: string; category: string; subcategory: string; description: string; supplier: string; amount: number; stage: 'quote' | 'committed'; savedSupplierId: string | null; share: Share }
