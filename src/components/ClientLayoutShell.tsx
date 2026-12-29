@@ -92,7 +92,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
     } catch {}
   }, [locale]);
 
-  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo" || normalizedPath === "/anteprima/feste") {
+  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo" || normalizedPath === "/anteprima/feste" || normalizedPath.startsWith("/evento/")) {
     return <ToastProvider>{normalizedPath === "/battesimo" && <EventNavigation />}{children}</ToastProvider>;
   }
 
