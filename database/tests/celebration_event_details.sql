@@ -27,6 +27,12 @@ begin
  if private.valid_celebration_party_plan(base||'{"eventType":"baby-shower","scenario":"hall","details":{"gifts":[{"id":"x","item":"Culla","giver":"","status":"lost"}]}}') then raise exception 'GIFT_STATUS_ACCEPTED';end if;
  if not private.valid_celebration_party_plan(base||'{"eventType":"retirement","scenario":"dinner","details":{"groupGift":{"description":"Bici","target":300},"contributions":[{"id":"c","name":"Ufficio","amount":20,"paid":true}]}}') then raise exception 'RETIREMENT_REJECTED';end if;
  if private.valid_celebration_party_plan(base||'{"eventType":"retirement","scenario":"dinner","details":{"contributions":[{"id":"c","name":"Ufficio","amount":20,"paid":"yes"}]}}') then raise exception 'PAID_FLAG_ACCEPTED';end if;
+ -- Income of organised events (20261229090000_organized_events_income.sql).
+ if not private.valid_celebration_party_plan(base||'{"eventType":"food-festival","scenario":"undecided","details":{"income":[{"id":"i","kind":"bar","source":"Cassa","amount":1500,"received":false,"date":null,"note":""}]}}') then raise exception 'INCOME_REJECTED';end if;
+ if not private.valid_celebration_party_plan(base||'{"eventType":"club-night","scenario":"undecided","details":{"booking":{"url":"","note":""},"income":[{"id":"i","kind":"tickets","source":"Prevendite","amount":20,"received":true,"date":"2030-12-31","note":""}]}}') then raise exception 'CLUB_INCOME_REJECTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"birthday","scenario":"undecided","details":{"income":[]}}') then raise exception 'BIRTHDAY_INCOME_ACCEPTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"fair","scenario":"undecided","details":{"income":[{"id":"i","kind":"loan","source":"A","amount":1,"received":false,"date":null,"note":""}]}}') then raise exception 'INCOME_KIND_ACCEPTED';end if;
+ if private.valid_celebration_party_plan(base||'{"eventType":"fair","scenario":"undecided","details":{"income":[{"id":"i","kind":"stands","source":"A","amount":1,"received":"yes","date":null,"note":""}]}}') then raise exception 'INCOME_FLAG_ACCEPTED';end if;
  raise notice 'PASS_CELEBRATION_EVENT_DETAILS';
 end $$;
 rollback;

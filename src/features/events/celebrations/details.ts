@@ -32,6 +32,9 @@ export type GroupGift = { description: string; target: number | null };
 export type Contribution = { id: string; name: string; amount: number; paid: boolean };
 /** Bookings stay on the venue's site: only an http(s) link and a short note are stored. */
 export type Booking = { url: string; note: string };
+/** Organised events: expected money in (tickets, tables, stands, sponsors, grants, takings); no payment goes through the app. */
+export const incomeKinds = ['tickets', 'tables', 'stands', 'sponsor', 'grant', 'bar', 'other'] as const;
+export type Income = { id: string; kind: typeof incomeKinds[number]; source: string; amount: number; received: boolean; date: string | null; note: string };
 export const validBookingUrl = (x: unknown): x is string => typeof x === 'string' && (x === '' || (x.length <= 500 && !/[\u0000-\u001F\u007F]/.test(x) && /^https?:\/\/[^\s/?#]+\.[^\s]+$/i.test(x)));
 export type CelebrationDetails = {
   proclamation?: Proclamation; sponsor?: Sponsor;
@@ -42,12 +45,14 @@ export type CelebrationDetails = {
   groupGift?: GroupGift; contributions?: Contribution[];
   booking?: Booking;
   split?: Split;
+  income?: Income[];
 };
 export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
   graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
   corporate: ['team', 'approval'], 'charity-gala': ['funds'],
   'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
-  'club-night': ['booking'],
+  'club-night': ['booking', 'income'], concert: ['income'], fair: ['income'], 'historical-reenactment': ['income'],
+  'municipal-event': ['income'], 'food-festival': ['income'],
 };
 /** Shared expenses are allowed on every celebration; these types always show them. */
 export const splitAlwaysTypes: readonly CelebrationType[] = ['friends-trip', 'bachelor-party', 'bachelorette-party'];
@@ -96,6 +101,7 @@ export function parseDetails(type: CelebrationType, value: unknown): Celebration
   if ('groupGift' in v) { const g = v.groupGift; if (!plain(g) || !exact(g, ['description', 'target']) || !text(g.description, 200) || (g.target !== null && !money(g.target))) return null; }
   if ('contributions' in v && !list(v.contributions, ['id', 'name', 'amount', 'paid'], c => text(c.name, 120, true) && money(c.amount) && typeof c.paid === 'boolean')) return null;
   if ('booking' in v) { const b = v.booking; if (!plain(b) || !exact(b, ['url', 'note']) || !validBookingUrl(b.url) || !text(b.note, 300)) return null; }
+  if ('income' in v && !list(v.income, ['id', 'kind', 'source', 'amount', 'received', 'date', 'note'], x => (incomeKinds as readonly string[]).includes(x.kind as string) && text(x.source, 200, true) && money(x.amount) && typeof x.received === 'boolean' && (x.date === null || validDay(x.date)) && text(x.note, 300))) return null;
   if ('split' in v && !validSplit(v.split)) return null;
   return JSON.parse(JSON.stringify(v)) as CelebrationDetails;
 }
@@ -134,4 +140,11 @@ export function groupGiftTotals(gift: GroupGift | undefined, contributions: read
   const promised = contributions.filter(c => !c.paid).reduce((n, c) => n + cents(c.amount), 0);
   const missing = gift?.target ? Math.max(0, cents(gift.target) - paid - promised) : null;
   return { paid: paid / 100, promised: promised / 100, missing: missing === null ? null : missing / 100 };
+}
+
+/** Organised events: expected and collected income against committed costs, and what is missing to break even. */
+export function incomeTotals(income: readonly Income[], committed: number) {
+  const expected = income.reduce((n, x) => n + cents(x.amount), 0), collected = income.filter(x => x.received).reduce((n, x) => n + cents(x.amount), 0);
+  const result = expected - cents(committed);
+  return { expected: expected / 100, collected: collected / 100, committed: cents(committed) / 100, result: result / 100, missing: Math.max(0, -result) / 100 };
 }

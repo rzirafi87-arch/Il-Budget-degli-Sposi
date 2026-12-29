@@ -27,6 +27,7 @@ on:
       - 'supabase/migrations/20261228220000_friends_trip_split_expenses.sql'
       - 'database/tests/friends_trip_split.sql'
       - 'supabase/migrations/20261229000000_split_expenses_all_celebrations.sql'
+      - 'supabase/migrations/20261229090000_organized_events_income.sql'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
@@ -147,6 +148,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261227120000_organized_events_celebration_support.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261228220000_friends_trip_split_expenses.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229000000_split_expenses_all_celebrations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229090000_organized_events_income.sql
       - name: Verify creation, authorization, retries and rollback on complete schema
         run: psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_preview_create.sql
       - name: Verify canonical workspace, payments, isolation, privileges and rollback
