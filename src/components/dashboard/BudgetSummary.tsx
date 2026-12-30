@@ -13,9 +13,12 @@ type Props = {
   setBrideBudget: (n: number) => void;
   setGroomBudget: (n: number) => void;
   setWeddingDate: (d: string) => void;
+  /** Saved values are shown read-only until the user presses "Modifica". */
+  locked?: boolean;
+  onEdit?: () => void;
 };
 
-export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, weddingDate, countryState, eventType, setBrideBudget, setGroomBudget, setWeddingDate }: Props) {
+export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, weddingDate, countryState, eventType, setBrideBudget, setGroomBudget, setWeddingDate, locked = false, onEdit }: Props) {
   const t = useTranslations("budgetUi");
   const locale = useLocale();
   const dateLabel = eventType === 'baptism'
@@ -51,8 +54,9 @@ export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, w
               <label className="block text-sm font-medium text-gray-700 mb-2">{t('summary.total', { currency: currencyLabel })}</label>
               <input
                 type="number"
-                className="border-2 border-gray-300 rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-[#A3B59D] focus:border-[#A3B59D]"
+                className="border-2 border-gray-300 rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-[#A3B59D] focus:border-[#A3B59D] read-only:bg-gray-50"
                 value={totalBudget || ""}
+                readOnly={locked}
                 onChange={e => {
                   const v = Number(e.target.value) || 0;
                   // Store all in bride budget for compatibility; zero for groom
@@ -80,6 +84,7 @@ export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, w
                 type="date"
                 className="border-2 border-[#A3B59D] rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-[#A3B59D] focus:border-[#A3B59D]"
                 value={weddingDate || ""}
+                readOnly={locked}
                 onChange={e => setWeddingDate(e.target.value)}
               />
             </div>
@@ -92,6 +97,7 @@ export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, w
                 type="number"
                 className="border-2 border-pink-300 rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-pink-400 focus:border-pink-400"
                 value={brideBudget || ""}
+                readOnly={locked}
                 onChange={e => setBrideBudget(Number(e.target.value) || 0)}
                 placeholder={countryState === "mx" ? "Ej. 10000" : "Es. 10000"}
               />
@@ -102,6 +108,7 @@ export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, w
                 type="number"
                 className="border-2 border-blue-300 rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
                 value={groomBudget || ""}
+                readOnly={locked}
                 onChange={e => setGroomBudget(Number(e.target.value) || 0)}
                 placeholder={countryState === "mx" ? "Ej. 10000" : "Es. 10000"}
               />
@@ -122,12 +129,19 @@ export default function BudgetSummary({ brideBudget, groomBudget, totalBudget, w
                 type="date"
                 className="border-2 border-[#A3B59D] rounded-lg px-4 py-3 w-full text-base focus:ring-2 focus:ring-[#A3B59D] focus:border-[#A3B59D]"
                 value={weddingDate || ""}
+                readOnly={locked}
                 onChange={e => setWeddingDate(e.target.value)}
               />
             </div>
           </>
         )}
       </div>
+      {locked ? (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <p className="text-sm text-gray-700" role="status">{t('summary.saved')}</p>
+          <button type="button" className="app-button app-button--secondary app-button--md" onClick={onEdit}>{t('summary.edit')}</button>
+        </div>
+      ) : null}
       <div className="mt-2">
         <Link href={`/${locale}/idea-di-budget`} className="text-sm font-semibold underline text-[#A3B59D] hover:text-[#8a9d84]" aria-label={t('summary.ctaIdea')}>{t('summary.ctaIdea')}</Link>
       </div>
