@@ -34,6 +34,12 @@ on:
       - 'src/app/api/rsvp/**'
       - 'src/app/api/my/rsvp/**'
       - 'src/lib/eventRsvp.ts'
+      - 'supabase/migrations/20261230150000_event_guest_updates.sql'
+      - 'database/tests/event_guest_updates.sql'
+      - 'scripts/rollback/event-guest-updates-rollback.sql'
+      - 'e2e/event-guest-updates.spec.ts'
+      - 'src/app/api/my/guest-updates/**'
+      - 'src/lib/eventGuestUpdates.ts'
       - 'supabase/migrations/20261229000000_split_expenses_all_celebrations.sql'
       - 'supabase/migrations/20261229090000_organized_events_income.sql'
       - 'scripts/tests/celebration-plans-pglite.mjs'
@@ -184,6 +190,11 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_rsvp.sql
+      - name: Verify messages to guests and the date poll
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230150000_event_guest_updates.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230150000_event_guest_updates.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_guest_updates.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
@@ -196,6 +207,9 @@ jobs:
         run: npx playwright test --config=playwright.celebrations.config.ts
       - name: Roll the database back with data present and compare with the Production schema
         run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
+          test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename in ('event_announcements','event_date_polls','event_date_poll_votes')")" = 0
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_rsvp%'")" = 0
