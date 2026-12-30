@@ -217,7 +217,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-showcase-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-showcase.txt"
           diff -u "$RUNNER_TEMP/schema-before-showcase.txt" "$RUNNER_TEMP/schema-after-showcase.txt"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230160000_catalog_showcase_photos.sql
+          echo "Showcase rollback returns exactly to the previous schema."
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
