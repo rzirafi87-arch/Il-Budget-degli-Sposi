@@ -25,7 +25,7 @@ test('organiser message and date poll reach a guest', async ({ page, browser }, 
     await page.getByLabel(c.email, { exact: true }).fill(email); await page.getByLabel(c.password, { exact: true }).fill(password); await page.getByRole('button', { name: c.login, exact: true }).click(); await expect(page.getByRole('button', { name: c.logout, exact: true })).toBeVisible();
     const p = getCelebrationCopy('it', 'birthday');
     await page.getByRole('combobox', { name: s.type, exact: true }).selectOption('birthday'); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption('organizer');
-    await page.getByRole('combobox', { name: p.scenario, exact: true }).selectOption(celebrationScenarios('birthday')[1]); await page.getByLabel(p.name, { exact: true }).fill('Ada'); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
+    await page.getByRole('group', { name: p.scenario, exact: true }).getByRole('checkbox', { name: (p as unknown as Record<string, string>)[celebrationScenarios('birthday')[1]], exact: true }).check(); await page.getByLabel(p.name, { exact: true }).fill('Ada'); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
     const creation = page.waitForResponse(res => res.url().endsWith('/api/my/celebration-create') && res.request().method() === 'POST');
     await page.getByRole('button', { name: s.create, exact: true }).click(); const res = await creation; expect(res.status(), `celebration-create: ${await res.text()}`).toBe(200); await page.waitForURL(/eventId=/);
 
