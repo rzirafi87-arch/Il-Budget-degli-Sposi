@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getBrowserClient } from '@/lib/supabaseBrowser';
 import { COUNTRIES } from '@/lib/loadConfigs';
-import { emptyCelebrationPlan, celebrationTypeGroups, celebrationScenarios, isCelebrationType, type CelebrationPlan, type CelebrationType } from './model';
+import { emptyCelebrationPlan, celebrationTypeGroups, celebrationScenarios, chosenScenarios, scenarioFields, isCelebrationType, type CelebrationPlan, type CelebrationType } from './model';
+import ScenarioPicker from './ScenarioPicker';
 import { getCelebrationCopy } from './copy';
 import { usePrivateEventPreview } from '@/components/PrivateEventPreview';
 import { privateCreationDestination } from '@/lib/eventDestination';
@@ -24,7 +25,8 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
   const [type, setType] = useState<CelebrationType>(initialType);
   const c = getCelebrationCopy(lang, type);
   const [role, setRole] = useState<'celebrant' | 'organizer'>(initialType === 'communion' ? 'organizer' : 'celebrant');
-  const [scenario, setScenario] = useState<CelebrationPlan['scenario']>('undecided');
+  const [scenarios, setScenarios] = useState<Pick<CelebrationPlan, 'scenario' | 'moreScenarios'>>({ scenario: 'undecided' });
+  const scenario = scenarios.scenario;
   const [name, setName] = useState(''), [country, setCountry] = useState('IT');
   const [busy, setBusy] = useState(false), [error, setError] = useState<'error' | 'auth' | 'uncertain' | ''>('');
   const request = useRef<{ id: string; body: string } | null>(null), locked = useRef(false);
@@ -38,7 +40,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
     try {
       const { data, error: sessionError } = await getBrowserClient().auth.getSession();
       if (sessionError || !data.session?.access_token) { setError('auth'); return; }
-      const plan = { ...emptyCelebrationPlan(type), role, scenario, celebrantName: name.trim() };
+      const plan = { ...emptyCelebrationPlan(type), role, ...scenarioFields(chosenScenarios(scenarios)), celebrantName: name.trim() };
       const body = JSON.stringify({ plan, country, locale: lang });
       // A lost response may have committed. Never create a second identity after edits.
       if (request.current && request.current.body !== body) { setError('uncertain'); return; }
@@ -61,7 +63,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
   function restorePrevious() {
     if (!request.current) return;
     const previous = JSON.parse(request.current.body);
-    setType(previous.plan.eventType); setRole(previous.plan.role); setScenario(previous.plan.scenario);
+    setType(previous.plan.eventType); setRole(previous.plan.role); setScenarios({ scenario: previous.plan.scenario, moreScenarios: previous.plan.moreScenarios });
     setName(previous.plan.celebrantName); setCountry(previous.country); setError('');
   }
   const regions = new Intl.DisplayNames([lang], { type: 'region' });
@@ -70,13 +72,13 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
     <form className="grid gap-4" onSubmit={e => { e.preventDefault(); void create(); }}><fieldset disabled={busy} className="grid min-w-0 gap-4">
       <label className="grid gap-1">{s.type}<select className="min-h-11 rounded-lg border p-3" value={type} onChange={e => {
         const next = e.target.value;
-        if (isCelebrationType(next)) { setType(next); if (!celebrationScenarios(next).includes(scenario)) setScenario('undecided'); if (next === 'communion') setRole('organizer'); return; }
+        if (isCelebrationType(next)) { setType(next); setScenarios(scenarioFields(chosenScenarios(scenarios).filter(item => celebrationScenarios(next).includes(item)))); if (next === 'communion') setRole('organizer'); return; }
         const destination = privateCreationDestination(lang, next);
         if (privatePreview && destination) window.location.assign(destination);
       }}>{celebrationTypeGroups.map(group => <optgroup key={group.id} label={s.groups[group.id]}>{group.types.map(value => <option key={value} value={value}>{c[value]}</option>)}</optgroup>)}{privatePreview && ['wedding', 'baptism', 'eighteenth'].map(value => <option key={value} value={value}>{eventLabel(lang, value)}</option>)}</select></label>
       <label className="grid gap-1">{c.role}<select className="min-h-11 rounded-lg border p-3" value={role} onChange={e => setRole(e.target.value as typeof role)}><option value="celebrant">{c.celebrant}</option><option value="organizer">{c.organizer}</option></select></label>
       <label className="grid gap-1">{c.name}<input className="min-h-11 rounded-lg border p-3" maxLength={120} value={name} onChange={e => setName(e.target.value)} /></label>
-      <label className="grid gap-1">{c.scenario}<select className="min-h-11 rounded-lg border p-3" value={scenario} onChange={e => setScenario(e.target.value as typeof scenario)}>{celebrationScenarios(type).map(value => <option key={value} value={value}>{c[value]}</option>)}</select></label>
+      <ScenarioPicker type={type} value={scenarios} onChange={setScenarios} label={c.scenario} labels={c as unknown as Record<string, string>} locale={lang} />
       <label className="grid gap-1">{s.country}<select className="min-h-11 rounded-lg border p-3" value={country} onChange={e => setCountry(e.target.value)}>{COUNTRIES.filter(item => item.available).map(item => <option key={item.code} value={item.code.toUpperCase()}>{regions.of(item.code.toUpperCase()) || item.label}</option>)}</select></label>
       <button type="submit" className="app-button app-button--primary min-h-11">{s.create}</button>
     </fieldset>{error && <p role="alert">{s[error]}{error === 'uncertain' && <> <button type="button" onClick={restorePrevious}>{s.restore}</button></>}{error === 'auth' && <> <a href={`/${lang}/auth`}>{s.login}</a></>}</p>}</form></main>;

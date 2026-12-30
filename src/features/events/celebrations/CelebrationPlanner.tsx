@@ -1,7 +1,8 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {getBrowserClient} from '@/lib/supabaseBrowser';
-import {celebrationChecklist,toggleCelebrationTask,celebrationInvitation,parseCelebrationPlan,celebrationScenarios,type CelebrationPlan,type CelebrationType,type CelebrationLocale} from './model';
+import {celebrationChecklist,toggleCelebrationTask,celebrationInvitation,parseCelebrationPlan,type CelebrationPlan,type CelebrationType,type CelebrationLocale} from './model';
+import ScenarioPicker from './ScenarioPicker';
 import {getCelebrationCopy,celebrationTaskCopy} from './copy';
 import {workspaceCopy} from './workspaceCopy';
 import ProgrammeTemplates from './ProgrammeTemplates';
@@ -54,7 +55,7 @@ export default function CelebrationPlanner({eventId,eventType,locale='it',onDirt
  const field=(name:'celebrantName'|'startTime'|'venue'|'address'|'replyContact'|'theme',label:string,type='text',maxLength=200)=><label className="grid gap-1">{label}<input className="w-full min-h-11 rounded-lg border p-3" type={type} maxLength={maxLength} value={plan[name]} onChange={e=>update({[name]:e.target.value})}/></label>;
  return <main className="mx-auto max-w-xl space-y-6 p-4 pb-24"><header><h1 className="text-3xl font-serif">{c[eventType]}</h1><p>{c.intro}</p></header><form className="grid gap-5" onSubmit={e=>{e.preventDefault();void save();}}><fieldset disabled={busy} className="grid min-w-0 gap-4">
  <label className="grid gap-1">{c.role}<select value={plan.role} onChange={e=>update({role:e.target.value as CelebrationPlan['role']})}>{(['celebrant','organizer'] as const).map(v=><option key={v} value={v}>{c[v]}</option>)}</select></label>
- <label className="grid gap-1">{c.scenario}<select value={plan.scenario} onChange={e=>update({scenario:e.target.value as CelebrationPlan['scenario']})}>{celebrationScenarios(eventType).map(v=><option key={v} value={v}>{c[v]}</option>)}</select></label>
+ <ScenarioPicker type={eventType} value={plan} onChange={next=>update(next)} label={c.scenario} labels={c as unknown as Record<string,string>} locale={locale}/>
  {field('celebrantName',c.name,'text',120)}
  {(eventType==='birthday'||eventType==='anniversary')&&<label className="grid gap-1">{c.age}<input type="number" min={0} max={130} step={1} value={plan.age??''} onChange={e=>update({age:e.target.value===''?null:Number(e.target.value)})}/></label>}
  <label className="grid gap-1">{c.date}<input type="date" value={plan.eventDate??''} onChange={e=>update({eventDate:e.target.value||null})}/><small>{c.dateHint}</small></label>

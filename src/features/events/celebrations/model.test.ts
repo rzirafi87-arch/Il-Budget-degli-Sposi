@@ -74,3 +74,20 @@ describe('celebrationTypeGroups', () => {
     expect([...grouped].sort()).toEqual([...celebrationTypes].sort());
   });
 });
+
+describe('several ways of celebrating', () => {
+  const { parseCelebrationPlan, emptyCelebrationPlan, celebrationChecklist } = jest.requireActual('./model') as typeof import('./model');
+  it('accepts more scenarios valid for the event and rejects wrong ones', () => {
+    const base = { ...emptyCelebrationPlan('graduation'), scenario: 'toast' as const };
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['dinner', 'hall'] }).ok).toBe(true);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['toast'] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['weekend'] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: [] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, scenario: 'undecided', moreScenarios: ['dinner'] }).ok).toBe(false);
+  });
+  it('shows the checklist tasks of every chosen way', () => {
+    const one = celebrationChecklist({ ...emptyCelebrationPlan('graduation'), scenario: 'toast' }).length;
+    const all = celebrationChecklist({ ...emptyCelebrationPlan('graduation'), scenario: 'toast', moreScenarios: ['dinner', 'hall'] }).length;
+    expect(all).toBeGreaterThanOrEqual(one);
+  });
+});
