@@ -436,7 +436,7 @@
           "graduation": "Graduation date",
           "confirmation": "Confirmation date"
         },
-        "ctaIdea": "Fill in the Budget Idea"
+        "ctaIdea": "Fill in the Budget Idea", "edit": "Edit", "saved": "Budget and date saved. Press Edit to change them."
       }
     },
     "pageInfoNote": {

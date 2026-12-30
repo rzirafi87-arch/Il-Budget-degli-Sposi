@@ -860,7 +860,7 @@
         "graduation": "Abschlussdatum",
         "confirmation": "Bestätigungsdatum"
       },
-      "ctaIdea": "Füllen Sie die Budgetidee aus"
+      "ctaIdea": "Füllen Sie die Budgetidee aus", "edit": "Ändern", "saved": "Budget und Datum gespeichert. Tippe auf Ändern, um sie zu ändern."
     }
   },
   "pageInfoNote": {

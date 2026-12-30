@@ -480,7 +480,7 @@
         "graduation": "Data Laurea",
         "confirmation": "Data Cresima"
       },
-      "ctaIdea": "Compila l'Idea di Budget"
+      "ctaIdea": "Compila l'Idea di Budget", "edit": "Modifica", "saved": "Budget e data salvati. Premi Modifica per cambiarli."
     }
   },
   "pageInfoNote": {
