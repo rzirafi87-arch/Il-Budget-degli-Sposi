@@ -1,0 +1,32 @@
+name: Catalog open data discover (read-only)
+
+on:
+  push:
+    branches: ["claude/catalogo-ricettive"]
+    paths:
+      - ".github/workflows/catalog-open-data-discover.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Search the Sicilian open data portal for accommodation lists
+        run: |
+          for q in "strutture ricettive" "agriturismi" "alberghi"; do
+            enc=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$q")
+            echo "=== Sicilia: $q"
+            curl -sS -m 60 "https://dati.regione.sicilia.it/api/3/action/package_search?q=$enc&rows=30" -o r.json || { echo failed; continue; }
+            python3 - <<'PY'
+          import json
+          d = json.load(open("r.json"))["result"]
+          print("count", d["count"])
+          for p in d["results"]:
+              print("PKG", p["name"], "|", p["title"], "|", p.get("license_title"), "|", p.get("metadata_modified", "")[:10])
+              for r in p.get("resources", []):
+                  print("   RES", r.get("format"), r.get("url"))
+          PY
+          done
