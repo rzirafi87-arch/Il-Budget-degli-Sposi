@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cerimonia con aperitivo",
+    "en": "Ceremony and refreshments",
+    "fr": "Cérémonie et apéritif",
+    "es": "Ceremonia y aperitivo",
+    "de": "Zeremonie mit kleinem Empfang"
+  },
+  "detail": "Durata e alternativa coperta concordate.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "16:40",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "ceremony",
+      "time": "17:00",
+      "anchor": "ceremony",
+      "visibility": "public",
+      "label": {
+        "it": "Celebrazione",
+        "en": "Ceremony",
+        "fr": "Cérémonie",
+        "es": "Ceremonia",
+        "de": "Zeremonie"
+      }
+    },
+    {
+      "stage": "transfer",
+      "time": "18:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Spostamento",
+        "en": "Transfer",
+        "fr": "Déplacement",
+        "es": "Desplazamiento",
+        "de": "Ortswechsel"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "18:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    }
+  ]
+}

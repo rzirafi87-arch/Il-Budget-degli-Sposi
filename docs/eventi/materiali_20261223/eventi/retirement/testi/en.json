@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.retirement.title": "Retirement party",
+  "eventEditorialV2.events.retirement.subtitle": "Plan the farewell and memories at an easy pace.",
+  "eventEditorialV2.events.retirement.setup.name": "Name of the person celebrating",
+  "eventEditorialV2.events.retirement.invite.self": "I would love you to celebrate this new chapter with me.",
+  "eventEditorialV2.events.retirement.invite.other": "We’re getting together to celebrate {name}’s retirement.",
+  "eventEditorialV2.events.retirement.scenario.work": "Workplace farewell",
+  "eventEditorialV2.events.retirement.scenario.dinner": "Dinner with colleagues and friends",
+  "eventEditorialV2.events.retirement.scenario.family": "Family and friends celebration",
+  "eventEditorialV2.events.retirement.task.01": "Agree on the farewell format with the person celebrating.",
+  "eventEditorialV2.events.retirement.task.02": "Book the venue and agree on the menu.",
+  "eventEditorialV2.events.retirement.task.03": "Collect messages that may be shared.",
+  "eventEditorialV2.events.retirement.task.04": "Confirm the order of speeches and the contact person.",
+  "eventEditorialV2.events.retirement.image.1.alt": "Colleagues gathered for a small farewell at the office.",
+  "eventEditorialV2.events.retirement.image.2.alt": "People around a table during a farewell.",
+  "eventEditorialV2.events.retirement.image.3.alt": "A family group makes a toast in a small setting."
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+
 import { getOnboardingStatus, OnboardingError } from "@/lib/onboardingClient";
 import { onboardingDestination } from "@/lib/onboardingRouting";
 import { buildLocalizedPath } from "@/lib/localizedPath";
@@ -9,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export default function AppEntryGate({ locale }: { locale?: string }) {
   const router = useRouter();
+  const celebrationPreview = usePrivateEventPreview();
   const t = useTranslations("runtimeUi.routing");
   const [error, setError] = useState<string | null>(null);
 
@@ -16,19 +19,19 @@ export default function AppEntryGate({ locale }: { locale?: string }) {
     setError(null);
     try {
       const status = await getOnboardingStatus();
-      const destination = status.kind === "anonymous" ? "/welcome" : onboardingDestination(status);
+      const destination = status.kind === "anonymous" ? "/welcome" : onboardingDestination(status, { celebrationPreview });
       router.replace(buildLocalizedPath(locale, destination));
     } catch (cause) {
       setError(cause instanceof OnboardingError ? cause.code : "APP_ENTRY_FAILED");
     }
-  }, [locale, router]);
+  }, [celebrationPreview, locale, router]);
 
   useEffect(() => {
     let active = true;
     getOnboardingStatus()
       .then((status) => {
         if (!active) return;
-        const destination = status.kind === "anonymous" ? "/welcome" : onboardingDestination(status);
+        const destination = status.kind === "anonymous" ? "/welcome" : onboardingDestination(status, { celebrationPreview });
         router.replace(buildLocalizedPath(locale, destination));
       })
       .catch((cause) => {
@@ -37,7 +40,7 @@ export default function AppEntryGate({ locale }: { locale?: string }) {
     return () => {
       active = false;
     };
-  }, [locale, router]);
+  }, [celebrationPreview, locale, router]);
 
   if (error) {
     return (

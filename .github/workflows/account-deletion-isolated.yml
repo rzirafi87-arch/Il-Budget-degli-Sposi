@@ -1,0 +1,58 @@
+name: Account deletion isolated check
+on:
+  pull_request:
+    paths:
+      - 'src/lib/accountDeletion*'
+      - 'src/lib/eventPhotoCleanup.ts'
+      - 'src/lib/eventDocumentCleanup.ts'
+      - 'src/app/api/cron/account-deletion/**'
+      - 'supabase/migrations/2026122715*'
+      - 'supabase/migrations/2026122716*'
+      - 'supabase/migrations/2026122717*'
+      - 'jest.integration.config.js'
+      - '.github/workflows/account-deletion-isolated.yml'
+permissions:
+  contents: read
+jobs:
+  real-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LOCAL_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Start disposable Supabase stack without remote credentials
+        run: |
+          mkdir .supabase-account-deletion
+          cd .supabase-account-deletion
+          supabase init
+          supabase start
+          supabase status -o env > status.env
+          set -a
+          source status.env
+          set +a
+          for value in "$API_URL" "$SERVICE_ROLE_KEY"; do echo "::add-mask::$value"; done
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+          } >> "$GITHUB_ENV"
+      - name: Rebuild the Production schema with the photo migrations
+        run: |
+          bash scripts/rebuild-local-supabase.sh "$LOCAL_DATABASE_URL"
+          for m in 20261227150000_event_guest_photos 20261227160000_event_guest_photos_cleanup_guard 20261227170000_event_photo_likes; do
+            psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f "supabase/migrations/$m.sql"
+          done
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
+          sleep 3
+      - name: Delete a real account with a celebration, photos and files
+        run: npx jest --config jest.integration.config.js --runInBand

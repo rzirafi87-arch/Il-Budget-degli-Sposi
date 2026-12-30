@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Pranzo a casa",
+    "en": "Lunch at home",
+    "fr": "Repas à la maison",
+    "es": "Comida en casa",
+    "de": "Essen zu Hause"
+  },
+  "currency": "EUR",
+  "budget_cap": 700,
+  "participants": 24,
+  "rows": [
+    {
+      "category": "adultMeal",
+      "quantity": 17,
+      "unit_amount": 18,
+      "paid": 60,
+      "note": "",
+      "planned": 306,
+      "due": 246,
+      "overpaid": 0
+    },
+    {
+      "category": "childMeal",
+      "quantity": 7,
+      "unit_amount": 9,
+      "paid": 0,
+      "note": "",
+      "planned": 63,
+      "due": 63,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 110,
+      "paid": 30,
+      "note": "",
+      "planned": 110,
+      "due": 80,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 75,
+      "paid": 20,
+      "note": "",
+      "planned": 75,
+      "due": 55,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 45,
+      "paid": 0,
+      "note": "",
+      "planned": 45,
+      "due": 45,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 599,
+  "paid": 110,
+  "due": 489,
+  "overpaid": 0,
+  "margin": 101
+}

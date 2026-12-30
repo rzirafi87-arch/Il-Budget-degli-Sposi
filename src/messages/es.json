@@ -75,7 +75,7 @@
     "weddingBagIncluded": "Ya incluido en la Wedding Bag · se contabilizará una sola vez",
     "summary": {
       "planned": "Total planificado:",
-      "contingency": "Contingencia:",
+      "contingency": "Imprevistos: {amount}",
       "withContingency": "Total con imprevistos: {amount}",
       "plannedTotal": "Total previsto:",
       "totalWithContingency": "Total con contingencia:"
@@ -144,7 +144,9 @@
     "province": "Provincia",
     "region": "Región",
     "verification": "Verificación",
-    "all": "Todos"
+    "all": "Todos",
+    "sponsored": "Destacado",
+    "sponsoredHint": "Ficha destacada de pago"
   },
   "ceremonyPage": {
     "eyebrow": "Ceremonia",
@@ -352,7 +354,7 @@
   "emailAriaLabel": "Introduce tu correo",
   "subscribeBtn": "Suscribirse",
   "thankYouMsg": "¡Gracias por suscribirte! Revisa tu correo.",
-  "aboutTitle": "Presupuesto de Boda",
+  "aboutTitle": "ILMIOBUDGET",
   "aboutDesc": "La plataforma italiana para planificar el presupuesto de tu boda. Simple, completa y gratuita.",
   "toolsTitle": "Herramientas",
   "expenses": "Gestión de Gastos",
@@ -661,6 +663,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Despedida de soltero",
+    "bachelorette-party": "Despedida de soltera",
     "wedding": "Boda",
     "baptism": "Bautizo",
     "eighteenth": "18º cumpleaños",
@@ -682,6 +686,13 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Evento benéfico/Gala",
+    "club-night": "Fiesta en discoteca",
+    "concert": "Concierto",
+    "fair": "Feria",
+    "historical-reenactment": "Recreación histórica",
+    "municipal-event": "Evento del ayuntamiento",
+    "food-festival": "Fiesta gastronómica",
+    "friends-trip": "Viaje con amigos",
     "engagement-party": "Fiesta de compromiso"
   },
   "home": {
@@ -849,7 +860,7 @@
         "graduation": "fecha de graduación",
         "confirmation": "Fecha de confirmación"
       },
-      "ctaIdea": "Complete la idea de presupuesto"
+      "ctaIdea": "Complete la idea de presupuesto", "edit": "Modificar", "saved": "Presupuesto y fecha guardados. Pulsa Modificar para cambiarlos."
     }
   },
   "pageInfoNote": {
@@ -913,7 +924,11 @@
       "allergies": "Alergias o intolerancias indicadas",
       "total": "Total"
     },
-    "guestTypes": { "bride": "Novia", "groom": "Novio", "common": "Comunes" },
+    "guestTypes": {
+      "bride": "Novia",
+      "groom": "Novio",
+      "common": "Comunes"
+    },
     "menu": {
       "seat": "Asiento en mesa",
       "meat": "Carne",
@@ -1466,7 +1481,7 @@
       "s14": {
         "title": "14. Contactos del responsable de privacidad",
         "p1": "Para cualquier pregunta o solicitud de privacidad:",
-        "authName": "Responsable de privacidad — Il Budget degli Sposi",
+        "authName": "Responsable de privacidad — ILMIOBUDGET",
         "email": "Correo electrónico: privacidad@ilbudgetdeglisposi.it"
       },
       "s15": {
@@ -1484,7 +1499,7 @@
       },
       "s2": {
         "title": "2. Descripción del servicio",
-        "p1": "Il Budget degli Sposi es una plataforma en línea gratuita que le permite:",
+        "p1": "ILMIOBUDGET es una plataforma en línea gratuita que le permite:",
         "items": {
           "i1": "Planifica y gestiona el presupuesto de tu boda",
           "i2": "Seguimiento de gastos e ingresos",
@@ -2251,7 +2266,11 @@
         "basilica": "Basílica",
         "sanctuary": "Santuario",
         "chapel": "Capilla",
-        "placeOfWorship": "Lugar de culto"
+        "placeOfWorship": "Lugar de culto",
+        "town_hall": "Ayuntamiento (ceremonia civil)",
+        "synagogue": "Sinagoga",
+        "mosque": "Mezquita",
+        "temple": "Templo"
       }
     }
   },
@@ -2324,7 +2343,7 @@
     "emailAriaLabel": "Introduce tu correo electrónico",
     "subscribeBtn": "Suscribirse",
     "thankYouMsg": "¡Gracias por suscribirte! Revisa tu correo electrónico.",
-    "aboutTitle": "El presupuesto de los novios",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "La plataforma italiana para planificar el presupuesto de tu boda. Sencilla, completa y gratuita.",
     "toolsTitle": "Herramientas",
     "expenses": "Gestión de Gastos",
@@ -2370,8 +2389,8 @@
   },
   "landing": {
     "seo": {
-      "title": "Il Budget degli Sposi | Planifica tu boda, presupuesto e invitados",
-      "description": "Planifica tu boda en un solo lugar: mantén bajo control tu presupuesto, invitados, proveedores, plazos y documentos."
+      "title": "ILMIOBUDGET | Organiza el presupuesto de cada evento",
+      "description": "Boda, bautizo, cumpleaños, graduación, viaje con amigos y muchos otros eventos: presupuesto, invitados, proveedores y plazos en un solo lugar."
     },
     "nav": {
       "label": "Navegación principal",
@@ -2387,10 +2406,12 @@
       "discover": "Mira como funciona"
     },
     "hero": {
-      "eyebrow": "Tu espacio para la planificación de bodas",
-      "title": "Tu boda.",
+      "eyebrow": "Una app para cada celebración",
+      "title": "Tu evento.",
       "highlight": "Todo bajo control.",
-      "description": "Presupuesto, invitados, proveedores, tareas y documentos en un espacio organizado, diseñado para acompañarte hasta el gran día.",
+      "events": "Eventos que puedes organizar",
+      "more": "y muchos más",
+      "description": "Boda, bautizo, cumpleaños, graduación o un viaje con amigos: presupuesto, invitados, proveedores y plazos en un solo lugar, con los colores de tu celebración.",
       "proofs": [
         "Utilizzabile da smartphone",
         "Dati modificabili in ogni momento",
@@ -2399,9 +2420,9 @@
     },
     "preview": {
       "label": "Vista previa ilustrativa del panel",
-      "app": "Panel de control de bodas",
-      "eyebrow": "Tu espacio de trabajo",
-      "title": "Buenos días futuros novios.",
+      "app": "Panel de tu evento",
+      "eyebrow": "Tu espacio",
+      "title": "Tu celebración, en orden",
       "budget": "Presupuesto planificado",
       "guests": "Invitados confirmados",
       "tasks": "Tareas completadas"
@@ -2452,7 +2473,7 @@
       "steps": [
         {
           "title": "Crea il tuo progetto",
-          "description": "Accedi o registrati e inserisci le prime informazioni sul matrimonio."
+          "description": "Inicia sesión o regístrate, elige el tipo de evento y añade los primeros datos."
         },
         {
           "title": "Organizza ciò che conta",
@@ -2488,7 +2509,7 @@
       "description": "Lo esencial que debes saber antes de comenzar.",
       "items": [
         {
-          "question": "Cos'è Il Budget degli Sposi?",
+          "question": "Cos'è ILMIOBUDGET?",
           "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio."
         },
         {
@@ -2575,7 +2596,10 @@
       "estate": "Bienes",
       "beach": "Lugar de playa",
       "panoramic": "Lugar escénico",
-      "other": "Otro"
+      "other": "Otro",
+      "events_venue": "Sala de eventos",
+      "community_centre": "Centro comunitario",
+      "conference_centre": "Centro de congresos"
     }
   },
   "onboarding": {
@@ -2729,7 +2753,7 @@
       "logout": "Cerrar sesión",
       "loggingOut": "Cerrando sesión…",
       "logoutFailed": "No se pudo cerrar la sesión. Inténtalo de nuevo.",
-      "brandName": "El Presupuesto de los Novios",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Idea de Presupuesto",
       "openSettings": "Abrir ajustes",
       "settings": "Ajustes",
@@ -2794,7 +2818,8 @@
         "rejected": "Invitación rechazada.",
         "revoked": "Invitación cancelada.",
         "expired": "Invitación caducada."
-      }
+      },
+      "organizerTitle": "Invitación para organizar el evento"
     },
     "eventDeletion": {
       "title": "Eliminar evento",
@@ -2915,6 +2940,39 @@
         "anniversary": "Aniversario",
         "graduation": "Graduación",
         "other": "Otro"
+      }
+    },
+    "organizers": {
+      "title": "Otros organizadores",
+      "description": "Además de tu pareja, puedes invitar hasta 10 personas que organizan el evento con su propia cuenta: ven y editan presupuesto, gastos, invitados y proveedores. Solo tú puedes invitar, quitar personas o eliminar el evento.",
+      "none": "Todavía no hay otros organizadores.",
+      "active": "activo",
+      "pending": "invitación pendiente",
+      "deliveryFailed": "correo no entregado",
+      "unknownEmail": "Organizador",
+      "count": "{used} de {max} plazas usadas.",
+      "email": "Correo del organizador",
+      "invite": "Invitar organizador",
+      "resend": "Reenviar",
+      "cancel": "Cancelar invitación",
+      "remove": "Quitar",
+      "confirmCancel": "¿Cancelar esta invitación?",
+      "confirmRemove": "¿Quitar a esta persona del evento? Perderá el acceso de inmediato.",
+      "confirmLeave": "¿Salir de este evento? Perderás el acceso de inmediato.",
+      "activeAsOrganizer": "Participas en este evento como organizador.",
+      "leave": "Salir del evento",
+      "sent": "Invitación enviada.",
+      "resent": "Invitación reenviada.",
+      "cancelled": "Invitación cancelada.",
+      "removed": "Organizador quitado.",
+      "left": "Has salido del evento.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Ya tienes 10 organizadores: quita uno para invitar a otro.",
+        "INVITATION_ALREADY_PENDING": "Ya hay una invitación pendiente para este correo.",
+        "ALREADY_MEMBER": "Esta persona ya organiza el evento.",
+        "CANNOT_INVITE_SELF": "No puedes invitarte a ti mismo.",
+        "EMAIL_INVALID": "Revisa la dirección de correo.",
+        "INVITATION_RATE_LIMITED": "Demasiadas invitaciones: inténtalo dentro de una hora."
       }
     }
   }

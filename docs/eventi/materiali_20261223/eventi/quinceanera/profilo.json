@@ -1,0 +1,679 @@
+{
+  "slug": "quinceanera",
+  "registry_key": "quinceanera",
+  "title": {
+    "it": "Quinceañera",
+    "en": "Quinceañera",
+    "fr": "Quinceañera",
+    "es": "Quinceañera",
+    "de": "Quinceañera"
+  },
+  "subtitle": {
+    "it": "Una festa dei quindici anni costruita sulle scelte della famiglia.",
+    "en": "A fifteenth birthday celebration shaped by the family’s choices.",
+    "fr": "Une fête des quinze ans selon les choix de la famille.",
+    "es": "Una fiesta de quince años según las decisiones de la familia.",
+    "de": "Eine Feier zum fünfzehnten Geburtstag nach den Wünschen der Familie."
+  },
+  "name_label": {
+    "it": "Nome di chi festeggia",
+    "en": "Name of the person celebrating",
+    "fr": "Prénom de la personne fêtée",
+    "es": "Nombre de quien celebra",
+    "de": "Name der gefeierten Person"
+  },
+  "purpose": "Proporre una Quinceañera riconoscibile e personalizzabile. Conservare il nome culturale, senza rendere obbligatori cerimonia, corte, abito o riti simbolici.",
+  "setup": [
+    "Nome della persona festeggiata e referente familiare.",
+    "Scenario e data della festa; compleanno e festa possono cadere in giorni diversi.",
+    "Programma religioso facoltativo, se desiderato.",
+    "Corte, vals e tradizioni come moduli facoltativi.",
+    "Invitati, luoghi, Paese, valuta e limite di spesa.",
+    "Referenti per fornitori, eventuali prove e accompagnamento."
+  ],
+  "dashboard": [
+    "Programma con momenti selezionati.",
+    "Referenti e prove concordate.",
+    "Invitati per celebrazione e festa.",
+    "Budget e acconti.",
+    "Inviti con termini scelti dalla famiglia."
+  ],
+  "tasks": [
+    {
+      "id": "quinceanera.task.01",
+      "anchor": "party",
+      "offset_days": -90,
+      "label": {
+        "it": "Scegli quali tradizioni includere nella festa.",
+        "en": "Choose which traditions to include in the celebration.",
+        "fr": "Choisissez les traditions à inclure dans la fête.",
+        "es": "Elige qué tradiciones incluir en la fiesta.",
+        "de": "Wähle, welche Traditionen Teil der Feier sein sollen."
+      },
+      "condition": "Nessuna selezione obbligatoria.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.02",
+      "anchor": "manual",
+      "offset_days": null,
+      "label": {
+        "it": "Concorda l’eventuale celebrazione con la comunità.",
+        "en": "Agree on any ceremony with the community.",
+        "fr": "Convenez de l’éventuelle cérémonie avec la communauté.",
+        "es": "Acuerda la celebración opcional con la comunidad.",
+        "de": "Vereinbare gegebenenfalls die Zeremonie mit der Gemeinde."
+      },
+      "condition": "Solo se selezionata; data effettiva.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.03",
+      "anchor": "party",
+      "offset_days": -45,
+      "label": {
+        "it": "Conferma luogo, menù e musica desiderata.",
+        "en": "Confirm the venue, menu and chosen music.",
+        "fr": "Confirmez le lieu, le menu et la musique choisie.",
+        "es": "Confirma el lugar, el menú y la música elegida.",
+        "de": "Bestätige Ort, Menü und gewünschte Musik."
+      },
+      "condition": "Secondo programma.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.04",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Prova solo i momenti che avete scelto.",
+        "en": "Rehearse only the moments you have chosen.",
+        "fr": "Répétez uniquement les moments que vous avez choisis.",
+        "es": "Ensaya solo los momentos que habéis elegido.",
+        "de": "Probt nur die von euch gewählten Programmpunkte."
+      },
+      "condition": "Vals e corte solo se attivati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "quinceanera.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "family",
+      "label": {
+        "it": "Festa in famiglia",
+        "en": "Family celebration",
+        "fr": "Fête en famille",
+        "es": "Fiesta familiar",
+        "de": "Familienfeier"
+      },
+      "detail": "Ricevimento raccolto, senza tradizioni imposte.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 1700,
+        "participants": 30,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 30,
+            "unit_amount": 32,
+            "paid": 250,
+            "note": "",
+            "planned": 960,
+            "due": 710,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 40,
+            "note": "",
+            "planned": 120,
+            "due": 80,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 100,
+            "paid": 30,
+            "note": "",
+            "planned": 100,
+            "due": 70,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 200,
+            "paid": 50,
+            "note": "",
+            "planned": 200,
+            "due": 150,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 120,
+            "paid": 30,
+            "note": "",
+            "planned": 120,
+            "due": 90,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 25,
+            "paid": 0,
+            "note": "",
+            "planned": 25,
+            "due": 25,
+            "overpaid": 0
+          }
+        ],
+        "planned": 1525,
+        "paid": 400,
+        "due": 1125,
+        "overpaid": 0,
+        "margin": 175
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "20:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "22:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceremony",
+      "label": {
+        "it": "Celebrazione e ricevimento",
+        "en": "Ceremony and reception",
+        "fr": "Cérémonie et réception",
+        "es": "Ceremonia y recepción",
+        "de": "Zeremonie und Empfang"
+      },
+      "detail": "Momento religioso se scelto e concordato localmente.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 4000,
+        "participants": 55,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 55,
+            "unit_amount": 40,
+            "paid": 500,
+            "note": "",
+            "planned": 2200,
+            "due": 1700,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 400,
+            "paid": 100,
+            "note": "",
+            "planned": 400,
+            "due": 300,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 350,
+            "paid": 100,
+            "note": "",
+            "planned": 350,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 300,
+            "paid": 100,
+            "note": "",
+            "planned": 300,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 180,
+            "paid": 50,
+            "note": "",
+            "planned": 180,
+            "due": 130,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 70,
+            "paid": 0,
+            "note": "",
+            "planned": 70,
+            "due": 70,
+            "overpaid": 0
+          }
+        ],
+        "planned": 3500,
+        "paid": 850,
+        "due": 2650,
+        "overpaid": 0,
+        "margin": 500
+      },
+      "program_example": [
+        {
+          "stage": "ceremony",
+          "time": "Con la comunità",
+          "anchor": "ceremony",
+          "visibility": "public",
+          "label": {
+            "it": "Celebrazione",
+            "en": "Ceremony",
+            "fr": "Cérémonie",
+            "es": "Ceremonia",
+            "de": "Zeremonie"
+          }
+        },
+        {
+          "stage": "welcome",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "22:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dance",
+      "label": {
+        "it": "Festa con ballo",
+        "en": "Dance celebration",
+        "fr": "Fête dansante",
+        "es": "Fiesta con baile",
+        "de": "Feier mit Tanz"
+      },
+      "detail": "Vals, corte e interventi attivabili singolarmente.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 6000,
+        "participants": 80,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 80,
+            "unit_amount": 42,
+            "paid": 700,
+            "note": "",
+            "planned": 3360,
+            "due": 2660,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 650,
+            "paid": 200,
+            "note": "",
+            "planned": 650,
+            "due": 450,
+            "overpaid": 0
+          },
+          {
+            "category": "music",
+            "quantity": 1,
+            "unit_amount": 450,
+            "paid": 100,
+            "note": "",
+            "planned": 450,
+            "due": 350,
+            "overpaid": 0
+          },
+          {
+            "category": "outfit",
+            "quantity": 1,
+            "unit_amount": 400,
+            "paid": 100,
+            "note": "",
+            "planned": 400,
+            "due": 300,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 350,
+            "paid": 100,
+            "note": "",
+            "planned": 350,
+            "due": 250,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 220,
+            "paid": 50,
+            "note": "",
+            "planned": 220,
+            "due": 170,
+            "overpaid": 0
+          }
+        ],
+        "planned": 5430,
+        "paid": 1250,
+        "due": 4180,
+        "overpaid": 0,
+        "margin": 570
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "18:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "dinner",
+          "time": "19:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Cena",
+            "en": "Dinner",
+            "fr": "Dîner",
+            "es": "Cena",
+            "de": "Abendessen"
+          }
+        },
+        {
+          "stage": "dance",
+          "time": "21:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Musica e ballo facoltativi",
+            "en": "Optional music and dancing",
+            "fr": "Musique et danse facultatives",
+            "es": "Música y baile opcionales",
+            "de": "Optionale Musik und Tanz"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "23:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Festeggio i miei quindici anni e mi piacerebbe averti con me.",
+      "en": "I’m celebrating my fifteenth birthday and would love you to join me.",
+      "fr": "Je fête mes quinze ans et j’aimerais vous avoir à mes côtés.",
+      "es": "Celebro mis quince años y me encantaría que me acompañaras.",
+      "de": "Ich feiere meinen fünfzehnten Geburtstag und freue mich, wenn du dabei bist."
+    },
+    {
+      "it": "Ti invitiamo a festeggiare la Quinceañera di {name}.",
+      "en": "You’re invited to celebrate {name}’s Quinceañera.",
+      "fr": "Nous vous invitons à fêter la Quinceañera de {name}.",
+      "es": "Te invitamos a celebrar los quince años de {name}.",
+      "de": "Wir laden dich zur Quinceañera von {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "quinceanera-1",
+      "scene": "Famiglia",
+      "alt": {
+        "it": "Una famiglia riunita intorno alla torta di una festa.",
+        "en": "A family gathered around a celebration cake.",
+        "fr": "Une famille réunie autour d’un gâteau de fête.",
+        "es": "Una familia reunida alrededor de una tarta de fiesta.",
+        "de": "Eine Familie steht um eine Geburtstagstorte."
+      },
+      "brief": "Festeggiata e dettagli scelti con il referente, senza look obbligato.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "quinceanera-2",
+      "scene": "Celebrazione",
+      "alt": {
+        "it": "Ingresso di una chiesa pronto per accogliere una famiglia.",
+        "en": "A church entrance ready to welcome a family.",
+        "fr": "Entrée d’une église prête à accueillir une famille.",
+        "es": "Entrada de una iglesia preparada para recibir a una familia.",
+        "de": "Kircheneingang zum Empfang einer Familie."
+      },
+      "brief": "Non rappresentare riti specifici non concordati.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "quinceanera-3",
+      "scene": "Ballo",
+      "alt": {
+        "it": "Un piccolo gruppo balla in una sala decorata.",
+        "en": "A small group dance in a decorated hall.",
+        "fr": "Un petit groupe danse dans une salle décorée.",
+        "es": "Un pequeño grupo baila en un salón decorado.",
+        "de": "Eine kleine Gruppe tanzt in einem geschmückten Saal."
+      },
+      "brief": "Movimento naturale, composizione centrale, nessuna corte imposta.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "La persona festeggiata e il referente familiare scelgono il programma.",
+    "La fonte USCCB descrive la celebrazione cattolica negli Stati Uniti: non è una regola universale del prodotto.",
+    "Corte, vals e preparazione si mostrano solo quando attivati."
+  ],
+  "example": "Una famiglia sceglie la festa in famiglia per 30 persone. La persona festeggiata preferisce torta e fotografie, senza corte o cerimonia. Con limite 1.700 euro il previsto è 1.525 e il pagato 400. La checklist mostra soltanto le attività scelte. Un cambio di formula conserva i pagamenti e richiede di confermare le nuove voci.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/quinceanera.ts",
+    "api": "src/app/api/my/quinceanera-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "86ec4b07ee724ad351edaaf9860239ce3a7970cc",
+    "api_sha": "71399df43e4eec11d6ec8c540276fac44bdc9e51",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/quinceanera-1.jpg",
+      "public/images/carousels/quinceanera-2.jpg",
+      "public/images/carousels/quinceanera-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+    "proposed_namespace": "eventEditorialV2.events.quinceanera",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

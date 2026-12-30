@@ -1,8 +1,11 @@
 import type { OnboardingStatus } from "@/lib/onboardingClient";
+import { eventDestination, type EventDestinationOptions } from "./eventDestination";
 
-export function onboardingDestination(status: OnboardingStatus): string {
+export function onboardingDestination(status: OnboardingStatus, options: EventDestinationOptions = {}): string {
   if (status.kind === "anonymous") return "/auth";
-  if (status.kind === "complete") return "/dashboard";
+  if (status.kind === "complete") return options.celebrationPreview
+    ? eventDestination('', { eventId: status.event.id, eventType: status.event.event_type || '' }, options)
+    : "/dashboard";
   if (status.kind === "needs-event-selection") return "/select-event";
   if (status.nextStep === "country") return "/select-country";
   if (status.nextStep === "event-type") return "/select-event-type";

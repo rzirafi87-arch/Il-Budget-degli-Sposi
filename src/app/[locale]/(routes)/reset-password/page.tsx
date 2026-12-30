@@ -30,5 +30,5 @@ export default function ResetPasswordPage() {
       setError(t(`errors.${authErrorKey(signOutError instanceof Error ? signOutError.message : undefined)}`));
     }
   }
-  return <main className="mx-auto max-w-lg space-y-4 p-8"><h1 className="text-2xl font-bold">{t("title")}</h1><PasswordInput autoComplete="new-password" minLength={10} value={password} onChange={e => setPassword(e.target.value)} /><button className="app-button app-button-primary" disabled={busy || password.length < 10} onClick={submit}>{busy ? t("saving") : t("submit")}</button>{message && <p role="status">{message}</p>}{error && <p role="alert" className="text-red-700">{error}</p>}</main>;
+  return <main className="mx-auto max-w-lg space-y-4 p-8"><h1 className="text-2xl font-bold">{t("title")}</h1><PasswordInput autoComplete="new-password" minLength={10} value={password} onChange={e => setPassword(e.target.value)} /><button className="app-button app-button--primary" disabled={busy || password.length < 10} onClick={submit}>{busy ? t("saving") : t("submit")}</button>{message && <p role="status">{message}</p>}{error && <p role="alert" className="text-red-700">{error}</p>}</main>;
 }

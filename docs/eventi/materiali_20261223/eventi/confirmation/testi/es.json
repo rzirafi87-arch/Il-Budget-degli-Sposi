@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.confirmation.title": "Confirmación",
+  "eventEditorialV2.events.confirmation.subtitle": "Organiza la ceremonia y el encuentro con tu comunidad.",
+  "eventEditorialV2.events.confirmation.setup.name": "Nombre de quien recibe la Confirmación",
+  "eventEditorialV2.events.confirmation.invite.self": "Me gustaría que me acompañaras el día de mi Confirmación.",
+  "eventEditorialV2.events.confirmation.invite.other": "Nos gustaría que nos acompañaras en la Confirmación de {name}.",
+  "eventEditorialV2.events.confirmation.scenario.ceremony": "Solo ceremonia",
+  "eventEditorialV2.events.confirmation.scenario.lunch": "Ceremonia y comida",
+  "eventEditorialV2.events.confirmation.scenario.aperitif": "Ceremonia y aperitivo",
+  "eventEditorialV2.events.confirmation.task.01": "Acuerda la fecha y los detalles con la comunidad.",
+  "eventEditorialV2.events.confirmation.task.02": "Anota los encuentros y los roles acordados.",
+  "eventEditorialV2.events.confirmation.task.03": "Confirma el lugar de la comida o del aperitivo.",
+  "eventEditorialV2.events.confirmation.task.04": "Revisa horarios, punto de encuentro y accesos.",
+  "eventEditorialV2.events.confirmation.image.1.alt": "Una persona adulta con su acompañante a la entrada de una iglesia.",
+  "eventEditorialV2.events.confirmation.image.2.alt": "Mesa para comer con platos claros y ramas de olivo.",
+  "eventEditorialV2.events.confirmation.image.3.alt": "Mesa en un patio con aperitivos, jarras y vasos."
+}

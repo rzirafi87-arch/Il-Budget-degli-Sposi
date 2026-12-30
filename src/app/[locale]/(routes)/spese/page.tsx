@@ -215,7 +215,7 @@ export default function SpesePage() {
       </div>
 
       {/* Form nuova spesa */}
-      {showForm && <ExpenseForm onCreated={async () => { setShowForm(false); await loadExpenses(); }} />}
+      {showForm && <ExpenseForm eventType={userEventType} onCreated={async () => { setShowForm(false); await loadExpenses(); }} />}
 
       {/* Preventivi raggruppati per categoria */}
       <div className="space-y-8">

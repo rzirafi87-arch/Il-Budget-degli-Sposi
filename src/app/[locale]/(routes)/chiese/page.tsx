@@ -1,7 +1,7 @@
 "use client";
 
-import ImageCarousel from "@/components/ImageCarousel";
-import { CatalogMap } from "@/components/catalog/CatalogMap";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
+import { CatalogDataAttribution, CatalogMap } from "@/components/catalog/CatalogMap";
 import ContributionPanel from "@/components/catalog/ContributionPanel";
 import { CurrentPosition, NearMeButton } from "@/components/catalog/NearMeButton";
 import { useToast } from "@/components/ToastProvider";
@@ -9,7 +9,7 @@ import { AppButton } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getUserCountrySafe } from "@/constants/geo";
+import { GEO, getUserCountrySafe } from "@/constants/geo";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import { getPageImages } from "@/lib/pageImages";
 import type { CatalogSearchResult } from "@/lib/catalogSearch";
@@ -32,6 +32,7 @@ type Church = {
   region: string;
   country_code: string;
   latitude: number | null;
+  sponsored?: boolean;
   longitude: number | null;
   phone: string | null;
   email: string | null;
@@ -55,7 +56,7 @@ type SavedChurch = {
 type Pagination = { page: number; limit: number; total: number; totalPages: number };
 
 function placeTypeKey(placeType: string) {
-  const keys = new Set(["church", "cathedral", "basilica", "sanctuary", "chapel"]);
+  const keys = new Set(["church", "cathedral", "basilica", "sanctuary", "chapel", "town_hall", "synagogue", "mosque", "temple"]);
   return keys.has(placeType) ? placeType : "placeOfWorship";
 }
 
@@ -186,13 +187,14 @@ export default function ChiesePage() {
     }
   }
 
-  const locationOptions = useMemo(() => Array.from(new Set(churches.map((church) => church.region).filter(Boolean))).sort(), [churches]);
+  // Every region of the country, plus any other region found in the current results.
+  const locationOptions = useMemo(() => Array.from(new Set([...(GEO[country]?.regions.map((item) => item.name) ?? []), ...churches.map((church) => church.region).filter(Boolean)])).sort((a, b) => a.localeCompare(b)), [churches, country]);
   const churchDecision = Object.values(saved).some((item) => item.selected) ? "selected" : "undecided";
 
   return (
     <section className="space-y-6">
       <PageHeader eyebrow={t("catalog.eyebrow")} title={t("title")} description={t("description")} icon={<ChurchIcon size={24} aria-hidden />} />
-      {eventType && eventType !== "baptism" && <ImageCarousel images={getPageImages("chiese", country)} height="280px" />}
+      {eventType && eventType !== "baptism" && <ShowcaseCarousel page="chiese" fallbackImages={getPageImages("chiese", country)} region={region} />}
       <ContributionPanel entityType="church" initialData={{ city, region }} />
 
       <AppCard padding="md">
@@ -239,6 +241,8 @@ export default function ChiesePage() {
 
       <CatalogMap results={churches.map((item): CatalogSearchResult => ({ id:item.id,entityType:"church",name:item.name,category:item.place_type,city:item.city,province:item.province,region:item.region,country:item.country_code,latitude:item.latitude,longitude:item.longitude,distanceKm:item.distance_km ?? null,verificationStatus:item.verification_status,confidenceScore:0,relevanceScore:0 }))} selectedId={selectedId} onSelect={setSelectedId} />
 
+      <CatalogDataAttribution />
+
       {loading ? <LoadingState label={t("loading")} cards={6} /> : error ? (
         <AppCard><p role="alert" className="text-red-700">{error}</p><AppButton className="mt-4" onClick={() => void loadChurches()}>{t("catalog.retry")}</AppButton></AppCard>
       ) : churches.length === 0 ? <AppCard><p className="text-gray-600">{t("empty")}</p></AppCard> : (
@@ -249,7 +253,7 @@ export default function ChiesePage() {
             return (
               <AppCard key={church.id} interactive onClick={() => setSelectedId(church.id)} className={`flex h-full flex-col gap-4 ${selectedId === church.id ? "ring-2 ring-[#8d3f63]" : ""}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <div><p className="text-xs font-semibold uppercase tracking-wide text-[#66745f]">{t(`catalog.types.${placeTypeKey(church.place_type)}` as "catalog.types.church")}</p><h2 className="text-xl font-bold text-gray-900">{church.name}</h2></div>
+                  <div><p className="text-xs font-semibold uppercase tracking-wide text-[#66745f]">{t(`catalog.types.${placeTypeKey(church.place_type)}` as "catalog.types.church")}</p><h2 className="text-xl font-bold text-gray-900">{church.name}</h2>{church.sponsored===true&&<span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900" title={geo("sponsoredHint")}>{geo("sponsored")}</span>}</div>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${church.verification_status === "VERIFIED" ? "bg-green-100 text-green-800" : church.verification_status === "PROBABLE" ? "bg-amber-100 text-amber-800" : "bg-gray-100 text-gray-700"}`}>{badge}</span>
                 </div>
                 <div className="space-y-2 text-sm text-gray-700">

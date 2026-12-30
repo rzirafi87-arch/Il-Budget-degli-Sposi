@@ -1,0 +1,28 @@
+{
+  "audience": "Solo collaboratori autorizzati",
+  "openings": {
+    "self": "Te pido ayuda confidencial para un momento que estoy preparando.",
+    "organizer": "Mensaje privado para quienes colaboran en el plan de {name}."
+  },
+  "date_time": "El {eventDate} a las {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Confirma antes del {rsvpDate}.",
+    "eventEditorialV2.common.where": "Nos vemos en {venue}, {address}."
+  },
+  "reminder": null,
+  "date_only": null,
+  "common_text_file": "../../../dati/testi_comuni/es.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

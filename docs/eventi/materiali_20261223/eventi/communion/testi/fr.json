@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.communion.title": "Première communion",
+  "eventEditorialV2.events.communion.subtitle": "Organisez la célébration et le repas, y compris avec deux familles.",
+  "eventEditorialV2.events.communion.setup.name": "Prénom de la personne qui fait sa première communion",
+  "eventEditorialV2.events.communion.invite.self": "Nous avons la joie de vous inviter à la première communion de {name}.",
+  "eventEditorialV2.events.communion.invite.other": "Nous avons la joie de vous inviter à la première communion de {name}.",
+  "eventEditorialV2.events.communion.scenario.home": "Repas à la maison",
+  "eventEditorialV2.events.communion.scenario.restaurant": "Repas au restaurant",
+  "eventEditorialV2.events.communion.scenario.shared": "Fête avec deux familles",
+  "eventEditorialV2.events.communion.task.01": "Confirmez la date et le rendez-vous avec la communauté.",
+  "eventEditorialV2.events.communion.task.02": "Convenez du lieu et de la répartition des frais.",
+  "eventEditorialV2.events.communion.task.03": "Préparez les invitations à la cérémonie et au repas.",
+  "eventEditorialV2.events.communion.task.04": "Confirmez les repas et les places avec le lieu d’accueil.",
+  "eventEditorialV2.events.communion.image.1.alt": "Entrée d’une église, porte ouverte dans la lumière du matin.",
+  "eventEditorialV2.events.communion.image.2.alt": "Table à la maison avec des fleurs claires et des assiettes pour enfants.",
+  "eventEditorialV2.events.communion.image.3.alt": "Deux grandes tables dans une salle avec une table pour le gâteau."
+}

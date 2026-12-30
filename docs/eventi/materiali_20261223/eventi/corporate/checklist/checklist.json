@@ -1,0 +1,114 @@
+[
+  {
+    "id": "corporate.task.01",
+    "anchor": "party",
+    "offset_days": -45,
+    "label": {
+      "it": "Definisci obiettivo, referente e budget da approvare.",
+      "en": "Define the goal, contact person and budget for approval.",
+      "fr": "Définissez l’objectif, le référent et le budget à approuver.",
+      "es": "Define el objetivo, el referente y el presupuesto por aprobar.",
+      "de": "Lege Ziel, Kontaktperson und freizugebendes Budget fest."
+    },
+    "condition": "All’avvio; approvatore facoltativo ma esplicito.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.02",
+    "anchor": "party",
+    "offset_days": -30,
+    "label": {
+      "it": "Conferma sede o collegamento e capienza.",
+      "en": "Confirm the venue or connection and capacity.",
+      "fr": "Confirmez le lieu ou la connexion et la capacité.",
+      "es": "Confirma la sede o la conexión y el aforo.",
+      "de": "Bestätige Veranstaltungsort oder Verbindung und Kapazität."
+    },
+    "condition": "Modalità scelta, senza servizi attivati automaticamente.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.03",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Chiudi agenda e interventi con i referenti.",
+      "en": "Finalise the agenda and contributions with contacts.",
+      "fr": "Finalisez le programme et les interventions avec les référents.",
+      "es": "Cierra la agenda y las intervenciones con los referentes.",
+      "de": "Stimme Agenda und Beiträge mit den Verantwortlichen ab."
+    },
+    "condition": "Relatori autorizzati.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.04",
+    "anchor": "party",
+    "offset_days": -2,
+    "label": {
+      "it": "Prova audio, materiali e accesso dei partecipanti.",
+      "en": "Test audio, materials and participant access.",
+      "fr": "Testez l’audio, les supports et l’accès des participants.",
+      "es": "Prueba el audio, los materiales y el acceso de participantes.",
+      "de": "Teste Ton, Materialien und Zugang für Teilnehmende."
+    },
+    "condition": "Solo strumenti previsti nel programma.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "corporate.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

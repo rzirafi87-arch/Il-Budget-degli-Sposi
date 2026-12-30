@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Brindisi vicino all’università",
+    "en": "Toast near the university",
+    "fr": "Verre près de l’université",
+    "es": "Brindis cerca de la universidad",
+    "de": "Anstoßen nahe der Universität"
+  },
+  "currency": "EUR",
+  "budget_cap": 300,
+  "participants": 12,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 12,
+      "unit_amount": 15,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "laurel",
+      "quantity": 1,
+      "unit_amount": 35,
+      "paid": 0,
+      "note": "",
+      "planned": 35,
+      "due": 35,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 20,
+      "paid": 0,
+      "note": "",
+      "planned": 20,
+      "due": 20,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 235,
+  "paid": 50,
+  "due": 185,
+  "overpaid": 0,
+  "margin": 65
+}

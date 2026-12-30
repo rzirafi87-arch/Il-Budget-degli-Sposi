@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cerimonia con pranzo",
+    "en": "Ceremony and lunch",
+    "fr": "Cérémonie et déjeuner",
+    "es": "Ceremonia y comida",
+    "de": "Zeremonie mit Essen"
+  },
+  "currency": "EUR",
+  "budget_cap": 1700,
+  "participants": 28,
+  "rows": [
+    {
+      "category": "adultMeal",
+      "quantity": 24,
+      "unit_amount": 42,
+      "paid": 260,
+      "note": "",
+      "planned": 1008,
+      "due": 748,
+      "overpaid": 0
+    },
+    {
+      "category": "childMeal",
+      "quantity": 4,
+      "unit_amount": 18,
+      "paid": 40,
+      "note": "",
+      "planned": 72,
+      "due": 32,
+      "overpaid": 0
+    },
+    {
+      "category": "outfit",
+      "quantity": 1,
+      "unit_amount": 120,
+      "paid": 120,
+      "note": "",
+      "planned": 120,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 230,
+      "paid": 70,
+      "note": "",
+      "planned": 230,
+      "due": 160,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 100,
+      "paid": 0,
+      "note": "",
+      "planned": 100,
+      "due": 100,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1530,
+  "paid": 490,
+  "due": 1040,
+  "overpaid": 0,
+  "margin": 170
+}

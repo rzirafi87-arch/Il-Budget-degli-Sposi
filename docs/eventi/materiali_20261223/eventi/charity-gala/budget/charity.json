@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena benefica",
+    "en": "Charity dinner",
+    "fr": "Dîner caritatif",
+    "es": "Cena benéfica",
+    "de": "Benefizessen"
+  },
+  "currency": "EUR",
+  "budget_cap": 4500,
+  "participants": 70,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 70,
+      "unit_amount": 38,
+      "paid": 600,
+      "note": "",
+      "planned": 2660,
+      "due": 2060,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 550,
+      "paid": 150,
+      "note": "",
+      "planned": 550,
+      "due": 400,
+      "overpaid": 0
+    },
+    {
+      "category": "audio",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 100,
+      "note": "",
+      "planned": 300,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 140,
+      "paid": 30,
+      "note": "",
+      "planned": 140,
+      "due": 110,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 200,
+      "paid": 50,
+      "note": "",
+      "planned": 200,
+      "due": 150,
+      "overpaid": 0
+    },
+    {
+      "category": "staff",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 0,
+      "note": "",
+      "planned": 250,
+      "due": 250,
+      "overpaid": 0
+    }
+  ],
+  "planned": 4100,
+  "paid": 930,
+  "due": 3170,
+  "overpaid": 0,
+  "margin": 400
+}

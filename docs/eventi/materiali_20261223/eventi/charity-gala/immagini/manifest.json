@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "charity-gala-1",
+      "event": "charity-gala",
+      "scene": "Cultura",
+      "alt": {
+        "it": "Una sala raccolta pronta per un incontro culturale.",
+        "en": "A small room ready for a cultural gathering.",
+        "fr": "Une petite salle prête pour une rencontre culturelle.",
+        "es": "Una sala acogedora preparada para un encuentro cultural.",
+        "de": "Ein kleiner Raum, vorbereitet für eine Kulturveranstaltung."
+      },
+      "brief": "Palco semplice, sedute visibili, nessuna cifra o logo inventati.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/charity-gala/charity-gala-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 185034,
+          "sha256": "ff1b58f6c13f22b7959d3a3611afc84ea92ab3c5690010376dac0435c1f91c2e",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-1-wide-v1.png",
+            "sha256": "c0158f451fc8b8d2b44c0e55f0e9c4db40ce31f07e6b207e9d3ae6e67f310461",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/charity-gala/charity-gala-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 218600,
+          "sha256": "3843ed2125ef415545cfcfb12dfabe36181de8edf9850ba90643d71425b2880e",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-1-mobile-v1.png",
+            "sha256": "bfb06cc56fa6c9ef9efbd5e3dd4c07bc089d7fe38d9bbefad87d7138f5886226",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "charity-gala-2",
+      "event": "charity-gala",
+      "scene": "Cena benefica",
+      "alt": {
+        "it": "Tavoli apparecchiati per una cena con partecipanti.",
+        "en": "Set tables for a dinner with participants.",
+        "fr": "Tables dressées pour un dîner avec des participants.",
+        "es": "Mesas preparadas para una cena con participantes.",
+        "de": "Gedeckte Tische für ein gemeinsames Abendessen."
+      },
+      "brief": "Racconto dell’incontro, nessuna rappresentazione stereotipata di beneficiari.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/charity-gala/charity-gala-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 287848,
+          "sha256": "2a8155fbaeb3b737b4474c3ba75d682a4bc4471a0892cd78bac6907b93c0cc59",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-2-wide-v1.png",
+            "sha256": "a0fcd3d5b10ec5fdb1ebef675ae299e241dcaf3743a902fa5d3839923c4e5385",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/charity-gala/charity-gala-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 370630,
+          "sha256": "6d2489e9c3bc9d8a5498bcdfa8189b00b836f340f98e12c04c71415400820834",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-2-mobile-v1.png",
+            "sha256": "83dfb9f462b9ac2ae5693a9a3be3a7a868c3f7a313884f2c0f468f35af512fb3",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "charity-gala-3",
+      "event": "charity-gala",
+      "scene": "Gala",
+      "alt": {
+        "it": "Sala serale con tavoli e un palco illuminato.",
+        "en": "An evening hall with tables and a lit stage.",
+        "fr": "Salle en soirée avec des tables et une scène éclairée.",
+        "es": "Salón nocturno con mesas y un escenario iluminado.",
+        "de": "Abendlicher Saal mit Tischen und beleuchteter Bühne."
+      },
+      "brief": "Illuminazione credibile; niente importi o risultati fittizi.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/charity-gala/charity-gala-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 218440,
+          "sha256": "df1b0538062a95e9d287410828690686a99632e5fde203b0e869b0d875163f53",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-3-wide-v1.png",
+            "sha256": "8b189bdde5fe9b0d4c68594957c2870abca2b79f4f1445ae180550de5ff11e73",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/charity-gala/charity-gala-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 231214,
+          "sha256": "49db033d98da3209bb79645494a0ab571b66d99da19dd2c749d9e2f6ae0a4ecd",
+          "original": {
+            "path": "originali/charity-gala/charity-gala-3-mobile-v1.png",
+            "sha256": "abdaab9d71c7a491eb2cff4d83be7e293fadffa8bb67a66500077dcb005b2e2a",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

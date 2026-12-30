@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione e festa",
+    "en": "Celebration and party",
+    "fr": "Célébration et fête",
+    "es": "Celebración y fiesta",
+    "de": "Feier mit anschließendem Fest"
+  },
+  "currency": "EUR",
+  "budget_cap": 4500,
+  "participants": 60,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 60,
+      "unit_amount": 48,
+      "paid": 600,
+      "note": "",
+      "planned": 2880,
+      "due": 2280,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 450,
+      "paid": 100,
+      "note": "",
+      "planned": 450,
+      "due": 350,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 100,
+      "note": "",
+      "planned": 300,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 100,
+      "note": "",
+      "planned": 300,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 180,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 90,
+      "paid": 0,
+      "note": "",
+      "planned": 90,
+      "due": 90,
+      "overpaid": 0
+    }
+  ],
+  "planned": 4200,
+  "paid": 950,
+  "due": 3250,
+  "overpaid": 0,
+  "margin": 300
+}

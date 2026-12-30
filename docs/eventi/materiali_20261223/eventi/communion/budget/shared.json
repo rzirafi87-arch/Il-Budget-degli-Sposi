@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Festa con due famiglie",
+    "en": "Two-family celebration",
+    "fr": "Fête avec deux familles",
+    "es": "Fiesta entre dos familias",
+    "de": "Gemeinsame Feier zweier Familien"
+  },
+  "currency": "EUR",
+  "budget_cap": 3300,
+  "participants": 58,
+  "rows": [
+    {
+      "category": "adultMeal",
+      "quantity": 44,
+      "unit_amount": 38,
+      "paid": 260,
+      "note": "",
+      "planned": 1672,
+      "due": 1412,
+      "overpaid": 0
+    },
+    {
+      "category": "childMeal",
+      "quantity": 14,
+      "unit_amount": 18,
+      "paid": 40,
+      "note": "",
+      "planned": 252,
+      "due": 212,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 660,
+      "paid": 400,
+      "note": "",
+      "planned": 660,
+      "due": 260,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 400,
+      "paid": 200,
+      "note": "",
+      "planned": 400,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 2984,
+  "paid": 900,
+  "due": 2084,
+  "overpaid": 0,
+  "margin": 316
+}

@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Incontro culturale",
+    "en": "Cultural gathering",
+    "fr": "Rencontre culturelle",
+    "es": "Encuentro cultural",
+    "de": "Kulturveranstaltung"
+  },
+  "detail": "Programma e accoglienza; raccolta disattivata se non prevista.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "18:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "speeches",
+      "time": "18:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Interventi concordati",
+        "en": "Agreed contributions",
+        "fr": "Interventions convenues",
+        "es": "Intervenciones acordadas",
+        "de": "Vereinbarte Beiträge"
+      }
+    },
+    {
+      "stage": "moment",
+      "time": "19:15",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Momento scelto",
+        "en": "Chosen moment",
+        "fr": "Moment choisi",
+        "es": "Momento elegido",
+        "de": "Gewählter Moment"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "20:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

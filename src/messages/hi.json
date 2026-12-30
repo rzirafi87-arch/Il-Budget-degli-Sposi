@@ -436,7 +436,7 @@
           "graduation": "Graduation date",
           "confirmation": "Confirmation date"
         },
-        "ctaIdea": "Fill in the Budget Idea"
+        "ctaIdea": "Fill in the Budget Idea", "edit": "Edit", "saved": "Budget and date saved. Press Edit to change them."
       }
     },
     "pageInfoNote": {
@@ -884,7 +884,7 @@
         "s14": {
           "title": "14. Privacy Officer Contacts",
           "p1": "For any privacy question or request:",
-          "authName": "Privacy Officer — Il Budget degli Sposi",
+          "authName": "Privacy Officer — ILMIOBUDGET",
           "email": "Email: privacy@ilbudgetdeglisposi.it"
         },
         "s15": {
@@ -902,7 +902,7 @@
         },
         "s2": {
           "title": "2. Service Description",
-          "p1": "Il Budget degli Sposi is a free online platform that allows you to:",
+          "p1": "ILMIOBUDGET is a free online platform that allows you to:",
           "items": {
             "i1": "Plan and manage your wedding budget",
             "i2": "Track expenses and incomes",

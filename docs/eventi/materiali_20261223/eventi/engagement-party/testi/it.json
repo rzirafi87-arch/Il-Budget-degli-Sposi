@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.engagement-party.title": "Festa di fidanzamento",
+  "eventEditorialV2.events.engagement-party.subtitle": "Condividete il fidanzamento con una festa della vostra misura.",
+  "eventEditorialV2.events.engagement-party.setup.name": "Nomi della coppia",
+  "eventEditorialV2.events.engagement-party.invite.self": "Ci siamo fidanzati e ci piacerebbe festeggiare con te.",
+  "eventEditorialV2.events.engagement-party.invite.other": "Ti invitiamo a festeggiare il fidanzamento di {name}.",
+  "eventEditorialV2.events.engagement-party.scenario.home": "Incontro a casa",
+  "eventEditorialV2.events.engagement-party.scenario.dinner": "Cena con le famiglie",
+  "eventEditorialV2.events.engagement-party.scenario.party": "Festa con amici",
+  "eventEditorialV2.events.engagement-party.task.01": "Concorda con la coppia la festa e l’annuncio.",
+  "eventEditorialV2.events.engagement-party.task.02": "Conferma luogo, tavolo e formula.",
+  "eventEditorialV2.events.engagement-party.task.03": "Prepara l’invito senza una data di nozze obbligatoria.",
+  "eventEditorialV2.events.engagement-party.task.04": "Concorda eventuali interventi e fotografie.",
+  "eventEditorialV2.events.engagement-party.image.1.alt": "Una coppia e alcuni amici intorno a un tavolo di casa.",
+  "eventEditorialV2.events.engagement-party.image.2.alt": "Due gruppi familiari conversano durante una cena.",
+  "eventEditorialV2.events.engagement-party.image.3.alt": "Una coppia brinda con amici in un locale."
+}

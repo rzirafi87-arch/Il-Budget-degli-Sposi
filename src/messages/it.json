@@ -283,6 +283,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Addio al celibato",
+    "bachelorette-party": "Addio al nubilato",
     "wedding": "Matrimonio",
     "baptism": "Battesimo",
     "eighteenth": "Diciottesimo",
@@ -304,6 +306,13 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Evento culturale/Charity/Gala",
+    "club-night": "Festa in discoteca",
+    "concert": "Concerto",
+    "fair": "Fiera",
+    "historical-reenactment": "Rievocazione storica",
+    "municipal-event": "Evento del Comune",
+    "food-festival": "Sagra",
+    "friends-trip": "Viaggio con gli amici",
     "engagement-party": "Festa di fidanzamento"
   },
   "home": {
@@ -471,7 +480,7 @@
         "graduation": "Data Laurea",
         "confirmation": "Data Cresima"
       },
-      "ctaIdea": "Compila l'Idea di Budget"
+      "ctaIdea": "Compila l'Idea di Budget", "edit": "Modifica", "saved": "Budget e data salvati. Premi Modifica per cambiarli."
     }
   },
   "pageInfoNote": {
@@ -535,7 +544,11 @@
       "allergies": "Allergie o intolleranze segnalate",
       "total": "Totale"
     },
-    "guestTypes": { "bride": "Sposa", "groom": "Sposo", "common": "Comuni" },
+    "guestTypes": {
+      "bride": "Sposa",
+      "groom": "Sposo",
+      "common": "Comuni"
+    },
     "menu": {
       "seat": "Posto tavolo",
       "meat": "Carne",
@@ -1122,7 +1135,7 @@
       "s14": {
         "title": "14. Contatti del Responsabile Privacy",
         "p1": "Per qualsiasi domanda o richiesta sulla privacy:",
-        "authName": "Responsabile Privacy — Il Budget degli Sposi",
+        "authName": "Responsabile Privacy — ILMIOBUDGET",
         "email": "Email: privacy@ilbudgetdeglisposi.it"
       },
       "s15": {
@@ -1140,7 +1153,7 @@
       },
       "s2": {
         "title": "2. Descrizione del Servizio",
-        "p1": "Il Budget degli Sposi è una piattaforma online gratuita che permette di:",
+        "p1": "ILMIOBUDGET è una piattaforma online gratuita che permette di:",
         "items": {
           "i1": "Pianificare e gestire il budget del proprio matrimonio",
           "i2": "Tenere traccia di spese ed entrate",
@@ -1300,7 +1313,7 @@
     },
     "summary": {
       "plannedTotal": "Totale pianificato:",
-      "contingency": "Imprevisti:",
+      "contingency": "Imprevisti: {amount}",
       "totalWithContingency": "Totale con imprevisti:"
     },
     "panel": {
@@ -1954,7 +1967,11 @@
         "basilica": "Basilica",
         "sanctuary": "Santuario",
         "chapel": "Cappella",
-        "placeOfWorship": "Luogo di culto"
+        "placeOfWorship": "Luogo di culto",
+        "town_hall": "Municipio (rito civile)",
+        "synagogue": "Sinagoga",
+        "mosque": "Moschea",
+        "temple": "Tempio"
       }
     }
   },
@@ -2027,7 +2044,7 @@
     "emailAriaLabel": "Inserisci la tua email",
     "subscribeBtn": "Iscriviti",
     "thankYouMsg": "Grazie per esserti iscritto! Controlla la tua email.",
-    "aboutTitle": "Il Budget degli Sposi",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "La piattaforma italiana per pianificare il budget del tuo matrimonio. Semplice, completa e gratuita.",
     "toolsTitle": "Strumenti",
     "expenses": "Gestione Spese",
@@ -2179,7 +2196,7 @@
       "logout": "Esci",
       "loggingOut": "Uscita in corso…",
       "logoutFailed": "Non è stato possibile uscire. Riprova.",
-      "brandName": "Il Budget degli Sposi",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Idea di Budget",
       "openSettings": "Apri impostazioni",
       "settings": "Impostazioni",
@@ -2244,7 +2261,8 @@
         "rejected": "Invito rifiutato.",
         "revoked": "Invito annullato.",
         "expired": "Invito scaduto."
-      }
+      },
+      "organizerTitle": "Invito a organizzare l’evento"
     },
     "eventDeletion": {
       "title": "Elimina evento",
@@ -2365,6 +2383,39 @@
         "anniversary": "Anniversario",
         "graduation": "Laurea",
         "other": "Altro"
+      }
+    },
+    "organizers": {
+      "title": "Altri organizzatori",
+      "description": "Oltre al partner, puoi invitare fino a 10 persone che organizzano l’evento con il loro account: vedono e modificano budget, spese, invitati e fornitori. Solo tu puoi invitare, togliere persone o eliminare l’evento.",
+      "none": "Nessun altro organizzatore per ora.",
+      "active": "attivo",
+      "pending": "invito in attesa",
+      "deliveryFailed": "email non consegnata",
+      "unknownEmail": "Organizzatore",
+      "count": "{used} su {max} posti usati.",
+      "email": "Email dell’organizzatore",
+      "invite": "Invita organizzatore",
+      "resend": "Reinvia",
+      "cancel": "Annulla invito",
+      "remove": "Togli",
+      "confirmCancel": "Annullare questo invito?",
+      "confirmRemove": "Togliere questa persona dall’evento? Perderà subito l’accesso.",
+      "confirmLeave": "Lasciare questo evento? Perderai subito l’accesso.",
+      "activeAsOrganizer": "Partecipi a questo evento come organizzatore.",
+      "leave": "Lascia l’evento",
+      "sent": "Invito inviato.",
+      "resent": "Invito reinviato.",
+      "cancelled": "Invito annullato.",
+      "removed": "Organizzatore tolto.",
+      "left": "Hai lasciato l’evento.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Hai già 10 organizzatori: togline uno per invitarne un altro.",
+        "INVITATION_ALREADY_PENDING": "C’è già un invito in attesa per questa email.",
+        "ALREADY_MEMBER": "Questa persona organizza già l’evento.",
+        "CANNOT_INVITE_SELF": "Non puoi invitare te stesso.",
+        "EMAIL_INVALID": "Controlla l’indirizzo email.",
+        "INVITATION_RATE_LIMITED": "Troppi inviti in poco tempo: riprova tra un’ora."
       }
     }
   }

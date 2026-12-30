@@ -2,11 +2,13 @@
 
 import { LocationSupplierAssociations } from "@/components/catalog/LocationSupplierAssociations";
 import { AppButton } from "@/components/ui/AppButton";
+import QuoteRequestBox from "@/features/quotes/QuoteRequestBox";
 import type { LocationDetail } from "@/lib/locationContracts";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { ArrowLeft, Building2, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw, Users } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
+import { useBreadcrumbTitle } from "@/lib/breadcrumbTitle";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -24,6 +26,7 @@ export default function LocationDetailPage() {
   const t = useTranslations("milestone8.locationProfile");
   const planningT = useTranslations("branch49Planning");
   const locale = useLocale();
+  const pathname = usePathname();
   const params = useParams<{ id: string }>();
   const locationId = useMemo(() => Array.isArray(params.id) ? params.id[0] : params.id, [params.id]);
   const [state, setState] = useState<ViewState>({ kind: "loading" });
@@ -100,6 +103,8 @@ export default function LocationDetailPage() {
     }
   }
 
+  useBreadcrumbTitle(pathname, state.kind === "ready" ? state.location.name : null);
+
   if (state.kind === "loading") return <p className="py-10 text-muted-fg" aria-live="polite">{t("loading")}</p>;
   if (state.kind === "not-found") return <section className="app-card app-card--md space-y-4"><h1 className="font-serif text-2xl">{t("notFound")}</h1><Link href={`/${locale}/location`} className="inline-flex items-center gap-2 underline"><ArrowLeft size={16} aria-hidden />{t("back")}</Link></section>;
   if (state.kind === "error") return <section className="app-card app-card--md space-y-4" role="alert"><h1 className="font-serif text-2xl">{t("loadError")}</h1><AppButton onClick={() => void load()}><RefreshCw size={16} aria-hidden />{t("retry")}</AppButton></section>;
@@ -130,6 +135,7 @@ export default function LocationDetailPage() {
         <article className="app-card app-card--md"><h2 className="text-lg font-semibold text-fg">{t("featuresTitle")}</h2>{features.length ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{features.map((feature) => <li key={feature} className="flex items-center gap-2 text-sm text-fg"><Building2 size={16} className="text-primary" aria-hidden />{feature}</li>)}</ul> : <p className="mt-3 text-sm text-muted-fg">{t("featuresEmpty")}</p>}{location.capacity_max ? <p className="mt-4 flex items-center gap-2 text-sm text-fg"><Users size={16} aria-hidden />{t("capacity", { count: location.capacity_max })}</p> : null}</article>
       </div>
       <aside className="space-y-6">
+        <QuoteRequestBox kind="location" targetId={location.id} city={location.city ?? null} locale={locale} />
         <section className="app-card app-card--md"><h2 className="text-lg font-semibold text-fg">{t("contacts")}</h2><ul className="mt-3 space-y-2 text-sm text-fg">{location.phone ? <li><a className="underline" href={`tel:${location.phone}`}>{location.phone}</a></li> : null}{location.email ? <li><a className="underline" href={`mailto:${location.email}`}>{location.email}</a></li> : null}{location.website ? <li><a className="inline-flex items-center gap-1 underline" href={location.website} target="_blank" rel="noreferrer">{t("website")}<ExternalLink size={14} aria-hidden /></a></li> : null}</ul>{!location.phone && !location.email && !location.website ? <p className="mt-3 text-sm text-muted-fg">{t("contactsEmpty")}</p> : null}</section>
         <section className="app-card app-card--md"><h2 className="text-lg font-semibold text-fg">{t("eventSection")}</h2><label className="mt-3 block text-sm font-medium text-fg"><span>{t("role")}</span><select className="app-select mt-1 w-full" value={role} onChange={(event) => { const next = event.target.value as LocationRole; setRole(next); window.history.replaceState(null, "", `?role=${next}`); }}>{LOCATION_ROLES.map((item) => <option key={item} value={item}>{planningT(`location.roles.${item}`)}</option>)}</select></label>{!authenticated ? <p className="mt-3 text-sm text-muted-fg">{t("signInToSave")}</p> : saved ? <div className="mt-4 flex flex-wrap gap-2"><AppButton disabled={pending} onClick={() => void mutateLocation("select")}><CheckCircle2 size={16} aria-hidden />{saved.selected ? t("unselect") : t("select")}</AppButton><AppButton variant="outline" disabled={pending} onClick={() => void mutateLocation("remove")}>{t("removeSaved")}</AppButton></div> : <AppButton className="mt-4" disabled={pending} onClick={() => void mutateLocation("save")}><Heart size={16} aria-hidden />{t("saveLocation")}</AppButton>}{mutationError ? <p className="mt-3 text-sm text-red-700 dark:text-red-300" role="alert">{t("mutationError")}</p> : null}</section>
       </aside>

@@ -30,3 +30,11 @@ export function CatalogMap({ results, selectedId, onSelect }: { results: Catalog
     </p>
   </div>;
 }
+
+/** ODbL attribution for catalog rows imported from OpenStreetMap; shown even when no result has coordinates. */
+export function CatalogDataAttribution() {
+  const t = useTranslations("milestone8.map");
+  return <p className="mt-4 text-xs text-gray-500">
+    {t("catalogAttribution")} © <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL
+  </p>;
+}

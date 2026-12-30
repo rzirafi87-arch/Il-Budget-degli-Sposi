@@ -53,7 +53,7 @@ describe("Branch 48 lifecycle endpoint foundation", () => {
 
   it("adds an additive row-preserving owner immutability trigger", () => {
     const migration = fs.readFileSync(
-      path.join(process.cwd(), "supabase/migrations/20260914110000_branch_48_owner_immutability.sql"), "utf8",
+      path.join(process.cwd(), "supabase/migrations/20260915152249_branch_48_owner_immutability.sql"), "utf8",
     );
     expect(migration).toContain("before update of owner_id");
     expect(migration).toContain("EVENT_OWNER_IMMUTABLE");

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "engagement-party.task.01",
+    "anchor": "party",
+    "offset_days": -30,
+    "label": {
+      "it": "Concorda con la coppia la festa e l’annuncio.",
+      "en": "Agree on the party and announcement with the couple.",
+      "fr": "Convenez de la fête et de l’annonce avec le couple.",
+      "es": "Acuerda la fiesta y el anuncio con la pareja.",
+      "de": "Stimme Feier und Bekanntgabe mit dem Paar ab."
+    },
+    "condition": "Prima di condividere nomi o notizia.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.02",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Conferma luogo, tavolo e formula.",
+      "en": "Confirm venue, table and format.",
+      "fr": "Confirmez le lieu, la table et la formule.",
+      "es": "Confirma el lugar, la mesa y el formato.",
+      "de": "Bestätige Ort, Tisch und Format."
+    },
+    "condition": "Secondo scenario.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.03",
+    "anchor": "party",
+    "offset_days": -14,
+    "label": {
+      "it": "Prepara l’invito senza una data di nozze obbligatoria.",
+      "en": "Prepare the invitation without requiring a wedding date.",
+      "fr": "Préparez l’invitation sans imposer de date de mariage.",
+      "es": "Prepara la invitación sin exigir una fecha de boda.",
+      "de": "Bereite die Einladung ohne verpflichtenden Hochzeitstermin vor."
+    },
+    "condition": "Tutti.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.04",
+    "anchor": "party",
+    "offset_days": -3,
+    "label": {
+      "it": "Concorda eventuali interventi e fotografie.",
+      "en": "Agree on any speeches and photos.",
+      "fr": "Convenez des éventuelles interventions et photos.",
+      "es": "Acuerda las intervenciones y las fotografías opcionales.",
+      "de": "Vereinbare gegebenenfalls Beiträge und Fotos."
+    },
+    "condition": "Solo se desiderati.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "engagement-party.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

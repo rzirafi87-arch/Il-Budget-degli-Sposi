@@ -1,0 +1,257 @@
+[
+  {
+    "event": "communion",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "graduation",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "confirmation",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "anniversary",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "gender-reveal",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "retirement",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "baby-shower",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "engagement-party",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "proposal",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "bar-mitzvah",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "quinceanera",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "corporate",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "charity-gala",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PENDING_INTEGRATION_AND_DEDICATED_QA",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "bachelor-party",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PASS_PRIVATE_CI_42_CASES_SHARED_SCOPE",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  },
+  {
+    "event": "bachelorette-party",
+    "editorial": "PASS_COMPLETE_FOR_REVIEW",
+    "languages": [
+      "it",
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "scenarios": 3,
+    "photographs": 6,
+    "photographs_visual_review": "PASS",
+    "application_qa": "PASS_PRIVATE_CI_42_CASES_SHARED_SCOPE",
+    "public_enabled": false,
+    "public_release": "PENDING_PROJECT_CHECKPOINT"
+  }
+]

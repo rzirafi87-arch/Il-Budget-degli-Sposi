@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.engagement-party.title": "Fiesta de compromiso",
+  "eventEditorialV2.events.engagement-party.subtitle": "Celebrad vuestro compromiso a vuestra manera.",
+  "eventEditorialV2.events.engagement-party.setup.name": "Nombres de la pareja",
+  "eventEditorialV2.events.engagement-party.invite.self": "Nos hemos comprometido y nos gustaría celebrarlo contigo.",
+  "eventEditorialV2.events.engagement-party.invite.other": "Te invitamos a celebrar el compromiso de {name}.",
+  "eventEditorialV2.events.engagement-party.scenario.home": "Encuentro en casa",
+  "eventEditorialV2.events.engagement-party.scenario.dinner": "Cena con las familias",
+  "eventEditorialV2.events.engagement-party.scenario.party": "Fiesta con amigos",
+  "eventEditorialV2.events.engagement-party.task.01": "Acuerda la fiesta y el anuncio con la pareja.",
+  "eventEditorialV2.events.engagement-party.task.02": "Confirma el lugar, la mesa y el formato.",
+  "eventEditorialV2.events.engagement-party.task.03": "Prepara la invitación sin exigir una fecha de boda.",
+  "eventEditorialV2.events.engagement-party.task.04": "Acuerda las intervenciones y las fotografías opcionales.",
+  "eventEditorialV2.events.engagement-party.image.1.alt": "Una pareja y amigos alrededor de una mesa en casa.",
+  "eventEditorialV2.events.engagement-party.image.2.alt": "Dos grupos familiares conversan durante una cena.",
+  "eventEditorialV2.events.engagement-party.image.3.alt": "Una pareja brinda con amigos en un local."
+}

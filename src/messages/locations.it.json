@@ -46,7 +46,10 @@
       "estate": "Tenuta",
       "beach": "Spiaggia",
       "panoramic": "Location panoramica",
-      "other": "Altro"
+      "other": "Altro",
+      "events_venue": "Sala per eventi",
+      "community_centre": "Centro comunitario / oratorio",
+      "conference_centre": "Centro congressi"
     }
   }
 }

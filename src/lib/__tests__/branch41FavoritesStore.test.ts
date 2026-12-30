@@ -7,7 +7,7 @@ describe("Branch 41 favorites persistence contract", () => {
     "utf8",
   );
   const migration = fs.readFileSync(
-    path.join(process.cwd(), "supabase/migrations/20260909033000_branch_41_user_favorites.sql"),
+    path.join(process.cwd(), "supabase/migrations/20260909032549_branch_41_user_favorites.sql"),
     "utf8",
   );
 

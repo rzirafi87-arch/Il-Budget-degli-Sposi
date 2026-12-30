@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.bar-mitzvah.title": "Bar/Bat Mitzvá",
+  "eventEditorialV2.events.bar-mitzvah.subtitle": "Planifica con la familia y la comunidad según lo acordado.",
+  "eventEditorialV2.events.bar-mitzvah.setup.name": "Nombre de la persona homenajeada",
+  "eventEditorialV2.events.bar-mitzvah.invite.self": "Me gustaría que me acompañaras en {celebrationName}.",
+  "eventEditorialV2.events.bar-mitzvah.invite.other": "Nuestra familia te invita a {celebrationName} de {name}.",
+  "eventEditorialV2.events.bar-mitzvah.scenario.ceremony": "Celebración con la comunidad",
+  "eventEditorialV2.events.bar-mitzvah.scenario.meal": "Celebración y comida",
+  "eventEditorialV2.events.bar-mitzvah.scenario.party": "Celebración y fiesta",
+  "eventEditorialV2.events.bar-mitzvah.task.01": "Acuerda el nombre, la fecha y el programa con la comunidad.",
+  "eventEditorialV2.events.bar-mitzvah.task.02": "Registra los encuentros y las indicaciones recibidas.",
+  "eventEditorialV2.events.bar-mitzvah.task.03": "Acuerda el servicio de comidas y los requisitos solicitados.",
+  "eventEditorialV2.events.bar-mitzvah.task.04": "Prepara las indicaciones para cada momento.",
+  "eventEditorialV2.events.bar-mitzvah.image.1.alt": "Una familia a la entrada de un espacio comunitario.",
+  "eventEditorialV2.events.bar-mitzvah.image.2.alt": "Mesa preparada para una comida familiar.",
+  "eventEditorialV2.events.bar-mitzvah.image.3.alt": "Familiares y amigos reunidos en un salón para celebrar."
+}

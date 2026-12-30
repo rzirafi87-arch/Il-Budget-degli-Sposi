@@ -1,0 +1,647 @@
+[
+  {
+    "event": "communion",
+    "registry_key": "communion",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/communion.ts",
+    "existing_api": "src/app/api/my/communion-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.communion.title",
+      "eventEditorialV2.events.communion.subtitle",
+      "eventEditorialV2.events.communion.setup.name",
+      "eventEditorialV2.events.communion.invite.self",
+      "eventEditorialV2.events.communion.invite.other",
+      "eventEditorialV2.events.communion.scenario.home",
+      "eventEditorialV2.events.communion.scenario.restaurant",
+      "eventEditorialV2.events.communion.scenario.shared",
+      "eventEditorialV2.events.communion.task.01",
+      "eventEditorialV2.events.communion.task.02",
+      "eventEditorialV2.events.communion.task.03",
+      "eventEditorialV2.events.communion.task.04",
+      "eventEditorialV2.events.communion.image.1.alt",
+      "eventEditorialV2.events.communion.image.2.alt",
+      "eventEditorialV2.events.communion.image.3.alt"
+    ],
+    "photo_manifest": "eventi/communion/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.communion",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "graduation",
+    "registry_key": "graduation",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/graduation.ts",
+    "existing_api": "src/app/api/my/graduation-dashboard/route.ts",
+    "source_pages": [
+      "src/app/[locale]/(routes)/laurea/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.graduation.title",
+      "eventEditorialV2.events.graduation.subtitle",
+      "eventEditorialV2.events.graduation.setup.name",
+      "eventEditorialV2.events.graduation.invite.self",
+      "eventEditorialV2.events.graduation.invite.other",
+      "eventEditorialV2.events.graduation.scenario.toast",
+      "eventEditorialV2.events.graduation.scenario.dinner",
+      "eventEditorialV2.events.graduation.scenario.venue",
+      "eventEditorialV2.events.graduation.task.01",
+      "eventEditorialV2.events.graduation.task.02",
+      "eventEditorialV2.events.graduation.task.03",
+      "eventEditorialV2.events.graduation.task.04",
+      "eventEditorialV2.events.graduation.image.1.alt",
+      "eventEditorialV2.events.graduation.image.2.alt",
+      "eventEditorialV2.events.graduation.image.3.alt"
+    ],
+    "photo_manifest": "eventi/graduation/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.graduation",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "confirmation",
+    "registry_key": "confirmation",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/confirmation.ts",
+    "existing_api": "src/app/api/my/confirmation-dashboard/route.ts",
+    "source_pages": [
+      "src/app/[locale]/(routes)/cresima/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.confirmation.title",
+      "eventEditorialV2.events.confirmation.subtitle",
+      "eventEditorialV2.events.confirmation.setup.name",
+      "eventEditorialV2.events.confirmation.invite.self",
+      "eventEditorialV2.events.confirmation.invite.other",
+      "eventEditorialV2.events.confirmation.scenario.ceremony",
+      "eventEditorialV2.events.confirmation.scenario.lunch",
+      "eventEditorialV2.events.confirmation.scenario.aperitif",
+      "eventEditorialV2.events.confirmation.task.01",
+      "eventEditorialV2.events.confirmation.task.02",
+      "eventEditorialV2.events.confirmation.task.03",
+      "eventEditorialV2.events.confirmation.task.04",
+      "eventEditorialV2.events.confirmation.image.1.alt",
+      "eventEditorialV2.events.confirmation.image.2.alt",
+      "eventEditorialV2.events.confirmation.image.3.alt"
+    ],
+    "photo_manifest": "eventi/confirmation/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.confirmation",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "anniversary",
+    "registry_key": "anniversary",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/anniversary.ts",
+    "existing_api": "src/app/api/my/anniversary-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.anniversary.title",
+      "eventEditorialV2.events.anniversary.subtitle",
+      "eventEditorialV2.events.anniversary.setup.name",
+      "eventEditorialV2.events.anniversary.invite.self",
+      "eventEditorialV2.events.anniversary.invite.other",
+      "eventEditorialV2.events.anniversary.scenario.dinner",
+      "eventEditorialV2.events.anniversary.scenario.family",
+      "eventEditorialV2.events.anniversary.scenario.vows",
+      "eventEditorialV2.events.anniversary.task.01",
+      "eventEditorialV2.events.anniversary.task.02",
+      "eventEditorialV2.events.anniversary.task.03",
+      "eventEditorialV2.events.anniversary.task.04",
+      "eventEditorialV2.events.anniversary.image.1.alt",
+      "eventEditorialV2.events.anniversary.image.2.alt",
+      "eventEditorialV2.events.anniversary.image.3.alt"
+    ],
+    "photo_manifest": "eventi/anniversary/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.anniversary",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "gender-reveal",
+    "registry_key": "gender-reveal",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/genderreveal.ts",
+    "existing_api": "src/app/api/my/gender-reveal-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.gender-reveal.title",
+      "eventEditorialV2.events.gender-reveal.subtitle",
+      "eventEditorialV2.events.gender-reveal.setup.name",
+      "eventEditorialV2.events.gender-reveal.invite.self",
+      "eventEditorialV2.events.gender-reveal.invite.other",
+      "eventEditorialV2.events.gender-reveal.scenario.home",
+      "eventEditorialV2.events.gender-reveal.scenario.garden",
+      "eventEditorialV2.events.gender-reveal.scenario.venue",
+      "eventEditorialV2.events.gender-reveal.task.01",
+      "eventEditorialV2.events.gender-reveal.task.02",
+      "eventEditorialV2.events.gender-reveal.task.03",
+      "eventEditorialV2.events.gender-reveal.task.04",
+      "eventEditorialV2.events.gender-reveal.image.1.alt",
+      "eventEditorialV2.events.gender-reveal.image.2.alt",
+      "eventEditorialV2.events.gender-reveal.image.3.alt"
+    ],
+    "photo_manifest": "eventi/gender-reveal/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "GET e POST usano limit(1) sul primo evento: integrare soltanto con un contesto evento autorevole.",
+      "proposed_namespace": "eventEditorialV2.events.gender-reveal",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "retirement",
+    "registry_key": "retirement",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/retirement.ts",
+    "existing_api": "src/app/api/my/retirement-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.retirement.title",
+      "eventEditorialV2.events.retirement.subtitle",
+      "eventEditorialV2.events.retirement.setup.name",
+      "eventEditorialV2.events.retirement.invite.self",
+      "eventEditorialV2.events.retirement.invite.other",
+      "eventEditorialV2.events.retirement.scenario.work",
+      "eventEditorialV2.events.retirement.scenario.dinner",
+      "eventEditorialV2.events.retirement.scenario.family",
+      "eventEditorialV2.events.retirement.task.01",
+      "eventEditorialV2.events.retirement.task.02",
+      "eventEditorialV2.events.retirement.task.03",
+      "eventEditorialV2.events.retirement.task.04",
+      "eventEditorialV2.events.retirement.image.1.alt",
+      "eventEditorialV2.events.retirement.image.2.alt",
+      "eventEditorialV2.events.retirement.image.3.alt"
+    ],
+    "photo_manifest": "eventi/retirement/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+      "proposed_namespace": "eventEditorialV2.events.retirement",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "baby-shower",
+    "registry_key": "baby-shower",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/babyshower.ts",
+    "existing_api": "src/app/api/my/babyshower-dashboard/route.ts",
+    "source_pages": [
+      "src/app/[locale]/(routes)/baby-shower/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.baby-shower.title",
+      "eventEditorialV2.events.baby-shower.subtitle",
+      "eventEditorialV2.events.baby-shower.setup.name",
+      "eventEditorialV2.events.baby-shower.invite.self",
+      "eventEditorialV2.events.baby-shower.invite.other",
+      "eventEditorialV2.events.baby-shower.scenario.home",
+      "eventEditorialV2.events.baby-shower.scenario.brunch",
+      "eventEditorialV2.events.baby-shower.scenario.venue",
+      "eventEditorialV2.events.baby-shower.task.01",
+      "eventEditorialV2.events.baby-shower.task.02",
+      "eventEditorialV2.events.baby-shower.task.03",
+      "eventEditorialV2.events.baby-shower.task.04",
+      "eventEditorialV2.events.baby-shower.image.1.alt",
+      "eventEditorialV2.events.baby-shower.image.2.alt",
+      "eventEditorialV2.events.baby-shower.image.3.alt"
+    ],
+    "photo_manifest": "eventi/baby-shower/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+      "proposed_namespace": "eventEditorialV2.events.baby-shower",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "engagement-party",
+    "registry_key": "engagement",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/engagement.ts",
+    "existing_api": "src/app/api/my/engagement-dashboard/route.ts",
+    "source_pages": [
+      "src/app/[locale]/(routes)/engagement-party/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.engagement-party.title",
+      "eventEditorialV2.events.engagement-party.subtitle",
+      "eventEditorialV2.events.engagement-party.setup.name",
+      "eventEditorialV2.events.engagement-party.invite.self",
+      "eventEditorialV2.events.engagement-party.invite.other",
+      "eventEditorialV2.events.engagement-party.scenario.home",
+      "eventEditorialV2.events.engagement-party.scenario.dinner",
+      "eventEditorialV2.events.engagement-party.scenario.party",
+      "eventEditorialV2.events.engagement-party.task.01",
+      "eventEditorialV2.events.engagement-party.task.02",
+      "eventEditorialV2.events.engagement-party.task.03",
+      "eventEditorialV2.events.engagement-party.task.04",
+      "eventEditorialV2.events.engagement-party.image.1.alt",
+      "eventEditorialV2.events.engagement-party.image.2.alt",
+      "eventEditorialV2.events.engagement-party.image.3.alt"
+    ],
+    "photo_manifest": "eventi/engagement-party/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.engagement-party",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "proposal",
+    "registry_key": "proposal",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/proposal.ts",
+    "existing_api": "src/app/api/my/proposal-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.proposal.title",
+      "eventEditorialV2.events.proposal.subtitle",
+      "eventEditorialV2.events.proposal.setup.name",
+      "eventEditorialV2.events.proposal.invite.self",
+      "eventEditorialV2.events.proposal.invite.other",
+      "eventEditorialV2.events.proposal.scenario.private",
+      "eventEditorialV2.events.proposal.scenario.dinner",
+      "eventEditorialV2.events.proposal.scenario.gathering",
+      "eventEditorialV2.events.proposal.task.01",
+      "eventEditorialV2.events.proposal.task.02",
+      "eventEditorialV2.events.proposal.task.03",
+      "eventEditorialV2.events.proposal.task.04",
+      "eventEditorialV2.events.proposal.task.guests",
+      "eventEditorialV2.events.proposal.task.reminder",
+      "eventEditorialV2.events.proposal.image.1.alt",
+      "eventEditorialV2.events.proposal.image.2.alt",
+      "eventEditorialV2.events.proposal.image.3.alt"
+    ],
+    "photo_manifest": "eventi/proposal/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.proposal",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "bar-mitzvah",
+    "registry_key": "bar-mitzvah",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/bar-mitzvah.ts",
+    "existing_api": "src/app/api/my/bar-mitzvah-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.bar-mitzvah.title",
+      "eventEditorialV2.events.bar-mitzvah.subtitle",
+      "eventEditorialV2.events.bar-mitzvah.setup.name",
+      "eventEditorialV2.events.bar-mitzvah.invite.self",
+      "eventEditorialV2.events.bar-mitzvah.invite.other",
+      "eventEditorialV2.events.bar-mitzvah.scenario.ceremony",
+      "eventEditorialV2.events.bar-mitzvah.scenario.meal",
+      "eventEditorialV2.events.bar-mitzvah.scenario.party",
+      "eventEditorialV2.events.bar-mitzvah.task.01",
+      "eventEditorialV2.events.bar-mitzvah.task.02",
+      "eventEditorialV2.events.bar-mitzvah.task.03",
+      "eventEditorialV2.events.bar-mitzvah.task.04",
+      "eventEditorialV2.events.bar-mitzvah.image.1.alt",
+      "eventEditorialV2.events.bar-mitzvah.image.2.alt",
+      "eventEditorialV2.events.bar-mitzvah.image.3.alt"
+    ],
+    "photo_manifest": "eventi/bar-mitzvah/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.bar-mitzvah",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "quinceanera",
+    "registry_key": "quinceanera",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/quinceanera.ts",
+    "existing_api": "src/app/api/my/quinceanera-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.quinceanera.title",
+      "eventEditorialV2.events.quinceanera.subtitle",
+      "eventEditorialV2.events.quinceanera.setup.name",
+      "eventEditorialV2.events.quinceanera.invite.self",
+      "eventEditorialV2.events.quinceanera.invite.other",
+      "eventEditorialV2.events.quinceanera.scenario.family",
+      "eventEditorialV2.events.quinceanera.scenario.ceremony",
+      "eventEditorialV2.events.quinceanera.scenario.dance",
+      "eventEditorialV2.events.quinceanera.task.01",
+      "eventEditorialV2.events.quinceanera.task.02",
+      "eventEditorialV2.events.quinceanera.task.03",
+      "eventEditorialV2.events.quinceanera.task.04",
+      "eventEditorialV2.events.quinceanera.image.1.alt",
+      "eventEditorialV2.events.quinceanera.image.2.alt",
+      "eventEditorialV2.events.quinceanera.image.3.alt"
+    ],
+    "photo_manifest": "eventi/quinceanera/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.quinceanera",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "corporate",
+    "registry_key": "corporate",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/corporate.ts",
+    "existing_api": "src/app/api/my/corporate-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.corporate.title",
+      "eventEditorialV2.events.corporate.subtitle",
+      "eventEditorialV2.events.corporate.setup.name",
+      "eventEditorialV2.events.corporate.invite.self",
+      "eventEditorialV2.events.corporate.invite.other",
+      "eventEditorialV2.events.corporate.scenario.team",
+      "eventEditorialV2.events.corporate.scenario.meeting",
+      "eventEditorialV2.events.corporate.scenario.celebration",
+      "eventEditorialV2.events.corporate.task.01",
+      "eventEditorialV2.events.corporate.task.02",
+      "eventEditorialV2.events.corporate.task.03",
+      "eventEditorialV2.events.corporate.task.04",
+      "eventEditorialV2.events.corporate.image.1.alt",
+      "eventEditorialV2.events.corporate.image.2.alt",
+      "eventEditorialV2.events.corporate.image.3.alt"
+    ],
+    "photo_manifest": "eventi/corporate/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Selezione del primo evento presente nel sorgente: non collegare il nuovo percorso a questo endpoint senza revisione.",
+      "proposed_namespace": "eventEditorialV2.events.corporate",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "charity-gala",
+    "registry_key": "charity-gala",
+    "source_snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "existing_template": "src/data/templates/charity-gala.ts",
+    "existing_api": "src/app/api/my/charity-gala-dashboard/route.ts",
+    "source_pages": [],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.events.charity-gala.title",
+      "eventEditorialV2.events.charity-gala.subtitle",
+      "eventEditorialV2.events.charity-gala.setup.name",
+      "eventEditorialV2.events.charity-gala.invite.self",
+      "eventEditorialV2.events.charity-gala.invite.other",
+      "eventEditorialV2.events.charity-gala.scenario.culture",
+      "eventEditorialV2.events.charity-gala.scenario.charity",
+      "eventEditorialV2.events.charity-gala.scenario.gala",
+      "eventEditorialV2.events.charity-gala.task.01",
+      "eventEditorialV2.events.charity-gala.task.02",
+      "eventEditorialV2.events.charity-gala.task.03",
+      "eventEditorialV2.events.charity-gala.task.04",
+      "eventEditorialV2.events.charity-gala.image.1.alt",
+      "eventEditorialV2.events.charity-gala.image.2.alt",
+      "eventEditorialV2.events.charity-gala.image.3.alt"
+    ],
+    "photo_manifest": "eventi/charity-gala/immagini/manifest.json",
+    "integration": {
+      "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+      "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+      "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+      "legacy_api": "Endpoint presente da rivalidare sul modello autorevole; nessun PASS funzionale dedotto dalla presenza.",
+      "proposed_namespace": "eventEditorialV2.events.charity-gala",
+      "destinations": [
+        "Selettore evento e creazione privata",
+        "Dashboard e dettagli",
+        "Checklist e programma",
+        "Budget e pagamenti canonici",
+        "Invitati e messaggi",
+        "Carosello e schede scenario"
+      ],
+      "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+    }
+  },
+  {
+    "event": "bachelor-party",
+    "registry_key": "bachelor-party",
+    "source_snapshot": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3",
+    "existing_template": "src/features/events/celebrations/model.ts",
+    "existing_api": "src/app/api/my/celebration-workspace/route.ts",
+    "source_pages": [
+      "src/app/[locale]/anteprima/feste/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.bachelor-party.title",
+      "eventEditorialV2.bachelor-party.subtitle",
+      "eventEditorialV2.bachelor-party.nameLabel",
+      "eventEditorialV2.bachelor-party.invite.self",
+      "eventEditorialV2.bachelor-party.invite.other",
+      "eventEditorialV2.bachelor-party.scenario.restaurant",
+      "eventEditorialV2.bachelor-party.scenario.day-out",
+      "eventEditorialV2.bachelor-party.scenario.weekend",
+      "eventEditorialV2.bachelor-party.task.prepare",
+      "eventEditorialV2.bachelor-party.task.invite",
+      "eventEditorialV2.bachelor-party.task.replies",
+      "eventEditorialV2.bachelor-party.task.final",
+      "eventEditorialV2.bachelor-party.task.party",
+      "eventEditorialV2.bachelor-party.task.close",
+      "eventEditorialV2.bachelor-party.image.bachelor-party-1.alt",
+      "eventEditorialV2.bachelor-party.image.bachelor-party-2.alt",
+      "eventEditorialV2.bachelor-party.image.bachelor-party-3.alt"
+    ],
+    "photo_manifest": "eventi/bachelor-party/immagini/manifest.json",
+    "integration": {
+      "status": "Implementato in PR101; CI privata PASS 42/42, cinque lingue a 360/390 px; non rilasciato",
+      "public_enabled": false,
+      "migration": "20261221090000_prewedding_celebration_support.sql",
+      "code_pr": "https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/pull/101",
+      "code_sha": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3"
+    }
+  },
+  {
+    "event": "bachelorette-party",
+    "registry_key": "bachelorette-party",
+    "source_snapshot": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3",
+    "existing_template": "src/features/events/celebrations/model.ts",
+    "existing_api": "src/app/api/my/celebration-workspace/route.ts",
+    "source_pages": [
+      "src/app/[locale]/anteprima/feste/page.tsx"
+    ],
+    "availability": "COMING_SOON",
+    "copy_keys": [
+      "eventEditorialV2.bachelorette-party.title",
+      "eventEditorialV2.bachelorette-party.subtitle",
+      "eventEditorialV2.bachelorette-party.nameLabel",
+      "eventEditorialV2.bachelorette-party.invite.self",
+      "eventEditorialV2.bachelorette-party.invite.other",
+      "eventEditorialV2.bachelorette-party.scenario.restaurant",
+      "eventEditorialV2.bachelorette-party.scenario.day-out",
+      "eventEditorialV2.bachelorette-party.scenario.weekend",
+      "eventEditorialV2.bachelorette-party.task.prepare",
+      "eventEditorialV2.bachelorette-party.task.invite",
+      "eventEditorialV2.bachelorette-party.task.replies",
+      "eventEditorialV2.bachelorette-party.task.final",
+      "eventEditorialV2.bachelorette-party.task.party",
+      "eventEditorialV2.bachelorette-party.task.close",
+      "eventEditorialV2.bachelorette-party.image.bachelorette-party-1.alt",
+      "eventEditorialV2.bachelorette-party.image.bachelorette-party-2.alt",
+      "eventEditorialV2.bachelorette-party.image.bachelorette-party-3.alt"
+    ],
+    "photo_manifest": "eventi/bachelorette-party/immagini/manifest.json",
+    "integration": {
+      "status": "Implementato in PR101; CI privata PASS 42/42, cinque lingue a 360/390 px; non rilasciato",
+      "public_enabled": false,
+      "migration": "20261221090000_prewedding_celebration_support.sql",
+      "code_pr": "https://github.com/rzirafi87-arch/Il-Budget-degli-Sposi/pull/101",
+      "code_sha": "2ba9af8c759a6a9d86e4b79640ca9bd29048c6f3"
+    }
+  }
+]

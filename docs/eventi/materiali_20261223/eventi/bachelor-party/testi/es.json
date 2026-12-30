@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelor-party.title": "Despedida de soltero",
+  "eventEditorialV2.bachelor-party.subtitle": "Organiza para ti o para una persona que se casa. Acordad el programa y el presupuesto con el grupo.",
+  "eventEditorialV2.bachelor-party.nameLabel": "Nombre de quien celebra",
+  "eventEditorialV2.bachelor-party.invite.self": "¡Celebra mi despedida de soltero conmigo!",
+  "eventEditorialV2.bachelor-party.invite.other": "Celebramos la despedida de soltero de {name}!",
+  "eventEditorialV2.bachelor-party.scenario.restaurant": "En un restaurante",
+  "eventEditorialV2.bachelor-party.scenario.day-out": "Un día juntos",
+  "eventEditorialV2.bachelor-party.scenario.weekend": "Un fin de semana juntos",
+  "eventEditorialV2.bachelor-party.task.prepare": "Acordar preferencias, participantes y presupuesto con el grupo",
+  "eventEditorialV2.bachelor-party.task.invite": "Preparar y compartir las invitaciones",
+  "eventEditorialV2.bachelor-party.task.replies": "Recoger disponibilidad y confirmaciones",
+  "eventEditorialV2.bachelor-party.task.final": "Revisar horarios, desplazamientos y contactos",
+  "eventEditorialV2.bachelor-party.task.party": "Seguir el programa acordado",
+  "eventEditorialV2.bachelor-party.task.close": "Revisar los pagos finales y agradecer al grupo",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-1.alt": "Un futuro esposo adulto cena con un pequeño grupo de amistades.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-2.alt": "Amistades adultas pasean por un sendero tranquilo junto al lago.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-3.alt": "Amistades adultas con bolsas pequeñas llegan al patio de una casa de huéspedes."
+}

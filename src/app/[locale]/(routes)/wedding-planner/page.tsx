@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Breadcrumb from "@/components/Breadcrumb";
-import ImageCarousel from "@/components/ImageCarousel";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
 import { getUserCountrySafe } from "@/constants/geo";
 import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
@@ -150,7 +150,7 @@ export default function WeddingPlannerPage() {
       </div>
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("wedding-planner", country)} height="280px" />
+      <ShowcaseCarousel page="wedding-planner" fallbackImages={getPageImages("wedding-planner", country)} region={selectedRegion} province={selectedProvince} />
 
       {/* Filtri */}
       <div className="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">

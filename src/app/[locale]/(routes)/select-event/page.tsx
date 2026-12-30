@@ -1,5 +1,7 @@
 "use client";
 
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
+
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { eventDestination } from "@/lib/eventDestination";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +13,7 @@ type ResolvePayload = { status: "RESOLVED" | "NO_EVENT" | "SELECTION_REQUIRED"; 
 
 export default function SelectEventPage() {
   const router = useRouter();
+  const celebrationPreview = usePrivateEventPreview();
   const locale = useLocale();
   const t = useTranslations("milestone9.currentEvent");
   const feedback = useTranslations("branch54");
@@ -28,14 +31,14 @@ export default function SelectEventPage() {
       const response = await fetch("/api/my/current-event", { headers: { Authorization: `Bearer ${jwt}` }, cache: "no-store" });
       if (!response.ok) throw new Error("EVENTS_LOAD_FAILED");
       const payload = (await response.json()) as ResolvePayload;
-      if (payload.status === "RESOLVED" && payload.currentEvent && new URLSearchParams(window.location.search).get('change') !== '1') return router.replace(eventDestination(locale, payload.currentEvent));
-      if (payload.status === "NO_EVENT") return router.replace(`/${locale}/select-language`);
+      if (payload.status === "RESOLVED" && payload.currentEvent && new URLSearchParams(window.location.search).get('change') !== '1') return router.replace(eventDestination(locale, payload.currentEvent, { celebrationPreview }));
+      if (payload.status === "NO_EVENT") return router.replace(celebrationPreview ? `/${locale}/anteprima/feste` : `/${locale}/select-language`);
       setEvents(payload.events);
       setState("ready");
     } catch {
       setState("error");
     }
-  }, [locale, router]);
+  }, [celebrationPreview, locale, router]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -53,8 +56,8 @@ export default function SelectEventPage() {
       if (!response.ok) throw new Error("EVENT_SELECTION_FAILED");
       const next = (await response.json()) as ResolvePayload;
       if (!next.currentEvent || next.currentEvent.eventId !== eventId) throw new Error("EVENT_SELECTION_FAILED");
-      localStorage.setItem("currentEventChangedAt", String(Date.now()));
-      router.replace(eventDestination(locale, next.currentEvent));
+      try { localStorage.setItem("currentEventChangedAt", String(Date.now())); } catch { /* Optional cache. */ }
+      router.replace(eventDestination(locale, next.currentEvent, { celebrationPreview }));
       router.refresh();
     } catch {
       setState("error");

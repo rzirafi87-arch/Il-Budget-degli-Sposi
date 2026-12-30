@@ -46,7 +46,10 @@
       "estate": "Estate",
       "beach": "Beach venue",
       "panoramic": "Scenic venue",
-      "other": "Other"
+      "other": "Other",
+      "events_venue": "Event venue",
+      "community_centre": "Community centre",
+      "conference_centre": "Conference centre"
     }
   }
 }

@@ -2,6 +2,8 @@
 
 import { LoadingState } from "@/components/ui/LoadingState";
 import { eventDestination } from "@/lib/eventDestination";
+import { isCelebrationType } from "@/features/events/celebrations/model";
+import { usePrivateEventPreview } from "@/components/PrivateEventPreview";
 import { getOnboardingStatus } from "@/lib/onboardingClient";
 import {
   getEventTypeCapability,
@@ -43,6 +45,7 @@ function normalizePathname(pathname: string | null): string {
 }
 
 export default function EventModuleGuard({ children }: { children: ReactNode }) {
+  const celebrationPreview = usePrivateEventPreview();
   const pathname = usePathname();
   const router = useRouter();
   const locale = useLocale();
@@ -94,6 +97,10 @@ export default function EventModuleGuard({ children }: { children: ReactNode }) 
         }
 
         const eventType = normalizeEventType(status.event.event_type);
+        if (celebrationPreview && isCelebrationType(eventType)) {
+          router.replace(eventDestination(locale, { eventType, eventId: status.event.id }, { celebrationPreview }));
+          return;
+        }
         if (eventType === "baptism" && routeModule === "dashboard") {
           router.replace(eventDestination(locale, { eventType, eventId: status.event.id }));
           return;
@@ -123,7 +130,7 @@ export default function EventModuleGuard({ children }: { children: ReactNode }) 
     return () => {
       active = false;
     };
-  }, [isLegacyComingSoonRoute, isUnguarded, locale, normalizedPath, routeModule, router]);
+  }, [celebrationPreview, isLegacyComingSoonRoute, isUnguarded, locale, normalizedPath, routeModule, router]);
 
   if (isUnguarded) {
     return <>{children}</>;

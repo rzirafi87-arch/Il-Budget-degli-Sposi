@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione e ricevimento",
+    "en": "Ceremony and reception",
+    "fr": "Cérémonie et réception",
+    "es": "Ceremonia y recepción",
+    "de": "Zeremonie und Empfang"
+  },
+  "currency": "EUR",
+  "budget_cap": 4000,
+  "participants": 55,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 55,
+      "unit_amount": 40,
+      "paid": 500,
+      "note": "",
+      "planned": 2200,
+      "due": 1700,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 400,
+      "paid": 100,
+      "note": "",
+      "planned": 400,
+      "due": 300,
+      "overpaid": 0
+    },
+    {
+      "category": "outfit",
+      "quantity": 1,
+      "unit_amount": 350,
+      "paid": 100,
+      "note": "",
+      "planned": 350,
+      "due": 250,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 300,
+      "paid": 100,
+      "note": "",
+      "planned": 300,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 180,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 70,
+      "paid": 0,
+      "note": "",
+      "planned": 70,
+      "due": 70,
+      "overpaid": 0
+    }
+  ],
+  "planned": 3500,
+  "paid": 850,
+  "due": 2650,
+  "overpaid": 0,
+  "margin": 500
+}

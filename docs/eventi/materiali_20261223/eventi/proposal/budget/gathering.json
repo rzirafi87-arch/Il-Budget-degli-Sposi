@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Proposta e ritrovo successivo",
+    "en": "Proposal and later gathering",
+    "fr": "Demande et rencontre ensuite",
+    "es": "Propuesta y encuentro posterior",
+    "de": "Antrag mit anschließendem Treffen"
+  },
+  "currency": "EUR",
+  "budget_cap": 1200,
+  "participants": 12,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 12,
+      "unit_amount": 35,
+      "paid": 100,
+      "note": "",
+      "planned": 420,
+      "due": 320,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 150,
+      "paid": 50,
+      "note": "",
+      "planned": 150,
+      "due": 100,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 20,
+      "note": "",
+      "planned": 80,
+      "due": 60,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 50,
+      "note": "",
+      "planned": 250,
+      "due": 200,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 70,
+      "paid": 0,
+      "note": "",
+      "planned": 70,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "ring",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 970,
+  "paid": 220,
+  "due": 750,
+  "overpaid": 0,
+  "margin": 230
+}

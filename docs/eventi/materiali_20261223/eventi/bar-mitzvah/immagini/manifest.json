@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "bar-mitzvah-1",
+      "event": "bar-mitzvah",
+      "scene": "Comunità",
+      "alt": {
+        "it": "Una famiglia all’ingresso di uno spazio comunitario.",
+        "en": "A family at the entrance to a community space.",
+        "fr": "Une famille à l’entrée d’un lieu communautaire.",
+        "es": "Una familia a la entrada de un espacio comunitario.",
+        "de": "Eine Familie am Eingang eines Gemeinderaums."
+      },
+      "brief": "Ambientazione e simboli da concordare; nessun rituale inventato.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 333832,
+          "sha256": "18aceb5ea604e4c1e4ad56633cf6882f4c00e96cdc20d6f72cc4cc41889c5e9c",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-1-wide-v1.png",
+            "sha256": "ebd9afa038448632ab0e3568dbb52b4405dd3e7702534cca27dd442bd24be599",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 399098,
+          "sha256": "875f944470b857ad7d3342420111c416d4becc68abf7759c1535fc9d6d7df214",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-1-mobile-v1.png",
+            "sha256": "79f858a61bacb3b3ee848f145476a282620d2dacb7a66efd933c719090011a53",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bar-mitzvah-2",
+      "event": "bar-mitzvah",
+      "scene": "Pranzo",
+      "alt": {
+        "it": "Tavola apparecchiata per un pranzo familiare.",
+        "en": "A table set for a family meal.",
+        "fr": "Table dressée pour un repas familial.",
+        "es": "Mesa preparada para una comida familiar.",
+        "de": "Gedeckter Tisch für ein Familienessen."
+      },
+      "brief": "Scena neutra; nessuna pretesa visiva di certificazione alimentare.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 205214,
+          "sha256": "32a7ef1e4d2e3cff4305900214eb945cc00c70b1d543b63e251c4f402d32c641",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-2-wide-v1.png",
+            "sha256": "fbe3ac500786fbe105a4ddd0bdaea69a3b0a1b161a71967d6fddc18fac14669a",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 302354,
+          "sha256": "04730df61ba882905759de30e4f5737fac730278ff33d145ba6f85fb783f2421",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-2-mobile-v1.png",
+            "sha256": "f55c9a5103400c36956d9628f10d5dfee74ce0c3940991da17bb26f91b25c574",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bar-mitzvah-3",
+      "event": "bar-mitzvah",
+      "scene": "Festa",
+      "alt": {
+        "it": "Familiari e amici riuniti in una sala per festeggiare.",
+        "en": "Family and friends gathered in a hall to celebrate.",
+        "fr": "Des proches réunis dans une salle pour faire la fête.",
+        "es": "Familiares y amigos reunidos en un salón para celebrar.",
+        "de": "Familie und Freunde feiern gemeinsam in einem Saal."
+      },
+      "brief": "Partecipanti e momento scelti con il referente, non stereotipati.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 227612,
+          "sha256": "4978e04f2dc96249fcfe5ce22b30c7c4f88adc8e19d8ce5de7bfd40f86c5dfa4",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-3-wide-v2.png",
+            "sha256": "4176d836a2e49fa06307b9cacbe08a833f690dc58f994cc09aec8fce06744666",
+            "revision": 2
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bar-mitzvah/bar-mitzvah-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 261184,
+          "sha256": "65f11f6e3cb709afbcf759415a6362753e1f9df8e2930f48ca07da28d1fa008b",
+          "original": {
+            "path": "originali/bar-mitzvah/bar-mitzvah-3-mobile-v1.png",
+            "sha256": "22725741678ca73e7d4c59122074502065a2f65039897e04a86cbecfd198fe94",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

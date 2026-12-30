@@ -2,7 +2,7 @@
 
 ## Scope and safety
 
-Migration `20260916193000_branch_51_least_privilege.sql` changes ACL/schema
+Migration `20260917102836_branch_51_least_privilege.sql` changes ACL/schema
 metadata only. It contains no application-table DML, cleanup or backfill and is
 applied only by the ephemeral Database Rebuild workflow in this milestone.
 Production, `main`, ownership and migration history remain unchanged.

@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Cena con colleghi e amici",
+    "en": "Dinner with colleagues and friends",
+    "fr": "Dîner avec collègues et amis",
+    "es": "Cena con compañeros y amigos",
+    "de": "Essen mit Kollegen und Freunden"
+  },
+  "currency": "EUR",
+  "budget_cap": 1700,
+  "participants": 30,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 30,
+      "unit_amount": 40,
+      "paid": 300,
+      "note": "",
+      "planned": 1200,
+      "due": 900,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 110,
+      "paid": 30,
+      "note": "",
+      "planned": 110,
+      "due": 80,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 70,
+      "paid": 20,
+      "note": "",
+      "planned": 70,
+      "due": 50,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 120,
+      "paid": 0,
+      "note": "",
+      "planned": 120,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 20,
+      "paid": 0,
+      "note": "",
+      "planned": 20,
+      "due": 20,
+      "overpaid": 0
+    },
+    {
+      "category": "music",
+      "quantity": 1,
+      "unit_amount": 60,
+      "paid": 0,
+      "note": "",
+      "planned": 60,
+      "due": 60,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1580,
+  "paid": 350,
+  "due": 1230,
+  "overpaid": 0,
+  "margin": 120
+}

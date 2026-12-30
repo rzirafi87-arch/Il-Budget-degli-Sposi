@@ -62,17 +62,17 @@ export default function ConsentAwareAnalytics({ gaId }: { gaId?: string }) {
             {t("description")}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button className="app-button app-button-primary" onClick={() => choose("granted")}>
+            <button className="app-button app-button--primary" onClick={() => choose("granted")}>
               {t("accept")}
             </button>
-            <button className="app-button app-button-ghost" onClick={() => choose("denied")}>
+            <button className="app-button app-button--ghost" onClick={() => choose("denied")}>
               {t("necessary")}
             </button>
-            <Link className="app-button app-button-ghost" href={`/${locale}/cookie-policy`}>
+            <Link className="app-button app-button--ghost" href={`/${locale}/cookie-policy`}>
               Cookie Policy
             </Link>
             {consent !== null ? (
-              <button className="app-button app-button-ghost" onClick={() => setPreferencesOpen(false)}>
+              <button className="app-button app-button--ghost" onClick={() => setPreferencesOpen(false)}>
                 {t("close")}
               </button>
             ) : null}

@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "bachelorette-party-1",
+      "event": "bachelorette-party",
+      "scene": "Cena",
+      "alt": {
+        "it": "Una futura sposa adulta cena con un piccolo gruppo di amici.",
+        "en": "An adult bride-to-be shares dinner with a small group of friends.",
+        "fr": "Une future mariée adulte dîne avec un petit groupe de proches.",
+        "es": "Una futura esposa adulta cena con un pequeño grupo de amistades.",
+        "de": "Eine erwachsene Braut in spe isst mit einer kleinen Freundesgruppe."
+      },
+      "brief": "Interno di un ristorante raccolto con luce calda, gruppo adulto misto e tavolo centrale. Nessun velo, fascia, scritta, costume o colore obbligatorio.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 176008,
+          "sha256": "480adc8e2330a70fecae2cd518ab82b5960e2f7ddf36592d4561978f30cf708b",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-1-wide-v1.png",
+            "sha256": "8862831ce182e8e6338cfbb78fd13d67207f757545e688267521cac62f14911b",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 214338,
+          "sha256": "7301bf6f2a42dc05ef1590db1e97c5b1bdcac316d017916ac14a5ec3d0b52d28",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-1-mobile-v1.png",
+            "sha256": "4eded8f24320c1faac630d72e3122c5a723a41a6f32ab7e21b2569b0b15d7fb1",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bachelorette-party-2",
+      "event": "bachelorette-party",
+      "scene": "Giornata insieme",
+      "alt": {
+        "it": "Amici adulti conversano sulla terrazza di un caffè al sole.",
+        "en": "Adult friends talk on a sunny café terrace.",
+        "fr": "Des amis adultes discutent sur la terrasse ensoleillée d’un café.",
+        "es": "Amistades adultas conversan en la terraza soleada de un café.",
+        "de": "Erwachsene Freunde unterhalten sich auf einer sonnigen Caféterrasse."
+      },
+      "brief": "Terrazza di un caffè durante una giornata insieme, tavolino e gruppo adulto centrali, tazze e caraffe senza marchi, atmosfera naturale.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 410536,
+          "sha256": "79260377a1ad837cfa4b2351d0e76e8279abb544ae2a3f8059b3b36008a1179e",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-2-wide-v1.png",
+            "sha256": "dd18f923cd76552c3760fe516dcc425697752d41cbb2308f2112157ee176ccec",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 487312,
+          "sha256": "f24caffc4f5075dc900073b195c1d805596ce0e541f91164f26a82e12649cc06",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-2-mobile-v1.png",
+            "sha256": "ddab6215ced9912d627a93a49ec0087b4968e08035af4ab0a544c24ec14feaea",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bachelorette-party-3",
+      "event": "bachelorette-party",
+      "scene": "Weekend",
+      "alt": {
+        "it": "Amici adulti con borse da viaggio si ritrovano nel giardino di una casa per ospiti.",
+        "en": "Adult friends with overnight bags gather in a guesthouse garden.",
+        "fr": "Des amis adultes avec des sacs de voyage se retrouvent dans le jardin d’une maison d’hôtes.",
+        "es": "Amistades adultas con bolsas de viaje se reúnen en el jardín de una casa de huéspedes.",
+        "de": "Erwachsene Freunde mit Reisetaschen treffen sich im Garten eines Gästehauses."
+      },
+      "brief": "Piccolo giardino di una casa per ospiti, gruppo adulto appena arrivato con borse da weekend, conversazione informale, nessuna promessa di servizi o località specifiche.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 416694,
+          "sha256": "9deff1e69ebb05f287fc6d6179c4a2fc8fedcb905d64017e891d62d3796be530",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-3-wide-v1.png",
+            "sha256": "6c130865cf13d3639d2368e4f1fc623c5656c97f62a35959bdf99e4f0d6338da",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/bachelorette-party/bachelorette-party-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 551306,
+          "sha256": "88b12a5b98946b8bf2352f9e0cf2acdf79ecf977072ab8e227d18f797585436a",
+          "original": {
+            "path": "originali/bachelorette-party/bachelorette-party-3-mobile-v1.png",
+            "sha256": "4f427d9f056cd1e39c64757ae8aa001707a3e64b0a698954214f7c9c86dd233e",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

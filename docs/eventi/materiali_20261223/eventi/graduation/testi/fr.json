@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.graduation.title": "Remise de diplôme",
+  "eventEditorialV2.events.graduation.subtitle": "Distinguez la remise du diplôme et la fête.",
+  "eventEditorialV2.events.graduation.setup.name": "Prénom de la personne diplômée",
+  "eventEditorialV2.events.graduation.invite.self": "Je fête mon diplôme et j’aimerais beaucoup vous avoir à mes côtés !",
+  "eventEditorialV2.events.graduation.invite.other": "Nous fêtons le diplôme de {name} et serions heureux de vous accueillir.",
+  "eventEditorialV2.events.graduation.scenario.toast": "Verre près de l’université",
+  "eventEditorialV2.events.graduation.scenario.dinner": "Dîner avec les proches",
+  "eventEditorialV2.events.graduation.scenario.venue": "Fête dans un établissement",
+  "eventEditorialV2.events.graduation.task.01": "Vérifiez les places et l’accès à la cérémonie.",
+  "eventEditorialV2.events.graduation.task.02": "Convenez du lieu et du format de la fête.",
+  "eventEditorialV2.events.graduation.task.03": "Enregistrez et communiquez l’horaire annoncé par l’université.",
+  "eventEditorialV2.events.graduation.task.04": "Confirmez le nombre définitif au lieu d’accueil.",
+  "eventEditorialV2.events.graduation.image.1.alt": "Des amis lèvent leur verre près de l’université.",
+  "eventEditorialV2.events.graduation.image.2.alt": "Des proches dînent autour d’une table dressée.",
+  "eventEditorialV2.events.graduation.image.3.alt": "Des amis discutent près d’un buffet dans un établissement."
+}

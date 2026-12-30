@@ -5,8 +5,10 @@ const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "
 
 describe("Branch 39 production readiness", () => {
   it("ships conservative security headers", () => {
-    const config = read("next.config.ts");
-    for (const header of ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) expect(config).toContain(header);
+    // B57: the header list moved to src/config/securityHeaders.ts, applied by next.config.ts.
+    expect(read("next.config.ts")).toContain("securityHeaders(");
+    const config = read("src/config/securityHeaders.ts");
+    for (const header of ["Content-Security-Policy", "Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) expect(config).toContain(header);
   });
   it("gates analytics behind explicit consent", () => {
     expect(read("src/app/[locale]/layout.tsx")).toContain("ConsentAwareAnalytics");
@@ -24,7 +26,7 @@ describe("Branch 39 production readiness", () => {
   });
   it("rebuilds Branch 38 and Branch 39 migrations", () => {
     const workflow = read(".github/workflows/database-rebuild.yml");
-    expect(workflow).toContain("20260903111500_branch_38_expense_runtime_alignment.sql");
-    expect(workflow).toContain("20260908090000_branch_39_production_readiness.sql");
+    expect(workflow).toContain("20260903092336_branch_38_expense_runtime_alignment.sql");
+    expect(workflow).toContain("20260908082006_branch_39_production_readiness.sql");
   });
 });

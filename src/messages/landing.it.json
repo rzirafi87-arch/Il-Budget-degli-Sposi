@@ -1,18 +1,19 @@
 {
   "landing": {
     "seo": {
-      "title": "Il Budget degli Sposi | Organizza matrimonio, budget e invitati",
-      "description": "Organizza il matrimonio in un unico spazio: budget, invitati, fornitori, scadenze e documenti sempre sotto controllo."
+      "title": "ILMIOBUDGET | Organizza il budget di ogni evento",
+      "description": "Matrimonio, battesimo, compleanno, laurea, viaggio con gli amici e molti altri eventi: budget, invitati, fornitori e scadenze in un unico spazio."
     },
     "nav": { "label": "Navigazione principale", "skip": "Vai al contenuto", "features": "Funzionalità", "how": "Come funziona", "benefits": "Perché usarlo", "openMenu": "Apri il menu" },
     "actions": { "login": "Accedi", "start": "Inizia gratuitamente", "discover": "Scopri come funziona" },
     "hero": {
-      "eyebrow": "Il tuo spazio per organizzare le nozze",
-      "title": "Il tuo matrimonio.", "highlight": "Tutto sotto controllo.",
-      "description": "Budget, invitati, fornitori, attività e documenti in un unico spazio ordinato, pensato per accompagnarvi fino al grande giorno.",
+      "eyebrow": "Un'app per ogni festa",
+      "title": "Il tuo evento.", "highlight": "Tutto sotto controllo.",
+      "events": "Eventi che puoi organizzare", "more": "e molti altri",
+      "description": "Matrimonio, battesimo, compleanno, laurea o viaggio con gli amici: budget, invitati, fornitori e scadenze in un unico spazio, con i colori della tua festa.",
       "proofs": ["Utilizzabile da smartphone", "Dati modificabili in ogni momento", "Nessuna installazione richiesta"]
     },
-    "preview": { "label": "Anteprima illustrativa della Dashboard", "app": "Dashboard matrimonio", "eyebrow": "Il vostro spazio", "title": "Buongiorno, futuri sposi", "budget": "Budget pianificato", "guests": "Invitati confermati", "tasks": "Attività completate" },
+    "preview": { "label": "Anteprima illustrativa della Dashboard", "app": "Dashboard del tuo evento", "eyebrow": "Il tuo spazio", "title": "La tua festa, in ordine", "budget": "Budget pianificato", "guests": "Invitati confermati", "tasks": "Attività completate" },
     "features": {
       "eyebrow": "Tutto in un unico posto", "title": "Gli strumenti essenziali, senza confusione", "description": "Ogni area risponde a un bisogno concreto dell'organizzazione e resta collegata al vostro progetto.",
       "items": [
@@ -29,7 +30,7 @@
     "how": {
       "eyebrow": "Tre passaggi", "title": "Inizia senza complicazioni", "description": "Una configurazione guidata prepara il tuo spazio e ti porta direttamente agli strumenti che servono.",
       "steps": [
-        { "title": "Crea il tuo progetto", "description": "Accedi o registrati e inserisci le prime informazioni sul matrimonio." },
+        { "title": "Crea il tuo progetto", "description": "Accedi o registrati, scegli il tipo di evento e inserisci le prime informazioni." },
         { "title": "Organizza ciò che conta", "description": "Imposta budget, invitati, attività, fornitori e documenti." },
         { "title": "Segui i progressi", "description": "Ritrova tutto nella Dashboard e aggiorna le informazioni quando vuoi." }
       ]
@@ -45,7 +46,7 @@
     "faq": {
       "title": "Domande frequenti", "description": "Le informazioni essenziali prima di iniziare.",
       "items": [
-        { "question": "Cos'è Il Budget degli Sposi?", "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio." },
+        { "question": "Cos'è ILMIOBUDGET?", "answer": "È un'applicazione web per organizzare budget, invitati, attività, fornitori e documenti legati al matrimonio." },
         { "question": "Devo installare qualcosa?", "answer": "No. Puoi utilizzarla direttamente dal browser su computer, tablet e smartphone." },
         { "question": "Posso modificare i dati dopo averli inseriti?", "answer": "Sì. Le informazioni del progetto possono essere aggiornate durante tutta l'organizzazione." },
         { "question": "Posso gestire budget e invitati nello stesso posto?", "answer": "Sì. Budget, invitati e le altre aree disponibili fanno parte dello stesso spazio di lavoro." },

@@ -102,7 +102,7 @@ use `supabase/tests/branch_51_production_snapshot.sql`:
 
 1. capture its deterministic count/checksum output immediately before the
    authorized migration;
-2. apply only `20260916193000_branch_51_least_privilege.sql`;
+2. apply only `20260917102836_branch_51_least_privilege.sql`;
 3. run the same snapshot immediately after;
 4. require byte-for-byte equality of application counts and checksums;
 5. separately verify the expected ACL/RLS/schema delta and migration-history

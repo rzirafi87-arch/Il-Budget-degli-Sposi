@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.confirmation.title": "Firmung",
+  "eventEditorialV2.events.confirmation.subtitle": "Plane Zeremonie und Beisammensein mit deiner Gemeinde.",
+  "eventEditorialV2.events.confirmation.setup.name": "Name der Person, die gefirmt wird",
+  "eventEditorialV2.events.confirmation.invite.self": "Ich würde mich freuen, wenn du bei meiner Firmung dabei bist.",
+  "eventEditorialV2.events.confirmation.invite.other": "Wir freuen uns, wenn du bei der Firmung von {name} dabei bist.",
+  "eventEditorialV2.events.confirmation.scenario.ceremony": "Nur Zeremonie",
+  "eventEditorialV2.events.confirmation.scenario.lunch": "Zeremonie mit Essen",
+  "eventEditorialV2.events.confirmation.scenario.aperitif": "Zeremonie mit kleinem Empfang",
+  "eventEditorialV2.events.confirmation.task.01": "Vereinbare Datum und Einzelheiten mit der Gemeinde.",
+  "eventEditorialV2.events.confirmation.task.02": "Notiere vereinbarte Treffen und Rollen.",
+  "eventEditorialV2.events.confirmation.task.03": "Bestätige den Ort für Essen oder Empfang.",
+  "eventEditorialV2.events.confirmation.task.04": "Prüfe Uhrzeiten, Treffpunkt und Zugänge erneut.",
+  "eventEditorialV2.events.confirmation.image.1.alt": "Eine erwachsene Person mit Begleitung am Eingang einer Kirche.",
+  "eventEditorialV2.events.confirmation.image.2.alt": "Gedeckter Mittagstisch mit hellen Tellern und Olivenzweigen.",
+  "eventEditorialV2.events.confirmation.image.3.alt": "Tisch im Hof mit Häppchen, Krügen und Gläsern."
+}

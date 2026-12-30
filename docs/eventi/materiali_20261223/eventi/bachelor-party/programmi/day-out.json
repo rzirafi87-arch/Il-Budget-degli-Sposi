@@ -1,0 +1,78 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Una giornata insieme",
+    "en": "A day together",
+    "fr": "Une journée ensemble",
+    "es": "Un día juntos",
+    "de": "Ein gemeinsamer Tag"
+  },
+  "detail": "Programma concordato dal gruppo; eventuali prenotazioni restano esterne e manuali.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "09:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo",
+        "en": "Meeting point",
+        "fr": "Rendez-vous",
+        "es": "Encuentro",
+        "de": "Treffpunkt"
+      }
+    },
+    {
+      "stage": "activity",
+      "time": "10:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Attività concordata",
+        "en": "Agreed activity",
+        "fr": "Activité convenue",
+        "es": "Actividad acordada",
+        "de": "Vereinbarte Aktivität"
+      }
+    },
+    {
+      "stage": "lunch",
+      "time": "13:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Pranzo",
+        "en": "Lunch",
+        "fr": "Déjeuner",
+        "es": "Comida",
+        "de": "Mittagessen"
+      }
+    },
+    {
+      "stage": "together",
+      "time": "16:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Tempo insieme",
+        "en": "Time together",
+        "fr": "Moment ensemble",
+        "es": "Tiempo juntos",
+        "de": "Gemeinsame Zeit"
+      }
+    },
+    {
+      "stage": "return",
+      "time": "18:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Rientro",
+        "en": "Return",
+        "fr": "Retour",
+        "es": "Regreso",
+        "de": "Rückkehr"
+      }
+    }
+  ]
+}

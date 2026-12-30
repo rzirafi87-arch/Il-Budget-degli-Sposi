@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Celebrazione e pranzo",
+    "en": "Celebration and meal",
+    "fr": "Célébration et repas",
+    "es": "Celebración y comida",
+    "de": "Feier mit Essen"
+  },
+  "currency": "EUR",
+  "budget_cap": 2500,
+  "participants": 35,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 35,
+      "unit_amount": 45,
+      "paid": 400,
+      "note": "",
+      "planned": 1575,
+      "due": 1175,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 80,
+      "note": "",
+      "planned": 250,
+      "due": 170,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 250,
+      "paid": 70,
+      "note": "",
+      "planned": 250,
+      "due": 180,
+      "overpaid": 0
+    },
+    {
+      "category": "outfit",
+      "quantity": 1,
+      "unit_amount": 150,
+      "paid": 50,
+      "note": "",
+      "planned": 150,
+      "due": 100,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 60,
+      "paid": 0,
+      "note": "",
+      "planned": 60,
+      "due": 60,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 0,
+      "note": "",
+      "planned": 80,
+      "due": 80,
+      "overpaid": 0
+    }
+  ],
+  "planned": 2365,
+  "paid": 600,
+  "due": 1765,
+  "overpaid": 0,
+  "margin": 135
+}

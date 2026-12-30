@@ -220,7 +220,7 @@ Il percorso autorevole e privo di dati production è:
 4. applicare con `psql -v ON_ERROR_STOP=1`
    `supabase/baseline/production_pre_branch_25.sql`;
 5. applicare
-   `supabase/migrations/20260829110059_consolidate_security_and_indexes.sql`;
+   `supabase/migrations/20260829153556_consolidate_security_and_indexes.sql`;
 6. eseguire `supabase/tests/branch_25_schema.sql`;
 7. eseguire `supabase/tests/branch_25_rls.sql`;
 8. generare i tipi con `supabase gen types typescript --local`;
@@ -274,7 +274,7 @@ storia Git condivisa non viene riscritta nel Branch 25.
 
 ## Verifica production Branch 25
 
-La migration `20260829110059_consolidate_security_and_indexes.sql` è stata
+La migration `20260829153556_consolidate_security_and_indexes.sql` è stata
 applicata a production il 29 agosto 2026 dopo il rebuild isolato e il controllo
 dei secret. L'organizzazione Supabase è sul piano Free: PITR e backup gestiti
 ripristinabili non sono disponibili. La strategia di recupero adottata per

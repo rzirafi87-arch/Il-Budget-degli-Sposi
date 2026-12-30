@@ -1,0 +1,19 @@
+{
+  "scenarios": 45,
+  "budgetRows": 270,
+  "copyKeys": 317,
+  "checklist": 116,
+  "programRows": 189,
+  "formulaTests": "PASS",
+  "inputTests": [
+    "quantity",
+    "overpayment",
+    "absent-vs-zero-cap",
+    "promise-vs-received",
+    "shared-cost-vs-reimbursement"
+  ],
+  "oldSheetsPreserved": 10,
+  "visual_review": "PASS: 10 viste dei fogli estesi, originali preservati",
+  "native_hyperlinks": "PASS 15",
+  "style_and_print": "PASS"
+}

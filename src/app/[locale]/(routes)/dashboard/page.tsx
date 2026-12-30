@@ -1,11 +1,14 @@
 "use client";
 
 import PartyDashboard from "@/components/dashboard/PartyDashboard";
+import ExampleBudget from "@/features/events/celebrations/ExampleBudget";
+import BudgetIdeas from "@/features/events/celebrations/BudgetIdeas";
 import BudgetFocusHint, { BudgetFocus } from "@/components/dashboard/BudgetFocusHint";
 import BudgetItemsSection from "@/components/dashboard/BudgetItemsSection";
 import BudgetSummary from "@/components/dashboard/BudgetSummary";
 import BudgetAdvisor from "@/components/dashboard/BudgetAdvisor";
 import ProgressiveSetup from "@/components/dashboard/ProgressiveSetup";
+import PlanningChoices, { EMPTY_PLANNING_SELECTIONS, type PlanningSelections } from "@/components/dashboard/PlanningChoices";
 import ChecklistSection from "@/components/dashboard/ChecklistSection";
 import LocalizedWeddingSection, { LocalizedWeddingData } from "@/components/dashboard/LocalizedWeddingSection";
 import TraditionsSection from "@/components/dashboard/TraditionsSection";
@@ -14,13 +17,14 @@ import { AppButton, AppButtonLink } from "@/components/ui/AppButton";
 import { AppCard } from "@/components/ui/AppCard";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { eventLabel } from "@/features/events/celebrations/navigationCopy";
 import PageInfoNote from "@/components/PageInfoNote";
 import { getOnboardingStatus, OnboardingError } from "@/lib/onboardingClient";
 import { onboardingDestination } from "@/lib/onboardingRouting";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { buildLocalizedPath } from "@/lib/localizedPath";
 import { useLocale, useTranslations } from "next-intl";
-import { Church, FileText, Landmark, LayoutDashboard, Lightbulb, Plane, RotateCw, Save, Sparkles, Store, Video } from "lucide-react";
+import { FileText, LayoutDashboard, Lightbulb, Plane, RotateCw, Save, Sparkles, Video } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { useEffect, useMemo, useState } from "react";
@@ -29,26 +33,6 @@ import { useEffect, useMemo, useState } from "react";
 type BudgetItem = { name: string; amount?: number };
 type ChecklistModule = { module_name: string; is_required: boolean };
 type Tradition = { name: string; description: string };
-type LocationRole = "reception" | "ceremony" | "accommodation" | "party" | "other";
-type PlanningDecision = "undecided" | "selected";
-type PlanningSelections = {
-  church: { churches: { name: string } | null } | null;
-  locations: Array<{ location_role: string; locations: { name: string } | null }>;
-  suppliers: Array<{ id: string; suppliers: { name: string } | null }>;
-  decision: { church: PlanningDecision; locationsByRole: Record<LocationRole, PlanningDecision>; suppliers: PlanningDecision };
-};
-
-const LOCATION_ROLES: LocationRole[] = ["reception", "ceremony", "accommodation", "party", "other"];
-const EMPTY_PLANNING_SELECTIONS: PlanningSelections = {
-  church: null,
-  locations: [],
-  suppliers: [],
-  decision: {
-    church: "undecided",
-    locationsByRole: { reception: "undecided", ceremony: "undecided", accommodation: "undecided", party: "undecided", other: "undecided" },
-    suppliers: "undecided",
-  },
-};
 
 
 export const dynamic = "force-dynamic";
@@ -57,11 +41,14 @@ export default function DashboardPage() {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("runtimeUi.dashboard");
-  const planningT = useTranslations("branch49Planning");
   // All hooks at the top - before any conditional returns
   const [brideBudget, setBrideBudget] = useState<number>(0);
   const [groomBudget, setGroomBudget] = useState<number>(0);
   const [weddingDate, setWeddingDate] = useState<string>("");
+  // Total saved on the event when it was set without the bride/groom split
+  // (e.g. from Idea di Budget); used until the user types new amounts.
+  const [storedTotalBudget, setStoredTotalBudget] = useState<number>(0);
+  const [budgetLocked, setBudgetLocked] = useState(false);
   const [checkedChecklist, setCheckedChecklist] = useState<{ [k: string]: boolean }>({});
   const [budgetItems, setBudgetItems] = useState<BudgetItem[]>([]);
   const [checklist, setChecklist] = useState<ChecklistModule[]>([]);
@@ -141,7 +128,8 @@ export default function DashboardPage() {
     () => routeStatus === "ready" && !!userLang && !!userCountry && !!normalizedEventType,
     [routeStatus, userLang, userCountry, normalizedEventType]
   );
-  const totalBudget = (brideBudget || 0) + (groomBudget || 0);
+  const splitBudget = (brideBudget || 0) + (groomBudget || 0);
+  const totalBudget = splitBudget > 0 ? splitBudget : storedTotalBudget;
   const countryState = userCountry;
 
   // Fetch dashboard data from API endpoints
@@ -154,7 +142,7 @@ export default function DashboardPage() {
         const headers: Record<string, string> = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
         const country = userCountry || "it";
 
-        if (isWedding && accessToken) {
+        if (accessToken) {
           try {
             const res = await fetch("/api/my/planning-selections", { headers, cache: "no-store" });
             const json = await res.json();
@@ -163,8 +151,28 @@ export default function DashboardPage() {
               locations: json.locations || [],
               suppliers: json.suppliers || [],
               decision: json.decision || EMPTY_PLANNING_SELECTIONS.decision,
+              ceremonyType: json.ceremonyType || "undecided",
             });
           } catch { /* The catalog cards remain useful as navigation fallback. */ }
+        }
+
+        // Saved budget and date: show what is already stored instead of empty fields.
+        if (accessToken) {
+          try {
+            const res = await fetch("/api/my/dashboard", { headers, cache: "no-store" });
+            const json = await res.json();
+            if (active && res.ok) {
+              const savedBride = Number(json.brideBudget) || 0;
+              const savedGroom = Number(json.groomBudget) || 0;
+              const savedTotal = Number(json.totalBudget) || 0;
+              const savedDate = typeof json.weddingDate === "string" ? json.weddingDate.slice(0, 10) : "";
+              setBrideBudget(savedBride);
+              setGroomBudget(savedGroom);
+              setStoredTotalBudget(savedTotal);
+              setWeddingDate(savedDate);
+              setBudgetLocked(savedTotal > 0 || savedBride + savedGroom > 0 || Boolean(savedDate));
+            }
+          } catch { /* Fields stay editable when the saved values cannot be read. */ }
         }
 
         // Budget Items
@@ -292,6 +300,8 @@ export default function DashboardPage() {
         throw new Error("DASHBOARD_BUDGET_SAVE_FAILED");
       }
 
+      setStoredTotalBudget(totalBudget);
+      setBudgetLocked(true);
       alert(t("budgetSaved"));
     } catch (error) {
       console.error("Errore nel salvataggio:", error);
@@ -319,12 +329,12 @@ export default function DashboardPage() {
     return <LoadingState label={t("loading")} cards={3} />;
   }
 
-  if (process.env.NEXT_PUBLIC_EIGHTEENTH_PREVIEW === "1" && effectiveEventType === "eighteenth" && accessToken) return <PartyDashboard token={accessToken} />;
+  if (process.env.NEXT_PUBLIC_EIGHTEENTH_PREVIEW === "1" && effectiveEventType === "eighteenth" && accessToken) return <PartyDashboard token={accessToken} country={countryState} />;
 
   return (
     <Page>
       <PageHeader
-        eyebrow={t("eyebrow")}
+        eyebrow={eventLabel(locale, effectiveEventType)}
         title={t("title")}
         description={t("description")}
         icon={<LayoutDashboard size={24} aria-hidden />}
@@ -354,21 +364,15 @@ export default function DashboardPage() {
         setBrideBudget={setBrideBudget}
         setGroomBudget={setGroomBudget}
         setWeddingDate={setWeddingDate}
+        locked={budgetLocked}
+        onEdit={() => setBudgetLocked(false)}
       />
 
       <BudgetAdvisor totalBudget={totalBudget} country={countryState} />
+      {(isWedding || effectiveEventType === "eighteenth" || effectiveEventType === "baptism") && <ExampleBudget eventType={effectiveEventType as "wedding" | "eighteenth" | "baptism"} country={countryState} locale={locale} className="mb-6" />}
+      {(isWedding || effectiveEventType === "eighteenth" || effectiveEventType === "baptism") && <BudgetIdeas eventType={effectiveEventType as "wedding" | "eighteenth" | "baptism"} country={countryState} locale={locale} className="mb-6" />}
 
-      {isWedding && <section className="mb-8" aria-label={planningT("dashboard.label")}>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <AppCard padding="md"><div className="flex items-start gap-3"><span className="app-page-header__icon"><Church size={21} aria-hidden /></span><div className="min-w-0 flex-1"><p className="app-eyebrow">{planningT("dashboard.church")}</p><h2 className="break-words text-lg">{planningSelections.church?.churches?.name || planningT("status.undecided")}</h2><p className="mt-1 text-sm text-muted-fg">{planningT(`status.${planningSelections.decision.church}`)}</p><AppButtonLink href={`/${locale}/chiese`} variant="secondary" className="mt-3">{planningT("dashboard.openChurches")}</AppButtonLink></div></div></AppCard>
-          {LOCATION_ROLES.map((role) => {
-            const selected = planningSelections.locations.find((item) => item.location_role === role);
-            const decision = planningSelections.decision.locationsByRole[role] || "undecided";
-            return <AppCard key={role} padding="md"><div className="flex items-start gap-3"><span className="app-page-header__icon"><Landmark size={21} aria-hidden /></span><div className="min-w-0 flex-1"><p className="app-eyebrow">{planningT(`location.roles.${role}`)}</p><h2 className="break-words text-lg">{selected?.locations?.name || planningT("status.undecided")}</h2><p className="mt-1 text-sm text-muted-fg">{planningT(`status.${decision}`)}</p><AppButtonLink href={`/${locale}/location?role=${role}`} variant="secondary" className="mt-3">{planningT("dashboard.openLocations")}</AppButtonLink></div></div></AppCard>;
-          })}
-          <AppCard padding="md"><div className="flex items-start gap-3"><span className="app-page-header__icon"><Store size={21} aria-hidden /></span><div className="min-w-0 flex-1"><p className="app-eyebrow">{planningT("dashboard.suppliers")}</p><h2 className="break-words text-lg">{planningSelections.suppliers.length > 0 ? planningT("supplier.selectedCount", { count: planningSelections.suppliers.length }) : planningT("status.undecided")}</h2><p className="mt-1 text-sm text-muted-fg">{planningT(`status.${planningSelections.decision.suppliers || "undecided"}`)}</p><AppButtonLink href={`/${locale}/fornitori`} variant="secondary" className="mt-3">{planningT("dashboard.openSuppliers")}</AppButtonLink></div></div></AppCard>
-        </div>
-      </section>}
+      <PlanningChoices eventType={effectiveEventType} locale={locale} selections={planningSelections} />
 
       {/* Azioni principali: Salva, PDF, Video */}
       <section className="mb-8 mt-5" aria-labelledby="dashboard-actions-title">

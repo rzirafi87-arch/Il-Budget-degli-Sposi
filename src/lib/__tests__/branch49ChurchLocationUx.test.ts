@@ -23,12 +23,13 @@ describe("Branch 49 Church and Location UX", () => {
   });
 
   it("renders current-event Church and all Location decisions on Dashboard", () => {
-    const source = read("src/app/[locale]/(routes)/dashboard/page.tsx");
-    expect(source).toContain("LOCATION_ROLES.map");
-    expect(source).toContain("planningSelections.decision.church");
-    expect(source).toContain("planningSelections.decision.locationsByRole[role]");
-    expect(source).toContain("location?role=${role}");
-    expect(source).toContain('aria-label={planningT("dashboard.label")}');
+    expect(read("src/app/[locale]/(routes)/dashboard/page.tsx")).toContain("<PlanningChoices eventType={effectiveEventType}");
+    const source = read("src/components/dashboard/PlanningChoices.tsx");
+    expect(source).toContain("for (const role of LOCATION_ROLES)");
+    expect(source).toContain("selections.decision.church");
+    expect(source).toContain("selections.decision.locationsByRole[role]");
+    expect(source).toContain("location?role=${card.role}");
+    expect(source).toContain('aria-label={t("dashboard.label")}');
   });
 
   it.each(["it", "en", "es", "fr", "de"])("provides the complete %s planning vocabulary", (locale) => {

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.communion.title": "Primera Comunión",
+  "eventEditorialV2.events.communion.subtitle": "Organiza la celebración y la comida, también entre dos familias.",
+  "eventEditorialV2.events.communion.setup.name": "Nombre de quien recibe la Primera Comunión",
+  "eventEditorialV2.events.communion.invite.self": "Con alegría os invitamos a la Primera Comunión de {name}.",
+  "eventEditorialV2.events.communion.invite.other": "Con alegría os invitamos a la Primera Comunión de {name}.",
+  "eventEditorialV2.events.communion.scenario.home": "Comida en casa",
+  "eventEditorialV2.events.communion.scenario.restaurant": "Comida en restaurante",
+  "eventEditorialV2.events.communion.scenario.shared": "Fiesta entre dos familias",
+  "eventEditorialV2.events.communion.task.01": "Confirma la fecha y el punto de encuentro con la comunidad.",
+  "eventEditorialV2.events.communion.task.02": "Acordad el lugar y el reparto de gastos.",
+  "eventEditorialV2.events.communion.task.03": "Prepara las invitaciones para la ceremonia y la comida.",
+  "eventEditorialV2.events.communion.task.04": "Confirma los menús y las plazas con el anfitrión.",
+  "eventEditorialV2.events.communion.image.1.alt": "Entrada de una iglesia con la puerta abierta y luz de la mañana.",
+  "eventEditorialV2.events.communion.image.2.alt": "Mesa en casa con flores claras y platos infantiles.",
+  "eventEditorialV2.events.communion.image.3.alt": "Dos mesas largas en un salón con una mesa para la tarta."
+}

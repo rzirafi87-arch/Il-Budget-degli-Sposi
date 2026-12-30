@@ -1,0 +1,37 @@
+name: Catalog OSM extract (read-only)
+
+on:
+  push:
+    branches: ["claude/project-thread-s2z8zq"]
+    paths:
+      - ".github/workflows/catalog-osm-extract.yml"
+      - "scripts/extract-osm-catalog.mjs"
+      - "scripts/osm-catalog-report.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OSM_REGIONS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --ignore-scripts pg@8
+      - name: Extract from Overpass (no database access)
+        run: node scripts/extract-osm-catalog.mjs --out=tmp/osm ${OSM_REGIONS:+--regions=$OSM_REGIONS}
+      - name: Quality report and dry-run import (memory only)
+        run: node scripts/osm-catalog-report.mjs tmp/osm
+      - name: Print datasets (gzip base64)
+        run: |
+          for f in tmp/osm/*.json; do
+            echo "OSM_DATASET_BEGIN $(basename "$f")"
+            gzip -9c "$f" | base64 -w 0 | fold -w 20000
+            echo
+            echo "OSM_DATASET_END $(basename "$f")"
+          done

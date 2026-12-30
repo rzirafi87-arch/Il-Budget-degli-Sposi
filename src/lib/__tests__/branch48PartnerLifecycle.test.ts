@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 const read=(file:string)=>fs.readFileSync(path.join(process.cwd(),file),"utf8");
 describe("Branch 48 partner lifecycle",()=>{
- const migration=read("supabase/migrations/20260914150000_branch_48_partner_lifecycle.sql");
+ const migration=read("supabase/migrations/20260915152254_branch_48_partner_lifecycle.sql");
  const invitation=read("src/app/api/my/event-invitations/route.ts");
  test("keeps owner/partner as the only roles and adds rejection",()=>{expect(migration).toContain("role = 'partner'");expect(migration).toContain("'rejected'");expect(migration).not.toMatch(/role\s*=\s*'(admin|editor|viewer)'/);});
  test("enforces one active partner and pending invitation",()=>{expect(migration).toContain("event_members_one_active_partner_idx");expect(migration).toContain("event_invitations_one_pending_partner_idx");});

@@ -42,13 +42,13 @@ funzionalità, migration, DML, fixture, backfill o modifiche a Production.
 | Production | PASS | Vercel `READY`, target `production`, commit `08c7f95...` |
 | Smoke #31 | PASS | 33 test principali + 4 M8; 87 skip selettivi |
 | CI main #598 | PASS | run `35430297383` sullo SHA autorevole |
-| Migration history | PASS | Production termina con `20260916193000_branch_51_least_privilege`; nessuna migration Branch 52 |
+| Migration history | PASS | Production termina con `20260917102836_branch_51_least_privilege`; nessuna migration Branch 52 |
 | Working tree | PASS | copia pulita separata; le due copie precedenti con modifiche estranee non sono state toccate |
 | Branch 52 / Branch 53 preesistenti | PASS | assenti prima della creazione |
 
 La versione remota registrata per l'ultima migration usa il timestamp di
 applicazione `20260917102836` e conserva nel nome il filename canonico
-`20260916193000_branch_51_least_privilege`. È lo stato già applicato e
+`20260917102836_branch_51_least_privilege`. È lo stato già applicato e
 verificato di Branch 51, non una migration Branch 52 pendente.
 
 ## Inventario tecnico
@@ -437,7 +437,7 @@ importi e array sono validati sia dall'API sia dai constraint database.
 
 #### Migration M2
 
-`20260919161056_branch_52_event_catalog_snapshots.sql` è schema-only e
+`20260921124531_branch_52_event_catalog_snapshots.sql` è schema-only e
 idempotente: nuove colonne con `NULL`/default sicuro, nuova tabella, constraint,
 indici, policy e trigger. Non contiene cleanup, backfill, deduplica o DML sui
 dati applicativi; non rende nullable FK esistenti e non sostituisce UUID.

@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelor-party.title": "Junggesellenabschied",
+  "eventEditorialV2.bachelor-party.subtitle": "Plane für dich oder für eine Person, die heiratet. Vereinbart Programm und Budget mit der Gruppe.",
+  "eventEditorialV2.bachelor-party.nameLabel": "Name der feiernden Person",
+  "eventEditorialV2.bachelor-party.invite.self": "Feiere meinen Junggesellenabschied mit mir!",
+  "eventEditorialV2.bachelor-party.invite.other": "Wir feiern den Junggesellenabschied von {name}!",
+  "eventEditorialV2.bachelor-party.scenario.restaurant": "Im Restaurant",
+  "eventEditorialV2.bachelor-party.scenario.day-out": "Ein gemeinsamer Tag",
+  "eventEditorialV2.bachelor-party.scenario.weekend": "Ein gemeinsames Wochenende",
+  "eventEditorialV2.bachelor-party.task.prepare": "Wünsche, Teilnehmende und Budget mit der Gruppe abstimmen",
+  "eventEditorialV2.bachelor-party.task.invite": "Einladungen vorbereiten und teilen",
+  "eventEditorialV2.bachelor-party.task.replies": "Verfügbarkeit und Zusagen sammeln",
+  "eventEditorialV2.bachelor-party.task.final": "Zeiten, Fahrten und Kontakte prüfen",
+  "eventEditorialV2.bachelor-party.task.party": "Dem vereinbarten Programm folgen",
+  "eventEditorialV2.bachelor-party.task.close": "Schlusszahlungen prüfen und der Gruppe danken",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-1.alt": "Ein erwachsener Bräutigam in spe isst mit einer kleinen Freundesgruppe.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-2.alt": "Erwachsene Freunde gehen auf einem ruhigen Weg am See spazieren.",
+  "eventEditorialV2.bachelor-party.image.bachelor-party-3.alt": "Erwachsene Freunde mit kleinen Reisetaschen kommen im Hof eines Gästehauses an."
+}

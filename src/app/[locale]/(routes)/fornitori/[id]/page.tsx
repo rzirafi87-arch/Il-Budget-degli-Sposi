@@ -3,11 +3,13 @@
 import { AppButton } from "@/components/ui/AppButton";
 import { LocationSupplierAssociations } from "@/components/catalog/LocationSupplierAssociations";
 import { SupplierWorkSummary } from "@/components/suppliers/SupplierWorkSummary";
+import QuoteRequestBox from "@/features/quotes/QuoteRequestBox";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import type { SupplierDetail } from "@/lib/supplierContracts";
 import { ArrowLeft, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
+import { countryDisplayName, useBreadcrumbTitle } from "@/lib/breadcrumbTitle";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -30,6 +32,7 @@ type ViewState =
 export default function SupplierDetailPage() {
   const t = useTranslations("milestone8.supplierProfile");
   const locale = useLocale();
+  const pathname = usePathname();
   const params = useParams<{ id: string }>();
   const supplierId = useMemo(() => Array.isArray(params.id) ? params.id[0] : params.id, [params.id]);
   const [state, setState] = useState<ViewState>({ kind: "loading" });
@@ -115,6 +118,8 @@ export default function SupplierDetailPage() {
     }
   }
 
+  useBreadcrumbTitle(pathname, state.kind === "ready" ? state.supplier.name : null);
+
   if (state.kind === "loading") return <p className="py-10 text-muted-fg" aria-live="polite">{t("loading")}</p>;
   if (state.kind === "not-found") return (
     <section className="app-card app-card--md space-y-4">
@@ -131,7 +136,7 @@ export default function SupplierDetailPage() {
 
   const { supplier, saved, authenticated } = state;
   const address = supplier.address_line ?? supplier.address;
-  const location = [supplier.city, supplier.province, supplier.region, supplier.country].filter(Boolean).join(", ");
+  const location = [supplier.city, supplier.province, supplier.region, countryDisplayName(supplier.country, locale)].filter(Boolean).join(", ");
   const socialLinks = [
     ["Instagram", supplier.instagram_url],
     ["Facebook", supplier.facebook_url],
@@ -173,6 +178,7 @@ export default function SupplierDetailPage() {
         </div>
 
         <aside className="space-y-6">
+          <QuoteRequestBox kind="supplier" targetId={supplier.id} city={supplier.city ?? null} locale={locale} />
           <section className="app-card app-card--md">
             <h2 className="font-semibold text-lg">{t("contacts")}</h2>
             <ul className="mt-3 space-y-2 text-sm">

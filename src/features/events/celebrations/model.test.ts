@@ -1,4 +1,4 @@
-import { celebrationChecklist, celebrationDue, celebrationEditorialStatus, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
+import { celebrationChecklist, celebrationTypeGroups, celebrationTypes, celebrationDue, celebrationEditorialStatus, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
 const full = (eventType: 'birthday' | 'fifty' = 'birthday'): CelebrationPlan => ({ ...emptyCelebrationPlan(eventType), eventDate: '2028-03-01', startTime: '19:30', venue: 'Sala', address: 'Via Esempio', replyBy: '2028-02-20', replyContact: 'Organizzatore', celebrantName: 'Alex' });
 
 describe('celebration model', () => {
@@ -64,5 +64,30 @@ describe('celebration model', () => {
     expect(celebrationInvitation({...full(),role:'organizer',celebrantName:'  '},'it').missing).toContain('celebrantName');
     expect(celebrationInvitation({...full(),venue:'  '},'it').ready).toBe(false);
     expect(celebrationInvitation({...full(),privateNotes:'secret',extra:'leak'} as CelebrationPlan,'it')).toMatchObject({ready:false,text:''});
+  });
+});
+
+describe('celebrationTypeGroups', () => {
+  it('lists every celebration type exactly once', () => {
+    const grouped = celebrationTypeGroups.flatMap(group => [...group.types]);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    expect([...grouped].sort()).toEqual([...celebrationTypes].sort());
+  });
+});
+
+describe('several ways of celebrating', () => {
+  const { parseCelebrationPlan, emptyCelebrationPlan, celebrationChecklist } = jest.requireActual('./model') as typeof import('./model');
+  it('accepts more scenarios valid for the event and rejects wrong ones', () => {
+    const base = { ...emptyCelebrationPlan('graduation'), scenario: 'toast' as const };
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['dinner', 'hall'] }).ok).toBe(true);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['toast'] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: ['weekend'] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, moreScenarios: [] }).ok).toBe(false);
+    expect(parseCelebrationPlan({ ...base, scenario: 'undecided', moreScenarios: ['dinner'] }).ok).toBe(false);
+  });
+  it('shows the checklist tasks of every chosen way', () => {
+    const one = celebrationChecklist({ ...emptyCelebrationPlan('graduation'), scenario: 'toast' }).length;
+    const all = celebrationChecklist({ ...emptyCelebrationPlan('graduation'), scenario: 'toast', moreScenarios: ['dinner', 'hall'] }).length;
+    expect(all).toBeGreaterThanOrEqual(one);
   });
 });

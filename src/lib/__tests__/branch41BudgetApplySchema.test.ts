@@ -7,7 +7,7 @@ describe("Branch 41 Idea di Budget apply schema", () => {
     "utf8",
   );
   const migration = fs.readFileSync(
-    path.join(process.cwd(), "supabase/migrations/20260909040500_branch_41_budget_items_spend_type.sql"),
+    path.join(process.cwd(), "supabase/migrations/20260909035816_branch_41_budget_items_spend_type.sql"),
     "utf8",
   );
 

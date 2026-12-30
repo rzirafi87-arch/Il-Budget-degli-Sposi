@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "baby-shower-1",
+      "event": "baby-shower",
+      "scene": "Casa",
+      "alt": {
+        "it": "Tavola di casa con piccoli dolci e decorazioni di carta.",
+        "en": "A table at home with small cakes and paper decorations.",
+        "fr": "Table à la maison avec petits gâteaux et décorations en papier.",
+        "es": "Mesa en casa con pequeños dulces y adornos de papel.",
+        "de": "Tisch zu Hause mit kleinen Kuchen und Papierdekoration."
+      },
+      "brief": "Palette salvia e pesca, niente testo nella foto.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/baby-shower/baby-shower-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 188624,
+          "sha256": "6c4d768b0d4a51b19048f91d53158272f3a6bdee300a757bf03e35601c0576e0",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-1-wide-v1.png",
+            "sha256": "a5ef2ba0ffe273511e93295b34c19738ff1bd2d667e697f42d5b4a061a94db18",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/baby-shower/baby-shower-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 232822,
+          "sha256": "760c81ad8f01cfe79f6f5c06e58017c43b843aa69a8ee4e760b1a8cec17328f3",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-1-mobile-v1.png",
+            "sha256": "60138b102717b0f4916a62fd34f931951c954cb71156c6ad73519cb4c6b6e3f0",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "baby-shower-2",
+      "event": "baby-shower",
+      "scene": "Brunch",
+      "alt": {
+        "it": "Un gruppo di amici seduto a un tavolo da brunch.",
+        "en": "A group of friends seated at a brunch table.",
+        "fr": "Un groupe d’amis assis autour d’un brunch.",
+        "es": "Un grupo de amigos sentado a una mesa de brunch.",
+        "de": "Eine Gruppe von Freunden beim Brunch."
+      },
+      "brief": "Inquadratura inclusiva, nessuna composizione imposta.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/baby-shower/baby-shower-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 246662,
+          "sha256": "5ef79046afb5316c79764f0ed69d28ca7c03bea257909d8fbb452a50016dde4b",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-2-wide-v1.png",
+            "sha256": "a32d761a17e3bb63f519411c736599812478fbceb2d6b9667fefdb46d84cccfd",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/baby-shower/baby-shower-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 298004,
+          "sha256": "1a745fe990d4dcb36befc30fae52ffeec5ccf1e12e30c302d9ecd6ce1c309a42",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-2-mobile-v1.png",
+            "sha256": "f5a0e63c08881b693cdaccaa21442952b71ed80c179f6bca3fca11d6dec689ec",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "baby-shower-3",
+      "event": "baby-shower",
+      "scene": "Sala",
+      "alt": {
+        "it": "Sala luminosa con tavolo dolci e spazio per sedersi.",
+        "en": "A bright room with a dessert table and seating.",
+        "fr": "Salle lumineuse avec table de desserts et places assises.",
+        "es": "Sala luminosa con mesa de dulces y asientos.",
+        "de": "Heller Raum mit Desserttisch und Sitzgelegenheiten."
+      },
+      "brief": "Percorso libero e tavolo centrali anche in 4:5.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/baby-shower/baby-shower-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 249240,
+          "sha256": "54b088630c8dc6c3603b8f786a7d0213a04fe27d24e1b793ac31b522862d24fe",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-3-wide-v1.png",
+            "sha256": "adc36dc5beaae3fd35d69bd982426bcf996d6ac5a225f8af7a95a23a86f023c8",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/baby-shower/baby-shower-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 217600,
+          "sha256": "3c4e5ac4017111f74d70fefae135865e0739cd8c41af8f738f6a1446944a1cc2",
+          "original": {
+            "path": "originali/baby-shower/baby-shower-3-mobile-v1.png",
+            "sha256": "2afa82ff74b12628db0a18d6af53d056f5bc0b9c8355ce14df728370cca1e27a",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

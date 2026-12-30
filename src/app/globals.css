@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/* Tailwind 4 draws a bare `border` in the text colour; the design (tailwind.config.ts) wants the soft border tone. */
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button { border-color: var(--border-soft); }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -75,7 +80,8 @@
   /* Tailwind token fallbacks */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: var(--font-playfair, 'Playfair Display'), Georgia, serif;
+  --font-display: var(--font-bricolage, 'Bricolage Grotesque'), 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
@@ -157,6 +163,8 @@ body {
   min-height: 100%;
   max-width: 100vw;
   overflow-x: hidden;
+  /* clip keeps the body from becoming a scroll container, so the sticky headers stay on top while scrolling. */
+  overflow-x: clip;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   text-rendering: optimizeLegibility;
@@ -282,9 +290,12 @@ a:focus-visible {
     --text-muted: #4b392c;
   }
 
-  html,
+  html {
+    overflow-x: hidden;
+  }
   body {
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   p,
@@ -304,8 +315,9 @@ a:focus-visible {
 
 /* Tipografia */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 700;
+  font-family: var(--event-heading-font, var(--font-serif));
+  font-weight: var(--event-heading-weight, 700);
+  letter-spacing: var(--event-heading-tracking, 0);
   line-height: 1.2;
 }
 
@@ -314,7 +326,7 @@ h2 { font-size: clamp(1.35rem, 1.8vw, 1.8rem); }
 h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
 
 .font-serif {
-  font-family: var(--font-serif);
+  font-family: var(--event-heading-font, var(--font-serif));
 }
 
 .font-sans {
@@ -388,6 +400,26 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
   line-height: 1.65;
 }
 
+/* Page title band in the chosen event's mood (variables written by src/lib/eventThemes.ts).
+   Without an event the header keeps the plain look above. */
+.app-page-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--event-header-bg, transparent);
+  color: var(--event-header-fg, inherit);
+  box-shadow: var(--event-header-mark, none);
+}
+:root:has(style[data-event-theme]:not([data-event-theme="none"])) .app-page-header {
+  padding: 1.35rem var(--event-header-pad-right, 1.5rem) 1.45rem 1.5rem;
+  border: 1px solid var(--event-header-border, var(--border-soft));
+  border-radius: var(--event-radius, var(--radius-lg));
+}
+.app-page-header .app-page-title { color: var(--event-header-fg, var(--text-primary)); }
+.app-page-header .app-page-description { color: var(--event-header-muted, var(--text-muted)); }
+.app-page-header .app-eyebrow { color: var(--event-header-eyebrow, var(--accent-sage-700)); }
+.app-page-header .app-page-header__icon { background: var(--event-header-chip-bg, var(--accent-sage-200)); color: var(--event-header-chip-fg, var(--accent-sage-700)); }
+.app-page-header .app-button--primary { background: var(--event-header-action-bg, var(--primary)); color: var(--event-header-action-fg, var(--primary-fg)); }
+
 .app-page-header__icon {
   display: inline-flex;
   width: 2.75rem;
@@ -421,8 +453,14 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  /* Default size for buttons written without a size class (many in the celebrations pages),
+     so the text never touches the border. The size classes below override it. */
+  min-height: 2.75rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.9375rem;
+  text-align: center;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--event-button-radius, var(--radius-md));
   font-family: var(--font-sans);
   font-weight: 650;
   line-height: 1;
@@ -434,7 +472,7 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
 .app-button--md { min-height: 2.75rem; padding: 0.75rem 1.1rem; font-size: 0.9375rem; }
 .app-button--lg { min-height: 3rem; padding: 0.85rem 1.35rem; font-size: 1rem; }
 .app-button--icon { width: 2.75rem; height: 2.75rem; padding: 0; }
-.app-button--primary { background: var(--primary); color: var(--primary-fg); box-shadow: 0 5px 16px rgba(53, 91, 74, 0.18); }
+.app-button--primary { background: var(--primary); color: var(--primary-fg); box-shadow: 0 5px 16px color-mix(in srgb, var(--primary) 22%, transparent); }
 .app-button--primary:hover { background: color-mix(in srgb, var(--primary) 86%, var(--fg)); color: var(--primary-fg); transform: translateY(-1px); }
 .app-button--secondary { background: var(--accent-sage-200); color: var(--accent-sage-700); }
 .app-button--secondary:hover { background: #cbded2; color: var(--accent-sage-700); }
@@ -920,3 +958,211 @@ h3 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
     /* opzionale per schermi wide-gamut */
   }
 }
+
+/* Event atmosphere (src/lib/eventThemes.ts): title band of event pages */
+.event-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--event-radius, var(--radius-lg));
+  padding: 1.35rem 1.25rem 1.45rem;
+  background: var(--event-hero-bg, var(--surface-primary));
+  color: var(--event-hero-fg, var(--text-primary));
+  border: 1px solid var(--border-soft);
+}
+.event-hero[data-mood="balanced"],
+.event-hero[data-mood="dynamic"] { border-color: transparent; }
+.event-hero__brand {
+  position: relative;
+  margin: 0;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+.event-hero__logo { position: relative; display: block; height: 1.35rem; width: auto; color: inherit; }
+.event-hero[data-mood="calm"] .event-hero__logo { color: var(--text-primary); }
+.event-hero[data-mood="calm"] .event-hero__brand { color: var(--accent-sage-700); opacity: 1; }
+.event-hero__title {
+  position: relative;
+  margin: 0.3rem 0 0;
+  color: inherit;
+  font-size: clamp(1.85rem, 6vw, 2.6rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.event-hero[data-mood="calm"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--event-primary, var(--primary));
+}
+.event-hero[data-mood="balanced"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--event-accent, var(--accent));
+}
+.event-hero[data-mood="dynamic"] { padding-right: 6.5rem; }
+.event-hero[data-mood="dynamic"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3.25rem;
+  right: -2.75rem;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  background: var(--event-accent, var(--accent));
+}
+.event-hero__shape {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  animation: event-float 3.6s ease-in-out infinite;
+}
+.event-hero__shape--one { top: 1.1rem; right: 1.3rem; width: 2.2rem; height: 2.2rem; background: rgba(255, 255, 255, 0.35); }
+.event-hero__shape--two { bottom: 1.1rem; right: 4.4rem; width: 0.8rem; height: 0.8rem; background: rgba(255, 255, 255, 0.55); animation-duration: 4.2s; animation-delay: 0.5s; }
+.event-hero__shape--three { bottom: 0.9rem; right: 2.2rem; width: 1.4rem; height: 1.4rem; border-radius: 6px; transform: rotate(18deg); background: rgba(255, 255, 255, 0.28); animation-duration: 3.9s; animation-delay: 1.1s; }
+@keyframes event-float {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -8px; scale: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-hero[data-mood="dynamic"] { padding-right: 6.5rem; }
+.event-hero[data-mood="dynamic"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3.25rem;
+  right: -2.75rem;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  background: var(--event-accent, var(--accent));
+}
+.event-hero__shape { animation: none; }
+}
+
+/* Bar under the app header to go back to the list of events or switch event */
+.event-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--event-radius, var(--radius-lg));
+  background: var(--surface-primary);
+}
+.event-switcher__select { min-width: 0; flex: 0 1 30rem; }
+@media (max-width: 640px) { .event-switcher__select { flex-basis: 100%; } }
+
+/* Celebration pages (/anteprima/feste): same frame as the wedding pages, event colours from EventThemeStyle. */
+.celebration-tabs {
+  position: relative;
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.celebration-tabs::-webkit-scrollbar { display: none; }
+.celebration-tabs__tab {
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--event-button-radius, 0.75rem);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.celebration-tabs__tab:hover { background: var(--surface-muted, var(--surface-elevated)); color: var(--text-primary); }
+.celebration-tabs__tab[aria-current] {
+  background: var(--event-primary, var(--accent-sage-700));
+  border-color: var(--event-primary, var(--accent-sage-700));
+  color: #ffffff;
+}
+.celebration-card,
+.celebration-section,
+.budget-overview__card {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--event-radius, var(--radius-lg));
+  background: var(--surface-primary);
+}
+.celebration-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+.celebration-section > :not(article) { grid-column: 1 / -1; }
+.celebration-section > button { justify-self: start; }
+.celebration-section > h2,
+.budget-overview__title {
+  margin: 0;
+  font-family: var(--event-heading-font, var(--font-serif));
+  font-weight: var(--event-heading-weight, 600);
+  letter-spacing: var(--event-heading-tracking, 0);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+.budget-overview__hint { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--text-muted); }
+.budget-overview__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #2c6a3f 12%, var(--surface-primary));
+  color: #2c6a3f;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.budget-overview__status--over { background: color-mix(in srgb, #b42318 12%, var(--surface-primary)); color: #b42318; }
+:root[data-theme="dark"] .budget-overview__status { color: #8fd1a2; }
+:root[data-theme="dark"] .budget-overview__status--over { color: #ff9b8f; }
+.budget-overview__bar { display: flex; gap: 2px; height: 1.375rem; margin: 1rem 0 0.75rem; }
+.budget-overview__bar > span { min-width: 4px; border-radius: 4px; }
+.budget-overview__cat {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.budget-overview__track {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-primary) 8%, var(--surface-primary));
+}
+.budget-overview__track > span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+@media (max-width: 640px) {
+  .budget-overview__cat { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 0.75rem; }
+  .budget-overview__track { grid-column: 1 / -1; order: 3; }
+  .celebration-card, .celebration-section, .budget-overview__card { padding: 1rem; }
+}
+.celebration-overview [aria-roledescription="carousel"] img { aspect-ratio: 16 / 10; }

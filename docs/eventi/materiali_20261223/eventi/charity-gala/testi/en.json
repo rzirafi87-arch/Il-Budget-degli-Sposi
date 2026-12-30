@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.charity-gala.title": "Cultural, charity or gala event",
+  "eventEditorialV2.events.charity-gala.subtitle": "Define the purpose and keep planning, costs and fundraising separate.",
+  "eventEditorialV2.events.charity-gala.setup.name": "Initiative title",
+  "eventEditorialV2.events.charity-gala.invite.self": "You’re invited to {eventTitle}, an initiative dedicated to {purpose}.",
+  "eventEditorialV2.events.charity-gala.invite.other": "{name} invites you to {eventTitle}.",
+  "eventEditorialV2.events.charity-gala.scenario.culture": "Cultural gathering",
+  "eventEditorialV2.events.charity-gala.scenario.charity": "Charity dinner",
+  "eventEditorialV2.events.charity-gala.scenario.gala": "Gala evening",
+  "eventEditorialV2.events.charity-gala.task.01": "Confirm the initiative’s purpose and contact person.",
+  "eventEditorialV2.events.charity-gala.task.02": "Agree on the venue, capacity and programme.",
+  "eventEditorialV2.events.charity-gala.task.03": "Check public wording with the relevant contacts.",
+  "eventEditorialV2.events.charity-gala.task.04": "Confirm roles, seating and any planned fundraising arrangements.",
+  "eventEditorialV2.events.charity-gala.image.1.alt": "A small room ready for a cultural gathering.",
+  "eventEditorialV2.events.charity-gala.image.2.alt": "Set tables for a dinner with participants.",
+  "eventEditorialV2.events.charity-gala.image.3.alt": "An evening hall with tables and a lit stage."
+}

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.gender-reveal.title": "Gender reveal",
+  "eventEditorialV2.events.gender-reveal.subtitle": "Préparez une rencontre et partagez les détails choisis.",
+  "eventEditorialV2.events.gender-reveal.setup.name": "Prénoms à afficher sur l’invitation",
+  "eventEditorialV2.events.gender-reveal.invite.self": "Nous aimerions vous retrouver pour partager une nouvelle spéciale.",
+  "eventEditorialV2.events.gender-reveal.invite.other": "Nous vous invitons à partager un moment spécial avec {name}.",
+  "eventEditorialV2.events.gender-reveal.scenario.home": "Annonce à la maison",
+  "eventEditorialV2.events.gender-reveal.scenario.garden": "Goûter au jardin",
+  "eventEditorialV2.events.gender-reveal.scenario.venue": "Rencontre dans un établissement",
+  "eventEditorialV2.events.gender-reveal.task.01": "Convenez des informations à partager et des destinataires.",
+  "eventEditorialV2.events.gender-reveal.task.02": "Choisissez le moment de l’annonce et le référent.",
+  "eventEditorialV2.events.gender-reveal.task.03": "Confirmez le lieu et la solution abritée.",
+  "eventEditorialV2.events.gender-reveal.task.04": "Vérifiez que les messages ne dévoilent pas l’annonce.",
+  "eventEditorialV2.events.gender-reveal.image.1.alt": "Une enveloppe fermée sur une table avec des petits gâteaux.",
+  "eventEditorialV2.events.gender-reveal.image.2.alt": "Une table de goûter dans un jardin.",
+  "eventEditorialV2.events.gender-reveal.image.3.alt": "Un petit groupe autour d’un gâteau entier."
+}

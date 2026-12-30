@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.corporate.title": "Firmenveranstaltung",
+  "eventEditorialV2.events.corporate.subtitle": "Ziele, Teilnehmende und Ablauf in einem Plan.",
+  "eventEditorialV2.events.corporate.setup.name": "Veranstaltungstitel",
+  "eventEditorialV2.events.corporate.invite.self": "Wir laden dich zu {eventTitle} ein, einem Treffen zum Thema {purpose}.",
+  "eventEditorialV2.events.corporate.invite.other": "Das Team von {name} lädt dich zu {eventTitle} ein.",
+  "eventEditorialV2.events.corporate.scenario.team": "Teamtreffen",
+  "eventEditorialV2.events.corporate.scenario.meeting": "Meeting oder Schulung",
+  "eventEditorialV2.events.corporate.scenario.celebration": "Betriebsfeier",
+  "eventEditorialV2.events.corporate.task.01": "Lege Ziel, Kontaktperson und freizugebendes Budget fest.",
+  "eventEditorialV2.events.corporate.task.02": "Bestätige Veranstaltungsort oder Verbindung und Kapazität.",
+  "eventEditorialV2.events.corporate.task.03": "Stimme Agenda und Beiträge mit den Verantwortlichen ab.",
+  "eventEditorialV2.events.corporate.task.04": "Teste Ton, Materialien und Zugang für Teilnehmende.",
+  "eventEditorialV2.events.corporate.image.1.alt": "Ein kleines Team arbeitet an einem Tisch.",
+  "eventEditorialV2.events.corporate.image.2.alt": "Besprechungsraum mit Sitzplätzen und vorbereitetem Bildschirm.",
+  "eventEditorialV2.events.corporate.image.3.alt": "Kollegen unterhalten sich bei einer Firmenveranstaltung."
+}

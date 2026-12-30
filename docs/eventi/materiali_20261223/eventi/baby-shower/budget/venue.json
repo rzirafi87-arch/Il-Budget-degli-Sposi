@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Incontro in sala",
+    "en": "Gathering in a hall",
+    "fr": "Rencontre en salle",
+    "es": "Encuentro en una sala",
+    "de": "Treffen in einem Saal"
+  },
+  "currency": "EUR",
+  "budget_cap": 1300,
+  "participants": 30,
+  "rows": [
+    {
+      "category": "food",
+      "quantity": 30,
+      "unit_amount": 25,
+      "paid": 200,
+      "note": "",
+      "planned": 750,
+      "due": 550,
+      "overpaid": 0
+    },
+    {
+      "category": "venue",
+      "quantity": 1,
+      "unit_amount": 180,
+      "paid": 50,
+      "note": "",
+      "planned": 180,
+      "due": 130,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 90,
+      "paid": 20,
+      "note": "",
+      "planned": 90,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "decor",
+      "quantity": 1,
+      "unit_amount": 80,
+      "paid": 20,
+      "note": "",
+      "planned": 80,
+      "due": 60,
+      "overpaid": 0
+    },
+    {
+      "category": "activities",
+      "quantity": 1,
+      "unit_amount": 30,
+      "paid": 0,
+      "note": "",
+      "planned": 30,
+      "due": 30,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 60,
+      "paid": 0,
+      "note": "",
+      "planned": 60,
+      "due": 60,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1190,
+  "paid": 290,
+  "due": 900,
+  "overpaid": 0,
+  "margin": 110
+}

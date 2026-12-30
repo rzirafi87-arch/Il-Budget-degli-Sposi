@@ -1,0 +1,80 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Pranzo al ristorante",
+    "en": "Restaurant lunch",
+    "fr": "Repas au restaurant",
+    "es": "Comida en restaurante",
+    "de": "Essen im Restaurant"
+  },
+  "currency": "EUR",
+  "budget_cap": 2000,
+  "participants": 36,
+  "rows": [
+    {
+      "category": "adultMeal",
+      "quantity": 28,
+      "unit_amount": 42,
+      "paid": 300,
+      "note": "",
+      "planned": 1176,
+      "due": 876,
+      "overpaid": 0
+    },
+    {
+      "category": "childMeal",
+      "quantity": 8,
+      "unit_amount": 20,
+      "paid": 40,
+      "note": "",
+      "planned": 160,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "photo",
+      "quantity": 1,
+      "unit_amount": 220,
+      "paid": 100,
+      "note": "",
+      "planned": 220,
+      "due": 120,
+      "overpaid": 0
+    },
+    {
+      "category": "cake",
+      "quantity": 1,
+      "unit_amount": 120,
+      "paid": 40,
+      "note": "",
+      "planned": 120,
+      "due": 80,
+      "overpaid": 0
+    },
+    {
+      "category": "gifts",
+      "quantity": 1,
+      "unit_amount": 84,
+      "paid": 14,
+      "note": "",
+      "planned": 84,
+      "due": 70,
+      "overpaid": 0
+    },
+    {
+      "category": "invites",
+      "quantity": 1,
+      "unit_amount": 0,
+      "paid": 0,
+      "note": "",
+      "planned": 0,
+      "due": 0,
+      "overpaid": 0
+    }
+  ],
+  "planned": 1760,
+  "paid": 494,
+  "due": 1266,
+  "overpaid": 0,
+  "margin": 240
+}

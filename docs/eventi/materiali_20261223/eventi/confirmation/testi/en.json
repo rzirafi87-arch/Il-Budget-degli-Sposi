@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.confirmation.title": "Confirmation",
+  "eventEditorialV2.events.confirmation.subtitle": "Plan the ceremony and gathering with your community.",
+  "eventEditorialV2.events.confirmation.setup.name": "Name of the person being confirmed",
+  "eventEditorialV2.events.confirmation.invite.self": "I would love you to join me on my Confirmation day.",
+  "eventEditorialV2.events.confirmation.invite.other": "We would love you to join us for {name}’s Confirmation.",
+  "eventEditorialV2.events.confirmation.scenario.ceremony": "Ceremony only",
+  "eventEditorialV2.events.confirmation.scenario.lunch": "Ceremony and lunch",
+  "eventEditorialV2.events.confirmation.scenario.aperitif": "Ceremony and refreshments",
+  "eventEditorialV2.events.confirmation.task.01": "Agree on the ceremony date and details with the community.",
+  "eventEditorialV2.events.confirmation.task.02": "Record agreed meetings and roles.",
+  "eventEditorialV2.events.confirmation.task.03": "Confirm the lunch or reception venue.",
+  "eventEditorialV2.events.confirmation.task.04": "Recheck times, meeting point and access.",
+  "eventEditorialV2.events.confirmation.image.1.alt": "An adult with a companion at a church entrance.",
+  "eventEditorialV2.events.confirmation.image.2.alt": "A lunch table with pale plates and olive branches.",
+  "eventEditorialV2.events.confirmation.image.3.alt": "A courtyard table with snacks, jugs and glasses."
+}

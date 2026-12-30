@@ -4,6 +4,7 @@ import { getBearer, requireUser } from "@/lib/apiAuth";
 import { CURRENT_EVENT_COOKIE, listOwnedEvents } from "@/lib/currentEvent";
 import type { Database } from "@/types/database.types";
 import { cleanupEventDocuments } from "@/lib/eventDocumentCleanup";
+import { cleanupEventPhotos } from "@/lib/eventPhotoCleanup";
 
 export const runtime = "nodejs";
 const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -62,6 +63,7 @@ export async function DELETE(req: NextRequest) {
 
   try {
     if (!await cleanupEventDocuments(eventId, userId)) return cleanupPending();
+    if (!await cleanupEventPhotos(eventId)) return cleanupPending();
   } catch {
     return cleanupPending();
   }
@@ -78,7 +80,7 @@ export async function DELETE(req: NextRequest) {
     .eq("id", eventId)
     .select("id")
     .maybeSingle();
-  if (error?.message?.includes("EVENT_DOCUMENT_CLEANUP_REQUIRED")) return cleanupPending();
+  if (error?.message?.includes("EVENT_DOCUMENT_CLEANUP_REQUIRED") || error?.message?.includes("EVENT_PHOTO_CLEANUP_REQUIRED")) return cleanupPending();
   if (error)
     return NextResponse.json({ error: "EVENT_DELETE_FAILED" }, { status: 409 });
   if (!deleted)

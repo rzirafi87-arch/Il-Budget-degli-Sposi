@@ -1,6 +1,7 @@
 "use client";
 
-import { BRAND_NAME } from "@/config/brand";
+import { BRAND_NAME, WEDDING_SUBTITLE } from "@/config/brand";
+import { BrandLogo, BrandMark } from "@/components/BrandLogo";
 import Background from "@/components/Background";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DynamicHeader from "@/components/DynamicHeader";
@@ -16,6 +17,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Lightbulb, MessageCircle, Settings } from "lucide-react";
 import { buttonClasses } from "@/components/ui/AppButton";
 import UserMenu from "@/components/UserMenu";
+import EventNavigation from "@/components/EventNavigation";
+import { EVENT_SUBTITLES_IT, eventThemeSlug } from "@/lib/eventThemes";
+import { eventLabel } from "@/features/events/celebrations/navigationCopy";
 
 export default function ClientLayoutShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -44,6 +48,11 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
 
   const [eventType, setEventType] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+
+  // The line under the logo names the chosen event (the wedding keeps "Il Budget degli Sposi").
+  const themeSlug = eventThemeSlug(eventType);
+  const subtitle = themeSlug === "wedding" ? WEDDING_SUBTITLE
+    : themeSlug ? (locale === "it" ? EVENT_SUBTITLES_IT[themeSlug] : eventLabel(locale, themeSlug)) : null;
 
   const showHeader = mounted && !isOnboarding && (
     eventType === "wedding" ||
@@ -91,8 +100,8 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
     } catch {}
   }, [locale]);
 
-  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo") {
-    return <ToastProvider>{children}</ToastProvider>;
+  if (isPublicHome || normalizedPath === "/anteprima/battesimo-vittoria" || normalizedPath === "/battesimo" || normalizedPath === "/anteprima/feste" || normalizedPath.startsWith("/evento/")) {
+    return <ToastProvider>{normalizedPath === "/battesimo" && <EventNavigation />}{children}</ToastProvider>;
   }
 
   return (
@@ -104,12 +113,15 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
             <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <Link href={`/${locale}/dashboard`} className="group flex min-h-11 min-w-0 items-center gap-3 rounded-xl pr-2 focus-ring-sage">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-lg font-bold text-white shadow-soft-sm" aria-hidden>
-                    B
+                  <BrandMark className="h-10 w-10 shrink-0 sm:hidden" />
+                  <span className="hidden min-w-0 flex-col sm:flex">
+                    <BrandLogo className="h-7 w-auto text-fg" title={BRAND_NAME} />
+                    {subtitle && (
+                      <span className="mt-1 truncate text-xs font-semibold text-muted-fg">{subtitle}</span>
+                    )}
                   </span>
-                  <span className="hidden truncate text-lg font-serif font-bold text-fg sm:inline sm:text-xl">
-                  {locale === "it" ? BRAND_NAME : t("brandName")}
-                  </span>
+                  <span className="sr-only sm:hidden">{BRAND_NAME}</span>
+                  {subtitle && <span className="min-w-0 text-sm font-semibold leading-tight text-fg line-clamp-2 sm:hidden">{subtitle}</span>}
                 </Link>
                 <div className="flex min-w-0 shrink-0 items-center gap-1.5 text-sm text-muted-fg">
                   {!isSaveTheDate && (
@@ -139,7 +151,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
                       <span className="hidden xl:contents">
                         <a
                           className={buttonClasses({ variant: "primary", size: "sm" })}
-                          href="https://wa.me/393001234567?text=Ciao!%20Vorrei%20informazioni%20su%20Il%20Budget%20degli%20Sposi"
+                          href="https://wa.me/393001234567?text=Ciao!%20Vorrei%20informazioni%20su%20ILMIOBUDGET"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -159,6 +171,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
         <div aria-hidden className="h-0" />
       )}
 
+      {!isOnboarding && <EventNavigation />}
       <QuickSettings showTrigger={!showHeader} />
       <main className="min-h-screen bg-bg text-fg">
         <Background />

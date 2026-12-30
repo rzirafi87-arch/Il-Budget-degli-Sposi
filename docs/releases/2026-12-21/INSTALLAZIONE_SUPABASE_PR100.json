@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-21",
+  "project_ref": "qrfvnvixmbqtezrzjpeu",
+  "project_name": "Il Budget degli Sposi - Feste PR100",
+  "source_commit": "9c4c71f7ddf7952346601fa2ee8368264e496d0f",
+  "application_code_commit": "7eff86627014b6ce64a42e85438b4e02e20913a9",
+  "public_tables": 65,
+  "private_tables": 5,
+  "baseline_offsets": "zero-based Unicode character positions; SQL text encoded as UTF-8 for digests",
+  "entries": [
+    {
+      "name": "pr100_canonical_baseline_000",
+      "source": "supabase/baseline/production_pre_branch_25.sql",
+      "start": 0,
+      "end": 13800,
+      "md5": "47c8f394d3973b657c80b9e7e4308e44",
+      "sha256": "9fb60e6912565f621c6038245722ae2156b9877209b0c69f9775dd803d42d1fa",
+      "applied_version": "20261216102217",
+      "installed_md5": "47c8f394d3973b657c80b9e7e4308e44",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_canonical_baseline_001",
+      "source": "supabase/baseline/production_pre_branch_25.sql",
+      "start": 13800,
+      "end": 27668,
+      "md5": "66f0c8d95dd5dca6a2a1b53f8163bb9c",
+      "sha256": "f7ad4ec49e712b74807806c13936c3ee7f17ed7e44d06c4cd8cfdc818d73496e",
+      "applied_version": "20261216102241",
+      "installed_md5": "66f0c8d95dd5dca6a2a1b53f8163bb9c",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_canonical_baseline_002",
+      "source": "supabase/baseline/production_pre_branch_25.sql",
+      "start": 27668,
+      "end": 41540,
+      "md5": "6d57e9849abd87534920a42787100b3f",
+      "sha256": "e18d54f997962f680dd073ea2d421c48b7a7f917c4163686863f78a65ba49ace",
+      "applied_version": "20261216102242",
+      "installed_md5": "6d57e9849abd87534920a42787100b3f",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_canonical_baseline_003",
+      "source": "supabase/baseline/production_pre_branch_25.sql",
+      "start": 41540,
+      "end": 55390,
+      "md5": "92873ce9503a9355adbfe928d41b0936",
+      "sha256": "3165f009e4c844a6b1df00520e217b8509be1f4e995d3be4aafb72600024b5a6",
+      "applied_version": "20261216102243",
+      "installed_md5": "92873ce9503a9355adbfe928d41b0936",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_canonical_baseline_004_remaining",
+      "source": "supabase/baseline/production_pre_branch_25.sql",
+      "start": 55390,
+      "end": 253050,
+      "md5": "29a971d96697dec386d719c3b3ce122d",
+      "sha256": "d4941681004563eea3553367a5bcab79e62cb07d5b34774369d6f0a9f411bc1f",
+      "applied_version": "20261221110744",
+      "installed_md5": "29a971d96697dec386d719c3b3ce122d",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260829110059_consolidate_security_and_indexes",
+      "source": "supabase/migrations/20260829110059_consolidate_security_and_indexes.sql",
+      "additional_sources": [],
+      "md5": "91675aed7aa5377711e7c657e3e86fd4",
+      "sha256": "afa6a946a8cfbbfd7698def132f0bb6ecfe5f1bc077b8d7ff98b7504db1d8845",
+      "applied_version": "20261221111000",
+      "installed_md5": "91675aed7aa5377711e7c657e3e86fd4",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260829190000_global_church_catalog",
+      "source": "supabase/migrations/20260829190000_global_church_catalog.sql",
+      "additional_sources": [],
+      "md5": "8e6ac889e7e9bc35ef0f9f3fdbb37282",
+      "sha256": "f8e54e94597fe4b70daaa396698ede0594fafe26e33ce7adb89d512aff048940",
+      "applied_version": "20261221111008",
+      "installed_md5": "8e6ac889e7e9bc35ef0f9f3fdbb37282",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260830100000_global_location_catalog",
+      "source": "supabase/migrations/20260830100000_global_location_catalog.sql",
+      "additional_sources": [],
+      "md5": "1a39d3e82ba916fdf27e2a1bc9c15af2",
+      "sha256": "6bb747713f2d305de338f4f317ae8a58e739ff224c3c416d9e4f44709dc13d0f",
+      "applied_version": "20261221111023",
+      "installed_md5": "1a39d3e82ba916fdf27e2a1bc9c15af2",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260830200000_global_supplier_catalog",
+      "source": "supabase/migrations/20260830200000_global_supplier_catalog.sql",
+      "additional_sources": [],
+      "md5": "19ffc254e37d547abed7eb23621b9eaa",
+      "sha256": "9cb063b38392aae47ab0ef18475d50f3cff224753456a1e43be3de846c77a579",
+      "applied_version": "20261221111032",
+      "installed_md5": "19ffc254e37d547abed7eb23621b9eaa",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260831001000_event_type_capabilities",
+      "source": "supabase/migrations/20260831001000_event_type_capabilities.sql",
+      "additional_sources": [],
+      "md5": "9ef945cb7e7f513bfe42c5939cebb90f",
+      "sha256": "1ce92733e5a811b53237be9aaeecdab68338cb7e31c3fba879217a90ea38c698",
+      "applied_version": "20261221111033",
+      "installed_md5": "9ef945cb7e7f513bfe42c5939cebb90f",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260831064351_common_catalog_pipeline",
+      "source": "supabase/migrations/20260831064351_common_catalog_pipeline.sql",
+      "additional_sources": [],
+      "md5": "0ef8e9c55435b65492a781b7f6477c24",
+      "sha256": "6e0961c551aa0a8046ac3de2883b070d0ba121e172293325adaa522d6eaa73fc",
+      "applied_version": "20261221111034",
+      "installed_md5": "0ef8e9c55435b65492a781b7f6477c24",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260831214214_catalog_reliability_dedup",
+      "source": "supabase/migrations/20260831214214_catalog_reliability_dedup.sql",
+      "additional_sources": [],
+      "md5": "4821079cb0f52fbd4ef766fe3ab28551",
+      "sha256": "8cb8939280ba951466b80db4546b5ec0cad995019dfef33b5871a6681df7ef2b",
+      "applied_version": "20261221111035",
+      "installed_md5": "4821079cb0f52fbd4ef766fe3ab28551",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260831233000_global_catalog_search_geo",
+      "source": "supabase/migrations/20260831233000_global_catalog_search_geo.sql",
+      "additional_sources": [],
+      "md5": "5ffdd0c4dd11591d4784765c6a7e0a1c",
+      "sha256": "2846ade98739b24ac176f0a6388d9414fe3dbf9313e7880bd8f090abb90fc0e3",
+      "applied_version": "20261221111037",
+      "installed_md5": "5ffdd0c4dd11591d4784765c6a7e0a1c",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260901091423_branch_33_performance_hardening",
+      "source": "supabase/migrations/20260901091423_branch_33_performance_hardening.sql",
+      "additional_sources": [],
+      "md5": "7f800682d8216b177cbbb85b7eab34c4",
+      "sha256": "8ec78edbcda5b4f0002038eb089f482f03c1365ac23bee56fe49be67e187f752",
+      "applied_version": "20261221111158",
+      "installed_md5": "7f800682d8216b177cbbb85b7eab34c4",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260902112923_branch_36_event_scoped_appointments",
+      "source": "supabase/migrations/20260902112923_branch_36_event_scoped_appointments.sql",
+      "additional_sources": [],
+      "md5": "d26e51672242388c3dac75562f5aea6a",
+      "sha256": "982c1242f72419b18e7b4174297c1f1836513394c46a8731984f01d97c9f852a",
+      "applied_version": "20261221111234",
+      "installed_md5": "d26e51672242388c3dac75562f5aea6a",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260903111500_branch_38_expense_runtime_alignment",
+      "source": "supabase/migrations/20260903111500_branch_38_expense_runtime_alignment.sql",
+      "additional_sources": [],
+      "md5": "b9cce90e9baba2a1e1fd50b109d09835",
+      "sha256": "b9c778b70dc1a03dfba4f44508d2f3f68c651669a1636018369f1de57889219a",
+      "applied_version": "20261221111235",
+      "installed_md5": "b9cce90e9baba2a1e1fd50b109d09835",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260903113000_branch_38_couple_event_access",
+      "source": "supabase/migrations/20260903113000_branch_38_couple_event_access.sql",
+      "additional_sources": [],
+      "md5": "b902ff0fbb8b254460019c9192764eaa",
+      "sha256": "084d89f142971b658dd0940069566201b79efdb2c100cd5f0ab4c4d6e6d4fa86",
+      "applied_version": "20261221111236",
+      "installed_md5": "b902ff0fbb8b254460019c9192764eaa",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260908090000_branch_39_production_readiness",
+      "source": "supabase/migrations/20260908090000_branch_39_production_readiness.sql",
+      "additional_sources": [],
+      "md5": "44789bb9b7b67ad30d9fbda11e1782a7",
+      "sha256": "4e296cedfe90a4c3e2651869ddc3337cc0c6a3c1c8251f32ea8d38f19d5ba8d0",
+      "applied_version": "20261221111238",
+      "installed_md5": "44789bb9b7b67ad30d9fbda11e1782a7",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260908213000_branch_41_beta_feedback_stabilization",
+      "source": "supabase/migrations/20260908213000_branch_41_beta_feedback_stabilization.sql",
+      "additional_sources": [],
+      "md5": "d73333e3561d14d3d2954f53f4108373",
+      "sha256": "aea89835e4dac545366211efe833d8c0ceed5502be6d749df87712cb62964b05",
+      "applied_version": "20261221111302",
+      "installed_md5": "d73333e3561d14d3d2954f53f4108373",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909033000_branch_41_user_favorites",
+      "source": "supabase/migrations/20260909033000_branch_41_user_favorites.sql",
+      "additional_sources": [],
+      "md5": "bdad3fe9c05e4609d9d4d7fe187130ab",
+      "sha256": "d775c1d830ef486b5eb34960971feab02ae23d5c22b919719dfc533c2cd9a7ab",
+      "applied_version": "20261221111312",
+      "installed_md5": "bdad3fe9c05e4609d9d4d7fe187130ab",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909035000_branch_41_guest_snapshot_permissions",
+      "source": "supabase/migrations/20260909035000_branch_41_guest_snapshot_permissions.sql",
+      "additional_sources": [],
+      "md5": "657116e516883890b49432b294bf07b9",
+      "sha256": "f0aade031da7414b9756436028dd961f4498a79ca5d59a05d6da602c24e86afc",
+      "applied_version": "20261221111313",
+      "installed_md5": "657116e516883890b49432b294bf07b9",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909040500_branch_41_budget_items_spend_type",
+      "source": "supabase/migrations/20260909040500_branch_41_budget_items_spend_type.sql",
+      "additional_sources": [],
+      "md5": "e4ae861d92a872e126d1bc0c6362df74",
+      "sha256": "354d64a780b2d822dee4bfaf83a2fadc332ff2591ee06feae1217884cd175d65",
+      "applied_version": "20261221111412",
+      "installed_md5": "e4ae861d92a872e126d1bc0c6362df74",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909042500_branch_41_budget_snapshot",
+      "source": "supabase/migrations/20260909042500_branch_41_budget_snapshot.sql",
+      "additional_sources": [],
+      "md5": "ecb8877be72bb3e813b868ff807dd442",
+      "sha256": "6847c5f4b334cb9f79d8a65ec5d285614aae883838f7621772263e9fd97f3fcf",
+      "applied_version": "20261221111435",
+      "installed_md5": "ecb8877be72bb3e813b868ff807dd442",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909044000_branch_41_budget_snapshot_variable_fix",
+      "source": "supabase/migrations/20260909044000_branch_41_budget_snapshot_variable_fix.sql",
+      "additional_sources": [],
+      "md5": "781c40ef0a91d1a3f171ae20c9dfe000",
+      "sha256": "8ef094636d219ef0e2f8d6aff4f77552cc143da49532455c8239293a5d725e82",
+      "applied_version": "20261221111455",
+      "installed_md5": "781c40ef0a91d1a3f171ae20c9dfe000",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260909144000_branch_42_catalog_country_codes",
+      "source": "supabase/migrations/20260909144000_branch_42_catalog_country_codes.sql",
+      "additional_sources": [],
+      "md5": "cab1a9d98fd41dda8bda12264e7ab595",
+      "sha256": "29e073eaca6dd62393dc7def6c8ee5cfdce8cdb5cb9c208baa123ac93da72416",
+      "applied_version": "20261221111457",
+      "installed_md5": "cab1a9d98fd41dda8bda12264e7ab595",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260910140052_branch_43_wedding_ux_ceremony_flexibility",
+      "source": "supabase/migrations/20260910140052_branch_43_wedding_ux_ceremony_flexibility.sql",
+      "additional_sources": [],
+      "md5": "0414446f7ab03abf2bb1a42ec3ec4a0e",
+      "sha256": "79cd901675ecc1cc2ce8e5b35d6ff8700c8a3e1ef9d934592cc693cebd3c7384",
+      "applied_version": "20261221111506",
+      "installed_md5": "0414446f7ab03abf2bb1a42ec3ec4a0e",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260910203000_branch_43_budget_item_origin",
+      "source": "supabase/migrations/20260910203000_branch_43_budget_item_origin.sql",
+      "additional_sources": [],
+      "md5": "45cbf5d25b27a4368cc0a7660d79cb29",
+      "sha256": "7eb7190db3d2f3c08cb72e53f27ff4321ede92efeb4094eafde2c94ef5581e23",
+      "applied_version": "20261221111508",
+      "installed_md5": "45cbf5d25b27a4368cc0a7660d79cb29",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260911090000_branch_44_community_catalog_moderation",
+      "source": "supabase/migrations/20260911090000_branch_44_community_catalog_moderation.sql",
+      "additional_sources": [],
+      "md5": "7a381539b5de64a7068ebc58ecd4e0e8",
+      "sha256": "dd7590c9bd74330cc81ffe99ae8940887dd98becb581088d90ea3dc5c37c5972",
+      "applied_version": "20261221111553",
+      "installed_md5": "7a381539b5de64a7068ebc58ecd4e0e8",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260911100000_branch_44_submission_column_permissions",
+      "source": "supabase/migrations/20260911100000_branch_44_submission_column_permissions.sql",
+      "additional_sources": [],
+      "md5": "0feb401c857c86216e157d773ba2700b",
+      "sha256": "ff00d85ec8bbea4bd0b4eed36f4845c510cca3f198c6d6179d35a84fc18ead17",
+      "applied_version": "20261221111555",
+      "installed_md5": "0feb401c857c86216e157d773ba2700b",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260911080649_branch_45_wedding_budget_taxonomy_dedup",
+      "source": "supabase/migrations/20260911080649_branch_45_wedding_budget_taxonomy_dedup.sql",
+      "additional_sources": [],
+      "md5": "306308313f0eb8d86940490afe3da77a",
+      "sha256": "863e8581c2d51cc798b2ec25a0d5a8bbbc4b699811749f07d63f8316aa767636",
+      "applied_version": "20261221111604",
+      "installed_md5": "306308313f0eb8d86940490afe3da77a",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260913132811_branch_47_partner_collaboration",
+      "source": "supabase/migrations/20260913132811_branch_47_partner_collaboration.sql",
+      "additional_sources": [],
+      "md5": "495712ff42c623378bb17ffef1f39769",
+      "sha256": "390dfb5f04abb351d268132bfa1072cedbc9507b6418da48aec1b3ab312b8e2f",
+      "applied_version": "20261221111614",
+      "installed_md5": "495712ff42c623378bb17ffef1f39769",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260914110000_branch_48_owner_immutability",
+      "source": "supabase/migrations/20260914110000_branch_48_owner_immutability.sql",
+      "additional_sources": [],
+      "md5": "1a49f217f61ab70a51265e7f41a7849f",
+      "sha256": "82d1b879ad338658326eb85739635f3a6c955c938750f54d0815a6737f3e1fb0",
+      "applied_version": "20261221111623",
+      "installed_md5": "1a49f217f61ab70a51265e7f41a7849f",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260914114238_branch_48_safe_event_deletion",
+      "source": "supabase/migrations/20260914114238_branch_48_safe_event_deletion.sql",
+      "additional_sources": [],
+      "md5": "d25996360cd2f8e1f7ac2b103e5a4c98",
+      "sha256": "3d6101a4ef324a5b5dad92f84149ee76c915214f3453a25df8754233a91368de",
+      "applied_version": "20261221111627",
+      "installed_md5": "d25996360cd2f8e1f7ac2b103e5a4c98",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260914150000_branch_48_partner_lifecycle",
+      "source": "supabase/migrations/20260914150000_branch_48_partner_lifecycle.sql",
+      "additional_sources": [],
+      "md5": "000cd2134874ae5442764b45f6c2849b",
+      "sha256": "55eab66b4b1154dfbe67f3fedd2271fc92d20e6c68fc0023777a8f9e2fe6fd14",
+      "applied_version": "20261221111628",
+      "installed_md5": "000cd2134874ae5442764b45f6c2849b",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260915114500_branch_48_budget_snapshot_casefold",
+      "source": "supabase/migrations/20260915114500_branch_48_budget_snapshot_casefold.sql",
+      "additional_sources": [],
+      "md5": "540f3ce7c0714015ba4871b4726309a0",
+      "sha256": "c8cc2f2b276157df4867efcb51cc217b40a6968d61a65c68cb4b93a12825c5ef",
+      "applied_version": "20261221111639",
+      "installed_md5": "540f3ce7c0714015ba4871b4726309a0",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260915130000_branch_48_subcategory_canonical_identity",
+      "source": "supabase/migrations/20260915130000_branch_48_subcategory_canonical_identity.sql",
+      "additional_sources": [],
+      "md5": "9412aea31dd7dd9ea255885fd127260a",
+      "sha256": "aee343fb6c2937865a8a91283fa736d1942f43b0fb7fbdcc3ce985b2d4dca41b",
+      "applied_version": "20261221111704",
+      "installed_md5": "9412aea31dd7dd9ea255885fd127260a",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260915133000_branch_48_ensure_subcategory_identity",
+      "source": "supabase/migrations/20260915133000_branch_48_ensure_subcategory_identity.sql",
+      "additional_sources": [],
+      "md5": "a1d8084daceaa8379e84e912d89cb44f",
+      "sha256": "3d692ee3f13e236015aeab6d2ce3cc9309940ee55e017d7efec3b1d9b1bf41a4",
+      "applied_version": "20261221111706",
+      "installed_md5": "a1d8084daceaa8379e84e912d89cb44f",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260916193000_branch_51_least_privilege",
+      "source": "supabase/migrations/20260916193000_branch_51_least_privilege.sql",
+      "additional_sources": [],
+      "md5": "0737bf3b0ae09ab195a8745822a903ee",
+      "sha256": "47ba4d85dca573ec1a658bb65bd3de32d661c128f5260a0022d86b54eb0982b0",
+      "applied_version": "20261221111726",
+      "installed_md5": "0737bf3b0ae09ab195a8745822a903ee",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260919161056_branch_52_event_catalog_snapshots",
+      "source": "supabase/migrations/20260919161056_branch_52_event_catalog_snapshots.sql",
+      "additional_sources": [],
+      "md5": "aa5ad697723a1353256a7f46a288ca75",
+      "sha256": "72b4e62bb62d71f5c464b3fc026431e13f5dc5c671239282525ee9fa3840c152",
+      "applied_version": "20261221111736",
+      "installed_md5": "aa5ad697723a1353256a7f46a288ca75",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260919200457_branch_52_location_supplier_associations",
+      "source": "supabase/migrations/20260919200457_branch_52_location_supplier_associations.sql",
+      "additional_sources": [],
+      "md5": "0f0be50e11d0bd6b54afd96cd974db11",
+      "sha256": "ac689b62a4c48f151a37fa92aabae8201f6f797724cf3f0ed8a81e1808f4b1b7",
+      "applied_version": "20261221111744",
+      "installed_md5": "0f0be50e11d0bd6b54afd96cd974db11",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260920072942_branch_52_supplier_timeline_appointments",
+      "source": "supabase/migrations/20260920072942_branch_52_supplier_timeline_appointments.sql",
+      "additional_sources": [],
+      "md5": "97fc96c90a53bade51e777b36e464d51",
+      "sha256": "17049d102bbee658bf0e3110a0bc150e06156af0922349832aa387ba961e80ba",
+      "applied_version": "20261221111802",
+      "installed_md5": "97fc96c90a53bade51e777b36e464d51",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260922190000_branch_53_event_documents",
+      "source": "supabase/migrations/20260922190000_branch_53_event_documents.sql",
+      "additional_sources": [],
+      "md5": "c29b9ef271e6b9ee48e764504213a979",
+      "sha256": "7fd9f964e83f2846650aee511c3b89348de1f73e4c0061048caf1156a6deb754",
+      "applied_version": "20261221111811",
+      "installed_md5": "c29b9ef271e6b9ee48e764504213a979",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260922204756_branch_53_gift_list_items",
+      "source": "supabase/migrations/20260922204756_branch_53_gift_list_items.sql",
+      "additional_sources": [],
+      "md5": "8e97cbcbbae02f63c06463cc6047012a",
+      "sha256": "3a315a62d16ef5555f620f8f7ed035da2005aea535b610d1e7f69f2d800d984f",
+      "applied_version": "20261221112059",
+      "installed_md5": "8e97cbcbbae02f63c06463cc6047012a",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260922210136_branch_53_transactional_tables",
+      "source": "supabase/migrations/20260922210136_branch_53_transactional_tables.sql",
+      "additional_sources": [
+        "scripts/preflight-branch53-seat-integrity.sql"
+      ],
+      "md5": "baa147f2ab5a72caf00913313baccce1",
+      "sha256": "4b6e75a55076029f4d6f08c568a5e96fb7c7cc8dd4d89311a4dae3f898f5ccd7",
+      "applied_version": "20261221112116",
+      "installed_md5": "baa147f2ab5a72caf00913313baccce1",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260927134918_branch_53_atomic_integrity_reimplementation",
+      "source": "supabase/migrations/20260927134918_branch_53_atomic_integrity_reimplementation.sql",
+      "additional_sources": [],
+      "md5": "d5e3a6614d592f983aca51a491c4b2e5",
+      "sha256": "06113aa63f26c70d0e59806e8e0a6bbaab5cd78c4981fba83d25071da871df2d",
+      "applied_version": "20261221112125",
+      "installed_md5": "d5e3a6614d592f983aca51a491c4b2e5",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20260928131021_branch_53_delete_remediation",
+      "source": "supabase/migrations/20260928131021_branch_53_delete_remediation.sql",
+      "additional_sources": [],
+      "md5": "7a6c3673e15d1f67e91f5e13944dfb70",
+      "sha256": "26bdaa5c1f97eea00d216bc35c53155e7668ccf29aa7c153cd8b8e4251e75946",
+      "applied_version": "20261221112245",
+      "installed_md5": "7a6c3673e15d1f67e91f5e13944dfb70",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261001081905_branch_53_gift_list_legacy_compatibility",
+      "source": "supabase/migrations/20261001081905_branch_53_gift_list_legacy_compatibility.sql",
+      "additional_sources": [],
+      "md5": "dbd750d55c6ed70ccb82d3dd7dac83dd",
+      "sha256": "b3b23f813d1c9120832259726dfd83786e42bb835799430e4646e7ef82aed9cd",
+      "applied_version": "20261221112255",
+      "installed_md5": "dbd750d55c6ed70ccb82d3dd7dac83dd",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004090526_branch_53_review_followup",
+      "source": "supabase/migrations/20261004090526_branch_53_review_followup.sql",
+      "additional_sources": [],
+      "md5": "5d54bbaa1859258ae7f3b932daa59ac7",
+      "sha256": "3b0417389753a068927212cb36454f9f96d1befcb007a62d4a54d52b4b88cd61",
+      "applied_version": "20261221112350",
+      "installed_md5": "5d54bbaa1859258ae7f3b932daa59ac7",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004092439_branch_53_document_lifecycle_followup",
+      "source": "supabase/migrations/20261004092439_branch_53_document_lifecycle_followup.sql",
+      "additional_sources": [],
+      "md5": "d000650548c966a7deb822c3e4f2450b",
+      "sha256": "3679e0d04fe1b8b61938d996ba6781e153dcab82f5f3ce53d44a6b4807d7ff7b",
+      "applied_version": "20261221112401",
+      "installed_md5": "d000650548c966a7deb822c3e4f2450b",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004094408_branch_53_upload_actor_cleanup_followup",
+      "source": "supabase/migrations/20261004094408_branch_53_upload_actor_cleanup_followup.sql",
+      "additional_sources": [],
+      "md5": "910b9bb33a4fcff133ff453f642b4641",
+      "sha256": "b473c1e801544f7e1b00bafa5f6c82a8988502ec08fa496819f68a46a3949a64",
+      "applied_version": "20261221112402",
+      "installed_md5": "910b9bb33a4fcff133ff453f642b4641",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004095304_branch_53_upload_race_followup",
+      "source": "supabase/migrations/20261004095304_branch_53_upload_race_followup.sql",
+      "additional_sources": [],
+      "md5": "d8557267525f3709f80a14980407c892",
+      "sha256": "780b7540f943a7d8a93ef628425f093359e8d17ba4424d1dd2584b1ed5d64fbb",
+      "applied_version": "20261221112404",
+      "installed_md5": "d8557267525f3709f80a14980407c892",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004183049_branch_53_table_mutation_acl_followup",
+      "source": "supabase/migrations/20261004183049_branch_53_table_mutation_acl_followup.sql",
+      "additional_sources": [],
+      "md5": "36c7c098d4d91e91986bdd19ff12b3b4",
+      "sha256": "e2301e7a026d007a695b0c142bb7bac81cdcb04dba92d65604e9be32b8da820b",
+      "applied_version": "20261221112405",
+      "installed_md5": "36c7c098d4d91e91986bdd19ff12b3b4",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261004184418_branch_53_late_upload_guard_followup",
+      "source": "supabase/migrations/20261004184418_branch_53_late_upload_guard_followup.sql",
+      "additional_sources": [],
+      "md5": "89dee2d90f44d9468a8ef2435a92c161",
+      "sha256": "3e956f9f1210ce4347104dc3caba467905ac80c30dd8d686c3d0f13b444a9c30",
+      "applied_version": "20261221112406",
+      "installed_md5": "89dee2d90f44d9468a8ef2435a92c161",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261017101208_branch_53_document_download_hardening",
+      "source": "supabase/migrations/20261017101208_branch_53_document_download_hardening.sql",
+      "additional_sources": [],
+      "md5": "148493d68b1f78e86b4fdeda91fcc3b5",
+      "sha256": "2cfd2629be1f14d9e22431b7ede02bcd6bae24c628ef6b582895b72bc34ae892",
+      "applied_version": "20261221112433",
+      "installed_md5": "148493d68b1f78e86b4fdeda91fcc3b5",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261017132156_branch_54_first_value_activation",
+      "source": "supabase/migrations/20261017132156_branch_54_first_value_activation.sql",
+      "additional_sources": [],
+      "md5": "19474cb23139f70b4eaabe411d5447ef",
+      "sha256": "9e90e253bfe2953e5ccab93c5193fd7ee00c99dd823c9224b77539fcf04a1cb1",
+      "applied_version": "20261221112442",
+      "installed_md5": "19474cb23139f70b4eaabe411d5447ef",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261117183002_atomic_budget_idea_apply",
+      "source": "supabase/migrations/20261117183002_atomic_budget_idea_apply.sql",
+      "additional_sources": [],
+      "md5": "64834ae592a6ad4f071e3c7a0ff7e100",
+      "sha256": "1fb372715b3745ed19f7f77a3bcf9e3cce354e1af225c7a2ca20098dfe0cc4b3",
+      "applied_version": "20261221112450",
+      "installed_md5": "64834ae592a6ad4f071e3c7a0ff7e100",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261118070000_atomic_event_update",
+      "source": "supabase/migrations/20261118070000_atomic_event_update.sql",
+      "additional_sources": [],
+      "md5": "70ff2038bd8e3047d11ab2f2c7562f39",
+      "sha256": "a37917b2a238139a235ce60a6b7f8300b596be7d654704bf4f9b802fcea4db21",
+      "applied_version": "20261221112451",
+      "installed_md5": "70ff2038bd8e3047d11ab2f2c7562f39",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261118230000_baptism_family_plans",
+      "source": "supabase/migrations/20261118230000_baptism_family_plans.sql",
+      "additional_sources": [],
+      "md5": "cd544701687034453814184a9444a622",
+      "sha256": "a7ef7f68efc881cf37a1aa0e7011cdf6609ef6e1ce5d4504dc3921b8dee446da",
+      "applied_version": "20261221112452",
+      "installed_md5": "cd544701687034453814184a9444a622",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261119090102_baptism_family_validation",
+      "source": "supabase/migrations/20261119090102_baptism_family_validation.sql",
+      "additional_sources": [],
+      "md5": "546047ceb098630d2e5a5134f05fad50",
+      "sha256": "be5b382589c6c0eb1c66b66dc07e821a1ea59a028c00a4c74b361bc35daf2d4f",
+      "applied_version": "20261221112506",
+      "installed_md5": "546047ceb098630d2e5a5134f05fad50",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261119201651_event_access_nonempty_email",
+      "source": "supabase/migrations/20261119201651_event_access_nonempty_email.sql",
+      "additional_sources": [],
+      "md5": "b921938414f8f0ea15e728eff3ba2d55",
+      "sha256": "d9d9ec6514e10e4d3d48df68a5bdc54188a0a6729f9f037257a5c28c535f46cc",
+      "applied_version": "20261221112507",
+      "installed_md5": "b921938414f8f0ea15e728eff3ba2d55",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261122150000_baptism_restore_client_rpc_grants",
+      "source": "supabase/migrations/20261122150000_baptism_restore_client_rpc_grants.sql",
+      "additional_sources": [],
+      "md5": "dbae30cff228d7ec9ac7655dd92595e7",
+      "sha256": "b9dc5d9e8fbcd04fcf388699597068a132363cace7638f6c6acc29f456229e32",
+      "applied_version": "20261221112509",
+      "installed_md5": "dbae30cff228d7ec9ac7655dd92595e7",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261125093000_restore_actor_authorization_wrapper",
+      "source": "supabase/migrations/20261125093000_restore_actor_authorization_wrapper.sql",
+      "additional_sources": [],
+      "md5": "f16cc7d02f683d7482649ca6c91c6cc1",
+      "sha256": "69dd41c65eebb02514f728d82edc9c8950a78ec665c0f183dc6f40d00b03fc76",
+      "applied_version": "20261221112510",
+      "installed_md5": "f16cc7d02f683d7482649ca6c91c6cc1",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261125100634_baptism_revision_parent_cascade_guard",
+      "source": "supabase/migrations/20261125100634_baptism_revision_parent_cascade_guard.sql",
+      "additional_sources": [],
+      "md5": "ce2def25e6901d60bc88beed8f8e4c47",
+      "sha256": "bb1b2ed1dcf29f9b52d0d9b7493b23faeb3a56000346edd0e5663bcafad3d8cb",
+      "applied_version": "20261221112511",
+      "installed_md5": "ce2def25e6901d60bc88beed8f8e4c47",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261125102641_eighteenth_party_plan_revision",
+      "source": "supabase/migrations/20261125102641_eighteenth_party_plan_revision.sql",
+      "additional_sources": [],
+      "md5": "5cd3bcbbd6f702e47e0db093518c9aae",
+      "sha256": "c591602276fced69e8e9c37420af736048cead802f39e016c797b1ceb022c6ac",
+      "applied_version": "20261221112512",
+      "installed_md5": "5cd3bcbbd6f702e47e0db093518c9aae",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261125104656_eighteenth_partial_payments",
+      "source": "supabase/migrations/20261125104656_eighteenth_partial_payments.sql",
+      "additional_sources": [],
+      "md5": "e6703ac4c569be57ee4b7d1dee777738",
+      "sha256": "081494f539496a6bdc908abd3ec33aba2ae5627a1b0ebe4ce46c2fdad2656147",
+      "applied_version": "20261221112514",
+      "installed_md5": "e6703ac4c569be57ee4b7d1dee777738",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261129084925_celebration_party_plans",
+      "source": "supabase/migrations/20261129084925_celebration_party_plans.sql",
+      "additional_sources": [],
+      "md5": "907ce970d3bb08cc2db22a948e774dbf",
+      "sha256": "74dacbd3784b7751c1298b8094185cadc5bd4837316007a6c6d5c29e89541771",
+      "applied_version": "20261221112516",
+      "installed_md5": "907ce970d3bb08cc2db22a948e774dbf",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261215153635_celebration_preview_create",
+      "source": "supabase/migrations/20261215153635_celebration_preview_create.sql",
+      "additional_sources": [],
+      "md5": "8dad554eca3362a2bd0828c649618bef",
+      "sha256": "e4ee077fa7145a4fece15fd95eb0f67e4d4865cf6f177f0719cda70bf7880b10",
+      "applied_version": "20261221112517",
+      "installed_md5": "8dad554eca3362a2bd0828c649618bef",
+      "matches_installed": true
+    },
+    {
+      "name": "pr100_20261215175000_celebration_workspace",
+      "source": "supabase/migrations/20261215175000_celebration_workspace.sql",
+      "additional_sources": [],
+      "md5": "40f5c3d7b77ecc5e247981227cd0f78d",
+      "sha256": "36403cd21d8c5e53c0d53345c5137cc0f91e11b0150d430f9920aa3b3b997dda",
+      "applied_version": "20261221112518",
+      "installed_md5": "40f5c3d7b77ecc5e247981227cd0f78d",
+      "matches_installed": true
+    }
+  ]
+}

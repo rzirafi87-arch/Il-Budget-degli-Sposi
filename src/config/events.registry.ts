@@ -18,7 +18,9 @@ export type EventKey =
   | "bar-mitzvah"
   | "quinceanera"
   | "corporate"
-  | "charity-gala";
+  | "charity-gala"
+  | "bachelor-party"
+  | "bachelorette-party";
 
 type EventRegistryItem = {
   label: string;
@@ -28,6 +30,8 @@ type EventRegistryItem = {
 };
 
 export const eventsRegistry: Record<EventKey, EventRegistryItem> = {
+  "bachelor-party": { label: "Addio al celibato", available: false, icon: "Users", route: "/[locale]/anteprima/feste?type=bachelor-party" },
+  "bachelorette-party": { label: "Addio al nubilato", available: false, icon: "Users", route: "/[locale]/anteprima/feste?type=bachelorette-party" },
   wedding: {
     label: "Matrimonio",
     available: flags.enable_wedding,

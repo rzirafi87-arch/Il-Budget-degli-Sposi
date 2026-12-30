@@ -1,0 +1,19 @@
+{
+  "eventEditorialV2.bachelorette-party.title": "Junggesellinnenabschied",
+  "eventEditorialV2.bachelorette-party.subtitle": "Plane für dich oder für eine Person, die heiratet. Vereinbart Programm und Budget mit der Gruppe.",
+  "eventEditorialV2.bachelorette-party.nameLabel": "Name der feiernden Person",
+  "eventEditorialV2.bachelorette-party.invite.self": "Feiere meinen Junggesellinnenabschied mit mir!",
+  "eventEditorialV2.bachelorette-party.invite.other": "Wir feiern den Junggesellinnenabschied von {name}!",
+  "eventEditorialV2.bachelorette-party.scenario.restaurant": "Im Restaurant",
+  "eventEditorialV2.bachelorette-party.scenario.day-out": "Ein gemeinsamer Tag",
+  "eventEditorialV2.bachelorette-party.scenario.weekend": "Ein gemeinsames Wochenende",
+  "eventEditorialV2.bachelorette-party.task.prepare": "Wünsche, Teilnehmende und Budget mit der Gruppe abstimmen",
+  "eventEditorialV2.bachelorette-party.task.invite": "Einladungen vorbereiten und teilen",
+  "eventEditorialV2.bachelorette-party.task.replies": "Verfügbarkeit und Zusagen sammeln",
+  "eventEditorialV2.bachelorette-party.task.final": "Zeiten, Fahrten und Kontakte prüfen",
+  "eventEditorialV2.bachelorette-party.task.party": "Dem vereinbarten Programm folgen",
+  "eventEditorialV2.bachelorette-party.task.close": "Schlusszahlungen prüfen und der Gruppe danken",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-1.alt": "Eine erwachsene Braut in spe isst mit einer kleinen Freundesgruppe.",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-2.alt": "Erwachsene Freunde unterhalten sich auf einer sonnigen Caféterrasse.",
+  "eventEditorialV2.bachelorette-party.image.bachelorette-party-3.alt": "Erwachsene Freunde mit Reisetaschen treffen sich im Garten eines Gästehauses."
+}

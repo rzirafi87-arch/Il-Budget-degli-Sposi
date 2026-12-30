@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.engagement-party.title": "Fête de fiançailles",
+  "eventEditorialV2.events.engagement-party.subtitle": "Fêtez vos fiançailles à votre manière.",
+  "eventEditorialV2.events.engagement-party.setup.name": "Prénoms du couple",
+  "eventEditorialV2.events.engagement-party.invite.self": "Nous nous sommes fiancés et aimerions fêter cela avec vous.",
+  "eventEditorialV2.events.engagement-party.invite.other": "Nous vous invitons à fêter les fiançailles de {name}.",
+  "eventEditorialV2.events.engagement-party.scenario.home": "Rencontre à la maison",
+  "eventEditorialV2.events.engagement-party.scenario.dinner": "Dîner avec les familles",
+  "eventEditorialV2.events.engagement-party.scenario.party": "Fête avec les amis",
+  "eventEditorialV2.events.engagement-party.task.01": "Convenez de la fête et de l’annonce avec le couple.",
+  "eventEditorialV2.events.engagement-party.task.02": "Confirmez le lieu, la table et la formule.",
+  "eventEditorialV2.events.engagement-party.task.03": "Préparez l’invitation sans imposer de date de mariage.",
+  "eventEditorialV2.events.engagement-party.task.04": "Convenez des éventuelles interventions et photos.",
+  "eventEditorialV2.events.engagement-party.image.1.alt": "Un couple et des amis autour d’une table à la maison.",
+  "eventEditorialV2.events.engagement-party.image.2.alt": "Deux familles discutent pendant un dîner.",
+  "eventEditorialV2.events.engagement-party.image.3.alt": "Un couple trinque avec des amis dans un établissement."
+}

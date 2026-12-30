@@ -1,0 +1,679 @@
+{
+  "slug": "gender-reveal",
+  "registry_key": "gender-reveal",
+  "title": {
+    "it": "Gender reveal",
+    "en": "Gender reveal",
+    "fr": "Gender reveal",
+    "es": "Revelación del sexo del bebé",
+    "de": "Gender Reveal"
+  },
+  "subtitle": {
+    "it": "Organizza un annuncio raccolto e condividi solo i dettagli scelti.",
+    "en": "Plan a gathering and share only the details you choose.",
+    "fr": "Préparez une rencontre et partagez les détails choisis.",
+    "es": "Prepara un encuentro y comparte solo los detalles elegidos.",
+    "de": "Plane ein Treffen und teile nur die gewünschten Angaben."
+  },
+  "name_label": {
+    "it": "Nomi da mostrare nell’invito",
+    "en": "Names to show on the invitation",
+    "fr": "Prénoms à afficher sur l’invitation",
+    "es": "Nombres para la invitación",
+    "de": "Namen auf der Einladung"
+  },
+  "purpose": "Separare le informazioni pubbliche della festa dai dettagli riservati dell’annuncio. Non chiedere referti o dati clinici.",
+  "setup": [
+    "Nomi da mostrare e referente organizzativo.",
+    "Scenario, giorno e orario anche da confermare.",
+    "Chi prepara l’annuncio e chi può conoscerne il contenuto.",
+    "Gesto facoltativo: busta, cartoncino o interno della torta.",
+    "Partecipanti, luogo, Paese, valuta e budget.",
+    "Preferenze sulla condivisione di foto e notizia dopo l’evento."
+  ],
+  "dashboard": [
+    "Programma pubblico e annuncio riservato.",
+    "Referente che coordina il momento.",
+    "Ospiti e conferme.",
+    "Budget e materiali.",
+    "Messaggi privi di anticipazioni."
+  ],
+  "tasks": [
+    {
+      "id": "gender-reveal.task.01",
+      "anchor": "party",
+      "offset_days": -28,
+      "label": {
+        "it": "Concorda cosa condividere e con chi.",
+        "en": "Agree on what to share and with whom.",
+        "fr": "Convenez des informations à partager et des destinataires.",
+        "es": "Acuerda qué compartir y con quién.",
+        "de": "Vereinbare, welche Angaben mit wem geteilt werden."
+      },
+      "condition": "Con i genitori o i referenti.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.02",
+      "anchor": "party",
+      "offset_days": -21,
+      "label": {
+        "it": "Scegli il gesto dell’annuncio e il referente.",
+        "en": "Choose the announcement moment and contact person.",
+        "fr": "Choisissez le moment de l’annonce et le référent.",
+        "es": "Elige el momento del anuncio y la persona responsable.",
+        "de": "Wähle die Form der Bekanntgabe und die Kontaktperson."
+      },
+      "condition": "Busta, cartoncino o torta; facoltativo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.03",
+      "anchor": "party",
+      "offset_days": -14,
+      "label": {
+        "it": "Conferma luogo e alternativa al coperto.",
+        "en": "Confirm the venue and indoor alternative.",
+        "fr": "Confirmez le lieu et la solution abritée.",
+        "es": "Confirma el lugar y la alternativa cubierta.",
+        "de": "Bestätige Ort und überdachte Alternative."
+      },
+      "condition": "Alternativa per lo scenario giardino.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.04",
+      "anchor": "party",
+      "offset_days": -3,
+      "label": {
+        "it": "Verifica che i messaggi non anticipino l’annuncio.",
+        "en": "Check that messages do not reveal the announcement.",
+        "fr": "Vérifiez que les messages ne dévoilent pas l’annonce.",
+        "es": "Comprueba que los mensajes no adelanten el anuncio.",
+        "de": "Prüfe, dass Nachrichten die Bekanntgabe nicht vorwegnehmen."
+      },
+      "condition": "Rileggere anteprima e allegati.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.guests",
+      "anchor": "party",
+      "offset_days": -10,
+      "label": {
+        "it": "Raccogli le conferme e aggiorna i partecipanti.",
+        "en": "Collect replies and update the participant list.",
+        "fr": "Recueillez les réponses et actualisez la liste.",
+        "es": "Recoge las respuestas y actualiza la lista.",
+        "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.reminder",
+      "anchor": "party",
+      "offset_days": -1,
+      "label": {
+        "it": "Prepara il promemoria con i dettagli confermati.",
+        "en": "Prepare the reminder with confirmed details.",
+        "fr": "Préparez le rappel avec les informations confirmées.",
+        "es": "Prepara el recordatorio con los datos confirmados.",
+        "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.day",
+      "anchor": "party",
+      "offset_days": 0,
+      "label": {
+        "it": "Apri il programma e controlla i recapiti utili.",
+        "en": "Open the schedule and check useful contacts.",
+        "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+        "es": "Abre el programa y revisa los contactos útiles.",
+        "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    },
+    {
+      "id": "gender-reveal.task.close",
+      "anchor": "party",
+      "offset_days": 3,
+      "label": {
+        "it": "Registra i saldi e prepara i ringraziamenti.",
+        "en": "Record final payments and prepare thank-you messages.",
+        "fr": "Enregistrez les soldes et préparez les remerciements.",
+        "es": "Registra los pagos finales y prepara los agradecimientos.",
+        "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+      },
+      "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+      "manual_date_preserved": true
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "home",
+      "label": {
+        "it": "Annuncio a casa",
+        "en": "Announcement at home",
+        "fr": "Annonce à la maison",
+        "es": "Anuncio en casa",
+        "de": "Bekanntgabe zu Hause"
+      },
+      "detail": "Piccolo gruppo e gesto scelto dai genitori.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 250,
+        "participants": 12,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 12,
+            "unit_amount": 10,
+            "paid": 30,
+            "note": "",
+            "planned": 120,
+            "due": 90,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 50,
+            "paid": 10,
+            "note": "",
+            "planned": 50,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 25,
+            "paid": 0,
+            "note": "",
+            "planned": 25,
+            "due": 25,
+            "overpaid": 0
+          },
+          {
+            "category": "reveal",
+            "quantity": 1,
+            "unit_amount": 5,
+            "paid": 0,
+            "note": "",
+            "planned": 5,
+            "due": 5,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 200,
+        "paid": 40,
+        "due": 160,
+        "overpaid": 0,
+        "margin": 50
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "16:15",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "label": {
+        "it": "Merenda in giardino",
+        "en": "Garden gathering",
+        "fr": "Goûter au jardin",
+        "es": "Merienda en el jardín",
+        "de": "Treffen im Garten"
+      },
+      "detail": "Spazio esterno con alternativa al coperto.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 500,
+        "participants": 20,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 20,
+            "unit_amount": 13,
+            "paid": 60,
+            "note": "",
+            "planned": 260,
+            "due": 200,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 65,
+            "paid": 20,
+            "note": "",
+            "planned": 65,
+            "due": 45,
+            "overpaid": 0
+          },
+          {
+            "category": "venue",
+            "quantity": 1,
+            "unit_amount": 70,
+            "paid": 20,
+            "note": "",
+            "planned": 70,
+            "due": 50,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 40,
+            "paid": 0,
+            "note": "",
+            "planned": 40,
+            "due": 40,
+            "overpaid": 0
+          },
+          {
+            "category": "reveal",
+            "quantity": 1,
+            "unit_amount": 10,
+            "paid": 0,
+            "note": "",
+            "planned": 10,
+            "due": 10,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 445,
+        "paid": 100,
+        "due": 345,
+        "overpaid": 0,
+        "margin": 55
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "16:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "16:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venue",
+      "label": {
+        "it": "Incontro in un locale",
+        "en": "Gathering at a venue",
+        "fr": "Rencontre dans un établissement",
+        "es": "Encuentro en un local",
+        "de": "Treffen in einer Location"
+      },
+      "detail": "Servizio concordato e sequenza breve.",
+      "budget": {
+        "currency": "EUR",
+        "budget_cap": 900,
+        "participants": 30,
+        "rows": [
+          {
+            "category": "food",
+            "quantity": 30,
+            "unit_amount": 20,
+            "paid": 150,
+            "note": "",
+            "planned": 600,
+            "due": 450,
+            "overpaid": 0
+          },
+          {
+            "category": "cake",
+            "quantity": 1,
+            "unit_amount": 90,
+            "paid": 30,
+            "note": "",
+            "planned": 90,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "decor",
+            "quantity": 1,
+            "unit_amount": 65,
+            "paid": 20,
+            "note": "",
+            "planned": 65,
+            "due": 45,
+            "overpaid": 0
+          },
+          {
+            "category": "reveal",
+            "quantity": 1,
+            "unit_amount": 10,
+            "paid": 0,
+            "note": "",
+            "planned": 10,
+            "due": 10,
+            "overpaid": 0
+          },
+          {
+            "category": "photo",
+            "quantity": 1,
+            "unit_amount": 60,
+            "paid": 0,
+            "note": "",
+            "planned": 60,
+            "due": 60,
+            "overpaid": 0
+          },
+          {
+            "category": "invites",
+            "quantity": 1,
+            "unit_amount": 0,
+            "paid": 0,
+            "note": "",
+            "planned": 0,
+            "due": 0,
+            "overpaid": 0
+          }
+        ],
+        "planned": 825,
+        "paid": 200,
+        "due": 625,
+        "overpaid": 0,
+        "margin": 75
+      },
+      "program_example": [
+        {
+          "stage": "welcome",
+          "time": "17:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Ritrovo e accoglienza",
+            "en": "Arrival and welcome",
+            "fr": "Arrivée et accueil",
+            "es": "Llegada y bienvenida",
+            "de": "Ankunft und Begrüßung"
+          }
+        },
+        {
+          "stage": "buffet",
+          "time": "17:30",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Buffet e bevande",
+            "en": "Buffet and drinks",
+            "fr": "Buffet et boissons",
+            "es": "Bufé y bebidas",
+            "de": "Buffet und Getränke"
+          }
+        },
+        {
+          "stage": "moment",
+          "time": "18:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Momento scelto",
+            "en": "Chosen moment",
+            "fr": "Moment choisi",
+            "es": "Momento elegido",
+            "de": "Gewählter Moment"
+          }
+        },
+        {
+          "stage": "close",
+          "time": "19:00",
+          "anchor": "party",
+          "visibility": "public",
+          "label": {
+            "it": "Saluti",
+            "en": "Farewell",
+            "fr": "Fin de la rencontre",
+            "es": "Despedida",
+            "de": "Verabschiedung"
+          }
+        }
+      ]
+    }
+  ],
+  "invites": [
+    {
+      "it": "Ci piacerebbe averti con noi per condividere una notizia speciale.",
+      "en": "We would love you to join us to share some special news.",
+      "fr": "Nous aimerions vous retrouver pour partager une nouvelle spéciale.",
+      "es": "Nos gustaría que nos acompañaras para compartir una noticia especial.",
+      "de": "Wir möchten eine besondere Nachricht mit dir teilen."
+    },
+    {
+      "it": "Ti invitiamo a condividere un momento speciale con {name}.",
+      "en": "You’re invited to share a special moment with {name}.",
+      "fr": "Nous vous invitons à partager un moment spécial avec {name}.",
+      "es": "Te invitamos a compartir un momento especial con {name}.",
+      "de": "Wir laden dich zu einem besonderen Moment mit {name} ein."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "gender-reveal-1",
+      "scene": "Casa",
+      "alt": {
+        "it": "Una busta chiusa su un tavolo con piccoli dolci.",
+        "en": "A sealed envelope on a table with small cakes.",
+        "fr": "Une enveloppe fermée sur une table avec des petits gâteaux.",
+        "es": "Un sobre cerrado en una mesa con pequeños dulces.",
+        "de": "Ein verschlossener Umschlag auf einem Tisch mit kleinen Kuchen."
+      },
+      "brief": "Avorio e salvia, contenuto non visibile.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "gender-reveal-2",
+      "scene": "Giardino",
+      "alt": {
+        "it": "Un tavolo da merenda in un giardino.",
+        "en": "A snack table in a garden.",
+        "fr": "Une table de goûter dans un jardin.",
+        "es": "Una mesa de merienda en un jardín.",
+        "de": "Ein Tisch mit Gebäck in einem Garten."
+      },
+      "brief": "Nessuna esplosione o fumo nella scena; dettagli della tavola.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    },
+    {
+      "id": "gender-reveal-3",
+      "scene": "Locale",
+      "alt": {
+        "it": "Un piccolo gruppo attorno a una torta ancora intera.",
+        "en": "A small group around an uncut cake.",
+        "fr": "Un petit groupe autour d’un gâteau entier.",
+        "es": "Un pequeño grupo alrededor de una tarta sin cortar.",
+        "de": "Eine kleine Gruppe um eine noch unangeschnittene Torte."
+      },
+      "brief": "Torta integra e gesti naturali, senza codici rosa/azzurro obbligatori.",
+      "formats": {
+        "wide": "16:9; dimensioni native nel manifest",
+        "mobile": "4:5; dimensioni native nel manifest"
+      },
+      "status": "Fotografie generate, desktop e mobile prodotti e controllati; selezione del proprietario da revisionare"
+    }
+  ],
+  "special": [
+    "Contenuto dell’annuncio escluso da inviti, esportazioni ospiti e anteprime condivise.",
+    "La notizia è inserita volontariamente dal referente; nessun dato sanitario necessario.",
+    "L’evento resta distinto dal Baby shower."
+  ],
+  "example": "Due genitori scelgono una merenda in giardino per 20 persone. Affidano a un solo referente la busta dell’annuncio. Il programma condiviso mostra solo orari e luogo. Il previsto è 445 euro, il pagato 100. In caso di pioggia cambiano il luogo e copiano un aggiornamento che non rivela la sorpresa.",
+  "approval": "Nuova proposta da revisionare",
+  "source": {
+    "snapshot": "33cbbdf0412d6e0273c70c7cc31dcbfefd8314ee",
+    "template": "src/data/templates/genderreveal.ts",
+    "api": "src/app/api/my/gender-reveal-dashboard/route.ts",
+    "template_verified": true,
+    "api_verified": true,
+    "template_sha": "b0d8d7fbccd821f18da616a867cb8d7edfed8854",
+    "api_sha": "c2e511b0dc702172627435c19071ef0489b63856",
+    "pages_present": [],
+    "assets": [
+      "public/images/carousels/gender-reveal-1.jpg",
+      "public/images/carousels/gender-reveal-2.jpg",
+      "public/images/carousels/gender-reveal-3.jpg"
+    ],
+    "availability": "COMING_SOON",
+    "pixel_review": "Non eseguita; i tre asset sono verificati come percorsi nel tree.",
+    "assets_verified": true
+  },
+  "integration": {
+    "preserve": "Slug, asset come riferimenti, categorie pertinenti, identità delle spese e scelte già approvate.",
+    "adapt": "Etichette, scenari, date, template italiani e routing dichiarato rispetto alle pagine effettive.",
+    "add": "Creazione e rientro autorevoli, dati strutturati del programma, conferme per momento, checklist, messaggi copiabili e QA dedicato.",
+    "legacy_api": "GET e POST usano limit(1) sul primo evento: integrare soltanto con un contesto evento autorevole.",
+    "proposed_namespace": "eventEditorialV2.events.gender-reveal",
+    "destinations": [
+      "Selettore evento e creazione privata",
+      "Dashboard e dettagli",
+      "Checklist e programma",
+      "Budget e pagamenti canonici",
+      "Invitati e messaggi",
+      "Carosello e schede scenario"
+    ],
+    "status": "Specifica editoriale preparata; integrazione e QA applicativa dedicate ancora da eseguire"
+  },
+  "delivery_assets_verified": true
+}

@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Brunch con amici",
+    "en": "Brunch with friends",
+    "fr": "Brunch entre amis",
+    "es": "Brunch con amigos",
+    "de": "Brunch mit Freunden"
+  },
+  "detail": "Servizio a persona, senza aspettative sui regali.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "10:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "buffet",
+      "time": "11:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Buffet e bevande",
+        "en": "Buffet and drinks",
+        "fr": "Buffet et boissons",
+        "es": "Bufé y bebidas",
+        "de": "Buffet und Getränke"
+      }
+    },
+    {
+      "stage": "activities",
+      "time": "12:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Attività facoltative",
+        "en": "Optional activities",
+        "fr": "Activités facultatives",
+        "es": "Actividades opcionales",
+        "de": "Optionale Aktivitäten"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "13:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.graduation.title": "Graduation",
+  "eventEditorialV2.events.graduation.subtitle": "Keep the ceremony and party separate.",
+  "eventEditorialV2.events.graduation.setup.name": "Name of the graduate",
+  "eventEditorialV2.events.graduation.invite.self": "I’m celebrating my graduation and I’d love you to join me!",
+  "eventEditorialV2.events.graduation.invite.other": "We’re celebrating {name}’s graduation and would love you to join us.",
+  "eventEditorialV2.events.graduation.scenario.toast": "Toast near the university",
+  "eventEditorialV2.events.graduation.scenario.dinner": "Dinner with family and friends",
+  "eventEditorialV2.events.graduation.scenario.venue": "Party at a venue",
+  "eventEditorialV2.events.graduation.task.01": "Check seats and access for the graduation ceremony.",
+  "eventEditorialV2.events.graduation.task.02": "Agree on the party venue and format.",
+  "eventEditorialV2.events.graduation.task.03": "Save and share the time when the university announces it.",
+  "eventEditorialV2.events.graduation.task.04": "Confirm final numbers with the venue.",
+  "eventEditorialV2.events.graduation.image.1.alt": "Friends raise their glasses near the university.",
+  "eventEditorialV2.events.graduation.image.2.alt": "Family and friends at dinner around a set table.",
+  "eventEditorialV2.events.graduation.image.3.alt": "Friends talk beside a buffet at a venue."
+}

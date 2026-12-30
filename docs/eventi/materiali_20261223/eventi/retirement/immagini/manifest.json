@@ -1,0 +1,123 @@
+{
+  "origin": "AI-generated photographs, built-in image tool",
+  "root_from_here": "../../../../../../",
+  "scenes": [
+    {
+      "id": "retirement-1",
+      "event": "retirement",
+      "scene": "Lavoro",
+      "alt": {
+        "it": "Colleghi riuniti per un piccolo saluto in ufficio.",
+        "en": "Colleagues gathered for a small farewell at the office.",
+        "fr": "Des collègues réunis pour un départ au bureau.",
+        "es": "Compañeros reunidos para una despedida en la oficina.",
+        "de": "Kollegen bei einem kleinen Abschied im Büro."
+      },
+      "brief": "Nessun documento o schermo leggibile.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/retirement/retirement-1-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 199266,
+          "sha256": "fcc347dc64a46719d9c4b28bd742488c0dc119c81855a5a6ad9c9cacf1b420d1",
+          "original": {
+            "path": "originali/retirement/retirement-1-wide-v1.png",
+            "sha256": "687a2f63f2d0a8ad890abbb1264ba496b066bf341159ae46b53779a0e228e6d3",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/retirement/retirement-1-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 229656,
+          "sha256": "5d8d5e2356915347a0fe19151f83ea470d9e0f2bb1be9fbac35bd2b086d73939",
+          "original": {
+            "path": "originali/retirement/retirement-1-mobile-v1.png",
+            "sha256": "1860255a3c3e40018c44cbe748e6795ff50a7bfc906a0d37d5e505ddc200a058",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "retirement-2",
+      "event": "retirement",
+      "scene": "Cena",
+      "alt": {
+        "it": "Persone intorno a un tavolo durante un saluto.",
+        "en": "People around a table during a farewell.",
+        "fr": "Des personnes réunies autour d’une table pour un départ.",
+        "es": "Personas alrededor de una mesa durante una despedida.",
+        "de": "Menschen an einem Tisch bei einer Abschiedsfeier."
+      },
+      "brief": "Emozione naturale, nessun simbolo legato all’età.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/retirement/retirement-2-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 230372,
+          "sha256": "9c07298dc31fa3d7ca761bfd2f8f15411f19f0ff397a39f23fc03c3aaa7d5ed9",
+          "original": {
+            "path": "originali/retirement/retirement-2-wide-v1.png",
+            "sha256": "02cd6c9a935364b277c634896634073c1e330a6b83b6c5b24d06ca0d6a50ffbf",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/retirement/retirement-2-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 291592,
+          "sha256": "a992d0d1eb7e8223aa1101e58153f3974b73e1a1560136cc1e81bed50f54ac34",
+          "original": {
+            "path": "originali/retirement/retirement-2-mobile-v1.png",
+            "sha256": "8ce47eaae63390b3fedc72f46d4593abd78de46834b9833a6d131340479c254f",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "retirement-3",
+      "event": "retirement",
+      "scene": "Famiglia",
+      "alt": {
+        "it": "Un gruppo familiare brinda in un ambiente raccolto.",
+        "en": "A family group makes a toast in a small setting.",
+        "fr": "Une famille porte un toast dans un cadre intime.",
+        "es": "Un grupo familiar brinda en un ambiente íntimo.",
+        "de": "Eine Familie stößt in gemütlicher Runde an."
+      },
+      "brief": "Toni caldi, persone centrali, nessun marchio imposto.",
+      "formats": {
+        "wide": {
+          "src": "public/images/events/retirement/retirement-3-wide.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 239264,
+          "sha256": "3299e0642a7d1b29700484c9d379ed46e2062cb65466ef4fac0df13d2bb96379",
+          "original": {
+            "path": "originali/retirement/retirement-3-wide-v1.png",
+            "sha256": "6019ef27ef7714cc7ce914d652631d4576f4b8806d2ef52c99a51abd8366c2a4",
+            "revision": 1
+          }
+        },
+        "mobile": {
+          "src": "public/images/events/retirement/retirement-3-mobile.webp",
+          "width": 1122,
+          "height": 1402,
+          "bytes": 372776,
+          "sha256": "4e490408cc31e7f2c3f9424d4c30e956b3d8f68b883127c88d34d1c056174413",
+          "original": {
+            "path": "originali/retirement/retirement-3-mobile-v1.png",
+            "sha256": "058bef8c973352be6aff94125b7cbc04d9e320881d9f35291dbb39ae0f3f0b90",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ]
+}

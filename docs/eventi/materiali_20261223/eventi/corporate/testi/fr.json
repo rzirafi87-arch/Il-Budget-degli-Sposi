@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.corporate.title": "Événement d’entreprise",
+  "eventEditorialV2.events.corporate.subtitle": "Objectifs, participants et programme dans un même plan.",
+  "eventEditorialV2.events.corporate.setup.name": "Titre de l’événement",
+  "eventEditorialV2.events.corporate.invite.self": "Nous vous invitons à {eventTitle}, une rencontre consacrée à {purpose}.",
+  "eventEditorialV2.events.corporate.invite.other": "L’équipe de {name} vous invite à {eventTitle}.",
+  "eventEditorialV2.events.corporate.scenario.team": "Rencontre d’équipe",
+  "eventEditorialV2.events.corporate.scenario.meeting": "Réunion ou formation",
+  "eventEditorialV2.events.corporate.scenario.celebration": "Fête d’entreprise",
+  "eventEditorialV2.events.corporate.task.01": "Définissez l’objectif, le référent et le budget à approuver.",
+  "eventEditorialV2.events.corporate.task.02": "Confirmez le lieu ou la connexion et la capacité.",
+  "eventEditorialV2.events.corporate.task.03": "Finalisez le programme et les interventions avec les référents.",
+  "eventEditorialV2.events.corporate.task.04": "Testez l’audio, les supports et l’accès des participants.",
+  "eventEditorialV2.events.corporate.image.1.alt": "Une petite équipe travaille autour d’une table.",
+  "eventEditorialV2.events.corporate.image.2.alt": "Salle de réunion avec sièges et écran prêts pour une rencontre.",
+  "eventEditorialV2.events.corporate.image.3.alt": "Des collègues discutent lors d’un événement d’entreprise."
+}

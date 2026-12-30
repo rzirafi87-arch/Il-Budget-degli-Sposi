@@ -5,7 +5,7 @@ function read(path: string) {
 }
 
 describe("Branch 52 M4 integration boundaries", () => {
-  const migration = read("supabase/migrations/20260920072942_branch_52_supplier_timeline_appointments.sql");
+  const migration = read("supabase/migrations/20260921124552_branch_52_supplier_timeline_appointments.sql");
   const timelineRoute = read("src/app/api/my/timeline/route.ts");
   const appointmentsRoute = read("src/app/api/my/appointments/route.ts");
   const appointmentRoute = read("src/app/api/my/appointments/[id]/route.ts");

@@ -282,6 +282,8 @@
     }
   },
   "events": {
+    "bachelor-party": "Bachelor party",
+    "bachelorette-party": "Bachelorette party",
     "wedding": "Wedding",
     "baptism": "Baptism",
     "eighteenth": "18th Birthday",
@@ -303,6 +305,13 @@
     "bar-mitzvah": "Bar Mitzvah",
     "quinceanera": "Quinceañera",
     "charity-gala": "Charity/Gala",
+    "club-night": "Club night",
+    "concert": "Concert",
+    "fair": "Fair",
+    "historical-reenactment": "Historical re-enactment",
+    "municipal-event": "Municipal event",
+    "food-festival": "Food festival",
+    "friends-trip": "Trip with friends",
     "engagement-party": "Engagement Party"
   },
   "header": {
@@ -476,7 +485,7 @@
           "graduation": "Graduation date",
           "confirmation": "Confirmation date"
         },
-        "ctaIdea": "Fill in the Budget Idea"
+        "ctaIdea": "Fill in the Budget Idea", "edit": "Edit", "saved": "Budget and date saved. Press Edit to change them."
       }
     },
     "pageInfoNote": {
@@ -924,7 +933,7 @@
         "s14": {
           "title": "14. Privacy Officer Contacts",
           "p1": "For any privacy question or request:",
-          "authName": "Privacy Officer — Il Budget degli Sposi",
+          "authName": "Privacy Officer — ILMIOBUDGET",
           "email": "Email: privacy@ilbudgetdeglisposi.it"
         },
         "s15": {
@@ -942,7 +951,7 @@
         },
         "s2": {
           "title": "2. Service Description",
-          "p1": "Il Budget degli Sposi is a free online platform that allows you to:",
+          "p1": "ILMIOBUDGET is a free online platform that allows you to:",
           "items": {
             "i1": "Plan and manage your wedding budget",
             "i2": "Track expenses and incomes",
@@ -1103,7 +1112,7 @@
     },
     "summary": {
       "plannedTotal": "Total planned:",
-      "contingency": "Contingency:",
+      "contingency": "Contingency: {amount}",
       "totalWithContingency": "Total with contingency:"
     },
     "panel": {
@@ -1757,7 +1766,11 @@
         "basilica": "Basilica",
         "sanctuary": "Sanctuary",
         "chapel": "Chapel",
-        "placeOfWorship": "Place of worship"
+        "placeOfWorship": "Place of worship",
+        "town_hall": "Town hall (civil ceremony)",
+        "synagogue": "Synagogue",
+        "mosque": "Mosque",
+        "temple": "Temple"
       }
     }
   },
@@ -1889,7 +1902,11 @@
       "allergies": "Reported allergies or intolerances",
       "total": "Total"
     },
-    "guestTypes": { "bride": "Bride", "groom": "Groom", "common": "Shared" },
+    "guestTypes": {
+      "bride": "Bride",
+      "groom": "Groom",
+      "common": "Shared"
+    },
     "menu": {
       "seat": "Table seat",
       "meat": "Meat",
@@ -2043,7 +2060,7 @@
     "emailAriaLabel": "Enter your email",
     "subscribeBtn": "Subscribe",
     "thankYouMsg": "Thank you for subscribing! Check your email.",
-    "aboutTitle": "Wedding Budget",
+    "aboutTitle": "ILMIOBUDGET",
     "aboutDesc": "The Italian platform for planning your wedding budget. Simple, complete and free.",
     "toolsTitle": "Tools",
     "expenses": "Expense Management",
@@ -2185,7 +2202,7 @@
       "logout": "Log out",
       "loggingOut": "Logging out…",
       "logoutFailed": "We could not log you out. Try again.",
-      "brandName": "Wedding Budget",
+      "brandName": "ILMIOBUDGET",
       "ideaBudget": "Budget Idea",
       "openSettings": "Open settings",
       "settings": "Settings",
@@ -2250,7 +2267,8 @@
         "rejected": "Invitation declined.",
         "revoked": "Invitation cancelled.",
         "expired": "Invitation expired."
-      }
+      },
+      "organizerTitle": "Invitation to organise the event"
     },
     "eventDeletion": {
       "title": "Delete event",
@@ -2371,6 +2389,39 @@
         "anniversary": "Anniversary",
         "graduation": "Graduation",
         "other": "Other"
+      }
+    },
+    "organizers": {
+      "title": "Other organisers",
+      "description": "Besides your partner, you can invite up to 10 people who organise the event with their own account: they see and edit budget, expenses, guests and suppliers. Only you can invite, remove people or delete the event.",
+      "none": "No other organisers yet.",
+      "active": "active",
+      "pending": "invitation pending",
+      "deliveryFailed": "email not delivered",
+      "unknownEmail": "Organiser",
+      "count": "{used} of {max} places used.",
+      "email": "Organiser email",
+      "invite": "Invite organiser",
+      "resend": "Resend",
+      "cancel": "Cancel invitation",
+      "remove": "Remove",
+      "confirmCancel": "Cancel this invitation?",
+      "confirmRemove": "Remove this person from the event? They will lose access immediately.",
+      "confirmLeave": "Leave this event? You will lose access immediately.",
+      "activeAsOrganizer": "You are an organiser of this event.",
+      "leave": "Leave event",
+      "sent": "Invitation sent.",
+      "resent": "Invitation sent again.",
+      "cancelled": "Invitation cancelled.",
+      "removed": "Organiser removed.",
+      "left": "You left the event.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "You already have 10 organisers: remove one to invite another.",
+        "INVITATION_ALREADY_PENDING": "There is already a pending invitation for this email.",
+        "ALREADY_MEMBER": "This person already organises the event.",
+        "CANNOT_INVITE_SELF": "You cannot invite yourself.",
+        "EMAIL_INVALID": "Check the email address.",
+        "INVITATION_RATE_LIMITED": "Too many invitations: try again in an hour."
       }
     }
   }

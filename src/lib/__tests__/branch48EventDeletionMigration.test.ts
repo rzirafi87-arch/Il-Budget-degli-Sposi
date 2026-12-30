@@ -5,7 +5,7 @@ const migration = fs
   .readFileSync(
     path.join(
       process.cwd(),
-      "supabase/migrations/20260914114238_branch_48_safe_event_deletion.sql",
+      "supabase/migrations/20260915152251_branch_48_safe_event_deletion.sql",
     ),
     "utf8",
   )

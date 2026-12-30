@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.bar-mitzvah.title": "Bar/Bat Mizwa",
+  "eventEditorialV2.events.bar-mitzvah.subtitle": "Plane mit Familie und Gemeinde nach euren Vereinbarungen.",
+  "eventEditorialV2.events.bar-mitzvah.setup.name": "Name der gefeierten Person",
+  "eventEditorialV2.events.bar-mitzvah.invite.self": "Ich freue mich, wenn du bei {celebrationName} dabei bist.",
+  "eventEditorialV2.events.bar-mitzvah.invite.other": "Unsere Familie lädt dich zu {celebrationName} von {name} ein.",
+  "eventEditorialV2.events.bar-mitzvah.scenario.ceremony": "Feier mit der Gemeinde",
+  "eventEditorialV2.events.bar-mitzvah.scenario.meal": "Feier mit Essen",
+  "eventEditorialV2.events.bar-mitzvah.scenario.party": "Feier mit anschließendem Fest",
+  "eventEditorialV2.events.bar-mitzvah.task.01": "Vereinbare Bezeichnung, Datum und Ablauf mit der Gemeinde.",
+  "eventEditorialV2.events.bar-mitzvah.task.02": "Erfasse Treffen und erhaltene Hinweise.",
+  "eventEditorialV2.events.bar-mitzvah.task.03": "Vereinbare Essensservice und gewünschte Anforderungen.",
+  "eventEditorialV2.events.bar-mitzvah.task.04": "Bereite Hinweise für jeden Teil der Feier vor.",
+  "eventEditorialV2.events.bar-mitzvah.image.1.alt": "Eine Familie am Eingang eines Gemeinderaums.",
+  "eventEditorialV2.events.bar-mitzvah.image.2.alt": "Gedeckter Tisch für ein Familienessen.",
+  "eventEditorialV2.events.bar-mitzvah.image.3.alt": "Familie und Freunde feiern gemeinsam in einem Saal."
+}

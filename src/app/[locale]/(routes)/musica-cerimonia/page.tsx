@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Breadcrumb from "@/components/Breadcrumb";
-import ImageCarousel from "@/components/ImageCarousel";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
 import { getUserCountrySafe } from "@/constants/geo";
 import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
@@ -156,7 +156,7 @@ export default function MusicaCerimoniaPage() {
       </div>
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("musica-cerimonia", country)} height="280px" />
+      <ShowcaseCarousel page="musica-cerimonia" fallbackImages={getPageImages("musica-cerimonia", country)} region={selectedRegion} province={selectedProvince} />
 
       {/* Filtri */}
       <div className="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">

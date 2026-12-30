@@ -34,7 +34,7 @@ from public.subcategories where id::text like '489%' or id in (
   select md5('b48-noncanonical-'||g||'-'||copy)::uuid from generate_series(1,13) g cross join generate_series(1,2) copy
 );
 
-\ir ../migrations/20260915130000_branch_48_subcategory_canonical_identity.sql
+\ir ../migrations/20260915152259_branch_48_subcategory_canonical_identity.sql
 
 do $$
 declare b branch48_before%rowtype; a branch48_before%rowtype; v_id uuid;
@@ -74,5 +74,5 @@ begin
 end $$;
 
 -- Compatible objects are idempotent.
-\ir ../migrations/20260915130000_branch_48_subcategory_canonical_identity.sql
+\ir ../migrations/20260915152259_branch_48_subcategory_canonical_identity.sql
 rollback;

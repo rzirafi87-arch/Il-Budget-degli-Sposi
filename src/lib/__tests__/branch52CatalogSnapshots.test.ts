@@ -8,7 +8,7 @@ import {
 
 const root = process.cwd();
 const migration = fs.readFileSync(
-  path.join(root, "supabase/migrations/20260919161056_branch_52_event_catalog_snapshots.sql"),
+  path.join(root, "supabase/migrations/20260921124531_branch_52_event_catalog_snapshots.sql"),
   "utf8",
 );
 
@@ -76,7 +76,7 @@ describe("Branch 52 M2 immutable catalog model", () => {
 
   it("preserves the two distinct favorite meanings without migration", () => {
     const favoritesRoute = fs.readFileSync(path.join(root, "src/app/api/my/favorites/route.ts"), "utf8");
-    const favoritesMigration = fs.readFileSync(path.join(root, "supabase/migrations/20260909033000_branch_41_user_favorites.sql"), "utf8");
+    const favoritesMigration = fs.readFileSync(path.join(root, "supabase/migrations/20260909032549_branch_41_user_favorites.sql"), "utf8");
     expect(favoritesMigration).not.toContain("event_id");
     expect(favoritesRoute).not.toContain("requireCurrentEvent");
     expect(migration).not.toMatch(/alter table public\.user_favorites/i);

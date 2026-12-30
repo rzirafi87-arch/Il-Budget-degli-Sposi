@@ -1,0 +1,114 @@
+[
+  {
+    "id": "graduation.task.01",
+    "anchor": "ceremony",
+    "offset_days": -21,
+    "label": {
+      "it": "Verifica posti e ingresso per la proclamazione.",
+      "en": "Check seats and access for the graduation ceremony.",
+      "fr": "Vérifiez les places et l’accès à la cérémonie.",
+      "es": "Comprueba las plazas y el acceso a la ceremonia.",
+      "de": "Prüfe Plätze und Zugang zur Abschlusszeremonie."
+    },
+    "condition": "Solo chi invita alla proclamazione.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.02",
+    "anchor": "party",
+    "offset_days": -21,
+    "label": {
+      "it": "Concorda luogo e formula della festa.",
+      "en": "Agree on the party venue and format.",
+      "fr": "Convenez du lieu et du format de la fête.",
+      "es": "Acuerda el lugar y el formato de la fiesta.",
+      "de": "Vereinbare Ort und Format der Feier."
+    },
+    "condition": "Tutti gli scenari.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.03",
+    "anchor": "manual",
+    "offset_days": null,
+    "label": {
+      "it": "Salva e comunica l’orario quando l’università lo annuncia.",
+      "en": "Save and share the time when the university announces it.",
+      "fr": "Enregistrez et communiquez l’horaire annoncé par l’université.",
+      "es": "Guarda y comunica la hora cuando la anuncie la universidad.",
+      "de": "Speichere und teile die Uhrzeit nach der Bekanntgabe der Universität."
+    },
+    "condition": "Attesa senza scadenza fittizia; non modifica le conferme della festa.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.04",
+    "anchor": "party",
+    "offset_days": -3,
+    "label": {
+      "it": "Conferma il numero definitivo al locale.",
+      "en": "Confirm final numbers with the venue.",
+      "fr": "Confirmez le nombre définitif au lieu d’accueil.",
+      "es": "Confirma el número definitivo con el local.",
+      "de": "Bestätige die endgültige Personenzahl mit der Location."
+    },
+    "condition": "Termine effettivo del fornitore modificabile.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.guests",
+    "anchor": "party",
+    "offset_days": -10,
+    "label": {
+      "it": "Raccogli le conferme e aggiorna i partecipanti.",
+      "en": "Collect replies and update the participant list.",
+      "fr": "Recueillez les réponses et actualisez la liste.",
+      "es": "Recoge las respuestas y actualiza la lista.",
+      "de": "Sammle Zusagen und aktualisiere die Teilnehmendenliste."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.reminder",
+    "anchor": "party",
+    "offset_days": -1,
+    "label": {
+      "it": "Prepara il promemoria con i dettagli confermati.",
+      "en": "Prepare the reminder with confirmed details.",
+      "fr": "Préparez le rappel avec les informations confirmées.",
+      "es": "Prepara el recordatorio con los datos confirmados.",
+      "de": "Bereite die Erinnerung mit den bestätigten Angaben vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.day",
+    "anchor": "party",
+    "offset_days": 0,
+    "label": {
+      "it": "Apri il programma e controlla i recapiti utili.",
+      "en": "Open the schedule and check useful contacts.",
+      "fr": "Ouvrez le programme et vérifiez les contacts utiles.",
+      "es": "Abre el programa y revisa los contactos útiles.",
+      "de": "Öffne den Ablauf und prüfe wichtige Kontakte."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  },
+  {
+    "id": "graduation.task.close",
+    "anchor": "party",
+    "offset_days": 3,
+    "label": {
+      "it": "Registra i saldi e prepara i ringraziamenti.",
+      "en": "Record final payments and prepare thank-you messages.",
+      "fr": "Enregistrez les soldes et préparez les remerciements.",
+      "es": "Registra los pagos finales y prepara los agradecimientos.",
+      "de": "Erfasse die Schlusszahlungen und bereite Danksagungen vor."
+    },
+    "condition": "Solo i partecipanti e i fornitori del programma attivo.",
+    "manual_date_preserved": true
+  }
+]

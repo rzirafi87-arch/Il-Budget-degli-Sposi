@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.retirement.title": "Fiesta de jubilación",
+  "eventEditorialV2.events.retirement.subtitle": "Organiza la despedida y los recuerdos con sencillez.",
+  "eventEditorialV2.events.retirement.setup.name": "Nombre de quien celebra",
+  "eventEditorialV2.events.retirement.invite.self": "Me gustaría celebrar contigo el comienzo de esta nueva etapa.",
+  "eventEditorialV2.events.retirement.invite.other": "Nos reunimos para celebrar la jubilación de {name}.",
+  "eventEditorialV2.events.retirement.scenario.work": "Despedida en el trabajo",
+  "eventEditorialV2.events.retirement.scenario.dinner": "Cena con compañeros y amigos",
+  "eventEditorialV2.events.retirement.scenario.family": "Fiesta con familiares y amigos",
+  "eventEditorialV2.events.retirement.task.01": "Acuerda el tipo de despedida con quien celebra.",
+  "eventEditorialV2.events.retirement.task.02": "Reserva el espacio y acuerda el menú.",
+  "eventEditorialV2.events.retirement.task.03": "Recoge los mensajes que se pueden compartir.",
+  "eventEditorialV2.events.retirement.task.04": "Confirma el orden de las intervenciones y el referente.",
+  "eventEditorialV2.events.retirement.image.1.alt": "Compañeros reunidos para una despedida en la oficina.",
+  "eventEditorialV2.events.retirement.image.2.alt": "Personas alrededor de una mesa durante una despedida.",
+  "eventEditorialV2.events.retirement.image.3.alt": "Un grupo familiar brinda en un ambiente íntimo."
+}

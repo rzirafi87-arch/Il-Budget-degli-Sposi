@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Breadcrumb from "@/components/Breadcrumb";
-import ImageCarousel from "@/components/ImageCarousel";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
 import { getUserCountrySafe } from "@/constants/geo";
 import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
@@ -174,7 +174,7 @@ export default function AtelierPage() {
       </div>
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("atelier", country)} height="280px" />
+      <ShowcaseCarousel page="atelier" fallbackImages={getPageImages("atelier", country)} region={selectedRegion} />
 
       {/* Tab Navigation */}
       <div className="mb-6 flex gap-4 border-b border-gray-200">

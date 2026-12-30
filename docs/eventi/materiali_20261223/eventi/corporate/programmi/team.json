@@ -1,0 +1,65 @@
+{
+  "example_only": true,
+  "label": {
+    "it": "Incontro del team",
+    "en": "Team gathering",
+    "fr": "Rencontre d’équipe",
+    "es": "Encuentro de equipo",
+    "de": "Teamtreffen"
+  },
+  "detail": "Obiettivo e durata definiti; dati aziendali riservati esclusi dagli inviti.",
+  "moments": [
+    {
+      "stage": "welcome",
+      "time": "09:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Ritrovo e accoglienza",
+        "en": "Arrival and welcome",
+        "fr": "Arrivée et accueil",
+        "es": "Llegada y bienvenida",
+        "de": "Ankunft und Begrüßung"
+      }
+    },
+    {
+      "stage": "speeches",
+      "time": "10:00",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Interventi concordati",
+        "en": "Agreed contributions",
+        "fr": "Interventions convenues",
+        "es": "Intervenciones acordadas",
+        "de": "Vereinbarte Beiträge"
+      }
+    },
+    {
+      "stage": "activities",
+      "time": "10:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Attività facoltative",
+        "en": "Optional activities",
+        "fr": "Activités facultatives",
+        "es": "Actividades opcionales",
+        "de": "Optionale Aktivitäten"
+      }
+    },
+    {
+      "stage": "close",
+      "time": "12:30",
+      "anchor": "party",
+      "visibility": "public",
+      "label": {
+        "it": "Saluti",
+        "en": "Farewell",
+        "fr": "Fin de la rencontre",
+        "es": "Despedida",
+        "de": "Verabschiedung"
+      }
+    }
+  ]
+}

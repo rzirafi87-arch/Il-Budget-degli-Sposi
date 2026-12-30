@@ -1,0 +1,28 @@
+{
+  "audience": "Invitati selezionati",
+  "openings": {
+    "self": "Fêtons mon enterrement de vie de jeune fille !",
+    "organizer": "Fêtons l’enterrement de vie de jeune fille de {name}!"
+  },
+  "date_time": "Le {eventDate} à {startTime}.",
+  "practical_blocks": {
+    "eventEditorialV2.common.reply": "Merci de répondre avant le {rsvpDate}.",
+    "eventEditorialV2.common.where": "Rendez-vous à {venue}, {address}."
+  },
+  "reminder": "Petit rappel pour {eventTitle}, le {eventDate} à {startTime}, à {venue}. {publicDetails}",
+  "date_only": "Réservez la date : {eventDate}. L’horaire et le lieu suivront.",
+  "common_text_file": "../../../dati/testi_comuni/fr.json",
+  "privacy_fields_allowed": [
+    "name",
+    "celebrationName",
+    "eventTitle",
+    "purpose",
+    "eventDate",
+    "startTime",
+    "venue",
+    "address",
+    "rsvpDate",
+    "publicDetails"
+  ],
+  "note": "Omettere i blocchi non compilati; nessun invio automatico."
+}

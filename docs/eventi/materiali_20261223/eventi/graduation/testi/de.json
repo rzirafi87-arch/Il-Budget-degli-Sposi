@@ -1,0 +1,17 @@
+{
+  "eventEditorialV2.events.graduation.title": "Studienabschluss",
+  "eventEditorialV2.events.graduation.subtitle": "Plane Abschlussfeier und Party getrennt.",
+  "eventEditorialV2.events.graduation.setup.name": "Name der Person mit Studienabschluss",
+  "eventEditorialV2.events.graduation.invite.self": "Ich feiere meinen Studienabschluss und würde mich freuen, wenn du dabei bist!",
+  "eventEditorialV2.events.graduation.invite.other": "Wir feiern den Studienabschluss von {name} und freuen uns, wenn du dabei bist.",
+  "eventEditorialV2.events.graduation.scenario.toast": "Anstoßen nahe der Universität",
+  "eventEditorialV2.events.graduation.scenario.dinner": "Essen mit Familie und Freunden",
+  "eventEditorialV2.events.graduation.scenario.venue": "Feier in einer Location",
+  "eventEditorialV2.events.graduation.task.01": "Prüfe Plätze und Zugang zur Abschlusszeremonie.",
+  "eventEditorialV2.events.graduation.task.02": "Vereinbare Ort und Format der Feier.",
+  "eventEditorialV2.events.graduation.task.03": "Speichere und teile die Uhrzeit nach der Bekanntgabe der Universität.",
+  "eventEditorialV2.events.graduation.task.04": "Bestätige die endgültige Personenzahl mit der Location.",
+  "eventEditorialV2.events.graduation.image.1.alt": "Freunde stoßen nahe der Universität an.",
+  "eventEditorialV2.events.graduation.image.2.alt": "Familie und Freunde essen an einem gedeckten Tisch.",
+  "eventEditorialV2.events.graduation.image.3.alt": "Freunde unterhalten sich neben einem Buffet."
+}

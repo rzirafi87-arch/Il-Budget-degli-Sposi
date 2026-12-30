@@ -3,7 +3,8 @@
     "map": {
       "loading": "Karte wird geladen",
       "results": "Karte der Katalogergebnisse",
-      "dataAttribution": "Kartendaten"
+      "dataAttribution": "Kartendaten",
+      "catalogAttribution": "Ortsdaten teilweise von"
     },
     "favoriteActions": {
       "loadError": "Favoriten konnten nicht geladen werden",
