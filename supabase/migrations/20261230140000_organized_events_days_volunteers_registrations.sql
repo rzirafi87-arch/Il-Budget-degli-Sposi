@@ -160,7 +160,6 @@ begin
 exception when others then return false;
 end $$;
 revoke all on function private.valid_celebration_details(text,jsonb) from public,anon,authenticated;
-revoke all on function private.valid_celebration_details(text,jsonb) from public,anon,authenticated;
 
 create table if not exists public.event_registration_links (
   event_id uuid primary key references public.events(id) on delete cascade,
