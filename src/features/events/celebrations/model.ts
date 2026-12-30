@@ -44,7 +44,19 @@ export type CelebrationPlan = {
   completed: Record<string, boolean>;
   /** Optional event-specific details (see details.ts); absent in plans saved before. */
   details?: CelebrationDetails;
+  /** Further ways of celebrating chosen besides `scenario` (e.g. a toast and then a dinner). Absent when only one is chosen. */
+  moreScenarios?: Exclude<CelebrationPlan['scenario'], 'undecided'>[];
 };
+export type CelebrationScenario = Exclude<CelebrationPlan['scenario'], 'undecided'>;
+/** Every way of celebrating the plan has chosen, first the main one; empty while undecided. */
+export function chosenScenarios(plan: Pick<CelebrationPlan, 'scenario' | 'moreScenarios'>): CelebrationScenario[] {
+  return plan.scenario === 'undecided' ? [] : [plan.scenario, ...(plan.moreScenarios ?? [])];
+}
+/** Plan fields for a set of chosen ways: the first is the main one, the key for the rest is left out when there are none. */
+export function scenarioFields(chosen: readonly CelebrationScenario[]): Pick<CelebrationPlan, 'scenario' | 'moreScenarios'> {
+  const unique = chosen.filter((value, index) => chosen.indexOf(value) === index);
+  return unique.length > 1 ? { scenario: unique[0], moreScenarios: unique.slice(1) } : { scenario: unique[0] ?? 'undecided', moreScenarios: undefined };
+}
 export function celebrationScenarios(type: CelebrationType): readonly CelebrationPlan['scenario'][] {
   if (type === 'graduation') return ['undecided', 'toast', 'dinner', 'hall'];
   if (type === 'communion') return ['undecided', 'home', 'restaurant'];
@@ -73,10 +85,16 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
   if (!object(value)) return fail('PLAN_INVALID');
   const keys = Object.keys(emptyCelebrationPlan('birthday'));
-  if (Object.keys(value).some(key => !keys.includes(key) && key !== 'details') || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
+  if (Object.keys(value).some(key => !keys.includes(key) && key !== 'details' && key !== 'moreScenarios') || keys.some(key => !Object.hasOwn(value, key))) return fail('PLAN_FIELDS_INVALID');
   if (value.version !== 1 || !isCelebrationType(value.eventType)) return fail('EVENT_TYPE_INVALID');
   if (!['celebrant', 'organizer'].includes(value.role as string)) return fail('ROLE_INVALID');
   if (!celebrationScenarios(value.eventType).includes(value.scenario as CelebrationPlan['scenario'])) return fail('SCENARIO_INVALID');
+  if (Object.hasOwn(value, 'moreScenarios')) {
+    const more = value.moreScenarios;
+    const allowed = celebrationScenarios(value.eventType);
+    if (!Array.isArray(more) || more.length < 1 || more.length > 3 || value.scenario === 'undecided'
+      || more.some((item, index) => item === 'undecided' || item === value.scenario || !allowed.includes(item) || more.indexOf(item) !== index)) return fail('SCENARIO_INVALID');
+  }
   const limits = { celebrantName: 120, venue: 200, address: 300, replyContact: 200, theme: 120, privateNotes: 4000 };
   for (const [key, limit] of Object.entries(limits)) {
     const field = value[key];
@@ -105,7 +123,8 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   let details: CelebrationDetails | undefined;
   if (Object.hasOwn(value, 'details')) { details = parseDetails(value.eventType as CelebrationType, value.details) ?? undefined; if (!details) return fail('DETAILS_INVALID'); }
   // Reconstruct nested containers; no shared references with caller input.
-  const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed }, ...(details ? { details } : {}) } as CelebrationPlan;
+  const plan = { ...value, programme: value.programme.map(item => ({ ...item })), completed: { ...completed }, ...(details ? { details } : {}),
+    ...(Array.isArray(value.moreScenarios) ? { moreScenarios: [...value.moreScenarios] } : {}) } as CelebrationPlan;
   return { ok: true, plan };
 }
 export function celebrationDue(day: string | null, offset: number): string | null {
@@ -122,7 +141,7 @@ export type CelebrationTask = { id: string; offset: number | null; due: string |
  * computed date). Birthday and fifty keep the six standard tasks.
  */
 export function celebrationChecklist(plan: CelebrationPlan, locale = 'it'): CelebrationTask[] {
-  const editorial = editorialTasksFor(plan.eventType, plan.scenario);
+  const editorial = editorialTasksFor(plan.eventType, plan.scenario, plan.moreScenarios);
   if (editorial) return editorial.map(task => {
     const legacy = legacyTaskId(task.id);
     // Graduation tasks anchored to the ceremony count from the proclamation date when it is set.
