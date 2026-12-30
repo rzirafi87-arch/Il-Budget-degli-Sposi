@@ -28,11 +28,11 @@ describe("Branch 47 first user experience", () => {
     expect(source).toContain("available");
   });
 
-  it("keeps the honeymoon advisor interactive and localized", () => {
-    const source = read("src/components/honeymoon/HoneymoonAdvisor.tsx");
-    expect(source).toContain("branch47.honeymoon");
-    expect(source).toContain("setBudget");
-    expect(source).toContain("setDays");
-    expect(source).toContain("setStyle");
+  it("keeps the honeymoon planner interactive, saved and localized", () => {
+    const source = read("src/components/honeymoon/HoneymoonPlanner.tsx");
+    expect(source).toContain("honeymoonText");
+    expect(source).toContain("/api/my/honeymoon");
+    expect(source).toContain("suggestDestinations");
+    expect(source).toContain("documentChecklist");
   });
 });
