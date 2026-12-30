@@ -860,7 +860,7 @@
         "graduation": "fecha de graduación",
         "confirmation": "Fecha de confirmación"
       },
-      "ctaIdea": "Complete la idea de presupuesto"
+      "ctaIdea": "Complete la idea de presupuesto", "edit": "Modificar", "saved": "Presupuesto y fecha guardados. Pulsa Modificar para cambiarlos."
     }
   },
   "pageInfoNote": {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { locales } from "@/i18n/config";
+import { isRecordIdSegment, useBreadcrumbTitles } from "@/lib/breadcrumbTitle";
 
 type BreadcrumbItem = {
   label: string;
@@ -15,6 +16,7 @@ export default function Breadcrumbs() {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations("milestone9.breadcrumbs");
+  const pageTitle = useBreadcrumbTitles(pathname);
 
   const routeSegments: Record<string, string> = {
     "": t("home"), dashboard: t("dashboard"), timeline: t("timeline"), budget: t("budget"), invitati: t("guests"),
@@ -30,7 +32,7 @@ export default function Breadcrumbs() {
   const pathSegments = pathname
     .split("/")
     .filter(Boolean)
-    .filter((segment, index, arr) => !(index === 0 && locales.includes(segment as (typeof locales)[number])));
+    .filter((segment, index) => !(index === 0 && locales.includes(segment as (typeof locales)[number])));
 
   if (pathSegments.length === 0) {
     return null; // Non mostrare breadcrumbs sulla homepage
@@ -46,7 +48,8 @@ export default function Breadcrumbs() {
     const isLast = index === pathSegments.length - 1;
 
     breadcrumbs.push({
-      label: routeSegments[segment] || segment.charAt(0).toUpperCase() + segment.slice(1),
+      label: routeSegments[segment]
+        || (isRecordIdSegment(segment) ? (isLast && pageTitle) || t("detail") : segment.charAt(0).toUpperCase() + segment.slice(1)),
       href: isLast ? undefined : `/${locale}${currentPath}`,
     });
   });
