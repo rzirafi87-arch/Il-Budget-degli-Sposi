@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
     const code = /EMAIL_MISMATCH/.test(error.message) ? "INVITATION_EMAIL_MISMATCH"
       : /EXPIRED/.test(error.message) ? "INVITATION_EXPIRED"
       : /NOT_PENDING/.test(error.message) ? "INVITATION_ALREADY_USED"
+      : /ORGANIZER_LIMIT_REACHED/.test(error.message) ? "ORGANIZER_LIMIT_REACHED"
       : "INVITATION_INVALID";
     return NextResponse.json({ error: code }, { status: code === "INVITATION_EMAIL_MISMATCH" ? 403 : 409 });
   }

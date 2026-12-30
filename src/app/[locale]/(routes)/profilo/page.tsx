@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import LogoutButton from "@/components/LogoutButton";
 import EventDeletionSection from "@/components/EventDeletionSection";
 import PartnerLifecycleSection from "@/components/PartnerLifecycleSection";
+import OrganizersSection from "@/components/OrganizersSection";
 
 export default function ProfilePage() {
   const locale = useLocale(),
@@ -171,6 +172,7 @@ export default function ProfilePage() {
       </section>
       <EventDeletionSection />
       <PartnerLifecycleSection />
+      <OrganizersSection />
       <section
         className="mt-10 space-y-3 border-t pt-6"
         aria-labelledby="delete-account-title"

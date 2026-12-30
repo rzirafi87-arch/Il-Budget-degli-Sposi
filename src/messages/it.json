@@ -544,7 +544,11 @@
       "allergies": "Allergie o intolleranze segnalate",
       "total": "Totale"
     },
-    "guestTypes": { "bride": "Sposa", "groom": "Sposo", "common": "Comuni" },
+    "guestTypes": {
+      "bride": "Sposa",
+      "groom": "Sposo",
+      "common": "Comuni"
+    },
     "menu": {
       "seat": "Posto tavolo",
       "meat": "Carne",
@@ -2257,7 +2261,8 @@
         "rejected": "Invito rifiutato.",
         "revoked": "Invito annullato.",
         "expired": "Invito scaduto."
-      }
+      },
+      "organizerTitle": "Invito a organizzare l’evento"
     },
     "eventDeletion": {
       "title": "Elimina evento",
@@ -2378,6 +2383,39 @@
         "anniversary": "Anniversario",
         "graduation": "Laurea",
         "other": "Altro"
+      }
+    },
+    "organizers": {
+      "title": "Altri organizzatori",
+      "description": "Oltre al partner, puoi invitare fino a 10 persone che organizzano l’evento con il loro account: vedono e modificano budget, spese, invitati e fornitori. Solo tu puoi invitare, togliere persone o eliminare l’evento.",
+      "none": "Nessun altro organizzatore per ora.",
+      "active": "attivo",
+      "pending": "invito in attesa",
+      "deliveryFailed": "email non consegnata",
+      "unknownEmail": "Organizzatore",
+      "count": "{used} su {max} posti usati.",
+      "email": "Email dell’organizzatore",
+      "invite": "Invita organizzatore",
+      "resend": "Reinvia",
+      "cancel": "Annulla invito",
+      "remove": "Togli",
+      "confirmCancel": "Annullare questo invito?",
+      "confirmRemove": "Togliere questa persona dall’evento? Perderà subito l’accesso.",
+      "confirmLeave": "Lasciare questo evento? Perderai subito l’accesso.",
+      "activeAsOrganizer": "Partecipi a questo evento come organizzatore.",
+      "leave": "Lascia l’evento",
+      "sent": "Invito inviato.",
+      "resent": "Invito reinviato.",
+      "cancelled": "Invito annullato.",
+      "removed": "Organizzatore tolto.",
+      "left": "Hai lasciato l’evento.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Hai già 10 organizzatori: togline uno per invitarne un altro.",
+        "INVITATION_ALREADY_PENDING": "C’è già un invito in attesa per questa email.",
+        "ALREADY_MEMBER": "Questa persona organizza già l’evento.",
+        "CANNOT_INVITE_SELF": "Non puoi invitare te stesso.",
+        "EMAIL_INVALID": "Controlla l’indirizzo email.",
+        "INVITATION_RATE_LIMITED": "Troppi inviti in poco tempo: riprova tra un’ora."
       }
     }
   }

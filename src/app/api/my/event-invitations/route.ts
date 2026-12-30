@@ -55,23 +55,41 @@ async function deliver(req: NextRequest, id: string, email: string, token: strin
   } catch { await db.from("event_invitations").update({ delivery_status: "failed", delivery_error_code: "PROVIDER_REJECTED" }).eq("id", id); return false; }
 }
 
+const MAX_ORGANIZERS = 10;
+
 export async function POST(req: NextRequest) {
   try {
     const { userId, current } = await ownerContext(req);
-    const limit = await checkAuthRateLimit(req, `partner-invite:${userId}:${current.eventId}`, 5, 3600);
+    const body = await req.json() as { email?: string; role?: string }; const email = normalizeEmail(body.email || "");
+    const role = body.role === "organizer" ? "organizer" : "partner";
+    const limit = role === "organizer"
+      ? await checkAuthRateLimit(req, `organizer-invite:${userId}:${current.eventId}`, 20, 3600)
+      : await checkAuthRateLimit(req, `partner-invite:${userId}:${current.eventId}`, 5, 3600);
     if (!limit.allowed) return NextResponse.json({ error: "INVITATION_RATE_LIMITED" }, { status: 429 });
-    const body = await req.json() as { email?: string }; const email = normalizeEmail(body.email || "");
     if (!EMAIL.test(email)) return NextResponse.json({ error: "EMAIL_INVALID" }, { status: 400 });
     const db = getServiceClient();
-    const [{ data: owner }, { data: active }, { data: pending }, { data: event }] = await Promise.all([
-      db.auth.admin.getUserById(userId), db.from("event_members").select("id").eq("event_id", current.eventId).eq("role", "partner").eq("status", "active").maybeSingle(),
-      db.from("event_invitations").select("id").eq("event_id", current.eventId).eq("status", "pending").maybeSingle(), db.from("events").select("name,language").eq("id", current.eventId).single(),
-    ]);
+    const [{ data: owner }, { data: event }] = await Promise.all([db.auth.admin.getUserById(userId), db.from("events").select("name,language").eq("id", current.eventId).single()]);
     if (normalizeEmail(owner.user?.email || "") === email) return NextResponse.json({ error: "CANNOT_INVITE_SELF" }, { status: 409 });
-    if (active) return NextResponse.json({ error: "PARTNER_ALREADY_ACTIVE" }, { status: 409 });
-    if (pending) return NextResponse.json({ error: "INVITATION_ALREADY_PENDING" }, { status: 409 });
+    if (role === "partner") {
+      const [{ data: active }, { data: pending }] = await Promise.all([
+        db.from("event_members").select("id").eq("event_id", current.eventId).eq("role", "partner").eq("status", "active").maybeSingle(),
+        db.from("event_invitations").select("id").eq("event_id", current.eventId).eq("role", "partner").eq("status", "pending").maybeSingle(),
+      ]);
+      if (active) return NextResponse.json({ error: "PARTNER_ALREADY_ACTIVE" }, { status: 409 });
+      if (pending) return NextResponse.json({ error: "INVITATION_ALREADY_PENDING" }, { status: 409 });
+    } else {
+      const [{ data: members }, { data: pendings }] = await Promise.all([
+        db.from("event_members").select("user_id,role").eq("event_id", current.eventId).eq("status", "active"),
+        db.from("event_invitations").select("invited_email_normalized").eq("event_id", current.eventId).eq("role", "organizer").eq("status", "pending"),
+      ]);
+      const organizers = (members || []).filter((m: { role: string }) => m.role === "organizer").length;
+      if (organizers + (pendings || []).length >= MAX_ORGANIZERS) return NextResponse.json({ error: "ORGANIZER_LIMIT_REACHED" }, { status: 409 });
+      if ((pendings || []).some((p: { invited_email_normalized: string }) => p.invited_email_normalized === email)) return NextResponse.json({ error: "INVITATION_ALREADY_PENDING" }, { status: 409 });
+      const emails = await Promise.all((members || []).map(async (m: { user_id: string }) => normalizeEmail((await db.auth.admin.getUserById(m.user_id)).data.user?.email || "")));
+      if (emails.includes(email)) return NextResponse.json({ error: "ALREADY_MEMBER" }, { status: 409 });
+    }
     const token = randomBytes(32).toString("base64url"), tokenHash = createHash("sha256").update(token).digest("hex"), expiresAt = new Date(Date.now() + 7 * 86400_000).toISOString();
-    const { data, error } = await db.from("event_invitations").insert({ event_id: current.eventId, invited_by: userId, invited_email_normalized: email, role: "partner", token_hash: tokenHash, status: "pending", expires_at: expiresAt, delivery_status: "pending" }).select("id,event_id,invited_email_normalized,role,status,expires_at,created_at,delivery_status").single();
+    const { data, error } = await db.from("event_invitations").insert({ event_id: current.eventId, invited_by: userId, invited_email_normalized: email, role, token_hash: tokenHash, status: "pending", expires_at: expiresAt, delivery_status: "pending" }).select("id,event_id,invited_email_normalized,role,status,expires_at,created_at,delivery_status").single();
     if (error) return NextResponse.json({ error: error.code === "23505" ? "INVITATION_ALREADY_PENDING" : "INVITATION_CREATE_FAILED" }, { status: error.code === "23505" ? 409 : 500 });
     const locale = (["it","en","es","fr","de"].includes(event?.language || "") ? event?.language : "it") as Locale;
     const delivered = await deliver(req, data.id, email, token, locale, event?.name || current.name || copy[locale][0], owner.user?.user_metadata?.full_name || owner.user?.email?.split("@")[0] || "Owner");

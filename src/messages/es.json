@@ -924,7 +924,11 @@
       "allergies": "Alergias o intolerancias indicadas",
       "total": "Total"
     },
-    "guestTypes": { "bride": "Novia", "groom": "Novio", "common": "Comunes" },
+    "guestTypes": {
+      "bride": "Novia",
+      "groom": "Novio",
+      "common": "Comunes"
+    },
     "menu": {
       "seat": "Asiento en mesa",
       "meat": "Carne",
@@ -2814,7 +2818,8 @@
         "rejected": "Invitación rechazada.",
         "revoked": "Invitación cancelada.",
         "expired": "Invitación caducada."
-      }
+      },
+      "organizerTitle": "Invitación para organizar el evento"
     },
     "eventDeletion": {
       "title": "Eliminar evento",
@@ -2935,6 +2940,39 @@
         "anniversary": "Aniversario",
         "graduation": "Graduación",
         "other": "Otro"
+      }
+    },
+    "organizers": {
+      "title": "Otros organizadores",
+      "description": "Además de tu pareja, puedes invitar hasta 10 personas que organizan el evento con su propia cuenta: ven y editan presupuesto, gastos, invitados y proveedores. Solo tú puedes invitar, quitar personas o eliminar el evento.",
+      "none": "Todavía no hay otros organizadores.",
+      "active": "activo",
+      "pending": "invitación pendiente",
+      "deliveryFailed": "correo no entregado",
+      "unknownEmail": "Organizador",
+      "count": "{used} de {max} plazas usadas.",
+      "email": "Correo del organizador",
+      "invite": "Invitar organizador",
+      "resend": "Reenviar",
+      "cancel": "Cancelar invitación",
+      "remove": "Quitar",
+      "confirmCancel": "¿Cancelar esta invitación?",
+      "confirmRemove": "¿Quitar a esta persona del evento? Perderá el acceso de inmediato.",
+      "confirmLeave": "¿Salir de este evento? Perderás el acceso de inmediato.",
+      "activeAsOrganizer": "Participas en este evento como organizador.",
+      "leave": "Salir del evento",
+      "sent": "Invitación enviada.",
+      "resent": "Invitación reenviada.",
+      "cancelled": "Invitación cancelada.",
+      "removed": "Organizador quitado.",
+      "left": "Has salido del evento.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Ya tienes 10 organizadores: quita uno para invitar a otro.",
+        "INVITATION_ALREADY_PENDING": "Ya hay una invitación pendiente para este correo.",
+        "ALREADY_MEMBER": "Esta persona ya organiza el evento.",
+        "CANNOT_INVITE_SELF": "No puedes invitarte a ti mismo.",
+        "EMAIL_INVALID": "Revisa la dirección de correo.",
+        "INVITATION_RATE_LIMITED": "Demasiadas invitaciones: inténtalo dentro de una hora."
       }
     }
   }

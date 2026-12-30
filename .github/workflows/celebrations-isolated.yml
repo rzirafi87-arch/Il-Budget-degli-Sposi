@@ -27,6 +27,12 @@ on:
       - 'supabase/migrations/20261228220000_friends_trip_split_expenses.sql'
       - 'database/tests/friends_trip_split.sql'
       - 'supabase/migrations/20261229030000_event_rsvp_page.sql'
+      - 'supabase/migrations/20261230120000_event_co_organizers.sql'
+      - 'database/tests/event_co_organizers.sql'
+      - 'src/components/OrganizersSection.tsx'
+      - 'src/app/api/my/event-invitations/**'
+      - 'src/app/api/my/event-members/**'
+      - 'src/app/api/invitations/**'
       - 'database/tests/event_rsvp.sql'
       - 'scripts/rollback/event-rsvp-rollback.sql'
       - 'src/features/rsvp/**'
@@ -190,6 +196,17 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261229030000_event_rsvp_page.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_rsvp.sql
+      - name: Verify co-organisers on the same event, then roll back to the exact previous schema
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-organizers.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230120000_event_co_organizers.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230120000_event_co_organizers.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_co_organizers.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-co-organizers-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-co-organizers-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-organizers.txt"
+          diff -u "$RUNNER_TEMP/schema-before-organizers.txt" "$RUNNER_TEMP/schema-after-organizers.txt"
+          echo "Co-organisers rollback returns exactly to the previous schema."
       - name: Verify multi-day events, volunteers, registrations and entrance check-in
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230140000_organized_events_days_volunteers_registrations.sql
