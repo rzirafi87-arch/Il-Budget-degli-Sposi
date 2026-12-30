@@ -7,7 +7,7 @@ type CurrentEvent = {
   eventId: string;
   name: string | null;
   eventType: string;
-  accessRole: "owner" | "partner" | "legacy";
+  accessRole: "owner" | "partner" | "organizer" | "legacy";
 };
 type DeletePayload = { remainingCount: number; error?: string };
 

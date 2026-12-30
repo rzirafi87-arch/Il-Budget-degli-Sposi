@@ -2818,7 +2818,8 @@
         "rejected": "Einladung abgelehnt.",
         "revoked": "Einladung widerrufen.",
         "expired": "Einladung abgelaufen."
-      }
+      },
+      "organizerTitle": "Einladung zur Organisation"
     },
     "eventDeletion": {
       "title": "Ereignis löschen",
@@ -2939,6 +2940,39 @@
         "anniversary": "Jubiläum",
         "graduation": "Abschluss",
         "other": "Andere"
+      }
+    },
+    "organizers": {
+      "title": "Weitere Organisatoren",
+      "description": "Neben deinem Partner kannst du bis zu 10 Personen einladen, die das Ereignis mit ihrem eigenen Konto organisieren: Sie sehen und bearbeiten Budget, Ausgaben, Gäste und Dienstleister. Nur du kannst Personen einladen, entfernen oder das Ereignis löschen.",
+      "none": "Noch keine weiteren Organisatoren.",
+      "active": "aktiv",
+      "pending": "Einladung ausstehend",
+      "deliveryFailed": "E-Mail nicht zugestellt",
+      "unknownEmail": "Organisator",
+      "count": "{used} von {max} Plätzen belegt.",
+      "email": "E-Mail des Organisators",
+      "invite": "Organisator einladen",
+      "resend": "Erneut senden",
+      "cancel": "Einladung zurückziehen",
+      "remove": "Entfernen",
+      "confirmCancel": "Diese Einladung zurückziehen?",
+      "confirmRemove": "Diese Person vom Ereignis entfernen? Sie verliert sofort den Zugang.",
+      "confirmLeave": "Dieses Ereignis verlassen? Du verlierst sofort den Zugang.",
+      "activeAsOrganizer": "Du organisierst dieses Ereignis mit.",
+      "leave": "Ereignis verlassen",
+      "sent": "Einladung gesendet.",
+      "resent": "Einladung erneut gesendet.",
+      "cancelled": "Einladung zurückgezogen.",
+      "removed": "Organisator entfernt.",
+      "left": "Du hast das Ereignis verlassen.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Du hast bereits 10 Organisatoren: entferne einen, um einen weiteren einzuladen.",
+        "INVITATION_ALREADY_PENDING": "Für diese E-Mail gibt es bereits eine ausstehende Einladung.",
+        "ALREADY_MEMBER": "Diese Person organisiert das Ereignis bereits.",
+        "CANNOT_INVITE_SELF": "Du kannst dich nicht selbst einladen.",
+        "EMAIL_INVALID": "Prüfe die E-Mail-Adresse.",
+        "INVITATION_RATE_LIMITED": "Zu viele Einladungen: versuche es in einer Stunde erneut."
       }
     }
   }

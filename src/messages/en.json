@@ -1902,7 +1902,11 @@
       "allergies": "Reported allergies or intolerances",
       "total": "Total"
     },
-    "guestTypes": { "bride": "Bride", "groom": "Groom", "common": "Shared" },
+    "guestTypes": {
+      "bride": "Bride",
+      "groom": "Groom",
+      "common": "Shared"
+    },
     "menu": {
       "seat": "Table seat",
       "meat": "Meat",
@@ -2263,7 +2267,8 @@
         "rejected": "Invitation declined.",
         "revoked": "Invitation cancelled.",
         "expired": "Invitation expired."
-      }
+      },
+      "organizerTitle": "Invitation to organise the event"
     },
     "eventDeletion": {
       "title": "Delete event",
@@ -2384,6 +2389,39 @@
         "anniversary": "Anniversary",
         "graduation": "Graduation",
         "other": "Other"
+      }
+    },
+    "organizers": {
+      "title": "Other organisers",
+      "description": "Besides your partner, you can invite up to 10 people who organise the event with their own account: they see and edit budget, expenses, guests and suppliers. Only you can invite, remove people or delete the event.",
+      "none": "No other organisers yet.",
+      "active": "active",
+      "pending": "invitation pending",
+      "deliveryFailed": "email not delivered",
+      "unknownEmail": "Organiser",
+      "count": "{used} of {max} places used.",
+      "email": "Organiser email",
+      "invite": "Invite organiser",
+      "resend": "Resend",
+      "cancel": "Cancel invitation",
+      "remove": "Remove",
+      "confirmCancel": "Cancel this invitation?",
+      "confirmRemove": "Remove this person from the event? They will lose access immediately.",
+      "confirmLeave": "Leave this event? You will lose access immediately.",
+      "activeAsOrganizer": "You are an organiser of this event.",
+      "leave": "Leave event",
+      "sent": "Invitation sent.",
+      "resent": "Invitation sent again.",
+      "cancelled": "Invitation cancelled.",
+      "removed": "Organiser removed.",
+      "left": "You left the event.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "You already have 10 organisers: remove one to invite another.",
+        "INVITATION_ALREADY_PENDING": "There is already a pending invitation for this email.",
+        "ALREADY_MEMBER": "This person already organises the event.",
+        "CANNOT_INVITE_SELF": "You cannot invite yourself.",
+        "EMAIL_INVALID": "Check the email address.",
+        "INVITATION_RATE_LIMITED": "Too many invitations: try again in an hour."
       }
     }
   }

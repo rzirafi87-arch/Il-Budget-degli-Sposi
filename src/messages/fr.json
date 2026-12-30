@@ -1129,7 +1129,11 @@
       "allergies": "Allergies ou intolérances signalées",
       "total": "Total"
     },
-    "guestTypes": { "bride": "Mariée", "groom": "Marié", "common": "Communs" },
+    "guestTypes": {
+      "bride": "Mariée",
+      "groom": "Marié",
+      "common": "Communs"
+    },
     "menu": {
       "seat": "Place à table",
       "meat": "Viande",
@@ -2814,7 +2818,8 @@
         "rejected": "Invitation refusée.",
         "revoked": "Invitation annulée.",
         "expired": "Invitation expirée."
-      }
+      },
+      "organizerTitle": "Invitation à organiser l’événement"
     },
     "eventDeletion": {
       "title": "Supprimer l’événement",
@@ -2935,6 +2940,39 @@
         "anniversary": "Anniversaire",
         "graduation": "Remise de diplôme",
         "other": "Autre"
+      }
+    },
+    "organizers": {
+      "title": "Autres organisateurs",
+      "description": "En plus de votre partenaire, vous pouvez inviter jusqu’à 10 personnes qui organisent l’événement avec leur propre compte : elles voient et modifient budget, dépenses, invités et prestataires. Vous seul pouvez inviter, retirer des personnes ou supprimer l’événement.",
+      "none": "Aucun autre organisateur pour l’instant.",
+      "active": "actif",
+      "pending": "invitation en attente",
+      "deliveryFailed": "e-mail non distribué",
+      "unknownEmail": "Organisateur",
+      "count": "{used} places utilisées sur {max}.",
+      "email": "E-mail de l’organisateur",
+      "invite": "Inviter un organisateur",
+      "resend": "Renvoyer",
+      "cancel": "Annuler l’invitation",
+      "remove": "Retirer",
+      "confirmCancel": "Annuler cette invitation ?",
+      "confirmRemove": "Retirer cette personne de l’événement ? Elle perdra l’accès immédiatement.",
+      "confirmLeave": "Quitter cet événement ? Vous perdrez l’accès immédiatement.",
+      "activeAsOrganizer": "Vous participez à cet événement en tant qu’organisateur.",
+      "leave": "Quitter l’événement",
+      "sent": "Invitation envoyée.",
+      "resent": "Invitation renvoyée.",
+      "cancelled": "Invitation annulée.",
+      "removed": "Organisateur retiré.",
+      "left": "Vous avez quitté l’événement.",
+      "errors": {
+        "ORGANIZER_LIMIT_REACHED": "Vous avez déjà 10 organisateurs : retirez-en un pour en inviter un autre.",
+        "INVITATION_ALREADY_PENDING": "Une invitation est déjà en attente pour cet e-mail.",
+        "ALREADY_MEMBER": "Cette personne organise déjà l’événement.",
+        "CANNOT_INVITE_SELF": "Vous ne pouvez pas vous inviter vous-même.",
+        "EMAIL_INVALID": "Vérifiez l’adresse e-mail.",
+        "INVITATION_RATE_LIMITED": "Trop d’invitations : réessayez dans une heure."
       }
     }
   }
