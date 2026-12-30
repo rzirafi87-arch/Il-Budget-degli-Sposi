@@ -30,10 +30,10 @@ describe("Branch 49 supplier state and progressive setup", () => {
   });
 
   it("renders supplier decision state on Dashboard without budget coupling", () => {
-    const source = read("src/app/[locale]/(routes)/dashboard/page.tsx");
-    expect(source).toContain("planningSelections.decision.suppliers");
-    expect(source).toContain('planningT("supplier.selectedCount"');
-    expect(source).toContain('href={`/${locale}/fornitori`}');
+    const source = read("src/components/dashboard/PlanningChoices.tsx");
+    expect(source).toContain("selections.decision.suppliers");
+    expect(source).toContain('t("supplier.selectedCount"');
+    expect(source).toContain("href = `/${locale}/fornitori`");
   });
 
   it.each(["it", "en", "es", "fr", "de"])("provides complete %s supplier vocabulary", (locale) => {

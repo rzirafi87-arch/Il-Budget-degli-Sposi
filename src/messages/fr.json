@@ -1065,7 +1065,7 @@
         "graduation": "Date d'obtention du diplôme",
         "confirmation": "Date de confirmation"
       },
-      "ctaIdea": "Remplissez l'idée de budget"
+      "ctaIdea": "Remplissez l'idée de budget", "edit": "Modifier", "saved": "Budget et date enregistrés. Appuyez sur Modifier pour les changer."
     }
   },
   "pageInfoNote": {

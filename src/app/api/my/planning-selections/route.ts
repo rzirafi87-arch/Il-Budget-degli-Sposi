@@ -15,6 +15,11 @@ export async function GET(req: NextRequest) {
       db.from("saved_suppliers").select("id,supplier_id,status,suppliers(name)").eq("event_id", event.id).eq("status", "SELECTED").order("created_at"),
     ]);
     if (churchError || locationError || supplierError) return NextResponse.json({ error: "PLANNING_SELECTION_READ_FAILED" }, { status: 500 });
+    // The chosen rite decides which ceremony steps are required. A missing or
+    // unreadable ceremony card simply means the rite is still undecided.
+    const { data: ceremonyRows } = await db.from("wedding_cards").select("ceremony_type").eq("event_id", event.id).limit(1);
+    const storedCeremonyType = ceremonyRows?.[0]?.ceremony_type;
+    const ceremonyType = storedCeremonyType === "civil" || storedCeremonyType === "religious" || storedCeremonyType === "other" ? storedCeremonyType : "undecided";
     // Both queries are constrained to selected=true, so the canonical state is
     // known without loading or reinterpreting any additional stored fields.
     const church = savedChurch ? { ...savedChurch, planning_state: "selected" as const } : null;
@@ -34,6 +39,7 @@ export async function GET(req: NextRequest) {
         locationsByRole,
         suppliers: suppliers.length > 0 ? "selected" : "undecided",
       },
+      ceremonyType,
       eventType: event.event_type,
     });
   } catch (error) { return planningSelectionErrorResponse(error); }
