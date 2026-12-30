@@ -13,14 +13,14 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Extract venues from Overpass (no database access)
-        run: node scripts/extract-osm-venues.mjs --out=tmp/venues --region=IT-78,IT-75,IT-72,IT-77,IT-67,IT-88,IT-65
+        run: node scripts/extract-osm-venues.mjs --out=tmp/venues --region=IT-62,IT-52,IT-55,IT-57,IT-45,IT-42,IT-21,IT-23,IT-25,IT-32,IT-34,IT-36
       - name: Print dataset (gzip base64)
         run: |
           for f in tmp/venues/*.json; do

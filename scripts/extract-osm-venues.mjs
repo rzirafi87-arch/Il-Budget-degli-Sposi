@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 
-const NAMES = { "IT-82": "Sicilia", "IT-78": "Calabria", "IT-75": "Puglia", "IT-72": "Campania", "IT-77": "Basilicata", "IT-67": "Molise", "IT-88": "Sardegna", "IT-65": "Abruzzo" };
+const NAMES = { "IT-82": "Sicilia", "IT-78": "Calabria", "IT-75": "Puglia", "IT-72": "Campania", "IT-77": "Basilicata", "IT-67": "Molise", "IT-88": "Sardegna", "IT-65": "Abruzzo", "IT-45": "Emilia-Romagna", "IT-36": "Friuli-Venezia Giulia", "IT-62": "Lazio", "IT-42": "Liguria", "IT-25": "Lombardia", "IT-57": "Marche", "IT-21": "Piemonte", "IT-52": "Toscana", "IT-32": "Trentino-Alto Adige", "IT-55": "Umbria", "IT-23": "Valle d'Aosta", "IT-34": "Veneto" };
 const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 
 const KEYWORDS = "ricevimenti|ricevimento|banchetti|baglio|masseria|tenuta|villa|castello|borgo|casale|resort|feudo|palazzo|dimora";
