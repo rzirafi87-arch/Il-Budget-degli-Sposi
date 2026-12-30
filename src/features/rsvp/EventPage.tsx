@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { getCelebrationCopy } from '@/features/events/celebrations/copy';
 import { isCelebrationType } from '@/features/events/celebrations/model';
 import { fill, getRsvpCopy } from './copy';
+import EventUpdates from './EventUpdates';
 
 type Info = { eventType: string; eventName: string | null; celebrantName: string; eventDate: string | null; startTime: string; venue: string; address: string; replyBy: string | null; replyContact: string; theme: string; programme: { title: string; at: string }[]; ceremony: boolean };
 type Reply = { name: string; attending: boolean; ceremonyAttending?: boolean | null; adults: number; children: number; dietary: string; message: string };
@@ -74,6 +75,7 @@ export default function EventPage({ token, locale }: { token: string; locale: st
       {place && <p className="break-words"><span className="font-semibold">{t.where}:</span> {place} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`}>{t.map}</a></p>}
       {info.theme && <p className="break-words"><span className="font-semibold">{t.theme}:</span> {info.theme}</p>}
     </header>
+    <EventUpdates token={token} locale={locale} defaultName={saved?.reply.name} />
     {info.programme.length > 0 && <section aria-labelledby="rsvp-programme" className="space-y-2">
       <h2 id="rsvp-programme" className="text-xl font-semibold">{t.programme}</h2>
       <ol className="space-y-1">{info.programme.map((item, i) => <li key={i} className="break-words rounded-xl border p-3">{item.at ? <span className="font-semibold">{item.at.slice(11, 16) || item.at} · </span> : null}{item.title}</li>)}</ol>

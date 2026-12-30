@@ -7,7 +7,8 @@ import type { LocationDetail } from "@/lib/locationContracts";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { ArrowLeft, Building2, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw, Users } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
+import { useBreadcrumbTitle } from "@/lib/breadcrumbTitle";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -25,6 +26,7 @@ export default function LocationDetailPage() {
   const t = useTranslations("milestone8.locationProfile");
   const planningT = useTranslations("branch49Planning");
   const locale = useLocale();
+  const pathname = usePathname();
   const params = useParams<{ id: string }>();
   const locationId = useMemo(() => Array.isArray(params.id) ? params.id[0] : params.id, [params.id]);
   const [state, setState] = useState<ViewState>({ kind: "loading" });
@@ -100,6 +102,8 @@ export default function LocationDetailPage() {
       setPending(false);
     }
   }
+
+  useBreadcrumbTitle(pathname, state.kind === "ready" ? state.location.name : null);
 
   if (state.kind === "loading") return <p className="py-10 text-muted-fg" aria-live="polite">{t("loading")}</p>;
   if (state.kind === "not-found") return <section className="app-card app-card--md space-y-4"><h1 className="font-serif text-2xl">{t("notFound")}</h1><Link href={`/${locale}/location`} className="inline-flex items-center gap-2 underline"><ArrowLeft size={16} aria-hidden />{t("back")}</Link></section>;

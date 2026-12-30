@@ -9,6 +9,8 @@
  * - baby-shower: games to prepare and a private gift list;
  * - retirement: group gift with its cost and each contributor's share;
  * - club-night: link to the bookings page on the venue's own website (no payments in the app);
+ * - organised events (concert, fair, re-enactment, municipal event, food festival): income, the days
+ *   of a multi-day event with opening hours, and volunteers with the days of their shifts;
  * - split (any celebration): shared expenses between friends, who paid and who owes whom
  *   (split.ts; no payments in the app). Shown on trips and pre-wedding parties, and wherever the
  *   plan is organised by someone other than the celebrant (role "organizer").
@@ -35,6 +37,12 @@ export type Booking = { url: string; note: string };
 /** Organised events: expected money in (tickets, tables, stands, sponsors, grants, takings); no payment goes through the app. */
 export const incomeKinds = ['tickets', 'tables', 'stands', 'sponsor', 'grant', 'bar', 'other'] as const;
 export type Income = { id: string; kind: typeof incomeKinds[number]; source: string; amount: number; received: boolean; date: string | null; note: string };
+/** Multi-day organised events: one entry per day, unique dates, optional opening and closing time. */
+export type EventDay = { id: string; date: string; open: string; close: string; note: string };
+export const volunteerTasks = ['entrance', 'cash', 'bar', 'kitchen', 'stand', 'parking', 'security', 'cleaning', 'setup', 'info', 'other'] as const;
+/** Volunteers and their shifts (days of the event they cover). Contacts stay private to the organisers. */
+export type Volunteer = { id: string; name: string; contact: string; task: typeof volunteerTasks[number]; days: string[]; confirmed: boolean };
+export const DAYS_LIMIT = 31;
 export const validBookingUrl = (x: unknown): x is string => typeof x === 'string' && (x === '' || (x.length <= 500 && !/[\u0000-\u001F\u007F]/.test(x) && /^https?:\/\/[^\s/?#]+\.[^\s]+$/i.test(x)));
 export type CelebrationDetails = {
   proclamation?: Proclamation; sponsor?: Sponsor;
@@ -46,13 +54,14 @@ export type CelebrationDetails = {
   booking?: Booking;
   split?: Split;
   income?: Income[];
+  days?: EventDay[]; volunteers?: Volunteer[];
 };
 export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
   graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
   corporate: ['team', 'approval'], 'charity-gala': ['funds'],
   'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
-  'club-night': ['booking', 'income'], concert: ['income'], fair: ['income'], 'historical-reenactment': ['income'],
-  'municipal-event': ['income'], 'food-festival': ['income'],
+  'club-night': ['booking', 'income'], concert: ['income', 'days', 'volunteers'], fair: ['income', 'days', 'volunteers'],
+  'historical-reenactment': ['income', 'days', 'volunteers'], 'municipal-event': ['income', 'days', 'volunteers'], 'food-festival': ['income', 'days', 'volunteers'],
 };
 /** Shared expenses are allowed on every celebration; these types always show them. */
 export const splitAlwaysTypes: readonly CelebrationType[] = ['friends-trip', 'bachelor-party', 'bachelorette-party'];
@@ -103,6 +112,18 @@ export function parseDetails(type: CelebrationType, value: unknown): Celebration
   if ('booking' in v) { const b = v.booking; if (!plain(b) || !exact(b, ['url', 'note']) || !validBookingUrl(b.url) || !text(b.note, 300)) return null; }
   if ('income' in v && !list(v.income, ['id', 'kind', 'source', 'amount', 'received', 'date', 'note'], x => (incomeKinds as readonly string[]).includes(x.kind as string) && text(x.source, 200, true) && money(x.amount) && typeof x.received === 'boolean' && (x.date === null || validDay(x.date)) && text(x.note, 300))) return null;
   if ('split' in v && !validSplit(v.split)) return null;
+  const dayIds: string[] = [];
+  if ('days' in v) {
+    const dates = new Set<string>();
+    if (!Array.isArray(v.days) || v.days.length > DAYS_LIMIT) return null;
+    for (const x of v.days) {
+      if (!plain(x) || !exact(x, ['id', 'date', 'open', 'close', 'note']) || !id(x.id) || dayIds.includes(x.id as string) || !validDay(x.date) || dates.has(x.date) || !time(x.open) || !time(x.close) || !text(x.note, 200)) return null;
+      dayIds.push(x.id as string); dates.add(x.date);
+    }
+  }
+  if ('volunteers' in v && !list(v.volunteers, ['id', 'name', 'contact', 'task', 'days', 'confirmed'], x => text(x.name, 120, true) && text(x.contact, 120)
+    && (volunteerTasks as readonly string[]).includes(x.task as string) && typeof x.confirmed === 'boolean'
+    && Array.isArray(x.days) && x.days.every(d => typeof d === 'string' && dayIds.includes(d)) && new Set(x.days).size === x.days.length)) return null;
   return JSON.parse(JSON.stringify(v)) as CelebrationDetails;
 }
 
@@ -147,4 +168,15 @@ export function incomeTotals(income: readonly Income[], committed: number) {
   const expected = income.reduce((n, x) => n + cents(x.amount), 0), collected = income.filter(x => x.received).reduce((n, x) => n + cents(x.amount), 0);
   const result = expected - cents(committed);
   return { expected: expected / 100, collected: collected / 100, committed: cents(committed) / 100, result: result / 100, missing: Math.max(0, -result) / 100 };
+}
+
+/** Days sorted by date; ids of removed days are dropped from every volunteer's shifts. */
+export function withDays(details: CelebrationDetails, days: EventDay[]): CelebrationDetails {
+  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date)), ids = new Set(sorted.map(d => d.id));
+  return { ...details, days: sorted, ...(details.volunteers ? { volunteers: details.volunteers.map(x => ({ ...x, days: x.days.filter(d => ids.has(d)) })) } : {}) };
+}
+/** Volunteers per day: confirmed and still to confirm, so empty shifts stand out. Without days, one row for the whole event. */
+export function volunteerCoverage(days: readonly EventDay[], volunteers: readonly Volunteer[]) {
+  const rows = days.length ? days.map(d => ({ id: d.id, date: d.date as string | null, list: volunteers.filter(x => x.days.includes(d.id)) })) : [{ id: 'event', date: null, list: [...volunteers] }];
+  return rows.map(r => ({ id: r.id, date: r.date, confirmed: r.list.filter(x => x.confirmed).length, pending: r.list.filter(x => !x.confirmed).length }));
 }

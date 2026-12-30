@@ -42,10 +42,10 @@ describe("Branch 49 release-candidate integration matrix", () => {
   });
 
   it("retains accessible responsive decision controls at release widths", () => {
-    const dashboard = read("src/app/[locale]/(routes)/dashboard/page.tsx");
+    const dashboard = read("src/components/dashboard/PlanningChoices.tsx");
     const suppliers = read("src/app/[locale]/(routes)/fornitori/page.tsx");
     expect(dashboard).toContain("md:grid-cols-2 xl:grid-cols-3");
-    expect(dashboard).toContain('aria-label={planningT("dashboard.label")}');
+    expect(dashboard).toContain('aria-label={t("dashboard.label")}');
     expect(suppliers).toContain('aria-live="polite"');
     const playwright = read("playwright.config.ts");
     for (const width of [320, 390, 430]) expect(playwright).toContain(String(width));
