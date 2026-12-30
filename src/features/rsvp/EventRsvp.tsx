@@ -29,7 +29,7 @@ export default function EventRsvp({ eventId, locale, onReplies }: { eventId: str
 
   async function action(name: 'create' | 'rotate' | 'disable' | 'enable') {
     setBusy(true); setError(false); setCopied(false);
-    try { await apply(await fetch('/api/my/rsvp', { method: 'POST', headers: await celebrationHeaders(), body: JSON.stringify({ eventId, action: name }) })); }
+    try { await apply(await fetch('/api/my/rsvp', { method: 'POST', headers: await celebrationHeaders(), body: JSON.stringify({ eventId, action: name }) })); window.dispatchEvent(new Event('event-rsvp-link-changed')); }
     catch { setError(true); } finally { setBusy(false); }
   }
 
