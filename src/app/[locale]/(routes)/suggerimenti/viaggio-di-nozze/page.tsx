@@ -1,7 +1,7 @@
 ﻿"use client";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import HoneymoonAdvisor from "@/components/honeymoon/HoneymoonAdvisor";
+import HoneymoonPlanner from "@/components/honeymoon/HoneymoonPlanner";
 
 export default function ViaggioNozzePage() {
   const locale = useLocale();
@@ -11,7 +11,7 @@ export default function ViaggioNozzePage() {
       <div className="mb-4 flex justify-end">
         <Link href={`/${locale}/dashboard`} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm bg-white border-gray-300 hover:bg-gray-50">{t("backDashboard")}</Link>
       </div>
-      <HoneymoonAdvisor />
+      <HoneymoonPlanner />
     </section>
   );
 }
