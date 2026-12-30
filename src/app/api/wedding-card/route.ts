@@ -90,7 +90,35 @@ export async function GET(request: NextRequest) {
       custom_message: "",
     };
 
-    return NextResponse.json({ config: finalConfig });
+    // Start from what the couple already chose elsewhere in the app: the event
+    // date and the confirmed church and reception venue fill only empty fields.
+    const [{ data: eventRow }, { data: savedChurch }, { data: savedLocations }] = await Promise.all([
+      supabase.from("events").select("event_date").eq("id", eventData.id).maybeSingle(),
+      supabase.from("saved_churches").select("churches(name,address_line,postal_code,city,province)").eq("event_id", eventData.id).eq("selected", true).limit(1).maybeSingle(),
+      supabase.from("saved_locations").select("location_role,locations(name,address_line,postal_code,city,province)").eq("event_id", eventData.id).eq("selected", true),
+    ]);
+    const filled = { ...finalConfig } as Record<string, unknown>;
+    const isEmpty = (key: string) => typeof filled[key] !== "string" || !(filled[key] as string).trim();
+    const fullAddress = (place: Record<string, unknown> | null | undefined) =>
+      place ? [place.address_line, place.postal_code, place.city, place.province].filter(Boolean).join(", ") : "";
+    const one = <T,>(value: T | T[] | null | undefined): T | null => (Array.isArray(value) ? value[0] ?? null : value ?? null);
+    const church = one((savedChurch as { churches?: unknown } | null)?.churches) as Record<string, unknown> | null;
+    const locationRows = (savedLocations || []) as Array<{ location_role: string; locations: unknown }>;
+    const preferredLocation = ["reception", "party", "ceremony", "other", "accommodation"]
+      .map((role) => locationRows.find((row) => row.location_role === role))
+      .find(Boolean);
+    const location = one(preferredLocation?.locations) as Record<string, unknown> | null;
+    if (isEmpty("wedding_date") && eventRow?.event_date) filled.wedding_date = String(eventRow.event_date).slice(0, 10);
+    if (isEmpty("church_name") && church?.name) {
+      filled.church_name = church.name;
+      if (isEmpty("church_address")) filled.church_address = fullAddress(church);
+    }
+    if (isEmpty("location_name") && location?.name) {
+      filled.location_name = location.name;
+      if (isEmpty("location_address")) filled.location_address = fullAddress(location);
+    }
+
+    return NextResponse.json({ config: filled });
   } catch (err: any) {
     console.error("Unexpected wedding card GET error:", err);
     return NextResponse.json({ error: "Unable to load wedding card" }, { status: 500 });
