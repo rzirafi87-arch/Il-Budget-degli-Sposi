@@ -8,6 +8,6 @@
       "roles": { "reception": "ricevimento", "ceremony": "cerimonia civile", "accommodation": "pernottamento", "party": "festa", "other": "altro utilizzo" }
     },
     "supplier": { "selectedCount": "{count, plural, one {# fornitore confermato} other {# fornitori confermati}}", "undecided": "Non hai ancora confermato un fornitore.", "select": "Conferma scelta", "unselect": "Annulla conferma", "saveFirst": "Salva il fornitore per poterlo confermare", "updateError": "Impossibile aggiornare lo stato del fornitore." },
-    "dashboard": { "label": "Scelte principali dell’evento", "church": "Luogo della cerimonia", "suppliers": "Fornitori", "openChurches": "Scegli il luogo", "openLocations": "Scegli la location", "openSuppliers": "Scegli i fornitori" }
+    "dashboard": { "label": "Scelte principali dell’evento", "church": "Luogo della cerimonia", "suppliers": "Fornitori", "openChurches": "Scegli il luogo", "openLocations": "Scegli la location", "openSuppliers": "Scegli i fornitori", "edit": "Modifica", "optional": "Facoltativo", "civilOptional": "Facoltativa: avete scelto il rito religioso", "religiousOptional": "Facoltativo: avete scelto il rito civile", "addIfNeeded": "Aggiungi se serve" }
   }
 }

@@ -8,6 +8,6 @@
       "roles": { "reception": "Empfang", "ceremony": "standesamtliche Zeremonie", "accommodation": "Unterkunft", "party": "Feier", "other": "andere Nutzung" }
     },
     "supplier": { "selectedCount": "{count, plural, one {# Dienstleister bestätigt} other {# Dienstleister bestätigt}}", "undecided": "Sie haben noch keinen Dienstleister bestätigt.", "select": "Auswahl bestätigen", "unselect": "Bestätigung aufheben", "saveFirst": "Speichern Sie den Dienstleister vor der Bestätigung", "updateError": "Der Dienstleisterstatus konnte nicht aktualisiert werden." },
-    "dashboard": { "label": "Wichtigste Veranstaltungsentscheidungen", "church": "Ort der Zeremonie", "suppliers": "Dienstleister", "openChurches": "Ort auswählen", "openLocations": "Veranstaltungsort auswählen", "openSuppliers": "Dienstleister auswählen" }
+    "dashboard": { "label": "Wichtigste Veranstaltungsentscheidungen", "church": "Ort der Zeremonie", "suppliers": "Dienstleister", "openChurches": "Ort auswählen", "openLocations": "Veranstaltungsort auswählen", "openSuppliers": "Dienstleister auswählen", "edit": "Ändern", "optional": "Optional", "civilOptional": "Optional: Ihr habt die kirchliche Trauung gewählt", "religiousOptional": "Optional: Ihr habt die standesamtliche Trauung gewählt", "addIfNeeded": "Bei Bedarf hinzufügen" }
   }
 }
