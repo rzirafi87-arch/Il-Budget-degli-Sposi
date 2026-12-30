@@ -18,6 +18,7 @@ export const PLANNING_SELECTION_PERMISSIONS: Readonly<
 > = {
   owner: { read: true, mutate: true },
   partner: { read: true, mutate: true },
+  organizer: { read: true, mutate: true },
   legacy: { read: true, mutate: true },
 };
 
