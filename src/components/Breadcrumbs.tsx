@@ -37,6 +37,8 @@ export default function Breadcrumbs() {
   if (pathSegments.length === 0) {
     return null; // Non mostrare breadcrumbs sulla homepage
   }
+  // Pages opened from a shared link (event page, photos, sign-up, entrance): the token is a key, never a label.
+  if (pathSegments.some((segment) => /^[A-Za-z0-9_-]{40,64}$/.test(segment))) return null;
 
   const breadcrumbs: BreadcrumbItem[] = [{ label: t("home"), href: `/${locale}` }];
 

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { CelebrationPlan, CelebrationType } from './model';
-import { approvalCovers, detailKeys, showsSplit, familyBalance, fundTotals, groupGiftTotals, incomeTotals, incomeKinds, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Income, type Reimbursement, type TeamMember } from './details';
+import { approvalCovers, DAYS_LIMIT, detailKeys, volunteerCoverage, volunteerTasks, withDays, type EventDay, type Volunteer, showsSplit, familyBalance, fundTotals, groupGiftTotals, incomeTotals, incomeKinds, LIST_LIMIT, validBookingUrl, type CelebrationDetails, type Contribution, type Family, type Fund, type Game, type Gift, type Income, type Reimbursement, type TeamMember } from './details';
 import { detailsCopy } from './detailsCopy';
 import { workspaceTotals, type Workspace } from './workspace';
 import { celebrationHeaders } from './CelebrationWorkspace';
@@ -152,6 +152,44 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
         <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || c.length >= LIST_LIMIT} onClick={() => set({ contributions: [...c, { id: newId(), name: '', amount: 0, paid: false }] })}>{t.addContribution}</button>
       </>; })()}
     </fieldset>}
+    {keys?.includes('days') && (() => {
+      const days = d.days ?? [], volunteers = d.volunteers ?? [];
+      const dayLabel = (date: string | null) => date ? new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`)) : t.wholeEvent;
+      const setDays = (next: EventDay[]) => onChange(withDays(d, next));
+      const nextDate = () => { const last = days.at(-1)?.date ?? plan.eventDate ?? today(); if (!days.length) return last; const n = new Date(`${last}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 1); return n.toISOString().slice(0, 10); };
+      return <>
+        <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.days}</legend><p className="text-sm">{t.daysHint}</p>
+          {days.length > 1 && <p className="font-semibold">{t.daysCount.replace('{count}', String(days.length)).replace('{from}', dayLabel(days[0].date)).replace('{to}', dayLabel(days[days.length - 1].date))}</p>}
+          {days.map((x, i) => { const update = (patch: Partial<EventDay>) => (patch.date !== undefined ? setDays : (next: EventDay[]) => set({ days: next }))(days.map(y => y.id === x.id ? { ...y, ...patch } : y)); return <div key={x.id} className={row}>
+            <label className="grid gap-1">{t.dayDate} {i + 1}<input className={input} type="date" required value={x.date} onChange={e => { if (e.target.value && !days.some(y => y.id !== x.id && y.date === e.target.value)) update({ date: e.target.value }); }} /></label>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="grid gap-1">{t.open} {i + 1}<input className={input} type="time" value={x.open} onChange={e => update({ open: e.target.value })} /></label>
+              <label className="grid gap-1">{t.close} {i + 1}<input className={input} type="time" value={x.close} onChange={e => update({ close: e.target.value })} /></label>
+            </div>
+            <label className="grid gap-1">{t.dayNote} {i + 1}<input className={input} maxLength={200} value={x.note} onChange={e => update({ note: e.target.value })} /></label>
+            <button type="button" className="app-button app-button--outline min-h-11" onClick={() => setDays(days.filter(y => y.id !== x.id))}>{t.remove} {i + 1}</button>
+          </div>; })}
+          <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || days.length >= DAYS_LIMIT} onClick={() => setDays([...days, { id: newId(), date: nextDate(), open: days.at(-1)?.open ?? '', close: days.at(-1)?.close ?? '', note: '' }])}>{t.addDay}</button>
+        </fieldset>
+        <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.volunteers}</legend><p className="text-sm">{t.volunteersHint}</p>
+          {volunteers.length > 0 && <div className="grid gap-1"><h3 className="font-semibold">{t.coverage}</h3><ul className="grid gap-1">
+            {volunteerCoverage(days, volunteers).map(r => <li key={r.id} className={`rounded-xl border bg-white p-2 text-sm${r.confirmed === 0 ? ' font-semibold' : ''}`}>{dayLabel(r.date)}: {r.confirmed + r.pending === 0 ? t.noVolunteers : t.coverageRow.replace('{confirmed}', String(r.confirmed)).replace('{pending}', String(r.pending))}</li>)}
+          </ul></div>}
+          {!days.length && volunteers.length > 0 && <p className="text-sm">{t.addDaysFirst}</p>}
+          {volunteers.map((x, i) => { const update = (patch: Partial<Volunteer>) => set({ volunteers: volunteers.map(y => y.id === x.id ? { ...y, ...patch } : y) }); return <div key={x.id} className={row}>
+            <label className="grid gap-1">{t.volunteerName} {i + 1}<input className={input} required maxLength={120} value={x.name} onChange={e => update({ name: e.target.value })} /></label>
+            <label className="grid gap-1">{t.volunteerContact} {i + 1}<input className={input} maxLength={120} autoComplete="off" value={x.contact} onChange={e => update({ contact: e.target.value })} /></label>
+            <label className="grid gap-1">{t.task} {i + 1}<select className={input} value={x.task} onChange={e => update({ task: e.target.value as Volunteer['task'] })}>{volunteerTasks.map(k => <option key={k} value={k}>{t.tasks[k]}</option>)}</select></label>
+            {days.length > 0 && <fieldset className="grid gap-1"><legend className="text-sm">{t.shifts} {i + 1}</legend><div className="flex flex-wrap gap-2">
+              {days.map(day => <label key={day.id} className="flex min-h-11 items-center gap-2 rounded-xl border px-2"><input type="checkbox" checked={x.days.includes(day.id)} onChange={e => update({ days: e.target.checked ? [...x.days, day.id] : x.days.filter(y => y !== day.id) })} />{dayLabel(day.date)}</label>)}
+            </div></fieldset>}
+            <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={x.confirmed} onChange={e => update({ confirmed: e.target.checked })} />{t.confirmed} {i + 1}</label>
+            <button type="button" className="app-button app-button--outline min-h-11" onClick={() => set({ volunteers: volunteers.filter(y => y.id !== x.id) })}>{t.remove} {i + 1}</button>
+          </div>; })}
+          <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || volunteers.length >= LIST_LIMIT} onClick={() => set({ volunteers: [...volunteers, { id: newId(), name: '', contact: '', task: 'entrance', days: [], confirmed: false }] })}>{t.addVolunteer}</button>
+        </fieldset>
+      </>;
+    })()}
     {hasIncome && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.income}</legend><p className="text-sm">{t.incomeHint}</p>
       {workspace && (() => { const x = incomeTotals(d.income ?? [], workspaceTotals(workspace).committed); return <>
         <dl className="grid grid-cols-2 gap-2">

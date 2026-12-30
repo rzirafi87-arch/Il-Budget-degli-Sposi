@@ -44,6 +44,12 @@ on:
       - 'src/lib/eventRsvp.ts'
       - 'supabase/migrations/20261229000000_split_expenses_all_celebrations.sql'
       - 'supabase/migrations/20261229090000_organized_events_income.sql'
+      - 'supabase/migrations/20261230140000_organized_events_days_volunteers_registrations.sql'
+      - 'database/tests/event_registrations.sql'
+      - 'src/features/registrations/**'
+      - 'src/app/api/registrations/**'
+      - 'src/app/api/my/registrations/**'
+      - 'src/lib/eventRegistrations.ts'
       - 'scripts/tests/celebration-plans-pglite.mjs'
       - 'database/tests/celebration_preview_create.sql'
       - 'database/tests/celebration_workspace.sql'
@@ -203,6 +209,12 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-organizers.txt"
           diff -u "$RUNNER_TEMP/schema-before-organizers.txt" "$RUNNER_TEMP/schema-after-organizers.txt"
           echo "Co-organisers rollback returns exactly to the previous schema."
+      - name: Verify multi-day events, volunteers, registrations and entrance check-in
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230140000_organized_events_days_volunteers_registrations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230140000_organized_events_days_volunteers_registrations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_event_details.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_registrations.sql
       - name: Verify several ways of celebrating in one plan
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230170000_celebration_more_scenarios.sql
@@ -220,6 +232,9 @@ jobs:
         run: npx playwright test --config=playwright.celebrations.config.ts
       - name: Roll the database back with data present and compare with the Production schema
         run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-registrations-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-registrations-rollback.sql
+          test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_registration%'")" = 0
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_rsvp%'")" = 0

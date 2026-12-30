@@ -1,4 +1,4 @@
-import { approvalCovers, familyBalance, fundTotals, groupGiftTotals, incomeTotals } from './details';
+import { approvalCovers, familyBalance, fundTotals, groupGiftTotals, incomeTotals, volunteerCoverage, withDays } from './details';
 import { celebrationChecklist, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
 
 const base = (type: CelebrationPlan['eventType'], details?: unknown): CelebrationPlan => ({ ...emptyCelebrationPlan(type), ...(details === undefined ? {} : { details }) } as CelebrationPlan);
@@ -106,5 +106,41 @@ describe('organised event income', () => {
     expect(incomeTotals(income, 2000)).toEqual({ expected: 1500.3, collected: 1200.1, committed: 2000, result: -499.7, missing: 499.7 });
     expect(incomeTotals(income, 1000).missing).toBe(0);
     expect(incomeTotals([], 0)).toEqual({ expected: 0, collected: 0, committed: 0, result: 0, missing: 0 });
+  });
+});
+
+describe('multi-day organised events and volunteers', () => {
+  const days = [{ id: 'd1', date: '2030-08-14', open: '18:00', close: '23:00', note: '' }, { id: 'd2', date: '2030-08-15', open: '', close: '', note: 'Fuochi' }];
+  const volunteer = { id: 'v1', name: 'Ada', contact: '333', task: 'kitchen', days: ['d2'], confirmed: true };
+  it('accepts days and volunteers on organised events only', () => {
+    for (const type of ['concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival'] as const)
+      expect(parseCelebrationPlan(base(type, { days, volunteers: [volunteer] })).ok).toBe(true);
+    expect(parseCelebrationPlan(base('food-festival', { volunteers: [{ ...volunteer, days: [] }] })).ok).toBe(true);
+    for (const type of ['birthday', 'club-night', 'corporate'] as const) expect(parseCelebrationPlan(base(type, { days })).ok).toBe(false);
+  });
+  it('rejects repeated dates, shifts on unknown days and unknown tasks', () => {
+    for (const details of [
+      { days: [days[0], { ...days[1], date: days[0].date }] },
+      { days: [days[0], { ...days[1], id: 'd1' }] },
+      { days: [{ ...days[0], open: '25:00' }] },
+      { days: [{ ...days[0], date: '2030-02-30' }] },
+      { days, volunteers: [{ ...volunteer, days: ['d3'] }] },
+      { days, volunteers: [{ ...volunteer, days: ['d1', 'd1'] }] },
+      { volunteers: [{ ...volunteer }] },
+      { days, volunteers: [{ ...volunteer, task: 'boss' }] },
+      { days, volunteers: [{ ...volunteer, name: ' ' }] },
+      { days, volunteers: [{ ...volunteer, confirmed: 'yes' }] },
+      { days: Array.from({ length: 32 }, (_, i) => ({ id: `d${i}`, date: `2030-01-${String(i + 1).padStart(2, '0')}`, open: '', close: '', note: '' })) },
+    ]) expect([JSON.stringify(details), parseCelebrationPlan(base('fair', details)).ok]).toEqual([JSON.stringify(details), false]);
+  });
+  it('sorts days and drops removed days from the shifts', () => {
+    const next = withDays({ days, volunteers: [{ ...volunteer, days: ['d1', 'd2'] } as never] }, [days[1], { ...days[0], date: '2030-08-16' }]);
+    expect(next.days!.map(d => d.id)).toEqual(['d2', 'd1']);
+    expect(withDays(next, [days[1]]).volunteers![0].days).toEqual(['d2']);
+  });
+  it('counts confirmed and pending volunteers per day', () => {
+    const list = [volunteer, { ...volunteer, id: 'v2', confirmed: false, days: ['d1', 'd2'] }] as never[];
+    expect(volunteerCoverage(days, list)).toEqual([{ id: 'd1', date: '2030-08-14', confirmed: 0, pending: 1 }, { id: 'd2', date: '2030-08-15', confirmed: 1, pending: 1 }]);
+    expect(volunteerCoverage([], list)).toEqual([{ id: 'event', date: null, confirmed: 1, pending: 1 }]);
   });
 });
