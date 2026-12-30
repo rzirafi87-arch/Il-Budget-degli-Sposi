@@ -9,7 +9,7 @@ import {
 } from "@/features/honeymoon/model";
 import { canonicalGiftType } from "@/lib/giftTypes";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
-import { CalendarDays, CheckCircle2, Coins, Compass, FileCheck2, Gift, MapPin, Plane, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, CalendarDays, Check, CheckCircle2, Coins, Compass, FileCheck2, Gift, MapPin, Plane, Plus, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -30,7 +30,7 @@ function today() {
 export default function HoneymoonPlanner() {
   const locale = useLocale();
   const c = honeymoonText(locale);
-  const money = useCallback((value: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value), [locale]);
+  const money = useCallback((value: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" }).format(value), [locale]);
   const day = useCallback((value: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`)), [locale]);
 
   const [mode, setMode] = useState<Mode>("loading");
@@ -210,21 +210,31 @@ export default function HoneymoonPlanner() {
           )}
         </div>
         {mode === "local" && <p className="mt-4 rounded-xl bg-muted p-3 text-sm">{c.loginNeeded}</p>}
-        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-          <div className="rounded-xl bg-muted p-3"><dt className="text-muted-fg">{c.summary.budget}</dt><dd className="text-lg font-semibold">{plan.budget ? money(plan.budget) : "—"}</dd></div>
-          <div className="rounded-xl bg-muted p-3"><dt className="text-muted-fg">{c.summary.planned}</dt><dd className="text-lg font-semibold">{money(totals.planned)}</dd><dd className="text-xs text-muted-fg">{c.summary.booked}: {money(totals.booked)}</dd></div>
-          <div className="rounded-xl bg-muted p-3"><dt className="text-muted-fg">{c.summary.inBudget}</dt><dd className="text-lg font-semibold">{money(inBudget)}</dd><dd className="text-xs"><Link className="underline" href={`/${locale}/budget`}>{c.summary.openBudget}</Link></dd></div>
-          <div className="rounded-xl bg-muted p-3"><dt className="text-muted-fg">{c.summary.gifts}</dt><dd className="text-lg font-semibold">{money(giftTotal)}</dd></div>
+        <dl className="mt-6 grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
+          <div className="rounded-2xl border border-border bg-bg p-4"><dt className="text-xs font-medium uppercase tracking-wide text-muted-fg">{c.summary.budget}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{plan.budget ? money(plan.budget) : "—"}</dd></div>
+          <div className="rounded-2xl border border-border bg-bg p-4"><dt className="text-xs font-medium uppercase tracking-wide text-muted-fg">{c.summary.planned}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{money(totals.planned)}</dd><dd className="mt-1 text-xs text-muted-fg">{c.summary.booked}: {money(totals.booked)}</dd></div>
+          <div className="rounded-2xl border border-border bg-bg p-4"><dt className="text-xs font-medium uppercase tracking-wide text-muted-fg">{c.summary.inBudget}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{money(inBudget)}</dd><dd className="mt-1 text-xs"><Link className="underline underline-offset-2" href={`/${locale}/budget`}>{c.summary.openBudget}</Link></dd></div>
+          <div className="rounded-2xl border border-border bg-bg p-4"><dt className="text-xs font-medium uppercase tracking-wide text-muted-fg">{c.summary.gifts}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{money(giftTotal)}</dd></div>
         </dl>
-        <p className="mt-3 text-sm font-medium" data-testid="honeymoon-remaining">
-          {totals.remaining === null ? c.summary.noBudget : totals.remaining >= 0 ? `${c.summary.left}: ${money(totals.remaining)}` : `${c.summary.over} ${money(-totals.remaining)}`}
+        {plan.budget ? (
+          <div className="mt-5" data-testid="honeymoon-progress">
+            <div className="h-2.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${c.summary.planned}: ${money(totals.planned)} / ${money(plan.budget)}`}>
+              <div className="flex h-full">
+                <div className="h-full bg-primary" style={{ width: `${Math.min(100, (totals.booked / plan.budget) * 100)}%` }} />
+                <div className="h-full bg-primary/40" style={{ width: `${Math.max(0, Math.min(100, (totals.planned - totals.booked) / plan.budget * 100))}%` }} />
+              </div>
+            </div>
+          </div>
+        ) : null}
+        <p className={`mt-3 text-base font-semibold ${totals.remaining !== null && totals.remaining < 0 ? "text-red-700" : ""}`} data-testid="honeymoon-remaining">
+          {totals.remaining === null ? <span className="text-sm font-normal text-muted-fg">{c.summary.noBudget}</span> : totals.remaining >= 0 ? `${c.summary.left}: ${money(totals.remaining)}` : `${c.summary.over} ${money(-totals.remaining)}`}
         </p>
       </AppCard>
 
       <nav aria-label={c.eyebrow} className="flex gap-2 overflow-x-auto pb-1">
         {tabs.map((key) => (
           <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}
-            className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${tab === key ? "border-transparent bg-primary text-white" : "border-border bg-white"}`}>
+            className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-medium transition-colors ${tab === key ? "border-primary bg-primary text-white" : "border-border bg-white hover:border-primary/50"}`}>
             {c.tabs[key]}{key === "docs" && docsLate > 0 ? ` (${docsLate})` : ""}
           </button>
         ))}
@@ -253,18 +263,19 @@ export default function HoneymoonPlanner() {
             {suggestions.map(({ destination: d, estimate, inSeason, withinBudget, styleMatch, popular, topForMonth }) => {
               const added = plan.destinationIds.includes(d.id);
               return (
-                <li key={d.id} className="flex flex-col rounded-xl border border-border p-4">
-                  <h3 className="font-semibold">{destinationName(d, locale)}</h3>
-                  <p className="mt-1 text-sm">{c.ideas.estimate}: <strong>{money(estimate)}</strong> · {c.ideas.flight} ~{d.flightHours} h</p>
-                  <p className="text-xs text-muted-fg">{c.ideas.months}: {months(d.bestMonths)}</p>
-                  <div className="mt-2 flex flex-wrap gap-1 text-xs">
-                    <span className={`rounded-full px-2 py-1 ${inSeason ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>{inSeason ? c.ideas.inSeason : c.ideas.offSeason}</span>
-                    {withinBudget !== null && <span className={`rounded-full px-2 py-1 ${withinBudget ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"}`}>{withinBudget ? c.ideas.within : c.ideas.above}</span>}
-                    {styleMatch && <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{c.ideas.style}</span>}
-                    {popular && <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-900">{c.ideas.popular}</span>}
-                    {topForMonth && <span className="rounded-full bg-violet-100 px-2 py-1 text-violet-900">{c.ideas.topForMonth}</span>}
-                  </div>
-                  <button type="button" disabled={added} onClick={() => addDestination(d.id)} className="mt-3 min-h-11 self-start rounded-full border border-border px-4 text-sm font-medium disabled:opacity-60">
+                <li key={d.id} className="flex flex-col gap-1 rounded-2xl border border-border bg-bg p-5">
+                  <h3 className="text-lg font-semibold leading-snug">{destinationName(d, locale)}</h3>
+                  <p className="mt-1 text-sm">{c.ideas.estimate}: <strong>{money(estimate)}</strong> · {c.ideas.flight} ~{new Intl.NumberFormat(locale).format(d.flightHours)} h</p>
+                  <p className="text-xs text-muted-fg">{c.ideas.months}: {months([...d.bestMonths].sort((a, b) => a - b))}</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                    {popular && <li className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 font-medium !text-white"><Star size={12} aria-hidden />{c.ideas.popular}</li>}
+                    {topForMonth && <li className="inline-flex items-center gap-1 rounded-full border border-primary/40 px-2.5 py-1 font-medium text-primary"><CalendarDays size={12} aria-hidden />{c.ideas.topForMonth}</li>}
+                    <li className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 ${inSeason ? "border-border text-fg" : "border-amber-300 bg-amber-50 text-amber-900"}`}>{inSeason ? <Check size={12} aria-hidden /> : <AlertTriangle size={12} aria-hidden />}{inSeason ? c.ideas.inSeason : c.ideas.offSeason}</li>
+                    {withinBudget !== null && <li className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 ${withinBudget ? "border-border text-fg" : "border-red-300 bg-red-50 text-red-900"}`}>{withinBudget ? <Check size={12} aria-hidden /> : <AlertTriangle size={12} aria-hidden />}{withinBudget ? c.ideas.within : c.ideas.above}</li>}
+                    {styleMatch && <li className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-fg"><Check size={12} aria-hidden />{c.ideas.style}</li>}
+                  </ul>
+                  <div className="h-3" aria-hidden />
+                  <button type="button" disabled={added} onClick={() => addDestination(d.id)} className={`mt-auto min-h-11 self-start rounded-full px-4 text-sm font-medium ${added ? "bg-muted text-muted-fg" : "border border-primary text-primary hover:bg-primary hover:text-white"}`}>
                     {added ? <><CheckCircle2 className="mr-1 inline" size={16} aria-hidden />{c.ideas.added}</> : <><Plus className="mr-1 inline" size={16} aria-hidden />{c.ideas.add}</>}
                   </button>
                 </li>
@@ -284,11 +295,11 @@ export default function HoneymoonPlanner() {
             {plan.stops.length === 0 && <p className="mt-4 text-sm">{c.plan.empty}</p>}
             <ul className="mt-4 space-y-3">
               {plan.stops.map((s, i) => (
-                <li key={s.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[2fr_6rem_2fr_auto] sm:items-end">
-                  <label className="text-xs font-medium">{i + 1}. {c.plan.place}<input className={`${input} mt-1`} maxLength={200} value={s.place} onChange={(e) => setStop(s.id, { place: e.target.value })} /></label>
+                <li key={s.id} className="grid grid-cols-[1fr_auto] items-end gap-3 rounded-2xl border border-border bg-bg p-4 sm:grid-cols-[3fr_6rem_2fr_auto]">
+                  <label className="col-span-2 text-xs font-medium sm:col-span-1">{i + 1}. {c.plan.place}<input className={`${input} mt-1`} maxLength={200} value={s.place} onChange={(e) => setStop(s.id, { place: e.target.value })} /></label>
                   <label className="text-xs font-medium">{c.plan.nights}<input className={`${input} mt-1`} type="number" min="0" max="90" value={s.nights} onChange={(e) => setStop(s.id, { nights: Math.max(0, Math.min(90, Math.round(Number(e.target.value) || 0))) })} /></label>
-                  <label className="text-xs font-medium">{c.plan.note}<input className={`${input} mt-1`} maxLength={500} value={s.note} onChange={(e) => setStop(s.id, { note: e.target.value })} /></label>
-                  <button type="button" aria-label={`${c.plan.remove} ${s.place}`} onClick={() => removeStop(s.id)} className="min-h-11 rounded-full border border-border px-3"><Trash2 size={16} aria-hidden /></button>
+                  <label className="order-4 col-span-2 text-xs font-medium sm:order-none sm:col-span-1">{c.plan.note}<input className={`${input} mt-1`} maxLength={500} value={s.note} onChange={(e) => setStop(s.id, { note: e.target.value })} /></label>
+                  <button type="button" aria-label={`${c.plan.remove} ${s.place}`} onClick={() => removeStop(s.id)} className="order-3 min-h-11 rounded-full border border-border px-3 sm:order-none"><Trash2 size={16} aria-hidden /></button>
                 </li>
               ))}
             </ul>
@@ -303,17 +314,17 @@ export default function HoneymoonPlanner() {
             <p className="mt-1 text-sm text-muted-fg">{c.plan.costsIntro}</p>
             <ul className="mt-4 space-y-3">
               {plan.costs.map((x) => (
-                <li key={x.id} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-6 sm:items-end">
-                  <label className="text-xs font-medium">{c.plan.kind}<select className={`${input} mt-1`} value={x.kind} onChange={(e) => setCost(x.id, { kind: e.target.value as CostKind })}>{costKinds.map((k) => <option key={k} value={k}>{c.kinds[k]}</option>)}</select></label>
-                  <label className="text-xs font-medium sm:col-span-2">{c.plan.label}<input className={`${input} mt-1`} maxLength={200} value={x.label} onChange={(e) => setCost(x.id, { label: e.target.value })} /></label>
-                  <label className="text-xs font-medium">{c.plan.amount}<input className={`${input} mt-1`} type="number" min="0" inputMode="decimal" value={x.amount} onChange={(e) => setCost(x.id, { amount: Math.max(0, Math.min(1_000_000, Number(e.target.value) || 0)) })} /></label>
-                  <label className="text-xs font-medium">{c.plan.status}<select className={`${input} mt-1`} value={x.status} onChange={(e) => setCost(x.id, { status: e.target.value as CostStatus })}>{costStatuses.map((st) => <option key={st} value={st}>{c.statuses[st]}</option>)}</select></label>
-                  <label className="text-xs font-medium">{c.plan.stop}<select className={`${input} mt-1`} value={x.stopId ?? ""} onChange={(e) => setCost(x.id, { stopId: e.target.value || null })}><option value="">{c.plan.noStop}</option>{plan.stops.map((s) => <option key={s.id} value={s.id}>{s.place}</option>)}</select></label>
-                  <div className="flex flex-wrap gap-2 sm:col-span-6">
+                <li key={x.id} className="grid gap-3 rounded-2xl border border-border bg-bg p-4 sm:grid-cols-12 sm:items-end">
+                  <label className="text-xs font-medium sm:col-span-3">{c.plan.kind}<select className={`${input} mt-1`} value={x.kind} onChange={(e) => setCost(x.id, { kind: e.target.value as CostKind })}>{costKinds.map((k) => <option key={k} value={k}>{c.kinds[k]}</option>)}</select></label>
+                  <label className="text-xs font-medium sm:col-span-6">{c.plan.label}<input className={`${input} mt-1`} maxLength={200} value={x.label} onChange={(e) => setCost(x.id, { label: e.target.value })} /></label>
+                  <label className="text-xs font-medium sm:col-span-3">{c.plan.amount}<input className={`${input} mt-1 tabular-nums`} type="number" min="0" inputMode="decimal" value={x.amount} onChange={(e) => setCost(x.id, { amount: Math.max(0, Math.min(1_000_000, Number(e.target.value) || 0)) })} /></label>
+                  <label className="text-xs font-medium sm:col-span-3">{c.plan.status}<select className={`${input} mt-1`} value={x.status} onChange={(e) => setCost(x.id, { status: e.target.value as CostStatus })}>{costStatuses.map((st) => <option key={st} value={st}>{c.statuses[st]}</option>)}</select></label>
+                  <label className="text-xs font-medium sm:col-span-5">{c.plan.stop}<select className={`${input} mt-1`} value={x.stopId ?? ""} onChange={(e) => setCost(x.id, { stopId: e.target.value || null })}><option value="">{c.plan.noStop}</option>{plan.stops.map((s) => <option key={s.id} value={s.id}>{s.place}</option>)}</select></label>
+                  <div className="flex flex-wrap items-center gap-2 sm:col-span-4 sm:justify-end">
                     {mode === "ready" && (x.expenseId
-                      ? <span className="inline-flex min-h-9 items-center rounded-full bg-emerald-100 px-3 text-xs text-emerald-900"><CheckCircle2 className="mr-1" size={14} aria-hidden />{c.plan.inBudgetDone}</span>
-                      : <button type="button" disabled={busyCost !== null || x.amount <= 0} onClick={() => void costToBudget(x)} className="min-h-9 rounded-full border border-border px-3 text-xs font-medium disabled:opacity-50">{c.plan.toBudget}</button>)}
-                    <button type="button" onClick={() => update((p) => ({ ...p, costs: p.costs.filter((y) => y.id !== x.id) }))} className="min-h-9 rounded-full border border-border px-3 text-xs"><Trash2 className="mr-1 inline" size={14} aria-hidden />{c.plan.remove}</button>
+                      ? <span className="inline-flex min-h-11 items-center rounded-full bg-primary/10 px-4 text-sm font-medium text-primary"><CheckCircle2 className="mr-1.5" size={16} aria-hidden />{c.plan.inBudgetDone}</span>
+                      : <button type="button" disabled={busyCost !== null || x.amount <= 0} onClick={() => void costToBudget(x)} className="min-h-11 rounded-full border border-primary px-4 text-sm font-medium text-primary hover:bg-primary hover:text-white disabled:opacity-50">{c.plan.toBudget}</button>)}
+                    <button type="button" aria-label={`${c.plan.remove} ${x.label}`} onClick={() => update((p) => ({ ...p, costs: p.costs.filter((y) => y.id !== x.id) }))} className="min-h-11 rounded-full border border-border px-3"><Trash2 size={16} aria-hidden /></button>
                   </div>
                 </li>
               ))}
