@@ -6,7 +6,7 @@
 -- Additive only: one new table, one read function, one public Storage bucket. No existing row is touched.
 -- All writes go through server routes with the service role.
 -- Rollback: drop function public.catalog_showcase(text,text[],text,text,integer);
--- drop table public.catalog_showcase_photos; delete the bucket 'catalog-showcase' after emptying it.
+-- drop table public.catalog_showcase_photos; empty and delete the bucket 'catalog-showcase' with the Storage API.
 
 create table if not exists public.catalog_showcase_photos (
   id uuid primary key default gen_random_uuid(),
