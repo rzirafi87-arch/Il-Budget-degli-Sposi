@@ -1,4 +1,4 @@
--- Paid showcase carousel (20261230160000). Synthetic fixture only; rolled back at the end.
+-- Paid showcase carousel (20261230200000). Synthetic fixture only; rolled back at the end.
 begin;
 do $$
 declare
