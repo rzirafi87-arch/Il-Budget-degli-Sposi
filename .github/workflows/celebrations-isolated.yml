@@ -29,7 +29,7 @@ on:
       - 'supabase/migrations/20261229030000_event_rsvp_page.sql'
       - 'supabase/migrations/20261230120000_event_co_organizers.sql'
       - 'database/tests/event_co_organizers.sql'
-      - 'supabase/migrations/20261230170000_celebration_more_scenarios.sql'
+      - 'supabase/migrations/20261230190000_celebration_more_scenarios.sql'
       - 'database/tests/celebration_more_scenarios.sql'
       - 'src/components/OrganizersSection.tsx'
       - 'src/app/api/my/event-invitations/**'
@@ -217,8 +217,8 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_registrations.sql
       - name: Verify several ways of celebrating in one plan
         run: |
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230170000_celebration_more_scenarios.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230170000_celebration_more_scenarios.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230190000_celebration_more_scenarios.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230190000_celebration_more_scenarios.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/celebration_more_scenarios.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs

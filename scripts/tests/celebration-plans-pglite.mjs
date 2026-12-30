@@ -174,8 +174,8 @@ try {
  await rejected(()=>save('99230000-0000-4000-8000-000000000002',actor,2,{...plan,eventType:'communion',role:'organizer',scenario:'vows',celebrantName:'Synthetic'}),'INVALID_CELEBRATION_PLAN');checks++;
  // Pre-wedding rules survive the replacement.
  await rejected(()=>save('99210000-0000-4000-8000-000000000001',actor,2,{...plan,eventType:'bachelor-party',scenario:'toast'}),'INVALID_CELEBRATION_PLAN');checks++;
- // Several ways of celebrating (20261230170000): extra scenarios valid for the type, distinct, never the main one.
- await db.exec(await readFile(new URL('../../supabase/migrations/20261230170000_celebration_more_scenarios.sql',import.meta.url),'utf8'));
+ // Several ways of celebrating (20261230190000): extra scenarios valid for the type, distinct, never the main one.
+ await db.exec(await readFile(new URL('../../supabase/migrations/20261230190000_celebration_more_scenarios.sql',import.meta.url),'utf8'));
  {
   const id='99230000-0000-4000-8000-000000000001';
   const p={...plan,eventType:'graduation',role:'organizer',scenario:'toast',celebrantName:'Synthetic'};
