@@ -77,9 +77,9 @@ export default function ImageCarousel({ images, slideInfo, height = "300px", mob
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/15" aria-hidden />
             {info ? <>
               <span className="absolute left-3 top-3 z-10 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gray-900 shadow-soft sm:left-4 sm:top-4">{copy.sponsored}</span>
-              <div className="absolute bottom-14 left-4 right-4 z-10 text-white drop-shadow sm:bottom-16 sm:left-6">
-                <p className="text-lg font-semibold sm:text-2xl">{info.name}</p>
-                {info.city || info.caption ? <p className="text-sm opacity-90 sm:text-base">{[info.city, info.caption].filter(Boolean).join(" · ")}</p> : null}
+              <div className="absolute bottom-10 left-3 right-3 z-10 rounded-lg bg-black/60 px-3 py-1.5 sm:bottom-14 sm:left-6 sm:right-auto sm:max-w-[70%] sm:px-4 sm:py-2" style={{ color: "#fff" }}>
+                <p className="truncate text-sm font-semibold sm:text-xl" style={{ color: "inherit" }}>{info.name}{info.city ? <span className="font-normal sm:hidden"> · {info.city}</span> : null}</p>
+                {info.city || info.caption ? <p className="hidden truncate text-base sm:block" style={{ color: "inherit", opacity: 0.9 }}>{[info.city, info.caption].filter(Boolean).join(" · ")}</p> : null}
               </div>
               {info.href && index === currentIndex ? <a href={info.href} target="_blank" rel="sponsored noopener noreferrer" className="absolute inset-0 z-[5]" aria-label={`${copy.visit} ${info.name}`} /> : null}
             </> : null}
