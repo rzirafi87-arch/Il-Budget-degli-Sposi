@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Breadcrumb from "@/components/Breadcrumb";
-import ImageCarousel from "@/components/ImageCarousel";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
 import { getUserCountrySafe } from "@/constants/geo";
 import { useFavorites } from "@/hooks/useFavorites";
 import { getPageImages } from "@/lib/pageImages";
@@ -113,7 +113,7 @@ export default function FotografiPage() {
         </Link>
       </div>
 
-      <ImageCarousel images={getPageImages("fotografi", country)} height="280px" />
+      <ShowcaseCarousel page="fotografi" fallbackImages={getPageImages("fotografi", country)} region={region} province={province} />
 
       {/* Filtri */}
       <div className="mb-6 p-6 rounded-2xl border border-gray-200 bg-white/70 shadow-sm">

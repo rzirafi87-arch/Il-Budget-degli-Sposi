@@ -29,6 +29,12 @@ on:
       - 'supabase/migrations/20261229030000_event_rsvp_page.sql'
       - 'supabase/migrations/20261230120000_event_co_organizers.sql'
       - 'database/tests/event_co_organizers.sql'
+      - 'supabase/migrations/20261230160000_catalog_showcase_photos.sql'
+      - 'database/tests/catalog_showcase.sql'
+      - 'scripts/rollback/catalog-showcase-rollback.sql'
+      - 'src/lib/catalogShowcase.ts'
+      - 'src/app/api/catalog/showcase/**'
+      - 'src/app/api/my/showcase-photos/**'
       - 'src/components/OrganizersSection.tsx'
       - 'src/app/api/my/event-invitations/**'
       - 'src/app/api/my/event-members/**'
@@ -201,6 +207,17 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-organizers.txt"
           diff -u "$RUNNER_TEMP/schema-before-organizers.txt" "$RUNNER_TEMP/schema-after-organizers.txt"
           echo "Co-organisers rollback returns exactly to the previous schema."
+      - name: Verify the paid showcase carousel, then roll back to the exact previous schema
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-showcase.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230160000_catalog_showcase_photos.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230160000_catalog_showcase_photos.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/catalog_showcase.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-showcase-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-showcase-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-showcase.txt"
+          diff -u "$RUNNER_TEMP/schema-before-showcase.txt" "$RUNNER_TEMP/schema-after-showcase.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230160000_catalog_showcase_photos.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

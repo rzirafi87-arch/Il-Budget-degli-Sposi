@@ -6,6 +6,7 @@ import { getBrowserClient } from "@/lib/supabaseBrowser";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import ReceivedQuotes from "@/features/quotes/ReceivedQuotes";
+import ShowcasePhotosManager from "@/components/catalog/ShowcasePhotosManager";
 import { useEffect, useState } from "react";
 
 type SupplierProfile = {
@@ -152,6 +153,7 @@ export default function FornitoriDashboardPage() {
         <h1 className="font-serif text-3xl mb-6">{t("supplierDashboard.title")}</h1>
 
         <div className="mb-6"><ReceivedQuotes locale={locale} /></div>
+        <ShowcasePhotosManager />
 
         {/* Profilo */}
         <div className="mb-6 p-6 rounded-2xl border border-gray-200 bg-white/70 shadow-sm">

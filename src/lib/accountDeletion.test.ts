@@ -9,6 +9,8 @@ let mockDetachError: unknown;
 
 jest.mock("@/lib/eventDocumentCleanup", () => ({ cleanupEventDocuments: (...args: unknown[]) => { calls.push("docs"); return mockDocs(...args); } }));
 jest.mock("@/lib/eventPhotoCleanup", () => ({ cleanupEventPhotos: (...args: unknown[]) => { calls.push("photos"); return mockPhotos(...args); } }));
+const mockShowcase = jest.fn();
+jest.mock("@/lib/catalogShowcase", () => ({ cleanupShowcasePhotos: (...args: unknown[]) => { calls.push("showcase"); return mockShowcase(...args); } }));
 jest.mock("@/lib/supabaseServer", () => ({
   getServiceClient: () => ({
     from: (table: string) => {
@@ -34,12 +36,13 @@ describe("deleteAccountData", () => {
     mockDetachError = null;
     mockDocs.mockResolvedValue(true);
     mockPhotos.mockResolvedValue(true);
+    mockShowcase.mockResolvedValue(true);
     mockDeleteUser.mockResolvedValue({ error: null });
   });
 
   it("removes files, photos and the celebration before the login", async () => {
     await expect(deleteAccountData("u1")).resolves.toBe("deleted");
-    expect(calls).toEqual(["docs", "photos", "event", "detach:musica_cerimonia", "detach:musica_ricevimento", "detach:wedding_planners", "user"]);
+    expect(calls).toEqual(["docs", "photos", "event", "detach:musica_cerimonia", "detach:musica_ricevimento", "detach:wedding_planners", "showcase", "user"]);
     expect(mockDeleteUser).toHaveBeenCalledWith("u1");
   });
 
@@ -53,6 +56,12 @@ describe("deleteAccountData", () => {
     mockPhotos.mockResolvedValue(false);
     await expect(deleteAccountData("u1")).resolves.toBe("pending");
     expect(calls).not.toContain("event");
+    expect(calls).not.toContain("user");
+  });
+
+  it("keeps the account when a carousel photo cannot be removed", async () => {
+    mockShowcase.mockResolvedValue(false);
+    await expect(deleteAccountData("u1")).resolves.toBe("pending");
     expect(calls).not.toContain("user");
   });
 

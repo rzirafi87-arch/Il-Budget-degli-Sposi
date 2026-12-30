@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type ImageCarouselProps = { images: string[]; height?: string; mobileHeight?: string; autoPlayInterval?: number };
+/** Optional details for a slide: paid showcase photos carry the listing name and the "In evidenza" label. */
+export type CarouselSlideInfo = { sponsored: true; name: string; city?: string | null; caption?: string | null; href?: string | null } | null;
+type ImageCarouselProps = { images: string[]; slideInfo?: CarouselSlideInfo[]; height?: string; mobileHeight?: string; autoPlayInterval?: number };
 
 const COPY = {
-  it: { previous: "Immagine precedente", next: "Immagine successiva", goTo: "Vai all'immagine", fallback: "Immagine temporaneamente non disponibile", descriptions: { invitati: ["Ricevimento di matrimonio con gli invitati", "Organizzazione dei tavoli e della lista invitati", "Festeggiamenti degli sposi con gli invitati"], budget: ["Panoramica del budget del matrimonio", "Pianificazione delle spese del matrimonio", "Riepilogo delle categorie di budget"], default: ["Dettaglio della pianificazione del matrimonio", "Ispirazione per l'organizzazione del matrimonio", "Preparativi per il giorno del matrimonio"] } },
-  en: { previous: "Previous image", next: "Next image", goTo: "Go to image", fallback: "Image temporarily unavailable", descriptions: { invitati: ["Wedding reception with guests", "Table plan and guest list organization", "Newlyweds celebrating with their guests"], budget: ["Wedding budget overview", "Wedding expense planning", "Budget category summary"], default: ["Wedding planning detail", "Wedding organization inspiration", "Preparations for the wedding day"] } },
-  es: { previous: "Imagen anterior", next: "Imagen siguiente", goTo: "Ir a la imagen", fallback: "Imagen temporalmente no disponible", descriptions: { invitati: ["Recepción de boda con los invitados", "Organización de mesas y lista de invitados", "Los novios celebrando con sus invitados"], budget: ["Resumen del presupuesto de la boda", "Planificación de los gastos de la boda", "Resumen de las categorías del presupuesto"], default: ["Detalle de la planificación de la boda", "Inspiración para organizar la boda", "Preparativos para el día de la boda"] } },
+  it: { sponsored: "In evidenza", visit: "Apri il sito di", previous: "Immagine precedente", next: "Immagine successiva", goTo: "Vai all'immagine", fallback: "Immagine temporaneamente non disponibile", descriptions: { invitati: ["Ricevimento di matrimonio con gli invitati", "Organizzazione dei tavoli e della lista invitati", "Festeggiamenti degli sposi con gli invitati"], budget: ["Panoramica del budget del matrimonio", "Pianificazione delle spese del matrimonio", "Riepilogo delle categorie di budget"], default: ["Dettaglio della pianificazione del matrimonio", "Ispirazione per l'organizzazione del matrimonio", "Preparativi per il giorno del matrimonio"] } },
+  en: { sponsored: "Featured", visit: "Open the website of", previous: "Previous image", next: "Next image", goTo: "Go to image", fallback: "Image temporarily unavailable", descriptions: { invitati: ["Wedding reception with guests", "Table plan and guest list organization", "Newlyweds celebrating with their guests"], budget: ["Wedding budget overview", "Wedding expense planning", "Budget category summary"], default: ["Wedding planning detail", "Wedding organization inspiration", "Preparations for the wedding day"] } },
+  es: { sponsored: "Destacado", visit: "Abrir el sitio de", previous: "Imagen anterior", next: "Imagen siguiente", goTo: "Ir a la imagen", fallback: "Imagen temporalmente no disponible", descriptions: { invitati: ["Recepción de boda con los invitados", "Organización de mesas y lista de invitados", "Los novios celebrando con sus invitados"], budget: ["Resumen del presupuesto de la boda", "Planificación de los gastos de la boda", "Resumen de las categorías del presupuesto"], default: ["Detalle de la planificación de la boda", "Inspiración para organizar la boda", "Preparativos para el día de la boda"] } },
 } as const;
 
 function imageSection(src: string) { return src.split("/").filter(Boolean).at(-2) || "default"; }
@@ -20,7 +22,7 @@ export function resolveCarouselLanguage(locale: string): keyof typeof COPY {
   return "it";
 }
 
-export default function ImageCarousel({ images, height = "300px", mobileHeight = "200px", autoPlayInterval = 5000 }: ImageCarouselProps) {
+export default function ImageCarousel({ images, slideInfo, height = "300px", mobileHeight = "200px", autoPlayInterval = 5000 }: ImageCarouselProps) {
   const locale = useLocale();
   const copy = COPY[resolveCarouselLanguage(locale)];
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -63,15 +65,24 @@ export default function ImageCarousel({ images, height = "300px", mobileHeight =
       onTouchEnd={(event) => { const start = touchStartX.current; const end = event.changedTouches[0]?.clientX; touchStartX.current = null; setIsPaused(false); if (start == null || end == null || Math.abs(start - end) < 45) return; if (start > end) goToNext(); else goToPrevious(); }}
     >
       {images.map((src, index) => {
-        const alt = descriptions[index] ?? `${descriptions[0]} ${index + 1}`;
+        const info = slideInfo?.[index] ?? null;
+        const alt = info ? [info.name, info.caption].filter(Boolean).join(" – ") : descriptions[index] ?? `${descriptions[0]} ${index + 1}`;
         return (
           <div key={src} className={`absolute inset-0 transition-opacity duration-500 ${index === currentIndex ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={index !== currentIndex}>
             {failedImages.has(src) ? (
               <div className="grid h-full place-items-center bg-linear-to-br from-secondary to-muted px-6 text-center text-muted-fg" role="img" aria-label={alt}><span className="rounded-xl border border-border bg-bg/80 px-4 py-3 font-medium">{copy.fallback}</span></div>
             ) : (
-              <Image src={src} alt={alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1216px" className="object-cover" onError={() => setFailedImages((previous) => new Set(previous).add(src))} />
+              <Image src={src} alt={alt} fill unoptimized={/^https?:/.test(src)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1216px" className="object-cover" onError={() => setFailedImages((previous) => new Set(previous).add(src))} />
             )}
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/15" aria-hidden />
+            {info ? <>
+              <span className="absolute left-3 top-3 z-10 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gray-900 shadow-soft sm:left-4 sm:top-4">{copy.sponsored}</span>
+              <div className="absolute bottom-14 left-4 right-4 z-10 text-white drop-shadow sm:bottom-16 sm:left-6">
+                <p className="text-lg font-semibold sm:text-2xl">{info.name}</p>
+                {info.city || info.caption ? <p className="text-sm opacity-90 sm:text-base">{[info.city, info.caption].filter(Boolean).join(" · ")}</p> : null}
+              </div>
+              {info.href && index === currentIndex ? <a href={info.href} target="_blank" rel="sponsored noopener noreferrer" className="absolute inset-0 z-[5]" aria-label={`${copy.visit} ${info.name}`} /> : null}
+            </> : null}
           </div>
         );
       })}

@@ -1,6 +1,6 @@
 "use client";
 
-import ImageCarousel from "@/components/ImageCarousel";
+import ShowcaseCarousel from "@/components/catalog/ShowcaseCarousel";
 import { CatalogDataAttribution, CatalogMap } from "@/components/catalog/CatalogMap";
 import ContributionPanel from "@/components/catalog/ContributionPanel";
 import { CurrentPosition, NearMeButton } from "@/components/catalog/NearMeButton";
@@ -194,7 +194,7 @@ export default function ChiesePage() {
   return (
     <section className="space-y-6">
       <PageHeader eyebrow={t("catalog.eyebrow")} title={t("title")} description={t("description")} icon={<ChurchIcon size={24} aria-hidden />} />
-      {eventType && eventType !== "baptism" && <ImageCarousel images={getPageImages("chiese", country)} height="280px" />}
+      {eventType && eventType !== "baptism" && <ShowcaseCarousel page="chiese" fallbackImages={getPageImages("chiese", country)} region={region} />}
       <ContributionPanel entityType="church" initialData={{ city, region }} />
 
       <AppCard padding="md">
