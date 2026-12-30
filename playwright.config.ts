@@ -20,6 +20,7 @@ const branch52IsolatedSpecs = [
   "celebration-lifecycle.spec.ts",
   "celebration-details.spec.ts",
   "event-rsvp.spec.ts",
+  "event-guest-updates.spec.ts",
   "i18n-runtime.spec.ts",
 ];
 
