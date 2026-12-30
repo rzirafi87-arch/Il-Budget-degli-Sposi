@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 20
       - name: Extract venues from Overpass (no database access)
-        run: node scripts/extract-osm-venues.mjs --out=tmp/venues --region=IT-82
+        run: node scripts/extract-osm-venues.mjs --out=tmp/venues --region=IT-78,IT-75,IT-72,IT-77,IT-67,IT-88,IT-65
       - name: Print dataset (gzip base64)
         run: |
           for f in tmp/venues/*.json; do

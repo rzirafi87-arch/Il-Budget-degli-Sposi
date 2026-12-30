@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 
-const NAMES = { "IT-82": "Sicilia" };
+const NAMES = { "IT-82": "Sicilia", "IT-78": "Calabria", "IT-75": "Puglia", "IT-72": "Campania", "IT-77": "Basilicata", "IT-67": "Molise", "IT-88": "Sardegna", "IT-65": "Abruzzo" };
 const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 
 const KEYWORDS = "ricevimenti|ricevimento|banchetti|baglio|masseria|tenuta|villa|castello|borgo|casale|resort|feudo|palazzo|dimora";
@@ -100,13 +100,15 @@ async function fetchRegion(iso) {
 async function main() {
   const options = Object.fromEntries(process.argv.slice(2).map((value) => { const [key, ...rest] = value.replace(/^--/, "").split("="); return [key, rest.join("=") || true]; }));
   const outDir = String(options.out || "tmp/venues");
-  const iso = String(options.region || "IT-82");
   await fs.mkdir(outDir, { recursive: true });
-  const records = toRecords(await fetchRegion(iso), NAMES[iso] || iso);
-  const counts = {};
-  for (const record of records) counts[record.venue_type] = (counts[record.venue_type] || 0) + 1;
-  console.log(`VENUES ${iso} total=${records.length} ${JSON.stringify(counts)}`);
-  await fs.writeFile(path.join(outDir, `venues-${iso}.json`), JSON.stringify({ license_note: "OpenStreetMap data © OpenStreetMap contributors, ODbL 1.0", records }));
+  for (const iso of String(options.region || "IT-82").split(",")) {
+    const records = toRecords(await fetchRegion(iso), NAMES[iso] || iso);
+    const counts = {};
+    for (const record of records) counts[record.venue_type] = (counts[record.venue_type] || 0) + 1;
+    console.log(`VENUES ${iso} total=${records.length} ${JSON.stringify(counts)}`);
+    await fs.writeFile(path.join(outDir, `venues-${iso}.json`), JSON.stringify({ license_note: "OpenStreetMap data © OpenStreetMap contributors, ODbL 1.0", records }));
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
