@@ -20,7 +20,7 @@ export async function DELETE(req: NextRequest, context: { params: Promise<{ id: 
   const { id } = await context.params;
   const { data, error } = await getServiceClient().from("event_members")
     .update({ status: "revoked", updated_at: new Date().toISOString() })
-    .eq("id", id).eq("event_id", eventId).eq("role", "partner")
+    .eq("id", id).eq("event_id", eventId).in("role", ["partner", "organizer"])
     .select("id").maybeSingle();
   if (error) return NextResponse.json({ error: "PARTNER_REVOKE_FAILED" }, { status: 500 });
   if (!data) return NextResponse.json({ error: "PARTNER_NOT_FOUND" }, { status: 404 });
