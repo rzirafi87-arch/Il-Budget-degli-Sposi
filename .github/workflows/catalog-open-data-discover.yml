@@ -1,32 +1,31 @@
-name: Catalog open data discover (read-only)
+name: Catalog venues extract (read-only)
 
 on:
   push:
     branches: ["claude/catalogo-ricettive"]
     paths:
       - ".github/workflows/catalog-open-data-discover.yml"
+      - "scripts/extract-osm-venues.mjs"
 
 permissions:
   contents: read
 
 jobs:
-  discover:
+  extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
-      - name: Search the Sicilian open data portal for accommodation lists
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract venues from Overpass (no database access)
+        run: node scripts/extract-osm-venues.mjs --out=tmp/venues --region=IT-82
+      - name: Print dataset (gzip base64)
         run: |
-          for q in "strutture ricettive" "agriturismi" "alberghi"; do
-            enc=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$q")
-            echo "=== Sicilia: $q"
-            curl -sS -m 60 "https://dati.regione.sicilia.it/api/3/action/package_search?q=$enc&rows=30" -o r.json || { echo failed; continue; }
-            python3 - <<'PY'
-          import json
-          d = json.load(open("r.json"))["result"]
-          print("count", d["count"])
-          for p in d["results"]:
-              print("PKG", p["name"], "|", p["title"], "|", p.get("license_title"), "|", p.get("metadata_modified", "")[:10])
-              for r in p.get("resources", []):
-                  print("   RES", r.get("format"), r.get("url"))
-          PY
+          for f in tmp/venues/*.json; do
+            echo "VENUES_BEGIN $(basename "$f")"
+            gzip -9c "$f" | base64 -w 0 | fold -w 20000
+            echo
+            echo "VENUES_END $(basename "$f")"
           done
