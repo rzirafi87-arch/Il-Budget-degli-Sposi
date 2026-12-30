@@ -4,7 +4,11 @@
  * Costs can be copied into the wedding budget ("Viaggio di nozze" category of /api/my/expenses);
  * guest contributions stay in the gift list (type "honeymoon"): the app never moves money.
  * Destination figures are rough estimates for two people from Italy, checked against
- * Italian 2025-2026 press coverage of honeymoon spending; entry rules change, so the page
+ * Italian 2025-2026 press coverage of honeymoon spending (Matrimonio.com report: about 6,750 euro
+ * abroad, 2,450 in Italy). Popularity: Veratour study of confirmed 2026 honeymoon bookings (USA 56%,
+ * of which classic tour 20.4% and USA + Caribbean 14.2%; Japan 18%; East Asia 22.7%; southern and
+ * east Africa 9.5%; Indian Ocean 6.5%; Caribbean 5.3%) and the Matrimonio.com ranking (Maldives, USA,
+ * Japan, Africa, then Italy). Months: Turisanda's month-by-month honeymoon calendar. Entry rules change, so the page
  * always sends people to the official Viaggiare Sicuri site before booking.
  */
 
@@ -169,51 +173,63 @@ export type Destination = {
   flightHours: number;
   styles: HoneymoonStyle[];
   docs: DocKey[];
+  /** How often Italian couples pick it: 3 = among the top choices, 0 = no data. */
+  popularity?: 0 | 1 | 2 | 3;
+  /** Departure months in which tour operators list it among the honeymoon favourites. */
+  topMonths?: number[];
   names: Record<'it' | 'en' | 'fr' | 'es' | 'de', string>;
 };
 
 const EU: DocKey[] = ['idCard'];
 export const destinations: readonly Destination[] = [
-  { id: 'italy-south', region: 'italy', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 230, flightsCouple: 200, flightHours: 1.5, styles: ['relax', 'balanced'], docs: EU,
+  { id: 'italy-south', region: 'italy', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 230, flightsCouple: 200, flightHours: 1.5, styles: ['relax', 'balanced'], docs: EU, popularity: 2, topMonths: [6, 7, 8, 9],
     names: { it: 'Italia: Sicilia, Puglia o Costiera', en: 'Italy: Sicily, Apulia or Amalfi Coast', fr: 'Italie : Sicile, Pouilles ou côte amalfitaine', es: 'Italia: Sicilia, Apulia o Costa Amalfitana', de: 'Italien: Sizilien, Apulien oder Amalfiküste' } },
-  { id: 'greece', region: 'europe', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 210, flightsCouple: 350, flightHours: 2.5, styles: ['relax', 'balanced'], docs: EU,
+  { id: 'greece', region: 'europe', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 210, flightsCouple: 350, flightHours: 2.5, styles: ['relax', 'balanced'], docs: EU, popularity: 0,
     names: { it: 'Isole greche', en: 'Greek islands', fr: 'Îles grecques', es: 'Islas griegas', de: 'Griechische Inseln' } },
   { id: 'canary', region: 'europe', bestMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], dailyCouple: 190, flightsCouple: 350, flightHours: 4.5, styles: ['relax', 'balanced'], docs: EU,
     names: { it: 'Isole Canarie', en: 'Canary Islands', fr: 'Îles Canaries', es: 'Islas Canarias', de: 'Kanarische Inseln' } },
   { id: 'portugal-azores', region: 'europe', bestMonths: [5, 6, 7, 8, 9], dailyCouple: 190, flightsCouple: 500, flightHours: 4.5, styles: ['balanced', 'adventure'], docs: EU,
     names: { it: 'Portogallo e Azzorre', en: 'Portugal and the Azores', fr: 'Portugal et Açores', es: 'Portugal y Azores', de: 'Portugal und Azoren' } },
-  { id: 'iceland', region: 'europe', bestMonths: [6, 7, 8], dailyCouple: 420, flightsCouple: 600, flightHours: 4, styles: ['adventure'], docs: [...EU, 'drivingPermit'],
+  { id: 'iceland', region: 'europe', bestMonths: [6, 7, 8], dailyCouple: 420, flightsCouple: 600, flightHours: 4, styles: ['adventure'], docs: [...EU, 'drivingPermit'], popularity: 0, topMonths: [7],
     names: { it: 'Islanda on the road', en: 'Iceland road trip', fr: 'Islande en road trip', es: 'Islandia en coche', de: 'Island-Rundreise' } },
-  { id: 'maldives', region: 'ocean', bestMonths: [11, 12, 1, 2, 3, 4], dailyCouple: 700, flightsCouple: 1400, flightHours: 10, styles: ['relax'], docs: ['passport', 'tickets', 'insurance'],
+  { id: 'maldives', region: 'ocean', bestMonths: [11, 12, 1, 2, 3, 4], dailyCouple: 700, flightsCouple: 1400, flightHours: 10, styles: ['relax'], docs: ['passport', 'tickets', 'insurance'], popularity: 2, topMonths: [1, 11, 12],
     names: { it: 'Maldive', en: 'Maldives', fr: 'Maldives', es: 'Maldivas', de: 'Malediven' } },
-  { id: 'seychelles', region: 'ocean', bestMonths: [4, 5, 10, 11], dailyCouple: 650, flightsCouple: 1500, flightHours: 11, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance'],
+  { id: 'seychelles', region: 'ocean', bestMonths: [4, 5, 10, 11], dailyCouple: 650, flightsCouple: 1500, flightHours: 11, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance'], popularity: 1, topMonths: [5, 10],
     names: { it: 'Seychelles', en: 'Seychelles', fr: 'Seychelles', es: 'Seychelles', de: 'Seychellen' } },
-  { id: 'mauritius', region: 'ocean', bestMonths: [5, 6, 7, 8, 9, 10, 11], dailyCouple: 450, flightsCouple: 1500, flightHours: 12, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'insurance'],
+  { id: 'mauritius', region: 'ocean', bestMonths: [5, 6, 7, 8, 9, 10, 11], dailyCouple: 450, flightsCouple: 1500, flightHours: 12, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'insurance'], popularity: 1, topMonths: [3, 12],
     names: { it: 'Mauritius', en: 'Mauritius', fr: 'Île Maurice', es: 'Mauricio', de: 'Mauritius' } },
-  { id: 'polynesia', region: 'oceania', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 800, flightsCouple: 2800, flightHours: 22, styles: ['relax'], docs: ['passport', 'tickets', 'esta', 'insurance'],
+  { id: 'polynesia', region: 'oceania', bestMonths: [5, 6, 7, 8, 9, 10], dailyCouple: 800, flightsCouple: 2800, flightHours: 22, styles: ['relax'], docs: ['passport', 'tickets', 'esta', 'insurance'], popularity: 1, topMonths: [2, 7, 9],
     names: { it: 'Polinesia francese', en: 'French Polynesia', fr: 'Polynésie française', es: 'Polinesia Francesa', de: 'Französisch-Polynesien' } },
-  { id: 'thailand', region: 'asia', bestMonths: [11, 12, 1, 2, 3], dailyCouple: 200, flightsCouple: 1300, flightHours: 13, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'vaccines'],
+  { id: 'thailand', region: 'asia', bestMonths: [11, 12, 1, 2, 3], dailyCouple: 200, flightsCouple: 1300, flightHours: 13, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'vaccines'], popularity: 1, topMonths: [1, 11],
     names: { it: 'Thailandia', en: 'Thailand', fr: 'Thaïlande', es: 'Tailandia', de: 'Thailand' } },
-  { id: 'bali', region: 'asia', bestMonths: [5, 6, 7, 8, 9], dailyCouple: 220, flightsCouple: 1500, flightHours: 17, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'visaArrival', 'insurance', 'vaccines'],
+  { id: 'bali', region: 'asia', bestMonths: [5, 6, 7, 8, 9], dailyCouple: 220, flightsCouple: 1500, flightHours: 17, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'visaArrival', 'insurance', 'vaccines'], popularity: 1, topMonths: [4, 5, 8],
     names: { it: 'Bali e Indonesia', en: 'Bali and Indonesia', fr: 'Bali et Indonésie', es: 'Bali e Indonesia', de: 'Bali und Indonesien' } },
-  { id: 'japan', region: 'asia', bestMonths: [3, 4, 5, 10, 11], dailyCouple: 380, flightsCouple: 1500, flightHours: 14, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'insurance', 'drivingPermit'],
+  { id: 'japan', region: 'asia', bestMonths: [3, 4, 5, 10, 11], dailyCouple: 380, flightsCouple: 1500, flightHours: 14, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'insurance', 'drivingPermit'], popularity: 3, topMonths: [3, 10],
     names: { it: 'Giappone', en: 'Japan', fr: 'Japon', es: 'Japón', de: 'Japan' } },
-  { id: 'usa', region: 'americas', bestMonths: [4, 5, 6, 9, 10], dailyCouple: 420, flightsCouple: 1300, flightHours: 10, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'esta', 'insurance', 'drivingPermit'],
+  { id: 'usa', region: 'americas', bestMonths: [4, 5, 6, 9, 10], dailyCouple: 420, flightsCouple: 1300, flightHours: 10, styles: ['balanced', 'adventure'], docs: ['passport', 'tickets', 'esta', 'insurance', 'drivingPermit'], popularity: 3, topMonths: [4, 9],
     names: { it: 'Stati Uniti on the road', en: 'USA road trip', fr: 'Road trip aux États-Unis', es: 'Estados Unidos en coche', de: 'USA-Rundreise' } },
-  { id: 'mexico', region: 'americas', bestMonths: [11, 12, 1, 2, 3, 4], dailyCouple: 250, flightsCouple: 1300, flightHours: 12, styles: ['relax', 'adventure'], docs: ['passport', 'tickets', 'insurance'],
+  { id: 'mexico', region: 'americas', bestMonths: [11, 12, 1, 2, 3, 4], dailyCouple: 250, flightsCouple: 1300, flightHours: 12, styles: ['relax', 'adventure'], docs: ['passport', 'tickets', 'insurance'], popularity: 1, topMonths: [2],
     names: { it: 'Messico e Yucatán', en: 'Mexico and Yucatán', fr: 'Mexique et Yucatán', es: 'México y Yucatán', de: 'Mexiko und Yucatán' } },
-  { id: 'caribbean', region: 'americas', bestMonths: [12, 1, 2, 3, 4], dailyCouple: 300, flightsCouple: 1200, flightHours: 10, styles: ['relax'], docs: ['passport', 'tickets', 'insurance'],
+  { id: 'caribbean', region: 'americas', bestMonths: [12, 1, 2, 3, 4], dailyCouple: 300, flightsCouple: 1200, flightHours: 10, styles: ['relax'], docs: ['passport', 'tickets', 'insurance'], popularity: 2,
     names: { it: 'Caraibi', en: 'Caribbean', fr: 'Caraïbes', es: 'Caribe', de: 'Karibik' } },
-  { id: 'costa-rica', region: 'americas', bestMonths: [12, 1, 2, 3, 4], dailyCouple: 260, flightsCouple: 1300, flightHours: 15, styles: ['adventure'], docs: ['passport', 'tickets', 'insurance', 'vaccines'],
+  { id: 'costa-rica', region: 'americas', bestMonths: [12, 1, 2, 3, 4], dailyCouple: 260, flightsCouple: 1300, flightHours: 15, styles: ['adventure'], docs: ['passport', 'tickets', 'insurance', 'vaccines'], popularity: 0, topMonths: [12],
     names: { it: 'Costa Rica', en: 'Costa Rica', fr: 'Costa Rica', es: 'Costa Rica', de: 'Costa Rica' } },
-  { id: 'safari-zanzibar', region: 'africa', bestMonths: [6, 7, 8, 9, 10, 1, 2], dailyCouple: 480, flightsCouple: 1300, flightHours: 9, styles: ['adventure', 'relax'], docs: ['passport', 'tickets', 'evisa', 'vaccines', 'insurance'],
+  { id: 'safari-zanzibar', region: 'africa', bestMonths: [6, 7, 8, 9, 10, 1, 2], dailyCouple: 480, flightsCouple: 1300, flightHours: 9, styles: ['adventure', 'relax'], docs: ['passport', 'tickets', 'evisa', 'vaccines', 'insurance'], popularity: 2, topMonths: [6, 7],
     names: { it: 'Safari in Kenya o Tanzania e Zanzibar', en: 'Kenya or Tanzania safari and Zanzibar', fr: 'Safari au Kenya ou en Tanzanie et Zanzibar', es: 'Safari en Kenia o Tanzania y Zanzíbar', de: 'Safari in Kenia oder Tansania und Sansibar' } },
-  { id: 'south-africa', region: 'africa', bestMonths: [10, 11, 12, 1, 2, 3, 4], dailyCouple: 300, flightsCouple: 1400, flightHours: 12, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'insurance', 'drivingPermit'],
+  { id: 'south-africa', region: 'africa', bestMonths: [10, 11, 12, 1, 2, 3, 4], dailyCouple: 300, flightsCouple: 1400, flightHours: 12, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'insurance', 'drivingPermit'], popularity: 1, topMonths: [10, 12],
     names: { it: 'Sudafrica', en: 'South Africa', fr: 'Afrique du Sud', es: 'Sudáfrica', de: 'Südafrika' } },
-  { id: 'dubai-oman', region: 'middleEast', bestMonths: [11, 12, 1, 2, 3], dailyCouple: 360, flightsCouple: 600, flightHours: 6, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'insurance'],
+  { id: 'dubai-oman', region: 'middleEast', bestMonths: [11, 12, 1, 2, 3], dailyCouple: 360, flightsCouple: 600, flightHours: 6, styles: ['relax', 'balanced'], docs: ['passport', 'tickets', 'insurance'], popularity: 0, topMonths: [1, 11],
     names: { it: 'Dubai e Oman', en: 'Dubai and Oman', fr: 'Dubaï et Oman', es: 'Dubái y Omán', de: 'Dubai und Oman' } },
-  { id: 'australia', region: 'oceania', bestMonths: [9, 10, 11, 3, 4, 5], dailyCouple: 380, flightsCouple: 2000, flightHours: 22, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'drivingPermit'],
+  { id: 'australia', region: 'oceania', bestMonths: [9, 10, 11, 3, 4, 5], dailyCouple: 380, flightsCouple: 2000, flightHours: 22, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'drivingPermit'], popularity: 0, topMonths: [6, 8],
     names: { it: 'Australia', en: 'Australia', fr: 'Australie', es: 'Australia', de: 'Australien' } },
+  { id: 'usa-caribbean', region: 'americas', bestMonths: [4, 5, 10, 11, 12], dailyCouple: 380, flightsCouple: 1500, flightHours: 10, styles: ['balanced', 'relax'], docs: ['passport', 'tickets', 'esta', 'insurance'], popularity: 3, topMonths: [4, 5, 10, 11],
+    names: { it: 'Stati Uniti e mare ai Caraibi', en: 'USA and a Caribbean beach', fr: 'États-Unis et plage aux Caraïbes', es: 'Estados Unidos y playa en el Caribe', de: 'USA und Karibikstrand' } },
+  { id: 'canada', region: 'americas', bestMonths: [6, 7, 8, 9, 10], dailyCouple: 380, flightsCouple: 1300, flightHours: 9, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'drivingPermit'], popularity: 0, topMonths: [6, 10],
+    names: { it: 'Canada', en: 'Canada', fr: 'Canada', es: 'Canadá', de: 'Kanada' } },
+  { id: 'vietnam', region: 'asia', bestMonths: [2, 3, 4, 11, 12], dailyCouple: 180, flightsCouple: 1200, flightHours: 14, styles: ['adventure', 'balanced'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'vaccines'], popularity: 1, topMonths: [3],
+    names: { it: 'Vietnam', en: 'Vietnam', fr: 'Viêt Nam', es: 'Vietnam', de: 'Vietnam' } },
+  { id: 'sri-lanka-maldives', region: 'asia', bestMonths: [12, 1, 2, 3, 4], dailyCouple: 380, flightsCouple: 1300, flightHours: 12, styles: ['balanced', 'relax'], docs: ['passport', 'tickets', 'evisa', 'insurance', 'vaccines'], popularity: 1, topMonths: [2],
+    names: { it: 'Sri Lanka e Maldive', en: 'Sri Lanka and the Maldives', fr: 'Sri Lanka et Maldives', es: 'Sri Lanka y Maldivas', de: 'Sri Lanka und Malediven' } },
 ];
 const destinationById = new Map(destinations.map((d) => [d.id, d]));
 export function destinationFor(idValue: string): Destination | undefined { return destinationById.get(idValue); }
@@ -227,6 +243,10 @@ export type Suggestion = {
   inSeason: boolean;
   withinBudget: boolean | null;
   styleMatch: boolean;
+  /** Among the destinations Italian couples choose most (Veratour 2025-2026 bookings, Matrimonio.com report). */
+  popular: boolean;
+  /** Listed by tour operators among the favourites for this departure month. */
+  topForMonth: boolean;
   score: number;
 };
 
@@ -246,7 +266,11 @@ export function suggestDestinations(plan: Pick<HoneymoonPlan, 'budget' | 'days' 
     const inSeason = month === null ? true : destination.bestMonths.includes(month);
     const withinBudget = plan.budget === null || plan.budget <= 0 ? null : estimate <= plan.budget * 1.05;
     const styleMatch = destination.styles.includes(plan.style);
+    const popular = (destination.popularity ?? 0) >= 2;
+    const topForMonth = month !== null && (destination.topMonths ?? []).includes(month);
     let score = 0;
+    score += [0, 0.5, 1, 1.5][destination.popularity ?? 0];
+    if (topForMonth) score += 1.5;
     if (inSeason) score += 3;
     if (withinBudget === true) score += 3;
     if (withinBudget === false) score -= plan.budget !== null && estimate > plan.budget * 1.4 ? 4 : 2;
@@ -254,7 +278,7 @@ export function suggestDestinations(plan: Pick<HoneymoonPlan, 'budget' | 'days' 
     if (plan.days < 8 && destination.flightHours > 9) score -= 2;
     if (plan.days >= 14 && destination.flightHours > 9) score += 1;
     if (withinBudget === true && plan.budget) score += Math.min(1, estimate / plan.budget);
-    return { destination, estimate, inSeason, withinBudget, styleMatch, score };
+    return { destination, estimate, inSeason, withinBudget, styleMatch, popular, topForMonth, score };
   }).sort((a, b) => b.score - a.score || a.estimate - b.estimate).slice(0, limit);
 }
 

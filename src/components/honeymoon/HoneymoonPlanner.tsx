@@ -250,7 +250,7 @@ export default function HoneymoonPlanner() {
           <h2 className="text-xl font-semibold">{c.ideas.title}</h2>
           <p className="mt-1 text-sm text-muted-fg">{c.ideas.intro}</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {suggestions.map(({ destination: d, estimate, inSeason, withinBudget, styleMatch }) => {
+            {suggestions.map(({ destination: d, estimate, inSeason, withinBudget, styleMatch, popular, topForMonth }) => {
               const added = plan.destinationIds.includes(d.id);
               return (
                 <li key={d.id} className="flex flex-col rounded-xl border border-border p-4">
@@ -261,6 +261,8 @@ export default function HoneymoonPlanner() {
                     <span className={`rounded-full px-2 py-1 ${inSeason ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>{inSeason ? c.ideas.inSeason : c.ideas.offSeason}</span>
                     {withinBudget !== null && <span className={`rounded-full px-2 py-1 ${withinBudget ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"}`}>{withinBudget ? c.ideas.within : c.ideas.above}</span>}
                     {styleMatch && <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{c.ideas.style}</span>}
+                    {popular && <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-900">{c.ideas.popular}</span>}
+                    {topForMonth && <span className="rounded-full bg-violet-100 px-2 py-1 text-violet-900">{c.ideas.topForMonth}</span>}
                   </div>
                   <button type="button" disabled={added} onClick={() => addDestination(d.id)} className="mt-3 min-h-11 self-start rounded-full border border-border px-4 text-sm font-medium disabled:opacity-60">
                     {added ? <><CheckCircle2 className="mr-1 inline" size={16} aria-hidden />{c.ideas.added}</> : <><Plus className="mr-1 inline" size={16} aria-hidden />{c.ideas.add}</>}
@@ -270,6 +272,7 @@ export default function HoneymoonPlanner() {
             })}
           </ul>
           <p className="mt-4 text-xs text-muted-fg">{c.ideas.disclaimer}</p>
+          <p className="mt-1 text-xs text-muted-fg">{c.ideas.sources}</p>
         </AppCard>
       )}
 

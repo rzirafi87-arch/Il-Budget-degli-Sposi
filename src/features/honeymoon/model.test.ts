@@ -88,3 +88,12 @@ it('has every text in the five languages', () => {
   }
   for (const d of destinations) for (const name of Object.values(d.names)) expect(name).toBeTruthy();
 });
+
+it('favours the destinations Italian couples pick most for the departure month', () => {
+  const april = suggestDestinations({ ...plan(), departure: '2027-04-20', budget: 9000, days: 14, style: 'balanced' });
+  expect(april.slice(0, 3).map((s) => s.destination.id)).toEqual(expect.arrayContaining(['usa', 'usa-caribbean']));
+  expect(april.find((s) => s.destination.id === 'usa')).toMatchObject({ popular: true, topForMonth: true });
+  const october = suggestDestinations({ ...plan(), departure: '2027-10-10', budget: 9000, days: 14, style: 'balanced' });
+  expect(october.map((s) => s.destination.id)).toContain('japan');
+  for (const d of destinations) for (const m of d.topMonths ?? []) expect(m >= 1 && m <= 12).toBe(true);
+});
