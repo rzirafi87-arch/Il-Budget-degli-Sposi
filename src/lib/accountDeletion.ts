@@ -1,5 +1,6 @@
 import { cleanupEventDocuments } from "@/lib/eventDocumentCleanup";
 import { cleanupEventPhotos } from "@/lib/eventPhotoCleanup";
+import { cleanupShowcasePhotos } from "@/lib/catalogShowcase";
 import { getServiceClient } from "@/lib/supabaseServer";
 
 export type AccountDeletionResult = "deleted" | "shared_event" | "pending";
@@ -39,6 +40,9 @@ export async function deleteAccountData(userId: string): Promise<AccountDeletion
     const detached = await db.from(table).update({ submitted_by: null }).eq("submitted_by", userId);
     if (detached.error && !missingTable(detached.error.code)) return "pending";
   }
+
+  // Carousel photos of a supplier's listings: rows and files.
+  if (!await cleanupShowcasePhotos(userId)) return "pending";
 
   const { error } = await db.auth.admin.deleteUser(userId);
   if (error && error.status !== 404) return "pending";
