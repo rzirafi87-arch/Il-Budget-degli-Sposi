@@ -17,7 +17,7 @@ export type OwnedEventSummary = {
   locale: string | null;
   country: string | null;
   capability: EventTypeCapability;
-  accessRole: "owner" | "partner" | "legacy";
+  accessRole: "owner" | "partner" | "organizer" | "legacy";
 };
 
 export type CurrentEventContext = OwnedEventSummary & {
@@ -85,7 +85,7 @@ export async function listOwnedEvents(userId: string): Promise<OwnedEventSummary
 
   const memberRows = (memberships || []) as unknown as Array<{
     event_id: string;
-    role: "owner" | "partner";
+    role: "owner" | "partner" | "organizer";
     status: "active" | "revoked" | "left";
     event: EventRow | EventRow[] | null;
   }>;
