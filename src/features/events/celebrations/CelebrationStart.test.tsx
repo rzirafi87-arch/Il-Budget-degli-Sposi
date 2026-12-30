@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import CelebrationStart from './CelebrationStart';
+import { getCelebrationCopy } from './copy';
+import type { CelebrationType } from './model';
+const pick = (type: CelebrationType, scenario: string) => fireEvent.click(screen.getByRole('checkbox', { name: (getCelebrationCopy('it', type) as unknown as Record<string, string>)[scenario] }));
 const mockSession = jest.fn(), mockReplace = jest.fn(), mockRefresh = jest.fn();
 jest.mock('next/navigation', () => ({ useRouter: () => ({ replace: mockReplace, refresh: mockRefresh }) }));
 jest.mock('@/lib/supabaseBrowser', () => ({ getBrowserClient: () => ({ auth: { getSession: mockSession } }) }));
@@ -68,7 +71,7 @@ it.each(['bachelor-party', 'bachelorette-party'] as const)('creates %s for frien
   expect(screen.getByRole('option', { name: 'Organizzo come amico, testimone o futuro coniuge' })).toBeInTheDocument();
   expect(screen.getByRole('option', { name: 'Sono uno dei futuri sposi e festeggio' })).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Chi organizza?'), { target: { value: 'organizer' } });
-  fireEvent.change(screen.getByLabelText('Che programma preferite?'), { target: { value: 'weekend' } });
+  pick(initialType, 'weekend');
   fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
   expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ eventType: initialType, role: 'organizer', scenario: 'weekend', age: null });
@@ -77,9 +80,24 @@ it.each([['graduation', 'dinner'], ['communion', 'restaurant'], ['confirmation',
   render(<CelebrationStart locale="it" initialType={initialType} />);
   if (initialType === 'communion') expect(screen.getByLabelText('Chi organizza?')).toHaveValue('organizer');
   fireEvent.change(screen.getByLabelText('Chi organizza?'), { target: { value: 'organizer' } });
-  fireEvent.change(screen.getByRole('combobox', { name: 'Come vuoi organizzare la giornata?' }), { target: { value: scenario } });
+  pick(initialType, scenario);
   fireEvent.change(screen.getByRole('textbox', { name: /Nome di chi/ }), { target: { value: 'Sofia' } });
   fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
   expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ eventType: initialType, role: 'organizer', scenario, age: null, celebrantName: 'Sofia' });
+});
+it('creates a graduation with several ways of celebrating', async () => {
+  render(<CelebrationStart locale="it" initialType="graduation" />);
+  pick('graduation', 'toast'); pick('graduation', 'dinner'); pick('graduation', 'hall');
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  expect(JSON.parse(mockFetch.mock.calls[0][1].body).plan).toMatchObject({ scenario: 'toast', moreScenarios: ['dinner', 'hall'] });
+});
+it('leaves the extra ways out when only one is chosen', async () => {
+  render(<CelebrationStart locale="it" initialType="graduation" />);
+  pick('graduation', 'dinner');
+  fireEvent.click(screen.getByRole('button', { name: 'Crea la festa' }));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalled());
+  const plan = JSON.parse(mockFetch.mock.calls[0][1].body).plan;
+  expect(plan.scenario).toBe('dinner'); expect(plan).not.toHaveProperty('moreScenarios');
 });

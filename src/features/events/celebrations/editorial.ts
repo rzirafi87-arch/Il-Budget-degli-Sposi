@@ -36,12 +36,13 @@ export function isKnownTaskId(type: CelebrationType, id: string): boolean {
   if ((legacyTaskIds as readonly string[]).includes(id)) return true;
   return editorialPlanFor(type)?.tasks.some(t => t.id === id) ?? false;
 }
-export function editorialTasksFor(type: CelebrationType, scenario: CelebrationPlan['scenario']): EditorialTask[] | null {
+export function editorialTasksFor(type: CelebrationType, scenario: CelebrationPlan['scenario'], moreScenarios: readonly CelebrationPlan['scenario'][] = []): EditorialTask[] | null {
   const plan = editorialPlanFor(type);
   if (!plan) return null;
-  const key = scenario === 'undecided' ? null : plan.scenarioMap[scenario] ?? null;
-  // Scenario-specific tasks show once that scenario is chosen; with no choice they stay visible as optional.
-  return plan.tasks.filter(t => !t.scenarios || key === null || t.scenarios.includes(key));
+  const keys = (scenario === 'undecided' ? [] : [scenario, ...moreScenarios])
+    .map(value => plan.scenarioMap[value]).filter((value): value is NonNullable<typeof value> => Boolean(value));
+  // Scenario-specific tasks show once one of their scenarios is chosen; with no choice they stay visible as optional.
+  return plan.tasks.filter(t => !t.scenarios || keys.length === 0 || t.scenarios.some(key => keys.includes(key)));
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
