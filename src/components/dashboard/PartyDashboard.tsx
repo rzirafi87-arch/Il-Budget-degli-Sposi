@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import ExampleBudget from "@/features/events/celebrations/ExampleBudget";
+import BudgetIdeas from "@/features/events/celebrations/BudgetIdeas";
 import Link from "next/link";
 import {partyText} from "@/features/events/eighteenth/copy";
 import PartyPayment from "@/features/events/eighteenth/PartyPayment";
@@ -77,6 +78,7 @@ export default function PartyDashboard({ token, country = null }: { token: strin
       <nav className="grid gap-2">{["invitati", "location", "fornitori", "timeline"].map(path =>
         <Link key={path} onClick={e=>{if((detailsDirty||paymentDirty||amount)&&!window.confirm(tx("Hai modifiche non salvate. Vuoi lasciarle?")))e.preventDefault();}} className="underline" href={`/${locale}/${path}`}>{t("links." + path)}</Link>)}</nav>
       <ExampleBudget eventType="eighteenth" country={country} locale={locale} className="" />
+      <BudgetIdeas eventType="eighteenth" country={country} locale={locale} />
       <dl>{Object.entries({budget: party.total_budget, paid, remaining: party.total_budget - paid, quotes}).map(([key, value]) =>
         <div className="flex flex-wrap justify-between gap-2" key={key}><dt>{t(key)}</dt><dd>{money.format(value)}</dd></div>)}</dl>
       <form className="grid gap-3" onSubmit={e => {
