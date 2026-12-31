@@ -2133,7 +2133,7 @@
     "auth": {
       "title": "Sign in or register",
       "confirmationTitle": "Confirm your email",
-      "confirmationBody": "We sent you a confirmation link. Open it to activate your account.",
+      "confirmationBody": "We sent you a confirmation link. Open it to activate your account. If this address was already registered, you will get a link to choose a new password instead. Check your spam folder too.",
       "resend": "Resend confirmation email",
       "backToLogin": "Back to sign in",
       "eventType": "Event type",
@@ -2153,7 +2153,7 @@
       },
       "errors": {
         "emailNotConfirmed": "Confirm your email address first.",
-        "invalidCredentials": "Incorrect email or password.",
+        "invalidCredentials": "Incorrect email or password. If you don’t remember your password, use “Forgot password?”.",
         "passwordTooShort": "The password must contain at least 10 characters.",
         "invalidOrExpiredLink": "The link is invalid or has expired. Request a new one.",
         "rateLimited": "Too many attempts. Wait and try again.",

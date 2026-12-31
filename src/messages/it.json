@@ -2127,7 +2127,7 @@
     "auth": {
       "title": "Accedi o registrati",
       "confirmationTitle": "Conferma la tua email",
-      "confirmationBody": "Abbiamo inviato un link di conferma. Aprilo per attivare l’account.",
+      "confirmationBody": "Abbiamo inviato un link di conferma. Aprilo per attivare l’account. Se con questo indirizzo eri già registrato, riceverai invece un link per scegliere una nuova password. Controlla anche la cartella spam.",
       "resend": "Invia di nuovo l’email di conferma",
       "backToLogin": "Torna al login",
       "eventType": "Tipo di evento",
@@ -2147,7 +2147,7 @@
       },
       "errors": {
         "emailNotConfirmed": "Devi prima confermare il tuo indirizzo email.",
-        "invalidCredentials": "Email o password non corretti.",
+        "invalidCredentials": "Email o password non corretti. Se non ricordi la password, usa «Password dimenticata?».",
         "passwordTooShort": "La password deve contenere almeno 10 caratteri.",
         "invalidOrExpiredLink": "Il link non è valido o è scaduto. Richiedine uno nuovo.",
         "rateLimited": "Hai effettuato troppi tentativi. Attendi e riprova.",

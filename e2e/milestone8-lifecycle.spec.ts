@@ -241,7 +241,7 @@ test.describe("[M8] isolated authenticated lifecycle", () => {
       );
       await page.getByRole("button", { name: /accedi/i }).click();
       expect((await oldPasswordResponse).status()).toBe(400);
-      await expect(page.getByText("Email o password non corretti.", { exact: true })).toBeVisible();
+      await expect(page.getByText(/^Email o password non corretti\. Se non ricordi la password/)).toBeVisible();
       await page.getByLabel("Password", { exact: true }).fill(nextPassword);
       const tokenResponse = page.waitForResponse(response =>
         response.request().method() === "POST"

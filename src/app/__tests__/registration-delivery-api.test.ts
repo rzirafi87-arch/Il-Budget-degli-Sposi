@@ -8,6 +8,8 @@ jest.mock("@/lib/mailer", () => ({
   siteUrl: () => "https://app.example.test",
   confirmationSubject: () => "Confirm account",
   confirmationTemplate: (link: string) => `<a href="${link}">confirm</a>`,
+  accountExistsSubject: () => "Account exists",
+  accountExistsTemplate: (link: string) => `<a href="${link}">reset</a>`,
   sendMail: (...args: unknown[]) => mockSendMail(...args),
 }));
 jest.mock("@/lib/publicId", () => ({ generatePublicId: () => "request-public-id" }));
@@ -76,16 +78,18 @@ function createHarness(options: {
     auth: {
       admin: {
         generateLink: jest.fn(async (input: {
+          type: string;
           email: string;
           options?: { data?: Record<string, unknown> };
         }) => {
           const existing = [...users.values()].find(user => user.email === input.email);
-          if (existing) {
-            return {
-              data: { user: existing, properties: { action_link: "https://auth.example.test/existing-secret", hashed_token: "existing-hash" } },
-              error: null,
-            };
+          if (input.type === "recovery") {
+            return existing
+              ? { data: { user: existing, properties: { action_link: "https://auth.example.test/recovery-secret", hashed_token: "recovery-hash" } }, error: null }
+              : { data: { user: null, properties: null }, error: { code: "user_not_found" } };
           }
+          // Like Supabase: a signup link for a registered address fails with 422 email_exists.
+          if (existing) return { data: { user: null, properties: null }, error: { code: "email_exists" } };
           const user: User = {
             id: "new-owner",
             email: input.email,
@@ -221,7 +225,24 @@ describe("registration delivery compensation", () => {
     expect(harness.users.has(harness.preexistingId)).toBe(true);
     expect(harness.deleteUser).not.toHaveBeenCalled();
     expect(harness.events.size).toBe(0);
-    expect(mockSendMail).not.toHaveBeenCalled();
+    // The owner of the address gets a way back in, never a signup link.
+    expect(mockSendMail).toHaveBeenCalledTimes(1);
+    expect(mockSendMail.mock.calls[0]?.[0]).toBe("qa@example.com");
+    expect(mockSendMail.mock.calls[0]?.[1]).toBe("Account exists");
+    expect(mockSendMail.mock.calls[0]?.[2]).toContain(
+      "https://app.example.test/it/reset-password?token_hash=recovery-hash&type=recovery",
+    );
+    expect(mockSendMail.mock.calls[0]?.[2]).not.toContain("recovery-secret");
+  });
+
+  it("answers the same way for a registered address even when the notice cannot be delivered", async () => {
+    const harness = createHarness({ preexistingUser: true });
+    mockGetServiceClient.mockReturnValue(harness.db);
+    mockSendMail.mockRejectedValueOnce(new Error("provider failure"));
+    const response = await register();
+    expect(response.status).toBe(202);
+    expect(await response.json()).toEqual({ ok: true, code: "REGISTRATION_PENDING", confirmationRequired: true });
+    expect(harness.deleteUser).not.toHaveBeenCalled();
   });
 
   it("does not touch a pre-existing event when new event creation fails", async () => {
@@ -256,7 +277,9 @@ describe("registration delivery compensation", () => {
     expect([first.status, second.status].sort()).toEqual([200, 202]);
     expect(harness.users.size).toBe(1);
     expect(harness.events.size).toBe(1);
-    expect(mockSendMail).toHaveBeenCalledTimes(1);
+    // One confirmation for the new account; the losing submit only gets the
+    // "account exists" notice for the same address.
+    expect(mockSendMail.mock.calls.map(call => call[1]).sort()).toEqual(["Account exists", "Confirm account"]);
   });
 
   it("raises a stable alarm when verified compensation cannot finish", async () => {

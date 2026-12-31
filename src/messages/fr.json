@@ -2684,7 +2684,7 @@
     "auth": {
       "title": "Se connecter ou s’inscrire",
       "confirmationTitle": "Confirmez votre e-mail",
-      "confirmationBody": "Nous vous avons envoyé un lien de confirmation. Ouvrez-le pour activer votre compte.",
+      "confirmationBody": "Nous vous avons envoyé un lien de confirmation. Ouvrez-le pour activer votre compte. Si cette adresse était déjà inscrite, vous recevrez à la place un lien pour choisir un nouveau mot de passe. Vérifiez aussi vos spams.",
       "resend": "Renvoyer l’e-mail de confirmation",
       "backToLogin": "Retour à la connexion",
       "eventType": "Type d’événement",
@@ -2704,7 +2704,7 @@
       },
       "errors": {
         "emailNotConfirmed": "Confirmez d’abord votre adresse e-mail.",
-        "invalidCredentials": "E-mail ou mot de passe incorrect.",
+        "invalidCredentials": "E-mail ou mot de passe incorrect. Si vous avez oublié votre mot de passe, utilisez « Mot de passe oublié ? ».",
         "passwordTooShort": "Le mot de passe doit contenir au moins 10 caractères.",
         "invalidOrExpiredLink": "Le lien est invalide ou a expiré. Demandez-en un nouveau.",
         "rateLimited": "Trop de tentatives. Patientez puis réessayez.",

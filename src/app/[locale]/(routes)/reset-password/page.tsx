@@ -14,6 +14,18 @@ export default function ResetPasswordPage() {
     setError(null);
     setMessage(null);
     const supabase = getBrowserClient();
+    // The emailed link carries a one-time recovery token: use it only now, on
+    // submit, so that opening the link (or a mail scanner) does not spend it.
+    const tokenHash = new URLSearchParams(window.location.search).get("token_hash");
+    if (tokenHash) {
+      const verified = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+      if (verified.error) {
+        setBusy(false);
+        setError(t(`errors.${authErrorKey(verified.error.message)}`));
+        return;
+      }
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     const { data } = await supabase.auth.getSession();
     const result = await supabase.auth.updateUser({ password });
     if (result.error) {
