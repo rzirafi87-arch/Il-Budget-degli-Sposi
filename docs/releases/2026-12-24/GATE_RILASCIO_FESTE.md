@@ -1,6 +1,6 @@
 # Gate di rilascio delle feste (24 dicembre 2026)
 
-Stato: **verifica in ambiente isolato. Non rilasciato.** Nessun merge su main, nessuna modifica a Production, al QA condiviso o al database dell'anteprima. Costo zero.
+Stato: **rilasciato il 24 dicembre 2026** su richiesta del proprietario ("Pubblica le varie feste e gli eventi", dopo aver letto dei 9 aggiornamenti al database). Costo zero.
 
 ## Cosa è stato verificato
 - Branch `claude/feste-main-integration` = main attuale (e9a6962) + feste (#100, #101, #106). PR #107, bozza, da non unire senza il sì esplicito del proprietario.
@@ -44,4 +44,15 @@ La CI isolata prova questa procedura a ogni esecuzione: dopo i test nel browser 
 4. **Pubblicazione delle feste**: richiede in più una decisione su quando togliere il controllo di Production. Non fa parte di questo merge.
 
 ## Evidenze
-Da completare con SHA, run e deployment finali.
+- PR #107 unita: main = b8c1f41 (testa del branch bcab902).
+- CI su bcab902, tutte verdi: Celebrations isolated 51571302191 (ritorno indietro con 1 evento, 1 spesa, 1 invitato, 1 utente: conteggi invariati, schema identico, seconda esecuzione ok), CI 51571302387, Playwright i18n 51571302198, Production smoke 51571302166, Release checkpoint 51571302233, Database Rebuild 51571302171, Branch 53 51571302231, Branch 54 51571302238.
+- Production prima del merge: 60 migrazioni (ultima 20261123131956); 16 utenti, 27 eventi, 764 spese, 0 invitati; impronta schema 8d23267e (2.974 righe, `scripts/rollback/schema-fingerprint.sql`).
+- Production dopo il merge: 69 migrazioni, le 9 attese; conteggi e impronte di utenti, eventi e spese identici; funzioni del workspace uguali ai file (read da22df6c, mutate 66b57e87).
+- Deploy del merge con feste spente: dpl_7iFmtEACBmdmi6Vg1W93vrcd8qiD, `/it/anteprima/feste` = 404.
+- Accensione: variabili Production `CELEBRATIONS_PUBLIC=1` e `NEXT_PUBLIC_EIGHTEENTH_PREVIEW=1`, nuovo deploy dpl_AhfUoFrvitVgCJjpcQjmCxkm9f64 su il-budget-degli-sposi.vercel.app. `/it/anteprima/feste` = 200, API workspace senza accesso = 401, home = 200.
+- Ritorno indietro del codice: dpl_6L8YLW5GeQt7piBp3apGorgGuTsQ (e9a6962). Per spegnere solo le feste: togliere `CELEBRATIONS_PUBLIC` e rifare il deploy.
+
+## Limiti
+- Il percorso con accesso (creazione di una festa con un account vero) non è stato provato su Production da qui, per non creare account o dati nel database reale. È provato in CI e nell'anteprima.
+- Safari e iOS non certificati. L'indirizzo resta `/anteprima/feste`.
+- Il dominio ilbudgetdeglisposi.it non esiste: nel codice compare negli indirizzi email di privacy e contatti, in package.json e come riserva del Breadcrumb. Va deciso quali indirizzi email usare.
