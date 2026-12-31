@@ -2684,7 +2684,7 @@
     "auth": {
       "title": "Inicia sesión o regístrate",
       "confirmationTitle": "Confirma tu correo",
-      "confirmationBody": "Te hemos enviado un enlace de confirmación. Ábrelo para activar tu cuenta.",
+      "confirmationBody": "Te hemos enviado un enlace de confirmación. Ábrelo para activar tu cuenta. Si ya estabas registrado con esta dirección, recibirás en su lugar un enlace para elegir una nueva contraseña. Revisa también la carpeta de spam.",
       "resend": "Reenviar correo de confirmación",
       "backToLogin": "Volver al acceso",
       "eventType": "Tipo de evento",
@@ -2704,7 +2704,7 @@
       },
       "errors": {
         "emailNotConfirmed": "Primero confirma tu dirección de correo.",
-        "invalidCredentials": "Correo o contraseña incorrectos.",
+        "invalidCredentials": "Correo o contraseña incorrectos. Si no recuerdas la contraseña, usa «¿Olvidaste la contraseña?».",
         "passwordTooShort": "La contraseña debe tener al menos 10 caracteres.",
         "invalidOrExpiredLink": "El enlace no es válido o ha caducado. Solicita uno nuevo.",
         "rateLimited": "Demasiados intentos. Espera y vuelve a intentarlo.",

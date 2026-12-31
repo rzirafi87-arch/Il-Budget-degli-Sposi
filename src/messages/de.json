@@ -2684,7 +2684,7 @@
     "auth": {
       "title": "Anmelden oder registrieren",
       "confirmationTitle": "E-Mail bestätigen",
-      "confirmationBody": "Wir haben dir einen Bestätigungslink gesendet. Öffne ihn, um dein Konto zu aktivieren.",
+      "confirmationBody": "Wir haben dir einen Bestätigungslink gesendet. Öffne ihn, um dein Konto zu aktivieren. Wenn diese Adresse schon registriert war, bekommst du stattdessen einen Link, um ein neues Passwort zu wählen. Sieh auch im Spam-Ordner nach.",
       "resend": "Bestätigungs-E-Mail erneut senden",
       "backToLogin": "Zurück zur Anmeldung",
       "eventType": "Veranstaltungsart",
@@ -2704,7 +2704,7 @@
       },
       "errors": {
         "emailNotConfirmed": "Bestätige zuerst deine E-Mail-Adresse.",
-        "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+        "invalidCredentials": "E-Mail oder Passwort ist falsch. Wenn du dein Passwort vergessen hast, nutze „Passwort vergessen?“.",
         "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen enthalten.",
         "invalidOrExpiredLink": "Der Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
         "rateLimited": "Zu viele Versuche. Warte und versuche es erneut.",

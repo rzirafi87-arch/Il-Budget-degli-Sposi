@@ -1,4 +1,4 @@
-import { confirmationSubject, confirmationTemplate, sendMail, siteUrl, type EmailLocale } from "@/lib/mailer";
+import { accountExistsSubject, accountExistsTemplate, confirmationSubject, confirmationTemplate, sendMail, siteUrl, type EmailLocale } from "@/lib/mailer";
 import { checkAuthRateLimit } from "@/lib/authRateLimit";
 import { rateLimitResponse } from "@/lib/publicApiGuard";
 import { getServiceClient } from "@/lib/supabaseServer";
@@ -10,6 +10,7 @@ import { safeInternalPath } from "@/lib/auth";
 import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
 import { isPlannerCreationPath } from "@/lib/eventDestination";
 import { randomUUID } from "node:crypto";
+import { createRecoveryUrl } from "@/lib/recoveryLink";
 export const runtime = "nodejs";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -190,6 +191,15 @@ export async function POST(req: NextRequest) {
     });
     if (createErr || !ownerRes.user || !ownerRes.properties?.hashed_token) {
       console.error("REGISTER create owner error code:", createErr?.code || "missing_signup_link");
+      if (createErr?.code === "email_exists") {
+        // Same answer as a new sign-up, so the page reveals nothing about which
+        // addresses exist; the owner of the address gets a way back in by email.
+        const link = await createRecoveryUrl(db, primaryEmail, siteUrl(req), locale).catch(() => null);
+        if (link) {
+          await sendMail(primaryEmail, accountExistsSubject(locale), accountExistsTemplate(link, locale))
+            .catch(() => console.error("REGISTER existing account notice not delivered"));
+        }
+      }
       return NextResponse.json(
         { ok: true, code: "REGISTRATION_PENDING", confirmationRequired: true },
         { status: 202 },
