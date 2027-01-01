@@ -55,11 +55,11 @@ it.each([
   expect(window.localStorage.getItem("eventType")).toBeNull();
 });
 
-it("leaves no published event type coming soon except the 18th without its flag", async () => {
+it("leaves no published event type coming soon, the 18th included (it opens the celebration planner)", async () => {
   renderPage(true);
   await screen.findByText("events.wedding");
   const soon = screen.getAllByRole("button").filter(button => /coming soon/i.test(button.textContent || ""));
-  expect(soon.map(button => button.textContent)).toEqual([expect.stringContaining("events.eighteenth")]);
+  expect(soon.map(button => button.textContent)).toEqual([]);
 });
 
 it("keeps the planners closed when the celebrations are not published", async () => {
