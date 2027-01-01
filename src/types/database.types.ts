@@ -2736,8 +2736,6 @@ export type Database = {
           payment_provider: string | null
           starts_at: string | null
           status: string | null
-          stripe_customer_id: string | null
-          stripe_subscription_id: string | null
           supplier_id: string | null
           tier: string
           updated_at: string | null
@@ -2755,8 +2753,6 @@ export type Database = {
           payment_provider?: string | null
           starts_at?: string | null
           status?: string | null
-          stripe_customer_id?: string | null
-          stripe_subscription_id?: string | null
           supplier_id?: string | null
           tier: string
           updated_at?: string | null
@@ -2774,8 +2770,6 @@ export type Database = {
           payment_provider?: string | null
           starts_at?: string | null
           status?: string | null
-          stripe_customer_id?: string | null
-          stripe_subscription_id?: string | null
           supplier_id?: string | null
           tier?: string
           updated_at?: string | null
