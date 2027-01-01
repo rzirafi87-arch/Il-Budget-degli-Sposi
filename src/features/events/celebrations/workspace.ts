@@ -8,6 +8,8 @@ export type Share = 'common' | 'family_a' | 'family_b';
 /** `rsvp` is the party or meal; `ceremonyRsvp` the celebration itself (ceremony events only). */
 export type Guest = { id: string; name: string; rsvp: Reply; notes: string; ceremonyRsvp: Reply; menu: Menu };
 export type Contact = { id: string; kind: 'supplier' | 'location'; name: string; address: string; phone: string; email: string; quote: number | null; selected: boolean; private: boolean; catalogId?: string };
+/** Currencies the celebration budget can store (mutate_celebration_workspace): one for every country the app offers. */
+export const storableCurrencies = ['EUR', 'GBP', 'USD', 'MXN', 'JPY', 'CNY', 'INR', 'AED', 'BRL'] as const;
 export type Workspace = { eventId: string; eventType: CelebrationType; revision: number; totalBudget: number; currency: string; expenses: Expense[]; guests: Guest[]; contacts: Contact[]; country?: string | null };
 export type Command =
   | { kind: 'budget'; totalBudget: number; currency: string }
@@ -33,7 +35,7 @@ export function parseWorkspaceRequest(value: unknown): { eventId: string; reques
   };
   if (typeof c.kind !== 'string' || !Object.hasOwn(fields, c.kind) || Object.keys(c).sort().join(',') !== [...fields[c.kind]].sort().join(',')) return null;
   switch (c.kind) {
-    case 'budget': if (!money(c.totalBudget) || typeof c.currency !== 'string' || !['EUR', 'GBP', 'USD', 'MXN', 'JPY', 'CNY', 'INR'].includes(c.currency)) return null; break;
+    case 'budget': if (!money(c.totalBudget) || typeof c.currency !== 'string' || !(storableCurrencies as readonly string[]).includes(c.currency)) return null; break;
     case 'expense': if (!uuid(c.id) || !text(c.category, 120, true) || !text(c.subcategory, 120, true) || !text(c.description, 200, true) || !text(c.supplier, 200) || !money(c.amount) || !['quote', 'committed'].includes(c.stage as string) || (c.savedSupplierId !== null && !uuid(c.savedSupplierId)) || !['common', 'family_a', 'family_b'].includes(c.share as string)) return null; break;
     case 'payment': if (!uuid(c.id) || !uuid(c.expenseId) || !money(c.amount) || !c.amount || typeof c.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(c.date) || c.date < '1900-01-01' || c.date > '2200-12-31' || !validDate(c.date) || !text(c.note, 500)) return null; break;
     case 'guest': if (!uuid(c.id) || !text(c.name, 200, true) || !['pending', 'yes', 'no'].includes(c.rsvp as string) || !text(c.notes, 1000) || !['pending', 'yes', 'no'].includes(c.ceremonyRsvp as string) || !['pending', 'adult', 'child', 'none'].includes(c.menu as string)) return null; break;

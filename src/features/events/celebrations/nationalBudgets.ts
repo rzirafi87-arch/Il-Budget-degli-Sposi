@@ -87,5 +87,4 @@ export function exampleBudget(type: ExampleEventType, country: string | null | u
   const rows = Object.entries(shape.split).filter(([, pct]) => pct > 0).map(([category, pct]) => ({ category, amount: roundNice(total * pct / 100) }));
   return { country: key, currency, guests: shape.guests, total, low: roundNice(total * 0.6), high: roundNice(total * 1.6), rows };
 }
-/** Currencies the celebration budget can store today (mutate_celebration_workspace). */
-export const storableCurrencies = ['EUR', 'GBP', 'USD', 'MXN', 'JPY', 'CNY', 'INR'] as const;
+export { storableCurrencies } from './workspace';

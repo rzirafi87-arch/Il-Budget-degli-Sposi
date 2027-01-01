@@ -46,6 +46,8 @@ export default function SpesePage() {
   // Inside Contabilità the budget overview with the event photo is already at the top.
   const embedded = usePathname()?.includes("/contabilita") ?? false;
   const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -87,6 +89,7 @@ export default function SpesePage() {
       const j = await r.json();
 
       setExpenses(j.expenses || []);
+      if (typeof j.currency === "string") setCurrency(j.currency);
     } catch (err) {
       console.error("Errore caricamento:", err);
       setExpenses([]);
@@ -372,6 +375,7 @@ export default function SpesePage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
