@@ -11,6 +11,9 @@
  * - club-night: link to the bookings page on the venue's own website (no payments in the app);
  * - organised events (concert, fair, re-enactment, municipal event, food festival): income, the days
  *   of a multi-day event with opening hours, and volunteers with the days of their shifts;
+ * - gifts and group gift (any celebration): a private gift list and a collection (colletta) with
+ *   each contributor's share (no payments in the app). Shown on every private party (not on
+ *   public or company events), started on the baby shower and the retirement.
  * - split (any celebration): shared expenses between friends, who paid and who owes whom
  *   (split.ts; no payments in the app). Shown on trips and pre-wedding parties, and wherever the
  *   plan is organised by someone other than the celebrant (role "organizer").
@@ -20,6 +23,7 @@
 import type { CelebrationPlan, CelebrationType } from './model';
 import type { Expense } from './workspace';
 import { validSplit, type Split } from './split';
+import { organizedEventTypes } from './organizedEventsCopy';
 
 export type Family = 'family_a' | 'family_b';
 export type Proclamation = { date: string | null; time: string; place: string };
@@ -68,6 +72,13 @@ export const splitAlwaysTypes: readonly CelebrationType[] = ['friends-trip', 'ba
 export function showsSplit(plan: Pick<CelebrationPlan, 'eventType' | 'role' | 'details'>): boolean {
   return splitAlwaysTypes.includes(plan.eventType) || plan.role === 'organizer' || !!plan.details?.split;
 }
+/** Gift list and collection: allowed on every celebration, shown on private parties. */
+export const giftKeys = ['gifts', 'groupGift', 'contributions'] as const;
+const noGiftTypes: readonly CelebrationType[] = [...organizedEventTypes, 'corporate', 'charity-gala'];
+export function showsGifts(plan: Pick<CelebrationPlan, 'eventType' | 'details'>): boolean {
+  const d = plan.details;
+  return !noGiftTypes.includes(plan.eventType) || !!(d?.gifts?.length || d?.contributions?.length || d?.groupGift);
+}
 export const LIST_LIMIT = 100;
 
 const plain = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object' && !Array.isArray(x) && [Object.prototype, null].includes(Object.getPrototypeOf(x));
@@ -95,7 +106,7 @@ function list(x: unknown, keys: string[], item: (v: Record<string, unknown>) => 
 /** Validates details for an event type; returns a deep copy or null. */
 export function parseDetails(type: CelebrationType, value: unknown): CelebrationDetails | null {
   if (!plain(value)) return null;
-  const allowed: readonly string[] = [...(detailKeys[type] ?? []), 'split'];
+  const allowed: readonly string[] = [...(detailKeys[type] ?? []), 'split', ...giftKeys];
   if (Object.keys(value).some(k => !allowed.includes(k))) return null;
   const v = value as Record<string, unknown>;
   if ('proclamation' in v) { const p = v.proclamation; if (!plain(p) || !exact(p, ['date', 'time', 'place']) || (p.date !== null && !validDay(p.date)) || !time(p.time) || !text(p.place, 200)) return null; }
