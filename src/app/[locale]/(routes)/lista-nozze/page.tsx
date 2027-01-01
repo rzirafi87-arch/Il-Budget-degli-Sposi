@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import PageInfoNote from "@/components/PageInfoNote";
+import GiftCollection, { type GiftContribution } from "@/components/giftList/GiftCollection";
+import { normalizeEventType } from "@/lib/eventTypeCapabilities";
 import { formatCurrency } from "@/lib/locale";
 import { canonicalGiftType, GIFT_TYPES } from "@/lib/giftTypes";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
@@ -20,12 +22,18 @@ type GiftItem = {
   notes?: string;
 };
 
+/** Events that plan gifts on this page; the other parties keep their list and collection in their own page. */
+const GIFT_LIST_EVENTS = new Set(["wedding", "baptism", "eighteenth"]);
+
 export default function ListaNozzePage() {
   const locale = useLocale();
   const t = useTranslations("milestone9.giftList");
   const supabase = getBrowserClient();
-  const eventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
+  const [eventType, setEventType] = useState(() => normalizeEventType(typeof window !== "undefined" ? localStorage.getItem("eventType") : null));
   const isWedding = eventType === "wedding";
+  const enabled = GIFT_LIST_EVENTS.has(eventType);
+  const defaultType = isWedding ? "honeymoon" : "other";
+  const [contributions, setContributions] = useState<GiftContribution[]>([]);
   const [items, setItems] = useState<GiftItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -33,7 +41,7 @@ export default function ListaNozzePage() {
   const [message, setMessage] = useState<string | null>(null);
 
   const [newItem, setNewItem] = useState<GiftItem>({
-    type: "honeymoon",
+    type: defaultType,
     name: "",
     description: "",
     price: undefined,
@@ -62,6 +70,13 @@ export default function ListaNozzePage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "GIFT_LIST_READ_FAILED");
       setItems(json.items || []);
+      if (typeof json.eventType === "string") {
+        const type = normalizeEventType(json.eventType);
+        setEventType(type);
+        setNewItem((current) => current.name || editingId ? current : { ...current, type: type === "wedding" ? "honeymoon" : "other" });
+      }
+      const shares = await fetch("/api/my/gift-list/contributions", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+      if (shares.ok) setContributions((await shares.json()).contributions || []);
     } catch {
       setMessage(t("operationError"));
     } finally {
@@ -102,7 +117,7 @@ export default function ListaNozzePage() {
         setMessage(t(editingId ? "updated" : "added"));
         setEditingId(null);
         setNewItem({
-          type: "honeymoon", name: "", description: "", price: undefined, url: "",
+          type: defaultType, name: "", description: "", price: undefined, url: "",
           priority: "medium", status: "wanted", notes: "",
         });
         setTimeout(() => setMessage(null), 2500);
@@ -122,7 +137,7 @@ export default function ListaNozzePage() {
 
   const cancelEdit = () => {
     setEditingId(null);
-    setNewItem({ type: "honeymoon", name: "", description: "", price: undefined, url: "", priority: "medium", status: "wanted", notes: "" });
+    setNewItem({ type: defaultType, name: "", description: "", price: undefined, url: "", priority: "medium", status: "wanted", notes: "" });
   };
 
   const deleteItem = async (id: string) => {
@@ -137,8 +152,57 @@ export default function ListaNozzePage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "GIFT_LIST_DELETE_FAILED");
       setItems((current) => current.filter((item) => item.id !== id));
+      setContributions((current) => current.filter((c) => c.giftId !== id));
       if (editingId === id) cancelEdit();
       setMessage(t("deleted"));
+    } catch {
+      setMessage(t("operationError"));
+    }
+  };
+
+  const addContribution = async (giftId: string, name: string, amount: number) => {
+    setMessage(null);
+    try {
+      const res = await fetch("/api/my/gift-list/contributions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${await bearer()}` },
+        body: JSON.stringify({ giftId, name, amount }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      setContributions((current) => [...current, json.contribution]);
+      return true;
+    } catch {
+      setMessage(t("operationError"));
+      return false;
+    }
+  };
+
+  const updateContribution = async (id: string, patch: Partial<Pick<GiftContribution, "paid">>) => {
+    setMessage(null);
+    try {
+      const res = await fetch("/api/my/gift-list/contributions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${await bearer()}` },
+        body: JSON.stringify({ id, ...patch }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+      setContributions((current) => current.map((c) => c.id === id ? json.contribution : c));
+    } catch {
+      setMessage(t("operationError"));
+    }
+  };
+
+  const removeContribution = async (id: string) => {
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/my/gift-list/contributions?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${await bearer()}` },
+      });
+      if (!res.ok) throw new Error((await res.json()).error);
+      setContributions((current) => current.filter((c) => c.id !== id));
     } catch {
       setMessage(t("operationError"));
     }
@@ -147,7 +211,7 @@ export default function ListaNozzePage() {
   return (
     <section className="pt-6">
       <div className="mb-2 flex flex-col items-start justify-between gap-3 sm:flex-row">
-        <h2 className="font-serif text-3xl">{t("title")}</h2>
+        <h2 className="font-serif text-3xl">{isWedding ? t("title") : t("titleOther")}</h2>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:justify-end">
           {isWedding && (
             <Link href={`/${locale}/entrate`} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm bg-white border-gray-300 hover:bg-gray-50">{t("income")}</Link>
@@ -156,22 +220,22 @@ export default function ListaNozzePage() {
         </div>
       </div>
 
-      {!isWedding && (
+      {!enabled && (
         <div className="p-5 rounded-2xl border-2 border-yellow-300 bg-yellow-50 mb-6">
           <p className="text-gray-900">
-            {t("weddingOnly")}
+            {t("otherParties")}
           </p>
         </div>
       )}
 
-      {isWedding && (
+      {enabled && (
       <PageInfoNote
         icon="🎁"
-        title={t("info.title")}
+        title={isWedding ? t("info.title") : t("info.titleOther")}
         description={t("info.description")}
-        tips={[t("info.tips.honeymoon"), t("info.tips.cash"), t("info.tips.links"), t("info.tips.purchased"), t("info.tips.priority")]}
+        tips={[...(isWedding ? [t("info.tips.honeymoon")] : []), t("info.tips.collection"), t("info.tips.cash"), t("info.tips.links"), t("info.tips.purchased"), t("info.tips.priority")]}
         eventTypeSpecific={{
-          wedding: t("info.events.wedding"), baptism: t("info.events.baptism"), birthday: t("info.events.birthday"), graduation: t("info.events.graduation")
+          wedding: t("info.events.wedding"), baptism: t("info.events.baptism"), eighteenth: t("info.events.eighteenth"), birthday: t("info.events.birthday"), graduation: t("info.events.graduation")
         }}
   />)}
 
@@ -179,7 +243,7 @@ export default function ListaNozzePage() {
         <div className="my-4 p-3 rounded-lg bg-blue-50 border border-blue-200 text-sm">{message}</div>
       )}
 
-      {isWedding && (
+      {enabled && (
       <div className="mb-6 p-5 rounded-2xl border border-gray-200 bg-white/70 shadow-sm">
         <h3 className="font-semibold mb-3">{t(editingId ? "editGift" : "addGift")}</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -191,7 +255,7 @@ export default function ListaNozzePage() {
               value={newItem.type}
               onChange={(e) => setNewItem({ ...newItem, type: e.target.value })}
             >
-              {GIFT_TYPES.map((key) => (
+              {GIFT_TYPES.filter((key) => isWedding || key !== "honeymoon" || newItem.type === key).map((key) => (
                 <option key={key} value={key}>{t(`types.${key}`)}</option>
               ))}
               {!canonicalGiftType(newItem.type) && <option value={newItem.type}>{newItem.type}</option>}
@@ -291,14 +355,14 @@ export default function ListaNozzePage() {
   </div>
   )}
 
-      {isWedding && (loading ? (
+      {enabled && (loading ? (
         <div className="text-gray-500">{t("loading")}</div>
       ) : items.length === 0 ? (
         <div className="p-8 text-center text-gray-500 rounded-xl border bg-white/70">{t("empty")}</div>
       ) : (
         <div className="grid gap-4">
           {items.map((it) => (
-            <div data-testid={it.id ? `gift-item-${it.id}` : undefined} key={it.id || it.name + it.type} className="rounded-xl border bg-white/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div data-testid={it.id ? `gift-item-${it.id}` : undefined} key={it.id || it.name + it.type} className="rounded-xl border bg-white/70 p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
               <div>
                 <div className="font-semibold">{it.name}</div>
                 <div className="text-sm text-gray-600">{canonicalGiftType(it.type) ? t(`types.${canonicalGiftType(it.type)}`) : it.type} · {t(`priorities.${it.priority}`)}</div>
@@ -321,6 +385,17 @@ export default function ListaNozzePage() {
                   </div>
                 )}
               </div>
+              {it.id && (
+                  <GiftCollection
+                    giftId={it.id}
+                    giftName={it.name}
+                    target={it.price}
+                    contributions={contributions.filter((c) => c.giftId === it.id)}
+                    onAdd={addContribution}
+                    onUpdate={updateContribution}
+                    onRemove={removeContribution}
+                  />
+                )}
             </div>
           ))}
         </div>

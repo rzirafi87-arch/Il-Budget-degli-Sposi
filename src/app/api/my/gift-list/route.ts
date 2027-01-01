@@ -178,7 +178,7 @@ export async function GET(req: NextRequest) {
       logger.error("GIFT_LIST_READ_FAILED", { code: error.code });
       return NextResponse.json({ error: "GIFT_LIST_READ_FAILED" }, { status: 500 });
     }
-    return NextResponse.json({ items: ((data || []) as GiftListRow[]).map(serializeGift) });
+    return NextResponse.json({ items: ((data || []) as GiftListRow[]).map(serializeGift), eventType: currentEvent.eventType });
   } catch (error) {
     return apiSecurityErrorResponse(error, "GIFT_LIST_READ_FAILED");
   }

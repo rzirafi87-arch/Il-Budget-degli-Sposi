@@ -34,10 +34,18 @@ on:
       - 'supabase/migrations/20261230200000_catalog_showcase_photos.sql'
       - 'database/tests/catalog_showcase.sql'
       - 'scripts/rollback/catalog-showcase-rollback.sql'
-      - 'supabase/migrations/20270101150000_supplier_subscription_billing.sql'
+      - 'supabase/migrations/20270101150000_celebration_gifts_every_party.sql'
+      - 'supabase/migrations/20270101151000_gift_list_contributions.sql'
+      - 'database/tests/gift_list_and_collection.sql'
+      - 'scripts/rollback/gift-list-contributions-rollback.sql'
+      - 'src/app/api/my/gift-list/**'
+      - 'src/components/giftList/**'
+      - 'src/app/**/lista-nozze/**'
+      - 'src/app/**/lista-regali/**'
+      - 'supabase/migrations/20270101170000_supplier_subscription_billing.sql'
       - 'database/tests/supplier_subscription_billing.sql'
       - 'scripts/rollback/supplier-subscription-billing-rollback.sql'
-      - 'supabase/migrations/20270101151000_catalog_gallery_media.sql'
+      - 'supabase/migrations/20270101171000_catalog_gallery_media.sql'
       - 'database/tests/catalog_gallery.sql'
       - 'scripts/rollback/catalog-gallery-rollback.sql'
       - 'src/lib/catalogGallery.ts'
@@ -65,6 +73,9 @@ on:
       - 'e2e/event-guest-updates.spec.ts'
       - 'supabase/migrations/20270101094217_event_rsvp_waitlist.sql'
       - 'database/tests/event_rsvp_waitlist.sql'
+      - 'supabase/migrations/20270101090000_event_currency_from_country.sql'
+      - 'supabase/migrations/20270101141500_event_currency_trigger_definer.sql'
+      - 'database/tests/event_currency_insert_roles.sql'
       - 'scripts/rollback/event-rsvp-waitlist-rollback.sql'
       - 'src/app/api/my/guest-updates/**'
       - 'src/lib/eventGuestUpdates.ts'
@@ -274,11 +285,33 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-showcase.txt"
           diff -u "$RUNNER_TEMP/schema-before-showcase.txt" "$RUNNER_TEMP/schema-after-showcase.txt"
           echo "Showcase rollback returns exactly to the previous schema."
+      - name: Verify that every role can still create an event with the country currency
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_event_currency_from_country.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_currency_insert_roles.sql
+          # Remove the currency trigger again: the later rollback check compares with the older Production schema.
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -c "drop trigger events_currency_from_country on public.events; drop function private.events_currency_from_country(); drop function private.currency_for_country(text);"
+      - name: Verify the gift list and collection on every party, then roll back the collection table
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-gifts.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101150000_celebration_gifts_every_party.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101150000_celebration_gifts_every_party.sql
+          test "$(psql "$LOCAL_DATABASE_URL" -At -c "select (length(d) - length(replace(d, 'allowed:=allowed||array[''gifts'',''groupGift'',''contributions'']', ''))) / length('allowed:=allowed||array[''gifts'',''groupGift'',''contributions'']') from pg_get_functiondef('private.valid_celebration_details(text,jsonb)'::regprocedure) d")" = 1
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101151000_gift_list_contributions.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101151000_gift_list_contributions.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/gift_list_and_collection.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/gift-list-contributions-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/gift-list-contributions-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-gifts.txt"
+          diff -u "$RUNNER_TEMP/schema-before-gifts.txt" "$RUNNER_TEMP/schema-after-gifts.txt"
+          echo "Gift list and collection roll back exactly to the previous schema."
       - name: Verify supplier subscription billing columns (payments off), then roll back to the exact previous schema
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-billing.txt"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101150000_supplier_subscription_billing.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101150000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101170000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101170000_supplier_subscription_billing.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/supplier_subscription_billing.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
@@ -288,8 +321,8 @@ jobs:
       - name: Verify the paid listing gallery (photos and video links), then roll back to the exact previous schema
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-gallery.txt"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101151000_catalog_gallery_media.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101151000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101171000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101171000_catalog_gallery_media.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/catalog_gallery.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql

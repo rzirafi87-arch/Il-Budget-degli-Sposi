@@ -20,6 +20,7 @@ import { getBrowserClient } from "@/lib/supabaseBrowser";
 import type { SupplierLink, SupplierOption, SupplierReferenceInput } from "@/lib/supplierWorkContracts";
 import { CalendarCheck, Plus, RefreshCw, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { dashboardCardText } from "@/features/logistics/copy";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -330,7 +331,10 @@ function SharedTimelinePage() {
         title={eventConfig.timelineTitle}
         description={eventConfig.timelineDescription}
         icon={<CalendarCheck size={24} aria-hidden />}
-        actions={<Link href={`/${locale}/dashboard`} className={buttonClasses({ variant: "outline", size: "sm" })}>{t("back")}</Link>}
+        actions={<>
+          {eventType === "wedding" ? <Link href={`/${locale}/timeline/scadenziario`} className={buttonClasses({ variant: "secondary", size: "sm" })}>{dashboardCardText(locale).deadlines[0]}</Link> : null}
+          <Link href={`/${locale}/dashboard`} className={buttonClasses({ variant: "outline", size: "sm" })}>{t("back")}</Link>
+        </>}
       />
       <p className="min-h-6 text-sm text-muted-fg" aria-live="polite">{message}</p>
       {loadError ? <div className="app-card app-card--md flex flex-wrap items-center gap-3 text-red-700 dark:text-red-300" role="alert"><span>{m4("loadError")}</span><AppButton variant="outline" onClick={() => void loadTimeline()}><RefreshCw size={16} aria-hidden />{m4("retry")}</AppButton></div> : null}

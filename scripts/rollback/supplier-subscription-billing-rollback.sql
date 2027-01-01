@@ -1,4 +1,4 @@
--- Rollback di 20270101150000_supplier_subscription_billing.sql
+-- Rollback di 20270101170000_supplier_subscription_billing.sql
 drop index if exists public.idx_transactions_stripe_customer;
 drop index if exists public.idx_transactions_stripe_subscription;
 alter table public.subscription_transactions
