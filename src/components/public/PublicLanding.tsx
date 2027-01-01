@@ -23,6 +23,7 @@ type Translator = Awaited<ReturnType<typeof getTranslations>>;
 export default async function PublicLanding({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "landing" });
   const authHref = `/${locale}/auth`;
+  const startHref = `${authHref}?mode=register`;
   const siteUrl = getSiteUrl();
   const appSchema = {
     "@context": "https://schema.org",
@@ -55,7 +56,7 @@ export default async function PublicLanding({ locale }: { locale: Locale }) {
               <h1 className="max-w-3xl text-balance font-serif text-[clamp(2.55rem,7vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-fg">{t("hero.title")} <span className="text-primary">{t("hero.highlight")}</span></h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-muted-fg sm:text-xl">{t("hero.description")}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link href={authHref} className="app-button app-button--primary app-button--lg">{t("actions.start")} <ArrowRight size={19} aria-hidden /></Link>
+                <Link href={startHref} className="app-button app-button--primary app-button--lg">{t("actions.start")} <ArrowRight size={19} aria-hidden /></Link>
                 <a href="#come-funziona" className="app-button app-button--outline app-button--lg">{t("actions.discover")}</a>
               </div>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-muted-fg">
@@ -106,7 +107,7 @@ export default async function PublicLanding({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#355b4a] px-6 py-12 text-center shadow-soft-xl sm:px-12 sm:py-16"><Sparkles className="mx-auto text-white/80" size={28} aria-hidden /><h2 className="mx-auto mt-5 max-w-3xl text-balance font-serif text-3xl font-bold text-white sm:text-5xl">{t("final.title")}</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/85">{t("final.description")}</p><Link href={authHref} className="app-button app-button--lg mt-8 bg-white text-[#355b4a] hover:bg-[#f8f5f0]">{t("actions.start")} <ArrowRight size={19} aria-hidden /></Link></div></section>
+        <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#355b4a] px-6 py-12 text-center shadow-soft-xl sm:px-12 sm:py-16"><Sparkles className="mx-auto text-white/80" size={28} aria-hidden /><h2 className="mx-auto mt-5 max-w-3xl text-balance font-serif text-3xl font-bold text-white sm:text-5xl">{t("final.title")}</h2><p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/85">{t("final.description")}</p><Link href={startHref} className="app-button app-button--lg mt-8 bg-white text-[#355b4a] hover:bg-[#f8f5f0]">{t("actions.start")} <ArrowRight size={19} aria-hidden /></Link></div></section>
       </main>
       <PublicFooter locale={locale} t={t} />
     </div>
@@ -114,8 +115,9 @@ export default async function PublicLanding({ locale }: { locale: Locale }) {
 }
 
 function PublicHeader({ locale, authHref, t }: { locale: Locale; authHref: string; t: Translator }) {
+  const startHref = `${authHref}?mode=register`;
   const links = [["#funzionalita", t("nav.features")], ["#come-funziona", t("nav.how")], ["#vantaggi", t("nav.benefits")], ["#faq", "FAQ"]];
-  return <header className="sticky top-0 z-50 border-b border-border/70 bg-bg/92 backdrop-blur-xl"><a href="#contenuto" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">{t("nav.skip")}</a><nav className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label={t("nav.label")}><Link href={`/${locale}`} className="flex min-h-11 items-center gap-3 rounded-xl focus-ring-sage"><BrandLogo className="h-7 w-auto text-fg sm:h-8" title={BRAND_NAME} /></Link><div className="hidden items-center gap-1 lg:flex">{links.map(([href, label]) => <a key={href} href={href} className="rounded-xl px-3 py-2 text-sm font-semibold text-muted-fg hover:bg-[var(--surface-muted)] hover:text-primary">{label}</a>)}</div><div className="hidden items-center gap-2 sm:flex"><Link href={authHref} className="app-button app-button--ghost app-button--sm">{t("actions.login")}</Link><Link href={authHref} className="app-button app-button--primary app-button--sm">{t("actions.start")}</Link></div><PublicMobileMenu links={links} authHref={authHref} loginLabel={t("actions.login")} startLabel={t("actions.start")} openLabel={t("nav.openMenu")} /></nav></header>;
+  return <header className="sticky top-0 z-50 border-b border-border/70 bg-bg/92 backdrop-blur-xl"><a href="#contenuto" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">{t("nav.skip")}</a><nav className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label={t("nav.label")}><Link href={`/${locale}`} className="flex min-h-11 items-center gap-3 rounded-xl focus-ring-sage"><BrandLogo className="h-7 w-auto text-fg sm:h-8" title={BRAND_NAME} /></Link><div className="hidden items-center gap-1 lg:flex">{links.map(([href, label]) => <a key={href} href={href} className="rounded-xl px-3 py-2 text-sm font-semibold text-muted-fg hover:bg-[var(--surface-muted)] hover:text-primary">{label}</a>)}</div><div className="hidden items-center gap-2 sm:flex"><Link href={authHref} className="app-button app-button--ghost app-button--sm">{t("actions.login")}</Link><Link href={startHref} className="app-button app-button--primary app-button--sm">{t("actions.start")}</Link></div><PublicMobileMenu links={links} authHref={authHref} loginLabel={t("actions.login")} startLabel={t("actions.start")} openLabel={t("nav.openMenu")} /></nav></header>;
 }
 
 function DashboardPreview({ t }: { t: Translator }) {

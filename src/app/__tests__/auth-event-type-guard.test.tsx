@@ -16,6 +16,7 @@ describe("signup event type guard", () => {
   it("shows wedding as selectable and all 25 Coming Soon types as disabled", async () => {
     render(<AuthPage />);
     fireEvent.click(screen.getAllByRole("button", { name: "register" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /Organizzo la mia festa/ }));
 
     const selector = screen.getByRole("combobox", { name: "eventType" });
     const options = Array.from(selector.querySelectorAll("option"));

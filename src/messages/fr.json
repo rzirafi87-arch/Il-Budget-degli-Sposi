@@ -302,6 +302,7 @@
       "NEEDS_CHANGES": "Modifications demandées"
     },
     "notes": "Notes :",
+    "ownerClaim": "Demande du titulaire : après approbation, la fiche est liée à son compte. Si elle est déjà dans le catalogue, utilisez « Approuver et lier » avec l'ID du doublon.",
     "possibleDuplicate": "Doublon possible : {id} (score {score})",
     "prompts": {
       "canonicalName": "Nom canonique",

@@ -322,6 +322,7 @@
       "NEEDS_CHANGES": "Änderungen erforderlich"
     },
     "notes": "Hinweise:",
+    "ownerClaim": "Anfrage des Inhabers: Nach der Freigabe wird der Eintrag mit seinem Konto verknüpft. Ist er schon im Katalog, nutze „Freigeben und verknüpfen“ mit der ID des Duplikats.",
     "possibleDuplicate": "Mögliches Duplikat: {id} (Score {score})",
     "prompts": {
       "canonicalName": "Kanonischer Name",

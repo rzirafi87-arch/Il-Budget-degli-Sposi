@@ -3,6 +3,7 @@ import { checkAuthRateLimit } from "@/lib/authRateLimit";
 import { rateLimitResponse } from "@/lib/publicApiGuard";
 import { getServiceClient } from "@/lib/supabaseServer";
 import { NextRequest, NextResponse } from "next/server";
+import { isAccountRoleLandingPath } from "@/lib/accountRole";
 import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
 import { isPlannerCreationPath } from "@/lib/eventDestination";
 
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest) {
     const locale = emailLocaleFromRequest(req);
     // Keep a published planner's creation page as the landing page after a resend.
     const requested = typeof body?.next === "string" ? body.next : "";
-    const next = privateEventPreviewEnabled() && isPlannerCreationPath(requested) ? requested : `/${locale}/dashboard`;
+    const next = (privateEventPreviewEnabled() && isPlannerCreationPath(requested)) || isAccountRoleLandingPath(requested) ? requested : `/${locale}/dashboard`;
     const redirectTo = `${siteUrl(req)}/auth/callback?next=${encodeURIComponent(next)}`;
     const user = await findUserByEmail(db, email);
     if (user && !user.email_confirmed_at) {

@@ -68,4 +68,35 @@ describe("registration API event type guard", () => {
     expect(mockGetServiceClient).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
   });
+
+  async function postBody(body: Record<string, unknown>) {
+    const { POST } = await import("../api/auth/register/route");
+    return POST({ json: async () => ({ primaryEmail: "pro@example.com", password: "valid-pass-123", ...body }) } as unknown as import("next/server").NextRequest);
+  }
+
+  it.each([
+    ["supplier", "/it/fornitori-dashboard"],
+    ["planner", "/it/anteprima/feste"],
+  ])("creates only the account for a %s and records the role", async (accountRole, next) => {
+    const response = await postBody({ accountRole, next });
+    expect(response.status).toBe(200);
+    expect(insert).not.toHaveBeenCalled();
+    expect(mockGenerateLink).toHaveBeenCalledWith(expect.objectContaining({
+      options: expect.objectContaining({ data: expect.objectContaining({ account_role: accountRole }) }),
+    }));
+  });
+
+  it("refuses a professional role with an unexpected landing page", async () => {
+    const response = await postBody({ accountRole: "supplier", next: "/it/dashboard" });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ code: "INVALID_ACCOUNT_ROLE" });
+    expect(mockGetServiceClient).not.toHaveBeenCalled();
+  });
+
+  it("records hosts as hosts", async () => {
+    await postBody({ eventType: "wedding" });
+    expect(mockGenerateLink).toHaveBeenCalledWith(expect.objectContaining({
+      options: expect.objectContaining({ data: expect.objectContaining({ account_role: "host" }) }),
+    }));
+  });
 });
