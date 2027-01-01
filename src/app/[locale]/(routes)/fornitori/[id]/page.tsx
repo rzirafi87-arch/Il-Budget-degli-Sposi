@@ -4,6 +4,7 @@ import { AppButton } from "@/components/ui/AppButton";
 import { LocationSupplierAssociations } from "@/components/catalog/LocationSupplierAssociations";
 import { SupplierWorkSummary } from "@/components/suppliers/SupplierWorkSummary";
 import QuoteRequestBox from "@/features/quotes/QuoteRequestBox";
+import PublicGallery from "@/components/catalog/PublicGallery";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import type { SupplierDetail } from "@/lib/supplierContracts";
 import { ArrowLeft, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw } from "lucide-react";
@@ -175,6 +176,7 @@ export default function SupplierDetailPage() {
             {!supplier.service_area && !supplier.regions_served?.length && supplier.travel_available === null && supplier.google_rating === null
               ? <p className="mt-3 text-muted-fg">{t("detailsEmpty")}</p> : null}
           </article>
+          <PublicGallery entityType="supplier" id={supplier.id} />
         </div>
 
         <aside className="space-y-6">

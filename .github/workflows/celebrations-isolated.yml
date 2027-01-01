@@ -37,6 +37,12 @@ on:
       - 'supabase/migrations/20270101090000_supplier_subscription_billing.sql'
       - 'database/tests/supplier_subscription_billing.sql'
       - 'scripts/rollback/supplier-subscription-billing-rollback.sql'
+      - 'supabase/migrations/20270101100000_catalog_gallery_media.sql'
+      - 'database/tests/catalog_gallery.sql'
+      - 'scripts/rollback/catalog-gallery-rollback.sql'
+      - 'src/lib/catalogGallery.ts'
+      - 'src/app/api/my/gallery/**'
+      - 'src/app/api/catalog/gallery/**'
       - 'src/lib/supplierBilling.ts'
       - 'src/app/api/stripe/**'
       - 'src/lib/catalogShowcase.ts'
@@ -264,6 +270,17 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-billing.txt"
           diff -u "$RUNNER_TEMP/schema-before-billing.txt" "$RUNNER_TEMP/schema-after-billing.txt"
           echo "Supplier billing rollback returns exactly to the previous schema."
+      - name: Verify the paid listing gallery (photos and video links), then roll back to the exact previous schema
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-gallery.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101100000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101100000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/catalog_gallery.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-gallery.txt"
+          diff -u "$RUNNER_TEMP/schema-before-gallery.txt" "$RUNNER_TEMP/schema-after-gallery.txt"
+          echo "Gallery rollback returns exactly to the previous schema."
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

@@ -40,3 +40,25 @@ Attenzione: un merge su main la applica da solo a Production.
 
 - Cambio piano con abbonamento in corso: si disdice e, a scadenza, se ne sceglie un altro (niente ricalcolo proporzionale).
 - Nessun codice sconto.
+
+## Galleria foto e video della scheda (richiesta di Rocco, 1 gennaio 2027)
+
+Dal pannello fornitore ("Galleria foto e video della tua attività") chi ha un abbonamento attivo
+aggiunge foto e video, che compaiono nella sua pagina pubblica (`/fornitori/<id>`).
+
+| Piano | Foto | Video |
+| --- | --- | --- |
+| Gratuito | 0 | 0 |
+| Base | 5 | 1 |
+| Premium | 10 | 3 |
+| Premium Plus | 40 | 10 |
+
+- Foto: JPG/PNG/WEBP fino a 5 MB, nel bucket pubblico `catalog-showcase` sotto `gallery/`.
+- Video: solo link YouTube o Vimeo, mostrati con il player ufficiale (YouTube in modalità privacy).
+  Nessun file video sul nostro spazio, quindi nessun costo di archiviazione.
+- Se l'abbonamento scade la galleria non si vede più ma resta salvata; torna visibile al rinnovo.
+  Se il piano scende, si vedono solo le prime foto/video entro il nuovo limite.
+- Alla cancellazione dell'account foto e righe vengono tolte.
+- Migrazione `20270101100000_catalog_gallery_media.sql` (tabella nuova, solo server), rollback
+  `scripts/rollback/catalog-gallery-rollback.sql` (i file `gallery/` vanno tolti con le API Storage).
+- Nota: nel database il pacchetto Premium Plus promette "Galleria illimitata"; il limite è 40 foto e 10 video.

@@ -56,7 +56,8 @@ export function buildContentSecurityPolicy({ supabaseUrl, environment }: CspEnv 
       ...(isPreview ? ["wss://ws-us3.pusher.com"] : []),
       ...(isDevelopment ? ["ws:", "http://localhost:*", "http://127.0.0.1:*"] : []),
     ],
-    "frame-src": ["'self'", ...vercelLive],
+    // Videos of paid supplier galleries: YouTube (privacy-enhanced) and Vimeo players only.
+    "frame-src": ["'self'", "https://www.youtube-nocookie.com", "https://player.vimeo.com", ...vercelLive],
     "worker-src": ["'self'", "blob:"],
     "manifest-src": ["'self'"],
     "object-src": ["'none'"],

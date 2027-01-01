@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import ReceivedQuotes from "@/features/quotes/ReceivedQuotes";
 import ShowcasePhotosManager from "@/components/catalog/ShowcasePhotosManager";
+import GalleryManager from "@/components/catalog/GalleryManager";
 import { useEffect, useState } from "react";
 
 type SupplierProfile = {
@@ -177,6 +178,7 @@ export default function FornitoriDashboardPage() {
         <h1 className="font-serif text-3xl mb-6">{t("supplierDashboard.title")}</h1>
 
         <div className="mb-6"><ReceivedQuotes locale={locale} /></div>
+        <GalleryManager />
         <ShowcasePhotosManager />
 
         {/* Profilo */}
