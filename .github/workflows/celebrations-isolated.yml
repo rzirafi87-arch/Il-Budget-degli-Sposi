@@ -54,6 +54,9 @@ on:
       - 'e2e/event-guest-updates.spec.ts'
       - 'supabase/migrations/20270101094217_event_rsvp_waitlist.sql'
       - 'database/tests/event_rsvp_waitlist.sql'
+      - 'supabase/migrations/20270101090000_event_currency_from_country.sql'
+      - 'supabase/migrations/20270101141500_event_currency_trigger_definer.sql'
+      - 'database/tests/event_currency_insert_roles.sql'
       - 'scripts/rollback/event-rsvp-waitlist-rollback.sql'
       - 'src/app/api/my/guest-updates/**'
       - 'src/lib/eventGuestUpdates.ts'
@@ -263,6 +266,12 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-showcase.txt"
           diff -u "$RUNNER_TEMP/schema-before-showcase.txt" "$RUNNER_TEMP/schema-after-showcase.txt"
           echo "Showcase rollback returns exactly to the previous schema."
+      - name: Verify that every role can still create an event with the country currency
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_event_currency_from_country.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_currency_insert_roles.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
