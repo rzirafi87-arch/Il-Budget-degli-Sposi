@@ -1,4 +1,4 @@
--- Rollback di 20270101111000_catalog_gallery_media.sql.
+-- Rollback di 20270101151000_catalog_gallery_media.sql.
 -- Prima togliere i file 'gallery/' dal bucket catalog-showcase con le API Storage.
 drop table if exists public.catalog_gallery_media;
 drop function if exists private.enforce_catalog_gallery_cap();

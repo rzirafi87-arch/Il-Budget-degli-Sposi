@@ -1,4 +1,4 @@
--- Verifica di 20270101111000_catalog_gallery_media.sql (nessun dato lasciato).
+-- Verifica di 20270101151000_catalog_gallery_media.sql (nessun dato lasciato).
 begin;
 
 insert into auth.users (id, email) values ('71000000-0000-4000-8000-000000000001', 'gallery-test@example.invalid');

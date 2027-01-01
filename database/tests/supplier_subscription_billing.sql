@@ -1,4 +1,4 @@
--- Verifica di 20270101110000_supplier_subscription_billing.sql (nessun dato lasciato).
+-- Verifica di 20270101150000_supplier_subscription_billing.sql (nessun dato lasciato).
 begin;
 
 do $$
