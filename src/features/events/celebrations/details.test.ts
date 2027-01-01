@@ -1,5 +1,5 @@
-import { approvalCovers, familyBalance, fundTotals, groupGiftTotals, incomeTotals, volunteerCoverage, withDays } from './details';
-import { celebrationChecklist, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan } from './model';
+import { approvalCovers, familyBalance, fundTotals, groupGiftTotals, incomeTotals, showsGifts, volunteerCoverage, withDays, type CelebrationDetails } from './details';
+import { celebrationChecklist, celebrationInvitation, emptyCelebrationPlan, parseCelebrationPlan, type CelebrationPlan, type CelebrationType } from './model';
 
 const base = (type: CelebrationPlan['eventType'], details?: unknown): CelebrationPlan => ({ ...emptyCelebrationPlan(type), ...(details === undefined ? {} : { details }) } as CelebrationPlan);
 
@@ -14,6 +14,10 @@ describe('event details', () => {
       ['charity-gala', { funds: [{ id: 'f', kind: 'pledge', source: 'Banca', amount: 1000, date: null, note: '' }] }],
       ['baby-shower', { games: [{ id: 'g', name: 'Indovina la data', note: '' }], gifts: [{ id: 'x', item: 'Passeggino', giver: '', status: 'wanted' }] }],
       ['retirement', { groupGift: { description: 'Viaggio', target: null }, contributions: [{ id: 'c', name: 'Ufficio', amount: 20, paid: true }] }],
+      ['birthday', { gifts: [{ id: 'x', item: 'Bici', giver: 'Zii', status: 'promised' }], groupGift: { description: 'Bici', target: 300 }, contributions: [{ id: 'c', name: 'Cugini', amount: 50, paid: false }] }],
+      ['baby-shower', { groupGift: { description: '', target: null } }],
+      ['graduation', { gifts: [{ id: 'x', item: 'Orologio', giver: '', status: 'wanted' }], proclamation: { date: null, time: '', place: '' } }],
+      ['fair', { contributions: [{ id: 'c', name: 'A', amount: 5, paid: true }] }],
       ['food-festival', { income: [{ id: 'i', kind: 'bar', source: 'Cassa', amount: 1500, received: false, date: null, note: '' }] }],
       ['club-night', { booking: { url: '', note: '' }, income: [{ id: 'i', kind: 'tickets', source: 'Prevendite', amount: 2000, received: true, date: '2030-12-31', note: '' }] }],
     ] as const) expect([type, parseCelebrationPlan(base(type, details)).ok]).toEqual([type, true]);
@@ -35,7 +39,7 @@ describe('event details', () => {
       ['retirement', { contributions: [{ id: 'c', name: 'A', amount: 0, paid: false }] }],
       ['retirement', { contributions: [{ id: 'c', name: 'A', amount: 5, paid: 'yes' }] }],
       ['retirement', { groupGift: { description: '', target: -1 } }],
-      ['baby-shower', { groupGift: { description: '', target: null } }],
+      ['birthday', { groupGift: { description: 'Bici', target: 0 } }],
       ['birthday', { income: [{ id: 'i', kind: 'tickets', source: 'A', amount: 1, received: false, date: null, note: '' }] }],
       ['concert', { income: [{ id: 'i', kind: 'loan', source: 'A', amount: 1, received: false, date: null, note: '' }] }],
       ['concert', { income: [{ id: 'i', kind: 'tickets', source: 'A', amount: 0, received: false, date: null, note: '' }] }],
@@ -142,5 +146,20 @@ describe('multi-day organised events and volunteers', () => {
     const list = [volunteer, { ...volunteer, id: 'v2', confirmed: false, days: ['d1', 'd2'] }] as never[];
     expect(volunteerCoverage(days, list)).toEqual([{ id: 'd1', date: '2030-08-14', confirmed: 0, pending: 1 }, { id: 'd2', date: '2030-08-15', confirmed: 1, pending: 1 }]);
     expect(volunteerCoverage([], list)).toEqual([{ id: 'event', date: null, confirmed: 1, pending: 1 }]);
+  });
+});
+
+describe('gift list and collection on every party', () => {
+  const p = (eventType: CelebrationType, details?: CelebrationDetails) => ({ eventType, details });
+  it('shows them on private parties and hides them on public and company events unless already used', () => {
+    expect(showsGifts(p('birthday'))).toBe(true);
+    expect(showsGifts(p('graduation'))).toBe(true);
+    expect(showsGifts(p('bachelorette-party'))).toBe(true);
+    expect(showsGifts(p('fair'))).toBe(false);
+    expect(showsGifts(p('corporate'))).toBe(false);
+    expect(showsGifts(p('corporate', { contributions: [{ id: 'c', name: 'A', amount: 5, paid: true }] }))).toBe(true);
+  });
+  it('totals the collection: paid, promised and still missing', () => {
+    expect(groupGiftTotals({ description: 'Bici', target: 300 }, [{ id: 'a', name: 'A', amount: 100.1, paid: true }, { id: 'b', name: 'B', amount: 50.2, paid: false }])).toEqual({ paid: 100.1, promised: 50.2, missing: 149.7 });
   });
 });

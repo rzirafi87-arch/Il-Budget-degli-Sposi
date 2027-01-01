@@ -25,7 +25,8 @@ import { onboardingDestination } from "@/lib/onboardingRouting";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { buildLocalizedPath } from "@/lib/localizedPath";
 import { useLocale, useTranslations } from "next-intl";
-import { FileText, LayoutDashboard, Lightbulb, Plane, RotateCw, Save, Sparkles, Video } from "lucide-react";
+import { Bus, CalendarClock, FileText, LayoutDashboard, Lightbulb, Plane, RotateCw, Save, Sparkles, Video } from "lucide-react";
+import { dashboardCardText } from "@/features/logistics/copy";
 import { useRouter } from "next/navigation";
 
 import { useEffect, useMemo, useState } from "react";
@@ -452,6 +453,32 @@ export default function DashboardPage() {
             </div>
           </div>
         </AppCard>
+      )}
+
+      {/* Bus e navette + scadenziario - solo per Matrimonio */}
+      {isWedding && (
+        <div className="mb-4 grid gap-4 md:grid-cols-2" data-testid="wedding-logistics-cards">
+          {([
+            ["deadlines", CalendarClock, `/${locale}/timeline/scadenziario`],
+            ["shuttles", Bus, `/${locale}/invitati/navette`],
+          ] as const).map(([key, Icon, href]) => {
+            const [title, description, open] = dashboardCardText(locale)[key];
+            return (
+              <AppCard key={key} padding="md" className="flex flex-col">
+                <div className="flex items-start gap-3">
+                  <span className="app-page-header__icon"><Icon size={22} aria-hidden /></span>
+                  <div>
+                    <h3 className="font-semibold text-lg">{title}</h3>
+                    <p className="text-sm text-muted-fg">{description}</p>
+                  </div>
+                </div>
+                <div className="mt-4 flex justify-center sm:justify-end">
+                  <AppButtonLink href={href} variant="secondary">{open}</AppButtonLink>
+                </div>
+              </AppCard>
+            );
+          })}
+        </div>
       )}
 
       {/* Suggerimenti & Consigli quick access card */}

@@ -1,174 +1,151 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { requirePaymentsCapability } from "@/lib/monetizationCapability";
 import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 import { getServiceClient } from "@/lib/supabaseServer";
 import { sendSubscriptionActivated } from "@/lib/emailService";
+import {
+  ENTITY_COLUMN,
+  ENTITY_TABLE,
+  activationFromInvoice,
+  nextExpiry,
+  parseSubscriptionMetadata,
+} from "@/lib/supplierBilling";
 import Stripe from "stripe";
+
+type Db = ReturnType<typeof getServiceClient>;
+
+/**
+ * Fattura pagata (primo pagamento o rinnovo): registra il pagamento una sola
+ * volta (payment_id = id fattura, indice unico) e allunga la scadenza della scheda.
+ */
+async function handleInvoicePaid(db: Db, invoice: Stripe.Invoice) {
+  const activation = activationFromInvoice(invoice);
+  if (!activation) return "ignored";
+
+  const table = ENTITY_TABLE[activation.entity_type];
+  const { data: entity } = await db
+    .from(table)
+    .select("id, user_id, name, email, subscription_expires_at")
+    .eq("id", activation.entity_id)
+    .maybeSingle();
+  // Se la scheda è sparita o ha cambiato proprietario non si attiva nulla.
+  if (!entity || entity.user_id !== activation.user_id) return "entity_mismatch";
+
+  const expiresAt = nextExpiry(activation.periodEnd, entity.subscription_expires_at);
+
+  const { data: inserted, error: txError } = await db
+    .from("subscription_transactions")
+    .upsert(
+      {
+        [ENTITY_COLUMN[activation.entity_type]]: activation.entity_id,
+        tier: activation.tier,
+        amount: activation.amount,
+        currency: activation.currency,
+        billing_period: activation.billing_period,
+        payment_provider: "stripe",
+        payment_id: activation.invoiceId,
+        stripe_customer_id: activation.customerId,
+        stripe_subscription_id: activation.subscriptionId,
+        status: "completed",
+        starts_at: activation.periodStart.toISOString(),
+        expires_at: expiresAt.toISOString(),
+      },
+      { onConflict: "payment_provider,payment_id", ignoreDuplicates: true },
+    )
+    .select("id");
+  if (txError) throw txError;
+  // Evento già ricevuto (Stripe ripete gli invii): la riga esiste già, ma la
+  // scheda si aggiorna comunque (operazione ripetibile senza effetti doppi).
+  const isNew = Boolean(inserted && inserted.length > 0);
+
+  const { error: updateError } = await db
+    .from(table)
+    .update({ subscription_tier: activation.tier, subscription_expires_at: expiresAt.toISOString() })
+    .eq("id", activation.entity_id);
+  if (updateError) throw updateError;
+
+  if (!isNew) return "duplicate";
+  if (entity.email && entity.name && invoice.billing_reason === "subscription_create") {
+    await sendSubscriptionActivated(entity.email, entity.name, activation.tier, expiresAt, activation.billing_period);
+  }
+  return "activated";
+}
+
+/** Pagamento non riuscito: resta traccia, la scheda scade da sola a fine periodo. */
+async function handleInvoiceFailed(db: Db, invoice: Stripe.Invoice) {
+  const details = invoice.parent?.subscription_details;
+  const meta = parseSubscriptionMetadata(details?.metadata as Record<string, string> | null);
+  if (!meta || !invoice.id) return "ignored";
+  const { error } = await db.from("subscription_transactions").upsert(
+    {
+      [ENTITY_COLUMN[meta.entity_type]]: meta.entity_id,
+      tier: meta.tier,
+      amount: (invoice.amount_due ?? 0) / 100,
+      currency: (invoice.currency || "eur").toUpperCase(),
+      billing_period: meta.billing_period,
+      payment_provider: "stripe",
+      payment_id: `${invoice.id}:failed`,
+      stripe_customer_id: typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id ?? null,
+      stripe_subscription_id:
+        typeof details?.subscription === "string" ? details.subscription : details?.subscription?.id ?? null,
+      status: "failed",
+    },
+    { onConflict: "payment_provider,payment_id", ignoreDuplicates: true },
+  );
+  if (error) throw error;
+  return "recorded";
+}
 
 export async function POST(req: NextRequest) {
   const unavailable = requirePaymentsCapability();
   if (unavailable) return unavailable;
 
+  const stripeSecret = process.env.STRIPE_SECRET_KEY;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!stripeSecret || !webhookSecret) {
+    return NextResponse.json({ error: "PAYMENTS_NOT_CONFIGURED" }, { status: 503 });
+  }
+
+  const signature = req.headers.get("stripe-signature");
+  if (!signature) {
+    return NextResponse.json({ error: "Missing signature" }, { status: 400 });
+  }
+
+  const stripe = new Stripe(stripeSecret);
+  const body = await req.text();
+
+  let event: Stripe.Event;
   try {
-    const stripeSecret = process.env.STRIPE_SECRET_KEY;
-    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
-    if (!stripeSecret) {
-      return NextResponse.json({ error: "Stripe not configured" }, { status: 503 });
-    }
-    const stripe = new Stripe(stripeSecret);
+    event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
+  } catch (err: unknown) {
+    console.error("Webhook signature verification failed:", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
 
-    const body = await req.text();
-    const signature = req.headers.get("stripe-signature");
-
-    if (!signature) {
-      return NextResponse.json({ error: "Missing signature" }, { status: 400 });
-    }
-
-    let event: Stripe.Event;
-
-    try {
-      event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-    } catch (err: any) {
-      console.error("Webhook signature verification failed:", err.message);
-      return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
-    }
-
+  try {
     const db = getServiceClient();
+    let outcome = "ignored";
 
-    // Handle Stripe events
     switch (event.type) {
-      case "checkout.session.completed": {
-        const session = event.data.object as Stripe.Checkout.Session;
-
-        const metadata = session.metadata;
-        if (!metadata) break;
-
-        const { tier, billing_period, supplier_id, location_id, church_id } = metadata as Record<string, string>;
-        const amount = (session.amount_total || 0) / 100;
-
-        // Calculate start and expiry dates
-        const startsAt = new Date();
-        const expiresAt = new Date();
-
-        if (billing_period === "monthly") {
-          expiresAt.setMonth(expiresAt.getMonth() + 1);
-        } else {
-          expiresAt.setFullYear(expiresAt.getFullYear() + 1);
-        }
-
-        // Create transaction
-        const transactionData: any = {
-          tier,
-          amount,
-          currency: "EUR",
-          billing_period,
-          payment_provider: "stripe",
-          payment_id: String(session.payment_intent || ""),
-          status: "completed",
-          starts_at: startsAt.toISOString(),
-          expires_at: expiresAt.toISOString(),
-        };
-
-        if (supplier_id) transactionData.supplier_id = supplier_id;
-        if (location_id) transactionData.location_id = location_id;
-        if (church_id) transactionData.church_id = church_id;
-
-        const { error: txError } = await db
-          .from("subscription_transactions")
-          .insert(transactionData);
-
-        if (txError) {
-          console.error("Error creating transaction:", txError);
-          break;
-        }
-
-        // Update related entity with new tier
-        let entityEmail = "";
-        let entityName = "";
-
-        if (supplier_id) {
-          const { data: supplier } = await db
-            .from("suppliers")
-            .update({
-              subscription_tier: tier,
-              subscription_expires_at: expiresAt.toISOString(),
-            })
-            .eq("id", supplier_id)
-            .select("email, name")
-            .single();
-
-          if (supplier) {
-            entityEmail = supplier.email || "";
-            entityName = supplier.name || "";
-          }
-        } else if (location_id) {
-          const { data: location } = await db
-            .from("locations")
-            .update({
-              subscription_tier: tier,
-              subscription_expires_at: expiresAt.toISOString(),
-            })
-            .eq("id", location_id)
-            .select("email, name")
-            .single();
-
-          if (location) {
-            entityEmail = location.email || "";
-            entityName = location.name || "";
-          }
-        } else if (church_id) {
-          const { data: church } = await db
-            .from("churches")
-            .update({
-              subscription_tier: tier,
-              subscription_expires_at: expiresAt.toISOString(),
-            })
-            .eq("id", church_id)
-            .select("email, name")
-            .single();
-
-          if (church) {
-            entityEmail = church.email || "";
-            entityName = church.name || "";
-          }
-        }
-
-        // Send confirmation email
-        if (entityEmail && entityName) {
-          await sendSubscriptionActivated(
-            entityEmail,
-            entityName,
-            tier,
-            expiresAt,
-            billing_period
-          );
-        }
-
-        console.log("Subscription activated:", { tier, billing_period, supplier_id, location_id, church_id });
+      case "invoice.paid":
+        outcome = await handleInvoicePaid(db, event.data.object);
         break;
-      }
-
-      case "payment_intent.payment_failed": {
-        const paymentIntent = event.data.object as Stripe.PaymentIntent;
-        console.error("Payment failed:", paymentIntent.id);
-
-        // Update transaction as failed
-        await db
-          .from("subscription_transactions")
-          .update({ status: "failed" })
-          .eq("payment_id", paymentIntent.id);
+      case "invoice.payment_failed":
+        outcome = await handleInvoiceFailed(db, event.data.object);
         break;
-      }
-
+      // Disdetta: l'abbonamento non si rinnova più e la scheda torna gratuita
+      // alla scadenza già salvata (cron check-subscriptions). Nulla da scrivere qui.
+      case "customer.subscription.deleted":
+        outcome = "ends_at_expiry";
+        break;
       default:
-        console.log(`Unhandled event type: ${event.type}`);
+        break;
     }
 
-    return NextResponse.json({ received: true });
+    return NextResponse.json({ received: true, outcome });
   } catch (e: unknown) {
-    const error = e as Error;
-    console.error("STRIPE WEBHOOK error:", error);
-    return NextResponse.json({ error: error?.message || "Webhook error" }, { status: 500 });
+    // 500 = Stripe riprova più tardi; l'indice unico evita doppioni.
+    console.error("STRIPE WEBHOOK error:", e);
+    return NextResponse.json({ error: "WEBHOOK_PROCESSING_FAILED" }, { status: 500 });
   }
 }

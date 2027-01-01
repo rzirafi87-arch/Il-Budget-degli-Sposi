@@ -10,6 +10,7 @@ import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { dashboardCardText } from "@/features/logistics/copy";
 import { useEffect, useState } from "react";
 import { AppButton } from "@/components/ui/AppButton";
 import { LoadingState } from "@/components/ui/LoadingState";
@@ -948,6 +949,9 @@ export default function InvitatiPage() {
           <div className="mt-4">
             <Link href={`/${locale}/invitati/tavoli`} className="inline-block px-4 py-2 rounded-full text-white hover:opacity-90" style={{ background: 'var(--color-sage)' }}>
               {t("tables.open")}
+            </Link>
+            <Link href={`/${locale}/invitati/navette`} className="ml-2 inline-block rounded-full border border-gray-300 bg-white px-4 py-2 hover:bg-gray-50">
+              {dashboardCardText(locale).shuttles[0]}
             </Link>
           </div>
         </div>

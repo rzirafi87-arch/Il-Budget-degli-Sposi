@@ -3,6 +3,7 @@
 import { LocationSupplierAssociations } from "@/components/catalog/LocationSupplierAssociations";
 import { AppButton } from "@/components/ui/AppButton";
 import QuoteRequestBox from "@/features/quotes/QuoteRequestBox";
+import PublicGallery from "@/components/catalog/PublicGallery";
 import type { LocationDetail } from "@/lib/locationContracts";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { ArrowLeft, Building2, CheckCircle2, ExternalLink, Heart, MapPin, RefreshCw, Users } from "lucide-react";
@@ -133,6 +134,7 @@ export default function LocationDetailPage() {
       <div className="space-y-6 lg:col-span-2">
         <article className="app-card app-card--md"><h2 className="text-lg font-semibold text-fg">{t("description")}</h2><p className="mt-3 whitespace-pre-wrap text-muted-fg">{location.description || t("noDescription")}</p></article>
         <article className="app-card app-card--md"><h2 className="text-lg font-semibold text-fg">{t("featuresTitle")}</h2>{features.length ? <ul className="mt-3 grid gap-2 sm:grid-cols-2">{features.map((feature) => <li key={feature} className="flex items-center gap-2 text-sm text-fg"><Building2 size={16} className="text-primary" aria-hidden />{feature}</li>)}</ul> : <p className="mt-3 text-sm text-muted-fg">{t("featuresEmpty")}</p>}{location.capacity_max ? <p className="mt-4 flex items-center gap-2 text-sm text-fg"><Users size={16} aria-hidden />{t("capacity", { count: location.capacity_max })}</p> : null}</article>
+        <PublicGallery entityType="location" id={location.id} />
       </div>
       <aside className="space-y-6">
         <QuoteRequestBox kind="location" targetId={location.id} city={location.city ?? null} locale={locale} />

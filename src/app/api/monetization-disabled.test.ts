@@ -119,6 +119,7 @@ describe("fail-closed monetization capability", () => {
     const packages = await import("./subscription-packages/route");
     const cron = await import("./cron/check-subscriptions/route");
     const supplier = await import("./suppliers/[id]/route");
+    const portal = await import("./stripe/portal/route");
     const manipulated = request("Bearer owner-token");
 
     const responses = await Promise.all([
@@ -129,6 +130,7 @@ describe("fail-closed monetization capability", () => {
       packages.GET(manipulated as never),
       cron.GET(manipulated as never),
       supplier.PUT(manipulated as never, { params: Promise.resolve({ id: "manipulated" }) }),
+      portal.POST(manipulated as never),
     ]);
 
     responses.forEach((response) => expectDisabled(response as unknown as DisabledResponse));
@@ -139,7 +141,7 @@ describe("fail-closed monetization capability", () => {
   });
 
   it("keeps the guard before all Stripe secret reads and client initialization", () => {
-    for (const relative of ["stripe/checkout/route.ts", "stripe/webhook/route.ts"]) {
+    for (const relative of ["stripe/checkout/route.ts", "stripe/webhook/route.ts", "stripe/portal/route.ts"]) {
       const source = fs.readFileSync(path.join(process.cwd(), "src/app/api", relative), "utf8");
       const guard = source.indexOf("const unavailable = requirePaymentsCapability()");
       expect(guard).toBeGreaterThan(-1);

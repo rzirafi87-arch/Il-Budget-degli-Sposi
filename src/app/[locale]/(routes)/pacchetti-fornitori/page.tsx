@@ -139,10 +139,17 @@ function PacchettiContent() {
           tier: pkg.tier,
           billing_period: billingPeriod,
           supplier_id: dataProfile.profile.id,
+          locale,
         }),
       });
 
       const dataCheckout = await resCheckout.json();
+
+      if (resCheckout.status === 409 && dataCheckout.error === "ALREADY_SUBSCRIBED") {
+        alert(t("alreadySubscribed"));
+        setProcessingPayment(null);
+        return;
+      }
 
       if (!resCheckout.ok) {
         throw new Error(dataCheckout.error || "CHECKOUT_CREATE_FAILED");

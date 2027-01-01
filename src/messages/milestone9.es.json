@@ -1,6 +1,9 @@
 {
   "milestone9": {
     "giftList": {
+      "titleOther": "Lista de regalos y colecta",
+      "otherParties": "Para las demás fiestas, la lista de regalos y la colecta están en la página de la fiesta, en «Detalles de este evento».",
+      "collection": {"title": "Colecta", "people": "{count, plural, one {# persona} other {# personas}}", "hint": "Quién participa en el regalo y con qué cuota. Solo un recordatorio: la app no cobra ni envía dinero.", "collected": "Cuotas entregadas", "promised": "Cuotas prometidas", "missing": "Faltan", "noTarget": "Añade el precio estimado del regalo para ver cuánto falta.", "paid": "Cuota entregada", "remove": "Quitar", "name": "Quién participa", "amount": "Cuota (€)", "add": "Añadir cuota"},
       "title": "Lista de bodas",
       "income": "Ir a ingresos",
       "dashboard": "Volver al panel",
@@ -15,9 +18,11 @@
         "network": "Error de red"
       },
       "info": {
+        "titleOther": "Lista de regalos y colecta",
         "title": "Crea tu lista de bodas moderna",
         "description": "Planifica deseos, experiencias y regalos. La lista es solo informativa y no recauda dinero ni gestiona compras.",
         "tips": {
+          "collection": "Para un regalo importante abre «Colecta»: anota quién participa, con qué cuota y quién ya la ha dado",
           "honeymoon": "Anota ideas e importes orientativos para la luna de miel",
           "cash": "Usa el presupuesto común solo como recordatorio informativo",
           "links": "Añade enlaces para indicar exactamente qué comprar",
@@ -25,6 +30,7 @@
           "priority": "Las prioridades indican lo que más deseáis"
         },
         "events": {
+          "eighteenth": "Para los 18 años la colecta entre amigos y familia es lo más habitual: un solo regalo importante, muchas cuotas.",
           "wedding": "Incluye luna de miel, experiencias, muebles y tecnología.",
           "baptism": "Incluye ahorros, libros, juguetes y aportaciones para el futuro.",
           "birthday": "Personaliza la lista según la edad y los intereses.",
@@ -87,7 +93,7 @@
     "setup": {"title": "¡Bienvenido! Configura tu evento", "language": "Idioma", "country": "País", "event": "Evento", "confirm": "Confirmar", "comingSoon": "Próximamente", "selectEvent": "Selecciona tu evento", "checkingConfiguration": "Comprobando la configuración del evento"},
     "availability": {"badge":"Próximamente","title":"Tipo de evento aún no disponible","description":"El flujo específico de {event} todavía no está disponible.","legacyTitle":"Evento anterior preservado","legacyBody":"Los datos de este evento se han preservado. Hasta que el flujo específico esté completo, la aplicación limita los módulos que no corresponden.","noDataLoss":"No se elimina ni se convierte automáticamente ningún dato del evento."},
     "consent": {"label": "Preferencias de cookies", "description": "Usamos cookies técnicas necesarias. Las estadísticas opcionales se activan solo con tu consentimiento y puedes cambiar tu elección en cualquier momento.", "accept": "Aceptar estadísticas", "necessary": "Solo necesarias", "close": "Cerrar"},
-    "breadcrumbs": {"detail":"Ficha","home":"Inicio","dashboard":"Panel","timeline":"Cronología","budget":"Presupuesto","guests":"Invitados","tables":"Mesas","expenses":"Gastos","income":"Ingresos","vendors":"Proveedores","reception":"Recepción","receptionVenue":"Lugar de recepción","ceremony":"Ceremonia","ceremonyVenue":"Lugar de ceremonia","favorites":"Favoritos","documents":"Documentos","giftList":"Lista de bodas","weddingPlanner":"Organizador de bodas","ceremonyMusic":"Música de ceremonia","receptionMusic":"Música de recepción","weddingIdeas":"Ideas de boda","saveTheDate":"Reserva la fecha","signIn":"Acceso","contacts":"Contacto","ariaLabel":"Ruta de navegación"},
+    "breadcrumbs": {"detail":"Ficha","home":"Inicio","dashboard":"Panel","timeline":"Cronología","budget":"Presupuesto","guests":"Invitados","tables":"Mesas","expenses":"Gastos","income":"Ingresos","vendors":"Proveedores","reception":"Recepción","receptionVenue":"Lugar de recepción","ceremony":"Ceremonia","ceremonyVenue":"Lugar de ceremonia","favorites":"Favoritos","documents":"Documentos","giftList":"Lista de bodas","giftListOther":"Lista de regalos y colecta","weddingPlanner":"Organizador de bodas","ceremonyMusic":"Música de ceremonia","receptionMusic":"Música de recepción","weddingIdeas":"Ideas de boda","saveTheDate":"Reserva la fecha","signIn":"Acceso","contacts":"Contacto","ariaLabel":"Ruta de navegación"},
     "chat": {"signIn":"Inicia sesión para usar el asistente de IA.","requestError":"Error durante la solicitud.","connectionError":"Conexión no disponible.","checking":"Comprobando disponibilidad del asistente…","unavailable":"Asistente de IA no disponible","configurationRequired":"El asistente no está configurado en este entorno.","title":"Chat con tu asistente de IA","empty":"Inicia la conversación…","placeholder":"Escribe un mensaje…","sending":"Enviando…","send":"Enviar"},
     "aiChat": {"invalidAmount":"Introduce un importe válido","saveError":"Error al guardar ({status})","saved":"Presupuesto guardado","unexpectedError":"Error inesperado","title":"Chat con el asistente de IA","enterBudget":"Introducir presupuesto","setBudget":"Establecer presupuesto total","budgetPlaceholder":"Ej. 25000","cancel":"Cancelar","saving":"Guardando…","save":"Guardar"},
     "accounting": {"description":"Gestiona todas las transacciones de tu boda en un solo lugar: gastos realizados e ingresos recibidos. Controla presupuestos, pagos confirmados y aportaciones."},
@@ -99,7 +105,7 @@
       "freeAvailable": "¡El plan gratuito está siempre disponible!", "loginRequired": "Debes iniciar sesión para comprar una suscripción.",
       "profileRequired": "Primero debes crear un perfil de proveedor. Ve a Proveedores y presenta tu negocio.", "purchaseError": "No se pudo iniciar la compra. Inténtalo de nuevo.",
       "monthly": "Mensual", "yearly": "Anual", "loading": "Cargando…", "comingSoon": "Próximamente", "processing": "Procesando…", "purchase": "Comprar",
-      "maintenance": "Los pagos con Stripe están temporalmente en mantenimiento. Los planes seguirán visibles, pero no se podrán comprar.", "learnMore": "Descubre cómo funciona"
+      "maintenance": "Los pagos con Stripe están temporalmente en mantenimiento. Los planes seguirán visibles, pero no se podrán comprar.", "alreadySubscribed": "Esta ficha ya tiene una suscripción activa. Para cambiarla o cancelarla usa «Gestionar suscripción» en tu panel.", "manageSubscription": "Gestionar suscripción", "manageSubscriptionDescription": "Cancela, cambia la tarjeta o descarga las facturas", "portalError": "No se pudo abrir la gestión de la suscripción. Inténtalo de nuevo.", "learnMore": "Descubre cómo funciona"
     },
     "runtime": {
       "contacts": {
@@ -303,7 +309,7 @@
         "actions": {"startFree": "Empieza gratis", "startNow": "Empieza ahora"},
         "faq": {
           "title": "Preguntas frecuentes",
-          "changePlan": {"question": "¿Puedo cambiar de plan en cualquier momento?", "answer": "Sí, puedes mejorar o reducir tu plan en cualquier momento. El cambio será inmediato y el coste se prorrateará."},
+          "changePlan": {"question": "¿Puedo cambiar de plan en cualquier momento?", "answer": "Sí. En tu panel abre «Gestionar suscripción» y cancela: el plan sigue activo hasta el final del periodo pagado y luego puedes elegir otro."},
           "cancel": {"question": "¿Qué ocurre si cancelo mi suscripción?", "answer": "Tu perfil seguirá activo hasta el final del periodo pagado y después volverás automáticamente al plan Gratuito, sin visibilidad pública."},
           "demo": {"question": "¿Cuánto dura la visibilidad en la demo?", "answer": "Solo los proveedores con el plan Premium Plus aparecen en la versión de demostración del sitio, con la máxima exposición incluso ante usuarios no registrados."}
         }

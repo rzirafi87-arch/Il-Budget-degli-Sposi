@@ -11,6 +11,8 @@ jest.mock("@/lib/eventDocumentCleanup", () => ({ cleanupEventDocuments: (...args
 jest.mock("@/lib/eventPhotoCleanup", () => ({ cleanupEventPhotos: (...args: unknown[]) => { calls.push("photos"); return mockPhotos(...args); } }));
 const mockShowcase = jest.fn();
 jest.mock("@/lib/catalogShowcase", () => ({ cleanupShowcasePhotos: (...args: unknown[]) => { calls.push("showcase"); return mockShowcase(...args); } }));
+const mockGallery = jest.fn();
+jest.mock("@/lib/catalogGallery", () => ({ cleanupGalleryMedia: (...args: unknown[]) => { calls.push("gallery"); return mockGallery(...args); } }));
 jest.mock("@/lib/supabaseServer", () => ({
   getServiceClient: () => ({
     from: (table: string) => {
@@ -37,12 +39,13 @@ describe("deleteAccountData", () => {
     mockDocs.mockResolvedValue(true);
     mockPhotos.mockResolvedValue(true);
     mockShowcase.mockResolvedValue(true);
+    mockGallery.mockResolvedValue(true);
     mockDeleteUser.mockResolvedValue({ error: null });
   });
 
   it("removes files, photos and the celebration before the login", async () => {
     await expect(deleteAccountData("u1")).resolves.toBe("deleted");
-    expect(calls).toEqual(["docs", "photos", "event", "detach:musica_cerimonia", "detach:musica_ricevimento", "detach:wedding_planners", "showcase", "user"]);
+    expect(calls).toEqual(["docs", "photos", "event", "detach:musica_cerimonia", "detach:musica_ricevimento", "detach:wedding_planners", "showcase", "gallery", "user"]);
     expect(mockDeleteUser).toHaveBeenCalledWith("u1");
   });
 
@@ -61,6 +64,12 @@ describe("deleteAccountData", () => {
 
   it("keeps the account when a carousel photo cannot be removed", async () => {
     mockShowcase.mockResolvedValue(false);
+    await expect(deleteAccountData("u1")).resolves.toBe("pending");
+    expect(calls).not.toContain("user");
+  });
+
+  it("keeps the account when a gallery photo cannot be removed", async () => {
+    mockGallery.mockResolvedValue(false);
     await expect(deleteAccountData("u1")).resolves.toBe("pending");
     expect(calls).not.toContain("user");
   });
