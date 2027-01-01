@@ -4,10 +4,11 @@ import { getCelebrationCopy } from '@/features/events/celebrations/copy';
 import { isCelebrationType } from '@/features/events/celebrations/model';
 import { fill, getRsvpCopy } from './copy';
 import EventUpdates from './EventUpdates';
+import { getWaitlistCopy } from './waitlistCopy';
 
-type Info = { eventType: string; eventName: string | null; celebrantName: string; eventDate: string | null; startTime: string; venue: string; address: string; replyBy: string | null; replyContact: string; theme: string; programme: { title: string; at: string }[]; ceremony: boolean };
+type Info = { eventType: string; eventName: string | null; celebrantName: string; eventDate: string | null; startTime: string; venue: string; address: string; replyBy: string | null; replyContact: string; theme: string; programme: { title: string; at: string }[]; ceremony: boolean; waitlistOpen?: boolean };
 type Reply = { name: string; attending: boolean; ceremonyAttending?: boolean | null; adults: number; children: number; dietary: string; message: string };
-type Saved = { responseId: string; editKey: string; reply: Reply };
+type Saved = { responseId: string; editKey: string; reply: Reply; waitlisted?: boolean; position?: number | null; wasWaiting?: boolean };
 
 const storageKey = (token: string) => `budgetevento:rsvp:${token}`;
 function newKey() {
@@ -21,14 +22,25 @@ function readSaved(token: string): Saved | null {
 
 /** What a guest sees when opening the link: event details and the RSVP form. No account needed. */
 export default function EventPage({ token, locale }: { token: string; locale: string }) {
-  const t = getRsvpCopy(locale);
+  const t = getRsvpCopy(locale), w = getWaitlistCopy(locale);
   const [info, setInfo] = useState<Info | null>(null), [state, setState] = useState<'loading' | 'closed' | 'error' | 'ready'>('loading');
   const [reply, setReply] = useState<Reply>({ name: '', attending: true, ceremonyAttending: null, adults: 1, children: 0, dietary: '', message: '' });
   const [saved, setSaved] = useState<Saved | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), [done, setDone] = useState(false);
 
   useEffect(() => {
     const previous = readSaved(token);
-    if (previous) { setSaved(previous); setReply(previous.reply); setDone(true); }
+    if (previous) {
+      setSaved(previous); setReply(previous.reply); setDone(true);
+      // The organiser may have let this guest in from the waiting list since the last visit.
+      if (previous.reply.attending) fetch(`/api/rsvp/${token}/status`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ responseId: previous.responseId, editKey: previous.editKey }) })
+        .then(async (response) => {
+          if (!response.ok) return;
+          const status = await response.json() as { waitlisted: boolean; position: number | null };
+          const next = { ...previous, waitlisted: status.waitlisted, position: status.position, wasWaiting: Boolean(previous.waitlisted || previous.wasWaiting) && !status.waitlisted };
+          try { window.localStorage.setItem(storageKey(token), JSON.stringify({ ...next, wasWaiting: false })); } catch { /* private mode */ }
+          setSaved(next);
+        }).catch(() => undefined);
+    }
     fetch(`/api/rsvp/${token}`, { cache: 'no-store' }).then(async (response) => {
       if (response.status === 404) { setState('closed'); return; }
       if (!response.ok) { setState('error'); return; }
@@ -60,7 +72,7 @@ export default function EventPage({ token, locale }: { token: string; locale: st
       const response = await fetch(`/api/rsvp/${token}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ responseId: saved?.responseId || null, editKey, reply: body }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) { setError(result.error === 'RSVP_LIMIT_REACHED' ? t.limit : result.error === 'INVALID_RSVP' ? t.invalid : result.error === 'LINK_CLOSED' ? t.closed : t.saveError); return; }
-      const next = { responseId: result.reply.responseId as string, editKey, reply: body };
+      const next: Saved = { responseId: result.reply.responseId as string, editKey, reply: body, waitlisted: Boolean(result.reply.waitlisted), position: typeof result.reply.position === 'number' ? result.reply.position : null };
       try { window.localStorage.setItem(storageKey(token), JSON.stringify(next)); } catch { /* private mode: reply is saved anyway */ }
       setSaved(next); setDone(true);
     } catch { setError(t.saveError); } finally { setBusy(false); }
@@ -99,8 +111,9 @@ export default function EventPage({ token, locale }: { token: string; locale: st
       {reply.attending && <label className="grid gap-1">{t.dietary}<input className="app-input min-h-11" maxLength={300} value={reply.dietary} onChange={(e) => set('dietary', e.target.value)} /></label>}
       <label className="grid gap-1">{t.message}<textarea className="app-input min-h-20" maxLength={500} value={reply.message} onChange={(e) => set('message', e.target.value)} /></label>
       <p className="text-sm">{t.privacy}</p>
+      {info.waitlistOpen && reply.attending && !(saved?.reply.attending && !saved.waitlisted) && <p role="note" className="rounded-xl border p-3 text-sm font-semibold">{w.fullNotice}</p>}
       {error && <p role="alert" className="font-semibold text-red-700">{error}</p>}
-      {done && saved && <p role="status" className="rounded-xl bg-sage-50 p-3 font-semibold">{saved.reply.attending ? fill(t.thanksYes, { name: saved.reply.name, count }) : fill(t.thanksNo, { name: saved.reply.name })} {t.changeHint}</p>}
+      {done && saved && <p role="status" className="rounded-xl bg-sage-50 p-3 font-semibold">{saved.reply.attending && saved.waitlisted ? fill(w.thanksWait, { name: saved.reply.name, position: saved.position ?? '' }) : saved.reply.attending ? `${saved.wasWaiting ? `${w.nowConfirmed} ` : ''}${fill(t.thanksYes, { name: saved.reply.name, count })}` : fill(t.thanksNo, { name: saved.reply.name })} {t.changeHint}</p>}
       <button type="submit" disabled={busy} className="app-button app-button--primary min-h-11 w-full">{busy ? t.sending : saved ? t.update : t.send}</button>
     </form>
     {info.replyContact && <p className="break-words text-sm">{fill(t.contact, { contact: info.replyContact })}</p>}

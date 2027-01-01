@@ -31,13 +31,15 @@ export type PublicEventInfo = {
   theme: string;
   programme: { title: string; at: string }[];
   ceremony: boolean;
+  /** Seats are taken: a new "yes" goes on the waiting list. Counts are never shown to guests. */
+  waitlistOpen: boolean;
 };
 
 export type OpenRsvpLink = { error: "RSVP_READ_FAILED" } | { closed: true } | { eventId: string; info: PublicEventInfo };
 
 export async function openRsvpLink(token: string): Promise<OpenRsvpLink> {
   const db = getServiceClient();
-  const link = await db.from("event_rsvp_links").select("event_id,enabled").eq("token", token).maybeSingle();
+  const link = await db.from("event_rsvp_links").select("event_id,enabled,capacity").eq("token", token).maybeSingle();
   if (link.error) return { error: "RSVP_READ_FAILED" };
   if (!link.data || !link.data.enabled) return { closed: true };
   const event = await db.from("events").select("id,name,event_type,event_date").eq("id", link.data.event_id).maybeSingle();
@@ -50,6 +52,16 @@ export async function openRsvpLink(token: string): Promise<OpenRsvpLink> {
     if (saved.error) return { error: "RSVP_READ_FAILED" };
     const parsed = saved.data ? parseCelebrationPlan(saved.data.plan) : null;
     plan = parsed && parsed.ok ? parsed.plan : null;
+  }
+  let waitlistOpen = false;
+  const capacity = link.data.capacity as number | null | undefined;
+  if (typeof capacity === "number") {
+    const replies = await db.from("event_rsvp_responses").select("adults,children,waitlisted")
+      .eq("event_id", event.data.id).eq("attending", true).limit(2000);
+    if (replies.error) return { error: "RSVP_READ_FAILED" };
+    const rows = (replies.data || []) as { adults: number; children: number; waitlisted: boolean }[];
+    const taken = rows.filter((r) => !r.waitlisted).reduce((n, r) => n + r.adults + r.children, 0);
+    waitlistOpen = taken >= capacity || rows.some((r) => r.waitlisted);
   }
   return {
     eventId: event.data.id as string,
@@ -66,6 +78,7 @@ export async function openRsvpLink(token: string): Promise<OpenRsvpLink> {
       theme: plan?.theme || "",
       programme: (plan?.programme || []).map((item) => ({ title: item.title, at: item.at })),
       ceremony: ["graduation", "communion", "confirmation"].includes(type),
+      waitlistOpen,
     },
   };
 }
