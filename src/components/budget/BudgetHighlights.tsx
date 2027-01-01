@@ -102,8 +102,8 @@ export default function BudgetHighlights({ locale, eventType, country, currency,
     return () => { active = false; };
   }, [refreshKey]);
 
-  if (state === "loading") return <div className={`grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] ${className}`} role="status" aria-busy="true"><div className="app-skeleton h-64 w-full" /><div className="app-skeleton h-64 w-full" /></div>;
-  if (state === "error") return <p role="status" className={`budget-overview__card text-sm text-muted-fg ${className}`}>{t.error}</p>;
+  if (state === "loading") return <div className={`grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] ${className}`} aria-hidden="true"><div className="app-skeleton h-64 w-full" /><div className="app-skeleton h-64 w-full" /></div>;
+  if (state === "error") return <p className={`budget-overview__card text-sm text-muted-fg ${className}`}>{t.error}</p>;
 
   const days = daysUntil(state.date);
   const when = days === null ? null : new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${state.date.slice(0, 10)}T12:00:00`));
