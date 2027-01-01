@@ -272,6 +272,8 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101141500_event_currency_trigger_definer.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_currency_insert_roles.sql
+          # Remove the currency trigger again: the later rollback check compares with the older Production schema.
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -c "drop trigger events_currency_from_country on public.events; drop function private.events_currency_from_country(); drop function private.currency_for_country(text);"
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser
