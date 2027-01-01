@@ -44,6 +44,8 @@ export default function EntratePage() {
   const isSingleBudgetEvent = isBaptism || isCommunion || isConfirmation || isBirthday || isEighteenth || isGraduation || isFifty || isRetirement || isBabyShower || isProposal || isCorporate || isBarMitzvah || isQuinceanera || isCharityGala;
   const isWedding = userEventType === "wedding";
   const [incomes, setIncomes] = useState<Income[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -77,6 +79,7 @@ export default function EntratePage() {
 
       const r = await fetch("/api/my/incomes", { headers });
       const j = await r.json();
+      if (typeof j.currency === "string") setCurrency(j.currency);
 
       type IncomeRow = {
         id: string;
@@ -437,6 +440,7 @@ export default function EntratePage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
