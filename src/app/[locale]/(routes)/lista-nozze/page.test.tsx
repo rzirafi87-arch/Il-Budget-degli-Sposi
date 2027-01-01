@@ -32,8 +32,8 @@ describe("gift type compatibility in the new UI", () => {
     fireEvent.click(screen.getByText("edit"));
     fireEvent.change(screen.getByLabelText("fields.price"), { target: { value: edited === null ? "" : String(edited) } });
     fireEvent.click(screen.getByText("saveChanges"));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    const body = JSON.parse(fetchMock.mock.calls[1][1].body);
+    await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === "PUT")).toBe(true));
+    const body = JSON.parse(fetchMock.mock.calls.find(([, init]) => init?.method === "PUT")![1].body);
     expect(body.targetAmount).toBe(edited);
     expect(body).not.toHaveProperty("currentAmount");
   });
@@ -48,9 +48,47 @@ describe("gift type compatibility in the new UI", () => {
     fireEvent.click(screen.getByText("edit"));
     expect(screen.getByLabelText("fields.type")).toHaveValue(expected);
     fireEvent.click(screen.getByText("saveChanges"));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    const body = JSON.parse(fetchMock.mock.calls[1][1].body);
+    await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === "PUT")).toBe(true));
+    const body = JSON.parse(fetchMock.mock.calls.find(([, init]) => init?.method === "PUT")![1].body);
     expect(body).toMatchObject({ id: "gift-id", type: expected, name: "Gift" });
     await screen.findByText("updated");
+  });
+});
+
+describe("gift list for every event that uses this page", () => {
+  beforeEach(() => { window.scrollTo = jest.fn(); });
+  const gift = { id: "gift-id", type: "cash", name: "Bici", price: 300, priority: "medium", status: "wanted" };
+  const reply = (body: unknown, ok = true) => ({ ok, json: async () => body });
+
+  it("opens the list and the collection for an eighteenth, without the honeymoon type", async () => {
+    localStorage.setItem("eventType", "eighteenth");
+    const share = { id: "c1", giftId: "gift-id", name: "Zii", amount: 100, paid: true };
+    const fetchMock = jest.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/api/my/gift-list") return reply({ items: [gift], eventType: "eighteenth" });
+      if (url === "/api/my/gift-list/contributions" && !init?.method) return reply({ contributions: [share] });
+      if (url === "/api/my/gift-list/contributions" && init?.method === "POST") return reply({ contribution: { id: "c2", giftId: "gift-id", ...JSON.parse(String(init.body)), paid: false } }, true);
+      return reply({ error: "UNEXPECTED" }, false);
+    });
+    global.fetch = fetchMock as unknown as typeof fetch;
+    render(<Page />);
+    await screen.findByText("Bici");
+    expect(screen.getByText("titleOther")).toBeInTheDocument();
+    expect(screen.queryByText("otherParties")).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "types.honeymoon" })).not.toBeInTheDocument();
+    expect(screen.getByText("Zii · 100,00 €", { exact: false })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("name"), { target: { value: "Cugini" } });
+    fireEvent.change(screen.getByLabelText("amount"), { target: { value: "50" } });
+    fireEvent.click(screen.getByRole("button", { name: "add: Bici" }));
+    await screen.findByText("Cugini", { exact: false });
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
+    expect(JSON.parse(String(post[1]!.body))).toEqual({ giftId: "gift-id", name: "Cugini", amount: 50 });
+  });
+
+  it("points the other parties to their own page", async () => {
+    localStorage.setItem("eventType", "birthday");
+    global.fetch = jest.fn(async () => reply({ items: [], eventType: "birthday" })) as unknown as typeof fetch;
+    render(<Page />);
+    await screen.findByText("otherParties");
+    expect(screen.queryByText("addGift")).not.toBeInTheDocument();
   });
 });

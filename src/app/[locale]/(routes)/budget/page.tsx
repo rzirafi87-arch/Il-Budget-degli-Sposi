@@ -2,10 +2,9 @@
 
 import { compareBudgetItems, type PlannedBudgetItem } from "@/lib/budgetComparison";
 import ExportPDFButton from "@/components/ExportPDFButton";
-import ImageCarousel from "@/components/ImageCarousel";
+import BudgetHighlights from "@/components/budget/BudgetHighlights";
 import { getUserCountrySafe } from "@/constants/geo";
 import { formatCurrency, getUserLanguage } from "@/lib/locale";
-import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -141,8 +140,8 @@ export default function BudgetPage() {
 
       {showExpenseForm && <div className="mb-6 rounded-2xl border bg-white/80 p-4 sm:p-6"><ExpenseForm compact eventType={userEventType} onCreated={() => { setShowExpenseForm(false); setExpenseRefresh((value) => value + 1); }} /></div>}
 
-      {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("budget", country)} height="280px" />
+      {/* Come sta andando il budget, con la foto dell'evento: come la Dashboard delle feste */}
+      <BudgetHighlights locale={locale} eventType={userEventType} country={country} refreshKey={expenseRefresh} />
 
       <div className="flex items-center justify-end mb-4 gap-2">
         <ExportPDFButton

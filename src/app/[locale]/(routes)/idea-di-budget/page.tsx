@@ -11,6 +11,7 @@ import {
 } from "@/i18n/weddingBudgetTaxonomy";
 import { budgetTotals, hasBudgetRowDuplicate, matchesBudgetSearch } from "@/lib/budgetIdea";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
+import BudgetHighlights from "@/components/budget/BudgetHighlights";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
@@ -285,6 +286,8 @@ export default function BudgetIdeaPage() {
       <h1 className="font-serif text-3xl font-bold">{t("title")}</h1>
       <p className="mt-2 text-gray-600">{t("description")}</p>
     </header>
+
+    <BudgetHighlights locale={locale} eventType={eventType} country={country} currency={currency} refreshKey={locked ? 1 : 0} compact className="" />
 
     <section className="grid gap-4 rounded-xl border bg-white p-4 dark:bg-gray-950 sm:grid-cols-3">
       <label className="font-semibold sm:col-span-2">{t("search.label")}<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("search.placeholder")} className="mt-2 min-h-12 w-full rounded-lg border px-3" /></label>

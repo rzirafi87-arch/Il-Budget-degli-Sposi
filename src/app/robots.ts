@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [{
       userAgent: "*",
       allow: ["/", ...locales.flatMap((locale) => PUBLIC_PATHS.map((path) => `/${locale}${path}`))],
-      disallow: ["/*/auth", "/*/dashboard", "/*/select-event-type", "/*/profilo", "/*/idea-di-budget", "/*/save-the-date", "/*/appuntamenti", "/*/budget", "/*/contabilita", "/*/invitati", "/*/preferiti", "/*/timeline", "/*/lista-nozze", "/*/formazione-tavoli", "/*/documenti", "/*/admin", "/api/my/*", "/api/sync/*", "/api/seed/*"],
+      disallow: ["/*/auth", "/*/dashboard", "/*/select-event-type", "/*/profilo", "/*/idea-di-budget", "/*/save-the-date", "/*/appuntamenti", "/*/budget", "/*/contabilita", "/*/invitati", "/*/preferiti", "/*/timeline", "/*/lista-nozze", "/*/lista-regali", "/*/formazione-tavoli", "/*/documenti", "/*/admin", "/api/my/*", "/api/sync/*", "/api/seed/*"],
     }],
     sitemap: `${SITE_URL}/sitemap.xml`, host: SITE_URL,
   };

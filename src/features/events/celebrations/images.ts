@@ -5,6 +5,7 @@ import type { CelebrationLocale, CelebrationPlan, CelebrationType } from './mode
  * (AI-generated, already in public/images/events). Three scenes per event, in the order of
  * the event's formats; the first communion scene (the celebration) has no format of its own.
  * Birthday and fifty photographs were added on 27 Dec 2026 (home, restaurant, hall).
+ * Trip with friends photographs were added on 1 Jan 2027 (day trip, weekend, holiday).
  */
 export type CelebrationImage = { scenario: CelebrationPlan['scenario']; wide: string; mobile: string; width: number; height: number; alt: Record<CelebrationLocale, string> };
 export const celebrationImages: Partial<Record<CelebrationType, readonly CelebrationImage[]>> = {
@@ -753,6 +754,50 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
     "fr": "Tables dressées dans une salle élégante avec musique live.",
     "es": "Mesas preparadas en un salón elegante con música en directo.",
     "de": "Gedeckte Tische in einem eleganten Saal mit Livemusik."
+   }
+  }
+ ],
+ "friends-trip": [
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/friends-trip/friends-trip-1-wide.webp",
+   "mobile": "/images/events/friends-trip/friends-trip-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici con gli zaini ridono su un sentiero sopra il mare mentre uno scatta una foto.",
+    "en": "Friends with backpacks laugh on a path above the sea while one takes a photo.",
+    "fr": "Des amis avec des sacs à dos rient sur un sentier au-dessus de la mer pendant que l’un d’eux prend une photo.",
+    "es": "Amigos con mochilas ríen en un sendero sobre el mar mientras uno hace una foto.",
+    "de": "Freunde mit Rucksäcken lachen auf einem Weg über dem Meer, während einer ein Foto macht."
+   }
+  },
+  {
+   "scenario": "weekend",
+   "wide": "/images/events/friends-trip/friends-trip-2-wide.webp",
+   "mobile": "/images/events/friends-trip/friends-trip-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici fanno colazione in terrazza con caffè e cornetti, davanti ai tetti di un borgo.",
+    "en": "Friends have coffee and croissants on a terrace overlooking village rooftops.",
+    "fr": "Des amis prennent le petit-déjeuner en terrasse, face aux toits d’un village.",
+    "es": "Amigos desayunan café y cruasanes en una terraza frente a los tejados de un pueblo.",
+    "de": "Freunde frühstücken auf einer Terrasse mit Blick über die Dächer eines Dorfes."
+   }
+  },
+  {
+   "scenario": "family",
+   "wide": "/images/events/friends-trip/friends-trip-3-wide.webp",
+   "mobile": "/images/events/friends-trip/friends-trip-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici si tuffano da una barca in una cala dall’acqua turchese.",
+    "en": "Friends jump off a boat into a turquoise cove.",
+    "fr": "Des amis sautent d’un bateau dans une crique turquoise.",
+    "es": "Amigos saltan desde un barco en una cala de agua turquesa.",
+    "de": "Freunde springen von einem Boot in eine türkisfarbene Bucht."
    }
   }
  ]

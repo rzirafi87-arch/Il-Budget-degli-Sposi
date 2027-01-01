@@ -31,9 +31,9 @@ export function ideaCommand(idea: PricedIdea, budgetCurrency: string | null | un
 }
 
 /** Without onAdd (wedding, baptism, eighteenth planners) the ideas are read-only. */
-type Props = { eventType: ExampleEventType; country: string | null | undefined; locale: string; people?: number; currency?: string | null; expenses?: Expense[]; disabled?: boolean; onAdd?: (command: Command) => void; className?: string };
-export default function BudgetIdeas({ eventType, country, locale, people = 0, currency = null, expenses = [], disabled = false, onAdd, className = '' }: Props) {
-  const [open, setOpen] = useState(false);
+type Props = { eventType: ExampleEventType; country: string | null | undefined; locale: string; people?: number; currency?: string | null; expenses?: Expense[]; disabled?: boolean; onAdd?: (command: Command, ideaKey: string) => void; className?: string; initiallyOpen?: boolean };
+export default function BudgetIdeas({ eventType, country, locale, people = 0, currency = null, expenses = [], disabled = false, onAdd, className = '', initiallyOpen = false }: Props) {
+  const [open, setOpen] = useState(initiallyOpen);
   const t = budgetIdeasCopy(locale), ideas = ideasFor(eventType, country, locale, people);
   const code = ideas[0]?.currency;
   const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: code || 'EUR', maximumFractionDigits: value < 10 ? 2 : 0 }).format(value);
@@ -48,14 +48,14 @@ export default function BudgetIdeas({ eventType, country, locale, people = 0, cu
       {otherCurrency && <p className="text-sm">{t.amountLater}</p>}
       <ul className="grid gap-3">{ideas.map(idea => {
         const added = ideaAdded(idea, expenses);
-        return <li key={idea.key} className="grid min-w-0 gap-1 rounded-xl border p-3">
+        return <li key={idea.key} id={`budget-idea-${idea.key}`} className="grid min-w-0 scroll-mt-40 gap-1 rounded-xl border p-3">
           <span className="break-words font-semibold">{idea.title}</span>
           <span className="break-words text-sm">{idea.note}</span>
           <span className="text-sm text-gray-600">{categoryLabel(idea.category, locale)}</span>
           <span className="font-medium">{fill(t.range, { low: money(idea.low), high: money(idea.high) })}</span>
           {idea.perGuest && <span className="text-sm text-gray-600">{fill(t.perGuest, { low: money(idea.unitLow), high: money(idea.unitHigh), count: idea.people })}</span>}
           {onAdd && (added ? <span className="text-sm font-medium">✓ {t.added}</span>
-            : <button type="button" className="app-button app-button--outline min-h-11 justify-self-start" disabled={disabled} onClick={() => onAdd(ideaCommand(idea, currency))}>{t.add}</button>)}
+            : <button type="button" className="app-button app-button--outline min-h-11 justify-self-start" disabled={disabled} onClick={() => onAdd(ideaCommand(idea, currency), idea.key)}>{t.add}</button>)}
         </li>;
       })}</ul>
       <p className="text-sm text-gray-600">{t.source}</p>

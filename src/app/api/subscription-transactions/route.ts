@@ -2,6 +2,7 @@ export const runtime = "nodejs";
 
 import { requirePaymentsCapability } from "@/lib/monetizationCapability";
 import { getServiceClient } from "@/lib/supabaseServer";
+import { ownedTransactionsFilter } from "@/lib/supplierBillingServer";
 import { NextRequest, NextResponse } from "next/server";
 
 type SubscriptionTransactionInput = {
@@ -45,19 +46,21 @@ export async function GET(req: NextRequest) {
     const userId = userData.user!.id;
 
     // Get all transactions for user's suppliers/locations/churches
+    const filter = await ownedTransactionsFilter(db, userId);
+    if (!filter) {
+      return NextResponse.json({ transactions: [] });
+    }
+
     const { data: transactions, error } = await db
       .from("subscription_transactions")
       .select(`
-        *,
+        id, supplier_id, location_id, church_id, tier, amount, currency,
+        billing_period, payment_provider, status, starts_at, expires_at, created_at,
         supplier:suppliers(id, name, category),
         location:locations(id, name, location_type),
         church:churches(id, name, city)
       `)
-      .or(
-        `supplier_id.in.(SELECT id FROM suppliers WHERE user_id = '${userId}'),` +
-        `location_id.in.(SELECT id FROM locations WHERE user_id = '${userId}'),` +
-        `church_id.in.(SELECT id FROM churches WHERE user_id = '${userId}')`
-      )
+      .or(filter)
       .order("created_at", { ascending: false });
 
     if (error) {
