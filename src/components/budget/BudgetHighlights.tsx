@@ -69,7 +69,7 @@ const hasPhotos = (type: string): type is CelebrationType => Boolean(celebration
 
 export default function BudgetHighlights({ locale, eventType, country, currency, refreshKey = 0, compact = false, className = "mb-6" }: { locale: string; eventType: string; country?: string | null; currency?: string; refreshKey?: number; compact?: boolean; className?: string }) {
   const t = budgetHighlightsCopy(locale);
-  const [state, setState] = useState<{ data: BudgetOverviewData; date: string; approved: number; pending: number } | "loading" | "error">("loading");
+  const [state, setState] = useState<{ data: BudgetOverviewData; date: string; approved: number; pending: number; currency: string } | "loading" | "error">("loading");
 
   useEffect(() => {
     let active = true;
@@ -92,6 +92,8 @@ export default function BudgetHighlights({ locale, eventType, country, currency,
           date: typeof dash?.weddingDate === "string" ? dash.weddingDate : "",
           approved: list.filter(e => e.status === "approved").length,
           pending: list.filter(e => e.status === "pending").length,
+          // The event currency, when the expenses API sends it; otherwise the page's or the country's.
+          currency: typeof exp?.currency === "string" && /^[A-Z]{3}$/.test(exp.currency) ? exp.currency : "",
         });
       } catch {
         if (active) setState("error");
@@ -108,7 +110,7 @@ export default function BudgetHighlights({ locale, eventType, country, currency,
   return (
     <section className={`celebration-overview ${compact ? "[&_.budget-overview>article:not(:first-child)]:hidden" : ""} ${className}`} aria-label={t.expenses}>
       <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-        <BudgetOverview locale={locale} currency={currency || currencyForCountry(country)} data={state.data} />
+        <BudgetOverview locale={locale} currency={state.currency || currency || currencyForCountry(country)} data={state.data} />
         <div className="grid min-w-0 content-start gap-4">
           {hasPhotos(eventType) && <CelebrationGallery type={eventType} locale={locale} />}
           <div className="budget-overview__card">
