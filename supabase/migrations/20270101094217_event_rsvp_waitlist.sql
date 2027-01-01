@@ -161,8 +161,9 @@ begin
     ids := ids || extra;
   end loop;
 
-  insert into public.event_rsvp_responses(id, event_id, edit_hash, name, attending, ceremony_attending, adults, children, dietary, message, guest_ids, waitlisted)
-  values (rid, link.event_id, p_edit_hash, v_name, v_attending, v_ceremony, v_adults, case when v_attending then v_children else 0 end, v_dietary, v_message, ids, v_wait)
+  insert into public.event_rsvp_responses(id, event_id, edit_hash, name, attending, ceremony_attending, adults, children, dietary, message, guest_ids, waitlisted, created_at)
+  -- clock_timestamp: the arrival order must hold even for replies saved in the same transaction.
+  values (rid, link.event_id, p_edit_hash, v_name, v_attending, v_ceremony, v_adults, case when v_attending then v_children else 0 end, v_dietary, v_message, ids, v_wait, clock_timestamp())
   on conflict (id) do update set name = excluded.name, attending = excluded.attending, ceremony_attending = excluded.ceremony_attending,
     adults = excluded.adults, children = excluded.children, dietary = excluded.dietary, message = excluded.message,
     guest_ids = excluded.guest_ids, waitlisted = excluded.waitlisted, updated_at = now();
