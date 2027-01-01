@@ -11,12 +11,13 @@ describe('ExampleBudget', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Usa questo totale come budget' }));
     expect(onUse).toHaveBeenCalledWith({ kind: 'budget', totalBudget: 11000, currency: 'MXN' });
   });
-  it('keeps the example read-only when the currency cannot be stored or expenses use another one', () => {
+  it('offers Brazilian reais as a budget, but stays read-only when expenses use another currency', () => {
     const open = () => { const d = document.querySelector('details')!; d.open = true; fireEvent(d, new Event('toggle')); };
-    const { rerender } = render(<ExampleBudget eventType="birthday" country="BR" locale="it" currency={null} expenses={[]} disabled={false} onUse={jest.fn()} />);
+    const onUse = jest.fn();
+    const { rerender } = render(<ExampleBudget eventType="birthday" country="BR" locale="it" currency={null} expenses={[]} disabled={false} onUse={onUse} />);
     open();
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.getByText(/non si può ancora scegliere/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Usa questo totale come budget' }));
+    expect(onUse).toHaveBeenCalledWith(expect.objectContaining({ kind: 'budget', currency: 'BRL' }));
     rerender(<ExampleBudget eventType="birthday" country="GB" locale="it" currency="EUR" expenses={[{ id: 'x' }]} disabled={false} onUse={jest.fn()} />);
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByText(/altra moneta/)).toBeInTheDocument();

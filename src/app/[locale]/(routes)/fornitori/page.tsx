@@ -15,7 +15,14 @@ import { useTranslations } from "next-intl";
 
 type Saved = { id:string; supplier_id:string; status:string; favorite:boolean; planning_state?:string };
 type Pagination = { page:number; pageSize:number; total:number; totalPages:number };
-const categories = ["Beauty & Benessere","Catering","Location & Catering","Sposa","Foto & Video","Fiori & Decor","Gioiellerie","Inviti & Stationery","Trasporti","Sposo","Musica & Intrattenimento","Viaggio di nozze","Ricevimento Location","Bomboniere & Regali","Fiorai","Musica Ricevimento","Fotografi","fiori"];
+// Values as stored in suppliers.category (the search compares them case-insensitively).
+// The open-data ones come from the OpenStreetMap load; the event-service ones from the
+// community form (catalogContributions SUPPLIER_TYPES), so they fill up as suppliers are added.
+const categories = [
+  "catering","pastry","florist","photographer","decor","atelier",
+  "bus_ncc","audio_lights","security","stage","portable_toilets","entertainers","kosher_catering",
+  "Beauty & Benessere","Location & Catering","Sposa","Foto & Video","Fiori & Decor","Gioiellerie","Inviti & Stationery","Trasporti","Sposo","Musica & Intrattenimento","Viaggio di nozze","Ricevimento Location","Bomboniere & Regali","Fiorai","Musica Ricevimento","Fotografi","fiori",
+];
 
 export default function SuppliersPage() {
   const t = useTranslations("catalogSearch");

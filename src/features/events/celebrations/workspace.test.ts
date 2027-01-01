@@ -56,3 +56,7 @@ describe('per-person share', () => {
     expect(sharedCost('communion')).toBe(false);
   });
 });
+it('accepts the currency of every country the app offers, including AED and BRL', () => {
+  for (const currency of ['EUR', 'GBP', 'USD', 'MXN', 'JPY', 'INR', 'AED', 'BRL']) expect(parseWorkspaceRequest(request({ kind: 'budget', totalBudget: 10, currency }))).not.toBeNull();
+  expect(parseWorkspaceRequest(request({ kind: 'budget', totalBudget: 10, currency: 'XYZ' }))).toBeNull();
+});

@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 
 type Item = { name: string; amount?: number };
 
-export default function BudgetItemsSection({ budgetItems }: { budgetItems: Item[] }) {
+export default function BudgetItemsSection({ budgetItems, currency = "EUR" }: { budgetItems: Item[]; currency?: string }) {
   const t = useTranslations("budgetUi");
   if (!budgetItems?.length) return null;
   return (
@@ -13,7 +13,7 @@ export default function BudgetItemsSection({ budgetItems }: { budgetItems: Item[
         {budgetItems.map((it, idx) => (
           <li key={idx} className="flex justify-between text-sm">
             <span>{it.name}</span>
-            {typeof it.amount === 'number' ? <span>{formatCurrency(it.amount)}</span> : null}
+            {typeof it.amount === 'number' ? <span>{formatCurrency(it.amount, currency)}</span> : null}
           </li>
         ))}
       </ul>

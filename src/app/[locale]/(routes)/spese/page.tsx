@@ -7,6 +7,7 @@ import PageInfoNote from "@/components/PageInfoNote";
 import { getUserCountrySafe } from "@/constants/geo";
 import { formatCurrency, formatDate } from "@/lib/locale";
 import { getPageImages } from "@/lib/pageImages";
+import { usePathname } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -42,7 +43,11 @@ export default function SpesePage() {
   const t = useTranslations();
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const country = getUserCountrySafe();
+  // Inside Contabilità the budget overview with the event photo is already at the top.
+  const embedded = usePathname()?.includes("/contabilita") ?? false;
   const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -84,6 +89,7 @@ export default function SpesePage() {
       const j = await r.json();
 
       setExpenses(j.expenses || []);
+      if (typeof j.currency === "string") setCurrency(j.currency);
     } catch (err) {
       console.error("Errore caricamento:", err);
       setExpenses([]);
@@ -184,7 +190,7 @@ export default function SpesePage() {
       />
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("spese", country)} height="280px" />
+      {!embedded && <ImageCarousel images={getPageImages("spese", country)} height="280px" />}
 
       {message && (
         <div role="status" aria-live="polite" className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm">
@@ -369,6 +375,7 @@ export default function SpesePage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }

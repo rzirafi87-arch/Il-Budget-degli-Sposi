@@ -4,6 +4,7 @@ jest.mock("next-intl", () => { const t = (key: string) => key; return {useLocale
 jest.mock("@/lib/supabaseBrowser", () => ({ getBrowserClient: () => ({auth:{getSession: async () => ({data:{session:{access_token:"test"}}})}})}));
 jest.mock("@/components/ExportPDFButton",()=>({__esModule:true,default:()=>null}));
 jest.mock("@/components/ImageCarousel",()=>({__esModule:true,default:()=>null}));
+jest.mock("@/components/budget/BudgetHighlights",()=>({__esModule:true,default:()=>null}));
 jest.mock("@/components/expenses/ExpenseForm",()=>({ExpenseForm:()=>null}));
 
 test("Budget includes approved expenses only, matching Accounting totals", async () => {
