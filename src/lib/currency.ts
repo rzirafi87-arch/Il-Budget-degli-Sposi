@@ -25,3 +25,8 @@ export function currencyForCountry(code?: string | null): string {
   return COUNTRY_TO_CURRENCY[k] || "EUR";
 }
 
+/** The currency an event's saved amounts are shown in: the stored one, else the one of the event's country. */
+export function eventCurrency(currency?: string | null, country?: string | null): string {
+  const stored = (currency || "").trim().toUpperCase();
+  return /^[A-Z]{3}$/.test(stored) ? stored : currencyForCountry(country);
+}

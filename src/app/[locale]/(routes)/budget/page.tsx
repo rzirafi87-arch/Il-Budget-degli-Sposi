@@ -41,6 +41,8 @@ export default function BudgetPage() {
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const isSingleEvent = userEventType === "baptism" || userEventType === "graduation";
   const [rows, setRows] = useState<Row[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [totals, setTotals] = useState<Totals>({ total: 0, common: 0, bride: 0, groom: 0 });
   const [loading, setLoading] = useState(true);
   const [plannedItems, setPlannedItems] = useState<PlannedBudgetItem[]>([]);
@@ -68,6 +70,7 @@ export default function BudgetPage() {
         if (!expensesRes.ok || !plannedRes.ok) throw new Error("BUDGET_READ_FAILED");
 
         const expensesData = await expensesRes.json();
+        if (typeof expensesData.currency === "string") setCurrency(expensesData.currency);
         type ExpenseData = { status?: string; category?: string; subcategory?: string; supplier?: string; savedSupplierId?: string | null; spendType?: string; amount?: number; committed?: number; paid?: number; fromDashboard?: boolean };
         const includedExpenses = (expensesData.expenses || []).filter((exp: ExpenseData) => exp.status === "approved");
 
@@ -348,6 +351,7 @@ export default function BudgetPage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
