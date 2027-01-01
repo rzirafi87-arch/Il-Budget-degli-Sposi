@@ -63,6 +63,9 @@ on:
       - 'database/tests/event_guest_updates.sql'
       - 'scripts/rollback/event-guest-updates-rollback.sql'
       - 'e2e/event-guest-updates.spec.ts'
+      - 'supabase/migrations/20270101094217_event_rsvp_waitlist.sql'
+      - 'database/tests/event_rsvp_waitlist.sql'
+      - 'scripts/rollback/event-rsvp-waitlist-rollback.sql'
       - 'src/app/api/my/guest-updates/**'
       - 'src/lib/eventGuestUpdates.ts'
       - 'supabase/migrations/20261229000000_split_expenses_all_celebrations.sql'
@@ -243,6 +246,18 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230150000_event_guest_updates.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230150000_event_guest_updates.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_guest_updates.sql
+      - name: Verify the guest waiting list, roll back to the exact previous schema, then keep it for the browser
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-waitlist.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101094217_event_rsvp_waitlist.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101094217_event_rsvp_waitlist.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_rsvp.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/event_rsvp_waitlist.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-waitlist-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-waitlist-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-waitlist.txt"
+          diff -u "$RUNNER_TEMP/schema-before-waitlist.txt" "$RUNNER_TEMP/schema-after-waitlist.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101094217_event_rsvp_waitlist.sql
       - name: Verify several ways of celebrating in one plan
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261230190000_celebration_more_scenarios.sql
@@ -299,6 +314,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename in ('event_announcements','event_date_polls','event_date_poll_votes')")" = 0
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-waitlist-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_rsvp%'")" = 0
