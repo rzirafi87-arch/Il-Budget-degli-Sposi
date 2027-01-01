@@ -303,6 +303,7 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-guest-updates-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename in ('event_announcements','event_date_polls','event_date_poll_votes')")" = 0
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-waitlist-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/event-rsvp-rollback.sql
           test "$(psql "$LOCAL_DATABASE_URL" -At -c "select count(*) from pg_tables where tablename like 'event_rsvp%'")" = 0
