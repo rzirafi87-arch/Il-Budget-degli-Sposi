@@ -9,12 +9,12 @@ import { getAnniversaryCopy } from './anniversaryCopy';
 import { getNewEventCopy, isNewEventType, newEventDefinitions, newEventTypes } from './newEventsCopy';
 import { parseDetails, type CelebrationDetails } from './details';
 import { editorialTasksFor, editorialText, isKnownTaskId, legacyTaskId } from './editorial';
-export const celebrationTypes = ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
+export const celebrationTypes = ['birthday', 'eighteenth', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary', ...newEventTypes] as const;
 export type CelebrationType = typeof celebrationTypes[number];
 
 /** Groups for the "Which celebration?" menu, so the long list stays readable on a phone. */
 export const celebrationTypeGroups = [
-  { id: 'private', types: ['birthday', 'fifty', 'anniversary', 'bachelor-party', 'bachelorette-party', 'friends-trip', 'engagement-party', 'proposal', 'gender-reveal', 'baby-shower', 'retirement', 'quinceanera'] },
+  { id: 'private', types: ['birthday', 'eighteenth', 'fifty', 'anniversary', 'bachelor-party', 'bachelorette-party', 'friends-trip', 'engagement-party', 'proposal', 'gender-reveal', 'baby-shower', 'retirement', 'quinceanera'] },
   { id: 'ceremonies', types: ['graduation', 'communion', 'confirmation', 'bar-mitzvah'] },
   { id: 'organized', types: ['corporate', 'charity-gala', 'club-night', 'concert', 'fair', 'historical-reenactment', 'municipal-event', 'food-festival'] },
 ] as const satisfies readonly { id: string; types: readonly CelebrationType[] }[];
@@ -67,7 +67,7 @@ export function celebrationScenarios(type: CelebrationType): readonly Celebratio
 }
 export function emptyCelebrationPlan(eventType: CelebrationType): CelebrationPlan {
   return { version: 1, eventType, role: 'celebrant', scenario: 'undecided', celebrantName: '',
-    age: eventType === 'fifty' ? 50 : null, eventDate: null, startTime: '', venue: '', address: '',
+    age: eventType === 'fifty' ? 50 : eventType === 'eighteenth' ? 18 : null, eventDate: null, startTime: '', venue: '', address: '',
     replyBy: null, replyContact: '', theme: '', privateNotes: '', programme: [], completed: {} };
 }
 export function validCelebrationDate(value: unknown): value is string {
@@ -103,6 +103,7 @@ export function parseCelebrationPlan(value: unknown): { ok: true; plan: Celebrat
   }
   if (value.age !== null && (typeof value.age !== 'number' || !Number.isInteger(value.age) || value.age < 0 || value.age > 130)) return fail('AGE_INVALID');
   if (value.eventType === 'fifty' && value.age !== 50) return fail('FIFTY_AGE_INVALID');
+  if (value.eventType === 'eighteenth' && value.age !== 18) return fail('EIGHTEENTH_AGE_INVALID');
   if ((isPreweddingType(value.eventType) || isCeremonyType(value.eventType)) && value.age !== null) return fail('AGE_NOT_APPLICABLE');
   if (value.eventDate !== null && !validCelebrationDate(value.eventDate)) return fail('DATE_INVALID');
   if (value.replyBy !== null && !validCelebrationDate(value.replyBy)) return fail('REPLY_DATE_INVALID');
@@ -161,11 +162,11 @@ export function toggleCelebrationTask(plan: CelebrationPlan, taskId: string, don
   return next;
 }
 const wording = {
-  it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], 'bachelor-party': ['Festeggio il mio addio al celibato: vieni anche tu!', 'Festeggiamo l’addio al celibato di'], 'bachelorette-party': ['Festeggio il mio addio al nubilato: vieni anche tu!', 'Festeggiamo l’addio al nubilato di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },
-  en: { birthday: ['Join me for my birthday!', 'Join us for the birthday of'], fifty: ['I’m turning 50 and would love to celebrate with you!', 'Join us for the 50th birthday of'], 'bachelor-party': ['Join me for my bachelor party!', 'Join us for the bachelor party of'], 'bachelorette-party': ['Join me for my bachelorette party!', 'Join us for the bachelorette party of'], at: 'at', theme: 'Theme', reply: 'Please reply by' },
-  fr: { birthday: ['Je fête mon anniversaire !', 'Fêtons l’anniversaire de'], fifty: ['Je fête mes 50 ans et j’aimerais te retrouver !', 'Fêtons les 50 ans de'], 'bachelor-party': ['Fêtons mon enterrement de vie de garçon !', 'Fêtons l’enterrement de vie de garçon de'], 'bachelorette-party': ['Fêtons mon enterrement de vie de jeune fille !', 'Fêtons l’enterrement de vie de jeune fille de'], at: 'à', theme: 'Thème', reply: 'Merci de répondre avant le' },
-  es: { birthday: ['¡Te invito a celebrar mi cumpleaños!', 'Celebremos el cumpleaños de'], fifty: ['¡Cumplo 50 años y me encantaría celebrarlo contigo!', 'Celebremos los 50 años de'], 'bachelor-party': ['¡Celebra mi despedida de soltero conmigo!', 'Celebramos la despedida de soltero de'], 'bachelorette-party': ['¡Celebra mi despedida de soltera conmigo!', 'Celebramos la despedida de soltera de'], at: 'a las', theme: 'Tema', reply: 'Confirma antes del' },
-  de: { birthday: ['Feiere meinen Geburtstag mit mir!', 'Wir feiern Geburtstag mit'], fifty: ['Ich werde 50 und würde gern mit dir feiern!', 'Wir feiern den 50. Geburtstag mit'], 'bachelor-party': ['Feiere meinen Junggesellenabschied mit mir!', 'Wir feiern den Junggesellenabschied von'], 'bachelorette-party': ['Feiere meinen Junggesellinnenabschied mit mir!', 'Wir feiern den Junggesellinnenabschied von'], at: 'um', theme: 'Motto', reply: 'Bitte antworte bis' },
+  it: { birthday: ['Festeggio il mio compleanno!', 'Festeggiamo il compleanno di'], eighteenth: ['Compio 18 anni e voglio festeggiare con te!', 'Festeggiamo i 18 anni di'], fifty: ['Compio 50 anni e mi piacerebbe festeggiare con te!', 'Festeggiamo i 50 anni di'], 'bachelor-party': ['Festeggio il mio addio al celibato: vieni anche tu!', 'Festeggiamo l’addio al celibato di'], 'bachelorette-party': ['Festeggio il mio addio al nubilato: vieni anche tu!', 'Festeggiamo l’addio al nubilato di'], at: 'alle', theme: 'Tema', reply: 'Conferma entro il' },
+  en: { birthday: ['Join me for my birthday!', 'Join us for the birthday of'], eighteenth: ['I’m turning 18 and want to celebrate with you!', 'Join us for the 18th birthday of'], fifty: ['I’m turning 50 and would love to celebrate with you!', 'Join us for the 50th birthday of'], 'bachelor-party': ['Join me for my bachelor party!', 'Join us for the bachelor party of'], 'bachelorette-party': ['Join me for my bachelorette party!', 'Join us for the bachelorette party of'], at: 'at', theme: 'Theme', reply: 'Please reply by' },
+  fr: { birthday: ['Je fête mon anniversaire !', 'Fêtons l’anniversaire de'], eighteenth: ['J’ai 18 ans et je veux fêter ça avec toi !', 'Fêtons les 18 ans de'], fifty: ['Je fête mes 50 ans et j’aimerais te retrouver !', 'Fêtons les 50 ans de'], 'bachelor-party': ['Fêtons mon enterrement de vie de garçon !', 'Fêtons l’enterrement de vie de garçon de'], 'bachelorette-party': ['Fêtons mon enterrement de vie de jeune fille !', 'Fêtons l’enterrement de vie de jeune fille de'], at: 'à', theme: 'Thème', reply: 'Merci de répondre avant le' },
+  es: { birthday: ['¡Te invito a celebrar mi cumpleaños!', 'Celebremos el cumpleaños de'], eighteenth: ['¡Cumplo 18 años y quiero celebrarlo contigo!', 'Celebremos los 18 años de'], fifty: ['¡Cumplo 50 años y me encantaría celebrarlo contigo!', 'Celebremos los 50 años de'], 'bachelor-party': ['¡Celebra mi despedida de soltero conmigo!', 'Celebramos la despedida de soltero de'], 'bachelorette-party': ['¡Celebra mi despedida de soltera conmigo!', 'Celebramos la despedida de soltera de'], at: 'a las', theme: 'Tema', reply: 'Confirma antes del' },
+  de: { birthday: ['Feiere meinen Geburtstag mit mir!', 'Wir feiern Geburtstag mit'], eighteenth: ['Ich werde 18 und will mit dir feiern!', 'Wir feiern den 18. Geburtstag mit'], fifty: ['Ich werde 50 und würde gern mit dir feiern!', 'Wir feiern den 50. Geburtstag mit'], 'bachelor-party': ['Feiere meinen Junggesellenabschied mit mir!', 'Wir feiern den Junggesellenabschied von'], 'bachelorette-party': ['Feiere meinen Junggesellinnenabschied mit mir!', 'Wir feiern den Junggesellinnenabschied von'], at: 'um', theme: 'Motto', reply: 'Bitte antworte bis' },
 } as const;
 export function celebrationInvitation(input: CelebrationPlan, locale: CelebrationLocale = 'it'): { ready: boolean; text: string; missing: string[] } {
   const parsed = parseCelebrationPlan(input);

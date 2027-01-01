@@ -5,7 +5,7 @@ describe("Branch 48 server-derived onboarding routing", () => {
   it.each(['wedding', 'baptism', 'eighteenth', 'birthday', 'fifty', 'bachelor-party', 'bachelorette-party'])('returns a resolved %s user to its planner in the private experience', eventType => {
     const status: OnboardingStatus = { kind: 'complete', accessToken: 'synthetic', event: { id: 'selected', event_type: eventType } };
     const expected = eventType === 'baptism' ? '/battesimo?eventId=selected'
-      : ['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'].includes(eventType) ? `/anteprima/feste?eventId=selected&type=${eventType}` : '/dashboard';
+      : ['birthday', 'fifty', 'eighteenth', 'bachelor-party', 'bachelorette-party'].includes(eventType) ? `/anteprima/feste?eventId=selected&type=${eventType}` : '/dashboard';
     expect(onboardingDestination(status, { celebrationPreview: true })).toBe(expected);
     expect(onboardingDestination(status)).toBe('/dashboard');
   });
