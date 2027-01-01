@@ -231,6 +231,10 @@ export default function ChiesePage() {
               <option value="basilica">{t("catalog.types.basilica")}</option>
               <option value="sanctuary">{t("catalog.types.sanctuary")}</option>
               <option value="chapel">{t("catalog.types.chapel")}</option>
+              <option value="town_hall">{t("catalog.types.town_hall")}</option>
+              <option value="synagogue">{t("catalog.types.synagogue")}</option>
+              <option value="mosque">{t("catalog.types.mosque")}</option>
+              <option value="temple">{t("catalog.types.temple")}</option>
               <option value="place_of_worship">{t("catalog.types.placeOfWorship")}</option>
             </select>
           </label>
