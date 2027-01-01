@@ -4,7 +4,7 @@ import type { CatalogEntityType } from "@/lib/catalogSearch";
 
 export const PLACE_TYPES = ["church","basilica","cathedral","abbey","sanctuary","chapel","mosque","synagogue","temple","place_of_worship","ceremony_place"] as const;
 export const LOCATION_TYPES = ["reception_restaurant","villa","reception_hall","event_hotel","resort","agriturismo","castle_historic_house","estate","masseria","event_venue","seaside_venue","other"] as const;
-export const SUPPLIER_TYPES = ["photographer","videomaker","florist","wedding_planner","makeup_artist","hair_stylist","music","dj","entertainment","transport","atelier","favors","catering","bakery","rental","lighting","other"] as const;
+export const SUPPLIER_TYPES = ["photographer","videomaker","florist","wedding_planner","makeup_artist","hair_stylist","music","dj","entertainment","transport","atelier","favors","catering","bakery","rental","lighting","bus_ncc","audio_lights","security","stage","portable_toilets","entertainers","kosher_catering","other"] as const;
 const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, country=/^[a-z]{2}$/;
 const clean=(v:unknown,n=200)=>typeof v==="string"?v.trim().slice(0,n):"";
 export type ContributionData={name:string;type:string;custom_type?:string;city:string;province:string;region:string;country:string;address?:string;postal_code?:string;website?:string;phone?:string;email?:string;description?:string;reviewer_notes?:string};

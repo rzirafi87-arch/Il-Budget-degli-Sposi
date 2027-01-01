@@ -298,6 +298,13 @@
       "bakery": "pastelería",
       "rental": "Alquiler / alquiler",
       "lighting": "Iluminación",
+      "bus_ncc": "Autobuses, lanzaderas y chófer",
+      "audio_lights": "Sonido e iluminación",
+      "security": "Seguridad y auxiliares",
+      "stage": "Escenarios y estructuras",
+      "portable_toilets": "Baños portátiles",
+      "entertainers": "Animadores",
+      "kosher_catering": "Catering kosher",
       "other": "Otro"
     }
   },

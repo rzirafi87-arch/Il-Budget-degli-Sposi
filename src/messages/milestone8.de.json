@@ -61,7 +61,21 @@
         "Fiorai": "Floristen",
         "Musica Ricevimento": "Empfangsmusik",
         "Fotografi": "Fotografen",
-        "fiori": "Blumen"
+        "fiori": "Blumen",
+        "catering": "Catering",
+        "pastry": "Konditoreien und Torten",
+        "bakery": "Konditoreien und Torten",
+        "florist": "Floristen",
+        "photographer": "Fotografen",
+        "decor": "Deko und Partybedarf",
+        "atelier": "Brautmode",
+        "bus_ncc": "Busse, Shuttles und Chauffeure",
+        "audio_lights": "Ton- und Lichttechnik",
+        "security": "Sicherheitsdienst",
+        "stage": "Bühnen und Aufbauten",
+        "portable_toilets": "Mobile Toiletten",
+        "entertainers": "Animateure",
+        "kosher_catering": "Koscheres Catering"
       }
     },
     "supplierProfile": {

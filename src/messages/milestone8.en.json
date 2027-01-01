@@ -61,7 +61,21 @@
         "Fiorai": "Florists",
         "Musica Ricevimento": "Reception music",
         "Fotografi": "Photographers",
-        "fiori": "Flowers"
+        "fiori": "Flowers",
+        "catering": "Catering",
+        "pastry": "Pastry shops and cakes",
+        "bakery": "Pastry shops and cakes",
+        "florist": "Florists",
+        "photographer": "Photographers",
+        "decor": "Decorations and party supplies",
+        "atelier": "Bridal shops and attire",
+        "bus_ncc": "Coaches, shuttles and chauffeurs",
+        "audio_lights": "Sound and lighting",
+        "security": "Security and stewards",
+        "stage": "Stages and structures",
+        "portable_toilets": "Portable toilets",
+        "entertainers": "Entertainers",
+        "kosher_catering": "Kosher catering"
       }
     },
     "supplierProfile": {
