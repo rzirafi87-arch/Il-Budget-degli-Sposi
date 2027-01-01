@@ -181,11 +181,11 @@ test("runtime locale switch preserves route state and loads the selected diction
 
   const homeUrl = page.url();
   await page.getByRole("link", { name: expected.home[2], exact: true }).first().click();
-  await expect(page).toHaveURL(new RegExp(`/${locale}/auth$`));
+  await expect(page).toHaveURL(new RegExp(`/${locale}/auth\\?mode=register$`));
   await page.goBack();
   await expect(page).toHaveURL(homeUrl);
   await page.goForward();
-  await expect(page).toHaveURL(new RegExp(`/${locale}/auth$`));
+  await expect(page).toHaveURL(new RegExp(`/${locale}/auth\\?mode=register$`));
 
   const pageAudit = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,

@@ -26,6 +26,9 @@ test("[B54] signup validation, keyboard, short viewport and accessibility", asyn
   await expect(settings).toBeFocused();
   const registerLabels: Record<string, RegExp> = { it: /registrati/i, en: /register/i, es: /registr/i, fr: /inscri/i, de: /registr/i };
   await main.getByRole("button", { name: registerLabels[locale] }).click();
+  // First question of the sign-up: who is registering. This test covers the host form.
+  const hostLabels: Record<string, RegExp> = { it: /Organizzo la mia festa/, en: /planning my own party/, es: /Organizo mi fiesta/, fr: /J'organise ma fête/, de: /plane meine eigene Feier/ };
+  await main.getByRole("button", { name: hostLabels[locale] }).click();
   const email = main.getByLabel(messages.email, { exact: true });
   const password = main.locator('input[autocomplete="new-password"]');
   await email.fill("invalid-address");
