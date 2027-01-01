@@ -12,7 +12,7 @@ describe('BudgetIdeas', () => {
     open();
     expect(screen.getByText(/quanto costano di solito in Italia/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Aggiungi al budget' })[0]);
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ kind: 'expense', category: 'photo', description: 'Photo booth con stampe', subcategory: 'Photo booth con stampe', amount: 430, stage: 'quote' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ kind: 'expense', category: 'photo', description: 'Photo booth con stampe', subcategory: 'Photo booth con stampe', amount: 430, stage: 'quote' }), expect.any(String));
   });
   it('marks ideas already in the budget and leaves the amount empty with another currency', () => {
     const onAdd = jest.fn();
@@ -21,7 +21,7 @@ describe('BudgetIdeas', () => {
     expect(screen.getByText(/Già nel budget/)).toBeInTheDocument();
     expect(screen.getByText(/un’altra moneta/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Aggiungi al budget' })[0]);
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ category: 'decor', amount: 0 }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ category: 'decor', amount: 0 }), expect.any(String));
   });
   it('is read-only without onAdd', () => {
     render(<BudgetIdeas eventType="wedding" country="IT" locale="en" />);
