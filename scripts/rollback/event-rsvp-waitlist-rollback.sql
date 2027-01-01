@@ -1,4 +1,4 @@
--- Rollback of 20270101090000_event_rsvp_waitlist.sql. Run with psql (uses \ir). Safe to run twice.
+-- Rollback of 20270101094217_event_rsvp_waitlist.sql. Run with psql (uses \ir). Safe to run twice.
 -- Replies waiting at rollback time keep their guest rows with the note "Lista d'attesa" (no reply yet):
 -- the organiser can confirm them by hand from the guest list.
 drop function if exists public.admit_event_rsvp_waitlist(uuid, uuid);
