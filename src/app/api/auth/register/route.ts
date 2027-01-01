@@ -11,6 +11,7 @@ import { privateEventPreviewEnabled } from "@/lib/privateEventPreview";
 import { isPlannerCreationPath } from "@/lib/eventDestination";
 import { randomUUID } from "node:crypto";
 import { createRecoveryUrl } from "@/lib/recoveryLink";
+import { isAccountRoleLandingPath, parseAccountRole } from "@/lib/accountRole";
 export const runtime = "nodejs";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -138,9 +139,14 @@ export async function POST(req: NextRequest) {
     // A published planner creates its own event after confirmation: the sign-up
     // only creates the account, with the same branded confirmation email.
     const plannerSignup = privateEventPreviewEnabled() && isPlannerCreationPath(next);
-    const accountOnly = invitationSignup || plannerSignup;
+    // Planners and suppliers chose their role first: they create only the
+    // account and continue from their own landing page after confirmation.
+    const accountRole = parseAccountRole("accountRole" in body ? body.accountRole : null) || "host";
+    const roleSignup = accountRole !== "host" && isAccountRoleLandingPath(next);
+    if (accountRole !== "host" && !roleSignup) return registrationError("INVALID_ACCOUNT_ROLE", 400);
+    const accountOnly = invitationSignup || plannerSignup || roleSignup;
     const eventTypeDecision = validateEventTypeForRegistration(
-      plannerSignup ? "wedding" : "eventType" in body ? body.eventType : "wedding",
+      plannerSignup || roleSignup ? "wedding" : "eventType" in body ? body.eventType : "wedding",
     );
 
     if (!eventTypeDecision.ok) {
@@ -186,7 +192,7 @@ export async function POST(req: NextRequest) {
       password,
       options: {
         redirectTo: callback,
-        data: { [REGISTRATION_MARKER_KEY]: requestId },
+        data: { [REGISTRATION_MARKER_KEY]: requestId, account_role: accountRole },
       },
     });
     if (createErr || !ownerRes.user || !ownerRes.properties?.hashed_token) {
