@@ -1,4 +1,4 @@
--- Rollback of 20270101091000_gift_list_contributions.sql and 20270101090000_celebration_gifts_every_party.sql.
+-- Rollback of 20270101101000_gift_list_contributions.sql and 20270101100000_celebration_gifts_every_party.sql.
 -- Safe to run twice. Removes the collection shares on gifts of the gift list (informational rows only)
 -- and takes the gift keys off the celebration validator, back to baby shower (gifts) and
 -- retirement (groupGift, contributions) only. Before running it in Production, remove those keys from

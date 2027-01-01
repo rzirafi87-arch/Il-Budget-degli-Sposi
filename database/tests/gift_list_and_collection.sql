@@ -1,5 +1,5 @@
 -- Synthetic fixture only; run on the disposable full-schema stack and roll back.
--- Gift list and collection on every party (20270101090000) and shares on a gift of the gift list (20270101091000).
+-- Gift list and collection on every party (20270101100000) and shares on a gift of the gift list (20270101101000).
 begin;
 insert into auth.users(id,email) values ('99270101-0000-4000-8000-000000000001','gifts-owner@example.invalid');
 do $$
