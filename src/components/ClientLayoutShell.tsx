@@ -69,7 +69,8 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
       try {
         const cookieEvt = document.cookie.match(/(?:^|; )eventType=([^;]+)/)?.[1];
         const lsEvt = localStorage.getItem("eventType");
-        setEventType(cookieEvt || lsEvt || "wedding");
+        // Same order as EventThemeStyle: the last event chosen in this browser wins over an older cookie.
+        setEventType(lsEvt || cookieEvt || "wedding");
       } catch {}
       setMounted(true);
     }, 0);

@@ -118,7 +118,11 @@ export default function CurrentEventSelector() {
       if (!next.currentEvent || next.currentEvent.eventId !== pendingEventId) throw new Error("EVENT_SELECTION_FAILED");
       const eventType = next.currentEvent?.eventType;
       try {
-        if (eventType) localStorage.setItem("eventType", eventType);
+        if (eventType) {
+          localStorage.setItem("eventType", eventType);
+          // The header reads the cookie too: keep both on the chosen event.
+          document.cookie = `eventType=${eventType}; Path=/; Max-Age=15552000; SameSite=Lax`;
+        }
         localStorage.setItem("currentEventChangedAt", String(Date.now()));
       } catch { /* The authoritative server selection already committed. */ }
       window.location.assign(eventDestination(locale, next.currentEvent, { celebrationPreview }));
