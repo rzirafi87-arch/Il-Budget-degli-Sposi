@@ -34,10 +34,10 @@ on:
       - 'supabase/migrations/20261230200000_catalog_showcase_photos.sql'
       - 'database/tests/catalog_showcase.sql'
       - 'scripts/rollback/catalog-showcase-rollback.sql'
-      - 'supabase/migrations/20270101090000_supplier_subscription_billing.sql'
+      - 'supabase/migrations/20270101110000_supplier_subscription_billing.sql'
       - 'database/tests/supplier_subscription_billing.sql'
       - 'scripts/rollback/supplier-subscription-billing-rollback.sql'
-      - 'supabase/migrations/20270101100000_catalog_gallery_media.sql'
+      - 'supabase/migrations/20270101111000_catalog_gallery_media.sql'
       - 'database/tests/catalog_gallery.sql'
       - 'scripts/rollback/catalog-gallery-rollback.sql'
       - 'src/lib/catalogGallery.ts'
@@ -262,8 +262,8 @@ jobs:
       - name: Verify supplier subscription billing columns (payments off), then roll back to the exact previous schema
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-billing.txt"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_supplier_subscription_billing.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101110000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101110000_supplier_subscription_billing.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/supplier_subscription_billing.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
@@ -273,8 +273,8 @@ jobs:
       - name: Verify the paid listing gallery (photos and video links), then roll back to the exact previous schema
         run: |
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-gallery.txt"
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101100000_catalog_gallery_media.sql
-          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101100000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101111000_catalog_gallery_media.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101111000_catalog_gallery_media.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/catalog_gallery.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/catalog-gallery-rollback.sql

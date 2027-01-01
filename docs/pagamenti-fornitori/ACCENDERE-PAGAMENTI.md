@@ -31,7 +31,7 @@ Il livello pagato conta già nel catalogo (ordine "In evidenza", PR #117) e nel 
 
 ## Database
 
-Migrazione `supabase/migrations/20270101090000_supplier_subscription_billing.sql`: solo due colonne
+Migrazione `supabase/migrations/20270101110000_supplier_subscription_billing.sql`: solo due colonne
 (`stripe_customer_id`, `stripe_subscription_id`), un vincolo unico su (`payment_provider`, `payment_id`) e due indici.
 Nessun dato toccato. Rollback: `scripts/rollback/supplier-subscription-billing-rollback.sql`.
 Attenzione: un merge su main la applica da solo a Production.
@@ -59,6 +59,6 @@ aggiunge foto e video, che compaiono nella sua pagina pubblica (`/fornitori/<id>
 - Se l'abbonamento scade la galleria non si vede più ma resta salvata; torna visibile al rinnovo.
   Se il piano scende, si vedono solo le prime foto/video entro il nuovo limite.
 - Alla cancellazione dell'account foto e righe vengono tolte.
-- Migrazione `20270101100000_catalog_gallery_media.sql` (tabella nuova, solo server), rollback
+- Migrazione `20270101111000_catalog_gallery_media.sql` (tabella nuova, solo server), rollback
   `scripts/rollback/catalog-gallery-rollback.sql` (i file `gallery/` vanno tolti con le API Storage).
 - Nota: nel database il pacchetto Premium Plus promette "Galleria illimitata"; il limite è 40 foto e 10 video.
