@@ -29,6 +29,26 @@ begin
   end;
 end $$;
 
+-- Il server (service_role) inserisce davvero, trigger del tetto compreso.
+set local role service_role;
+insert into public.catalog_gallery_media (entity_type, entity_id, owner_id, kind, object_path, mime_type, file_size)
+values ('supplier', '71000000-0000-4000-8000-000000000002', '71000000-0000-4000-8000-000000000001', 'photo',
+        'gallery/supplier/71000000-0000-4000-8000-000000000002/service.jpg', 'image/jpeg', 1000);
+reset role;
+
+-- Un utente collegato (authenticated) non può scrivere direttamente.
+set local role authenticated;
+do $$
+begin
+  begin
+    insert into public.catalog_gallery_media (entity_type, entity_id, owner_id, kind, video_provider, video_id)
+    values ('supplier', '71000000-0000-4000-8000-000000000002', '71000000-0000-4000-8000-000000000001', 'video', 'youtube', 'abcdefghijk');
+    raise exception 'authenticated insert accepted';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
 -- Tetto video: 10 per scheda.
 insert into public.catalog_gallery_media (entity_type, entity_id, owner_id, kind, video_provider, video_id)
 select 'supplier', '71000000-0000-4000-8000-000000000002', '71000000-0000-4000-8000-000000000001', 'video', 'vimeo', (100000 + g)::text

@@ -37,6 +37,35 @@ begin
   end;
 end $$;
 
+-- Il server (service_role) registra i pagamenti come fa il webhook, con upsert sul vincolo nuovo.
+set local role service_role;
+insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status, stripe_customer_id, stripe_subscription_id)
+values ('72000000-0000-4000-8000-000000000001', 'base', 29.9, 'stripe', 'in_test_2', 'completed', 'cus_test', 'sub_test')
+on conflict (payment_provider, payment_id) do nothing;
+insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status)
+values ('72000000-0000-4000-8000-000000000001', 'base', 29.9, 'stripe', 'in_test_2', 'completed')
+on conflict (payment_provider, payment_id) do nothing;
+do $$
+begin
+  if (select count(*) from public.subscription_transactions where payment_id = 'in_test_2') <> 1 then
+    raise exception 'service_role upsert not idempotent';
+  end if;
+end $$;
+reset role;
+
+-- Un utente collegato (authenticated) non può registrare pagamenti da solo.
+set local role authenticated;
+do $$
+begin
+  begin
+    insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status)
+    values ('72000000-0000-4000-8000-000000000001', 'premium_plus', 0, 'stripe', 'in_fake', 'completed');
+    raise exception 'authenticated insert accepted';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+reset role;
+
 -- Gli anonimi continuano a non poter leggere nulla.
 do $$
 begin
