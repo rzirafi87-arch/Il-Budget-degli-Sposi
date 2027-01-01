@@ -15,19 +15,22 @@ begin
   end if;
 end $$;
 
+insert into public.suppliers(id,name,category,region,province,city,country_code,source,external_id,verification_status)
+values ('72000000-0000-4000-8000-000000000001','Fornitore Prova','photographer','Sicilia','AG','Agrigento','IT','manual','billing-test','TO_CHECK');
+
 -- Senza payment_id si possono avere più righe (NULL distinti).
-insert into public.subscription_transactions (tier, amount, payment_provider, payment_id, status)
-values ('base', 1, 'stripe', null, 'pending'), ('base', 1, 'stripe', null, 'pending');
+insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status)
+values ('72000000-0000-4000-8000-000000000001', 'base', 1, 'stripe', null, 'pending'), ('72000000-0000-4000-8000-000000000001', 'base', 1, 'stripe', null, 'pending');
 
 -- Lo stesso pagamento Stripe non si registra due volte.
-insert into public.subscription_transactions (tier, amount, payment_provider, payment_id, status)
-values ('premium', 69.9, 'stripe', 'in_test_1', 'completed');
+insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status)
+values ('72000000-0000-4000-8000-000000000001', 'premium', 69.9, 'stripe', 'in_test_1', 'completed');
 
 do $$
 begin
   begin
-    insert into public.subscription_transactions (tier, amount, payment_provider, payment_id, status)
-    values ('premium', 69.9, 'stripe', 'in_test_1', 'completed');
+    insert into public.subscription_transactions (supplier_id, tier, amount, payment_provider, payment_id, status)
+    values ('72000000-0000-4000-8000-000000000001', 'premium', 69.9, 'stripe', 'in_test_1', 'completed');
     raise exception 'duplicate Stripe payment accepted';
   exception when unique_violation then
     null;
