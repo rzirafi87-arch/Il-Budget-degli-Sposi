@@ -330,6 +330,7 @@
       "NEEDS_CHANGES": "Cambios solicitados"
     },
     "notes": "Notas:",
+    "ownerClaim": "Solicitud del titular: tras la aprobación, la ficha se vincula a su cuenta. Si ya está en el catálogo, usa «Aprobar y vincular» con el ID del duplicado.",
     "possibleDuplicate": "Posible duplicado: {id} (puntuación {score})",
     "prompts": {
       "canonicalName": "Nombre canónico",

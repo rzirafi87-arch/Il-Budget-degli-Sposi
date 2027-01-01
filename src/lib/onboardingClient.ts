@@ -1,4 +1,5 @@
 import { getBrowserClient } from "@/lib/supabaseBrowser";
+import { parseAccountRole, type AccountRole } from "@/lib/accountRole";
 
 export type EventSummary = {
   id: string;
@@ -9,7 +10,7 @@ export type EventSummary = {
 
 export type OnboardingStatus =
   | { kind: "anonymous" }
-  | { kind: "needs-onboarding"; accessToken: string; nextStep: OnboardingStep }
+  | { kind: "needs-onboarding"; accessToken: string; nextStep: OnboardingStep; accountRole?: AccountRole | null }
   | { kind: "needs-event-selection"; accessToken: string; events: EventSummary[] }
   | { kind: "complete"; accessToken: string; event: EventSummary };
 
@@ -51,7 +52,9 @@ export async function getOnboardingStatus(): Promise<OnboardingStatus> {
   if (payload.status === "SELECTION_REQUIRED") {
     return { kind: "needs-event-selection", accessToken, events: payload.events || [] };
   }
-  if (!payload.event) return { kind: "needs-onboarding", accessToken, nextStep: "language" };
+  // Role chosen at sign-up: lets a supplier or planner without an event skip the host setup.
+  const accountRole = parseAccountRole(data.session?.user?.user_metadata?.account_role);
+  if (!payload.event) return { kind: "needs-onboarding", accessToken, nextStep: "language", ...(accountRole ? { accountRole } : {}) };
   if (payload.onboarding && !payload.onboarding.complete) {
     return { kind: "needs-onboarding", accessToken, nextStep: payload.onboarding.nextStep || "language" };
   }

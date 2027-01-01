@@ -9,6 +9,8 @@ import ReceivedQuotes from "@/features/quotes/ReceivedQuotes";
 import ShowcasePhotosManager from "@/components/catalog/ShowcasePhotosManager";
 import GalleryManager from "@/components/catalog/GalleryManager";
 import { useEffect, useState } from "react";
+import ContributionPanel from "@/components/catalog/ContributionPanel";
+import { supplierStartCopy } from "@/lib/accountRole";
 
 type SupplierProfile = {
   id: string;
@@ -65,6 +67,8 @@ export default function FornitoriDashboardPage() {
   const [profile, setProfile] = useState<SupplierProfile | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [businessKind, setBusinessKind] = useState<"supplier" | "location">("supplier");
+  const start = supplierStartCopy(locale);
 
   useEffect(() => {
     loadData();
@@ -77,7 +81,7 @@ export default function FornitoriDashboardPage() {
       const jwt = sessionData.session?.access_token;
 
       if (!jwt) {
-        window.location.href = "/auth";
+        window.location.href = `/${locale}/auth?next=${encodeURIComponent(`/${locale}/fornitori-dashboard`)}`;
         return;
       }
 
@@ -151,19 +155,24 @@ export default function FornitoriDashboardPage() {
   }
 
   if (!profile) {
+    // No linked listing yet: the owner adds their business (or asks to link the
+    // existing catalogue entry). It goes live after review, linked to this account.
     return (
       <section className="pt-6">
-        <div className="max-w-2xl mx-auto text-center p-8 rounded-2xl border border-gray-200 bg-white/70">
-          <h2 className="font-serif text-2xl mb-4">{t("supplierDashboard.empty.title")}</h2>
-          <p className="text-gray-600 mb-6">
-            {t("supplierDashboard.empty.description")}
-          </p>
-          <Link
-            href="/fornitori"
-            className="inline-block px-6 py-3 bg-[#A3B59D] text-white rounded-lg hover:bg-[#8a9d84] transition-colors font-semibold"
-          >
-            {t("supplierDashboard.empty.exploreCategories")}
-          </Link>
+        <div className="mx-auto max-w-3xl space-y-5">
+          <div>
+            <h1 className="font-serif text-3xl">{start.title}</h1>
+            <p className="mt-2 text-muted-fg">{start.body}</p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={start.title}>
+            {(["supplier", "location"] as const).map((kind) => (
+              <button key={kind} type="button" aria-pressed={businessKind === kind} onClick={() => setBusinessKind(kind)}
+                className={`app-button app-button--md ${businessKind === kind ? "app-button--primary" : "app-button--outline"}`}>
+                {kind === "supplier" ? start.supplier : start.location}
+              </button>
+            ))}
+          </div>
+          <ContributionPanel key={businessKind} entityType={businessKind} ownerClaim defaultOpen submitLabel={start.submit} />
         </div>
       </section>
     );

@@ -31,7 +31,22 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({ profile: profile || null });
+    if (profile) return NextResponse.json({ profile });
+
+    // A venue owner's linked location uses the same dashboard.
+    const { data: venue, error: venueError } = await db
+      .from("locations")
+      .select("id, name, venue_type, subscription_tier, subscription_expires_at, is_featured, verified, profile_views, contact_clicks, website_clicks, last_view_at")
+      .eq("user_id", userId)
+      .limit(1)
+      .maybeSingle();
+    if (venueError) {
+      console.error("SUPPLIER_PROFILE GET location error:", venueError);
+      return NextResponse.json({ error: venueError.message }, { status: 500 });
+    }
+    if (!venue) return NextResponse.json({ profile: null });
+    const { venue_type, ...rest } = venue;
+    return NextResponse.json({ profile: { ...rest, category: venue_type || "location" } });
   } catch (e: unknown) {
     const error = e as Error;
     console.error("SUPPLIER_PROFILE GET uncaught:", error);
