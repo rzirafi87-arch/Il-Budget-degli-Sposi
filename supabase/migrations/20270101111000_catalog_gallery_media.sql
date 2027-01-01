@@ -47,7 +47,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('gallery:' || new.entity_type || ':' || new.entity_id::text, 0));
   select count(*) into v_count from public.catalog_gallery_media
     where entity_type = new.entity_type and entity_id = new.entity_id and kind = new.kind;
-  if v_count >= case new.kind when 'photo' then 40 else 10 end then
+  if v_count >= (case new.kind when 'photo' then 40 else 10 end) then
     raise exception 'GALLERY_LIMIT_REACHED' using errcode = '22023';
   end if;
   return new;
