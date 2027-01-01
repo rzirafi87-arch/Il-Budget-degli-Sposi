@@ -1,17 +1,25 @@
 import { BRAND_NAME } from "@/config/brand";
 import { requirePaymentsCapability } from "@/lib/monetizationCapability";
 import { getServiceClient } from "@/lib/supabaseServer";
+import {
+  ENTITY_COLUMN,
+  ENTITY_TABLE,
+  buildCheckoutSessionParams,
+  hasActivePaidPlan,
+  isBillingPeriod,
+  isPaidTier,
+  parseCheckoutTarget,
+  priceInCents,
+} from "@/lib/supplierBilling";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 export const runtime = "nodejs";
 
-type CheckoutRequest = {
-  tier: "base" | "premium" | "premium_plus";
-  billing_period: "monthly" | "yearly";
-  supplier_id?: string;
-  location_id?: string;
-  church_id?: string;
-};
+const NO_STORE = { "Cache-Control": "no-store" };
+
+function fail(error: string, status: number) {
+  return NextResponse.json({ error }, { status, headers: NO_STORE });
+}
 
 export async function POST(req: NextRequest) {
   const unavailable = requirePaymentsCapability();
@@ -19,89 +27,87 @@ export async function POST(req: NextRequest) {
 
   try {
     const stripeSecret = process.env.STRIPE_SECRET_KEY;
-    if (!stripeSecret) {
-      return NextResponse.json({ error: "Stripe non configurato" }, { status: 503 });
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    if (!stripeSecret || !siteUrl) {
+      return fail("PAYMENTS_NOT_CONFIGURED", 503);
     }
-    const stripe = new Stripe(stripeSecret);
 
-    const authHeader = req.headers.get("authorization");
-    const jwt = authHeader?.split(" ")[1];
-
-    if (!jwt) {
-      return NextResponse.json({ error: "AUTH_REQUIRED" }, { status: 401 });
-    }
+    const jwt = req.headers.get("authorization")?.split(" ")[1];
+    if (!jwt) return fail("AUTH_REQUIRED", 401);
 
     const db = getServiceClient();
     const { data: userData, error: authError } = await db.auth.getUser(jwt);
-    if (authError || !userData?.user) {
-      return NextResponse.json({ error: "Non autenticato" }, { status: 401 });
+    if (authError || !userData?.user) return fail("AUTH_REQUIRED", 401);
+    const user = userData.user;
+
+    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body) return fail("INVALID_BODY", 400);
+
+    const { tier, billing_period } = body;
+    if (!isPaidTier(tier) || !isBillingPeriod(billing_period)) {
+      return fail("INVALID_PLAN", 400);
+    }
+    const target = parseCheckoutTarget(body);
+    if (!target) return fail("INVALID_TARGET", 400);
+    const locale = typeof body.locale === "string" && /^[a-z]{2}$/.test(body.locale) ? body.locale : "it";
+
+    // La scheda deve appartenere a chi paga.
+    const { data: entity, error: entityError } = await db
+      .from(ENTITY_TABLE[target.entityType])
+      .select("id, user_id, subscription_tier, subscription_expires_at")
+      .eq("id", target.entityId)
+      .maybeSingle();
+    if (entityError || !entity || entity.user_id !== user.id) {
+      return fail("ENTITY_NOT_OWNED", 403);
+    }
+    if (hasActivePaidPlan(entity)) {
+      // Con un abbonamento in corso si passa dal portale (disdetta, carta, fatture).
+      return fail("ALREADY_SUBSCRIBED", 409);
     }
 
-    const body = (await req.json()) as CheckoutRequest;
-    const { tier, billing_period, supplier_id, location_id, church_id } = body;
-
-    // Validazione
-    if (!tier || !billing_period) {
-      return NextResponse.json({ error: "tier e billing_period richiesti" }, { status: 400 });
-    }
-
-    if (!supplier_id && !location_id && !church_id) {
-      return NextResponse.json({ error: "Specificare supplier_id, location_id o church_id" }, { status: 400 });
-    }
-
-    // Ottieni prezzo dal database
-    const { data: packageData, error: pkgError } = await db
+    const { data: pkg, error: pkgError } = await db
       .from("subscription_packages")
-      .select("price_monthly, price_yearly, name_it")
+      .select("name_it, price_monthly, price_yearly, is_active")
       .eq("tier", tier)
-      .single();
+      .maybeSingle();
+    if (pkgError || !pkg || pkg.is_active === false) return fail("PACKAGE_NOT_FOUND", 404);
 
-    if (pkgError || !packageData) {
-      return NextResponse.json({ error: "Pacchetto non trovato" }, { status: 404 });
-    }
+    const amountInCents = priceInCents(pkg, billing_period);
+    if (amountInCents === null) return fail("PACKAGE_NOT_FOUND", 404);
 
-    const amount = billing_period === "monthly" 
-      ? packageData.price_monthly 
-      : packageData.price_yearly;
+    // Riusa il cliente Stripe già noto per questa scheda, se c'è.
+    const { data: previous } = await db
+      .from("subscription_transactions")
+      .select("stripe_customer_id")
+      .eq(ENTITY_COLUMN[target.entityType], target.entityId)
+      .not("stripe_customer_id", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
 
-    const amountInCents = Math.round(amount * 100);
-
-    // Crea Stripe Checkout Session
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
-      line_items: [
-        {
-          price_data: {
-            currency: "eur",
-            product_data: {
-              name: `${packageData.name_it} - ${billing_period === "monthly" ? "Mensile" : "Annuale"}`,
-              description: `Abbonamento ${tier} per ${BRAND_NAME}`,
-            },
-            unit_amount: amountInCents,
-          },
-          quantity: 1,
+    const stripe = new Stripe(stripeSecret);
+    const session = await stripe.checkout.sessions.create(
+      buildCheckoutSessionParams({
+        metadata: {
+          user_id: user.id,
+          tier,
+          billing_period,
+          entity_type: target.entityType,
+          entity_id: target.entityId,
         },
-      ],
-      mode: "payment",
-      success_url: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/fornitori-dashboard?payment=success`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/pacchetti-fornitori?payment=cancelled`,
-      metadata: {
-        user_id: userData.user.id,
-        tier,
-        billing_period,
-        supplier_id: supplier_id || "",
-        location_id: location_id || "",
-        church_id: church_id || "",
-      },
-    });
+        packageName: pkg.name_it,
+        amountInCents,
+        brandName: BRAND_NAME,
+        siteUrl,
+        locale,
+        customerId: previous?.stripe_customer_id ?? null,
+        customerEmail: user.email ?? null,
+      }),
+    );
 
-    return NextResponse.json({ 
-      sessionId: session.id, 
-      url: session.url 
-    });
+    return NextResponse.json({ sessionId: session.id, url: session.url }, { headers: NO_STORE });
   } catch (e: unknown) {
-    const error = e as Error;
-    console.error("STRIPE CHECKOUT error:", error);
-    return NextResponse.json({ error: error?.message || "CHECKOUT_SESSION_CREATE_FAILED" }, { status: 500 });
+    console.error("STRIPE CHECKOUT error:", e);
+    return fail("CHECKOUT_SESSION_CREATE_FAILED", 500);
   }
 }

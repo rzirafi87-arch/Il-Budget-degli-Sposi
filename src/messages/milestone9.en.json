@@ -99,7 +99,7 @@
       "freeAvailable": "The free plan is always available!", "loginRequired": "You must sign in to purchase a subscription.",
       "profileRequired": "You must create a supplier profile first. Go to Suppliers and submit your business.", "purchaseError": "The purchase could not be started. Please try again.",
       "monthly": "Monthly", "yearly": "Yearly", "loading": "Loading…", "comingSoon": "Coming soon", "processing": "Processing…", "purchase": "Purchase",
-      "maintenance": "Stripe payments are temporarily under maintenance. Plans remain visible but cannot be purchased.", "learnMore": "Learn how it works"
+      "maintenance": "Stripe payments are temporarily under maintenance. Plans remain visible but cannot be purchased.", "alreadySubscribed": "This listing already has an active subscription. To change or cancel it, use “Manage subscription” in your dashboard.", "manageSubscription": "Manage subscription", "manageSubscriptionDescription": "Cancel, update your card or download invoices", "portalError": "We couldn’t open subscription management. Please try again.", "learnMore": "Learn how it works"
     },
     "runtime": {
       "contacts": {
@@ -153,7 +153,7 @@
         "loading": "Loading...", "title": "Supplier subscription plans", "description": "Choose the right plan to increase your visibility and reach thousands of couples looking for wedding services",
         "billing": {"monthly": "Monthly", "yearly": "Yearly", "savingsBadge": "(Save up to 17%)", "month": "month", "year": "year", "yearlySavings": "€{monthlyPrice}/month • Save {savings}%"},
         "badges": {"mostChosen": "🌟 MOST CHOSEN", "popular": "💼 POPULAR"}, "actions": {"startFree": "Start free", "startNow": "Start now"},
-        "faq": {"title": "Frequently asked questions", "changePlan": {"question": "Can I change plans at any time?", "answer": "Yes, you can upgrade or downgrade your plan at any time. The change takes effect immediately and the cost is prorated."}, "cancel": {"question": "What happens if I cancel my subscription?", "answer": "Your profile remains active until the end of the paid period, then automatically returns to the Free plan without public visibility."}, "demo": {"question": "How long does demo visibility last?", "answer": "Only suppliers with the Premium Plus plan appear in the demo version of the site, with maximum exposure even to users who are not signed in."}}
+        "faq": {"title": "Frequently asked questions", "changePlan": {"question": "Can I change plans at any time?", "answer": "Yes. Open “Manage subscription” in your dashboard and cancel: the plan stays active until the end of the paid period, then you can choose another one."}, "cancel": {"question": "What happens if I cancel my subscription?", "answer": "Your profile remains active until the end of the paid period, then automatically returns to the Free plan without public visibility."}, "demo": {"question": "How long does demo visibility last?", "answer": "Only suppliers with the Premium Plus plan appear in the demo version of the site, with maximum exposure even to users who are not signed in."}}
       },
       "supplierDashboard": {
         "loading": "Loading...", "title": "Supplier dashboard", "tiers": {"free": "Free", "base": "Basic", "premium": "Premium", "premiumPlus": "Premium Plus plan"},

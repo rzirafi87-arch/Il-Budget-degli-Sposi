@@ -36,7 +36,31 @@ type Transaction = {
 
 export default function FornitoriDashboardPage() {
   const t = useTranslations("milestone9.runtime");
+  const packagesT = useTranslations("milestone9.supplierPackages");
   const locale = useLocale();
+  const [openingPortal, setOpeningPortal] = useState(false);
+
+  async function openBillingPortal() {
+    if (!flags.payments_stripe) return;
+    setOpeningPortal(true);
+    try {
+      const { data: sessionData } = await getBrowserClient().auth.getSession();
+      const jwt = sessionData.session?.access_token;
+      if (!jwt) return;
+      const res = await fetch(`/api/stripe/portal?locale=${encodeURIComponent(locale)}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${jwt}` },
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || "PORTAL_FAILED");
+      window.location.href = data.url;
+    } catch (e) {
+      console.error(e);
+      alert(packagesT("portalError"));
+    } finally {
+      setOpeningPortal(false);
+    }
+  }
   const [profile, setProfile] = useState<SupplierProfile | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
@@ -226,6 +250,18 @@ export default function FornitoriDashboardPage() {
               <h3 className="font-semibold text-lg mb-2">{t("supplierDashboard.actions.buyPlan")}</h3>
               <p className="text-sm text-gray-600">{t("supplierDashboard.actions.manageComingSoon")}</p>
             </div>
+          )}
+
+          {flags.payments_stripe && profile.subscription_tier !== "free" && (
+            <button
+              type="button"
+              onClick={openBillingPortal}
+              disabled={openingPortal}
+              className="p-6 rounded-2xl border-2 border-[#A3B59D] bg-white hover:bg-[#A3B59D]/10 transition-all text-center"
+            >
+              <h3 className="font-semibold text-lg mb-2">{packagesT("manageSubscription")}</h3>
+              <p className="text-sm text-gray-600">{packagesT("manageSubscriptionDescription")}</p>
+            </button>
           )}
 
           <button

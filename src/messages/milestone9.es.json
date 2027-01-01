@@ -99,7 +99,7 @@
       "freeAvailable": "¡El plan gratuito está siempre disponible!", "loginRequired": "Debes iniciar sesión para comprar una suscripción.",
       "profileRequired": "Primero debes crear un perfil de proveedor. Ve a Proveedores y presenta tu negocio.", "purchaseError": "No se pudo iniciar la compra. Inténtalo de nuevo.",
       "monthly": "Mensual", "yearly": "Anual", "loading": "Cargando…", "comingSoon": "Próximamente", "processing": "Procesando…", "purchase": "Comprar",
-      "maintenance": "Los pagos con Stripe están temporalmente en mantenimiento. Los planes seguirán visibles, pero no se podrán comprar.", "learnMore": "Descubre cómo funciona"
+      "maintenance": "Los pagos con Stripe están temporalmente en mantenimiento. Los planes seguirán visibles, pero no se podrán comprar.", "alreadySubscribed": "Esta ficha ya tiene una suscripción activa. Para cambiarla o cancelarla usa «Gestionar suscripción» en tu panel.", "manageSubscription": "Gestionar suscripción", "manageSubscriptionDescription": "Cancela, cambia la tarjeta o descarga las facturas", "portalError": "No se pudo abrir la gestión de la suscripción. Inténtalo de nuevo.", "learnMore": "Descubre cómo funciona"
     },
     "runtime": {
       "contacts": {
@@ -303,7 +303,7 @@
         "actions": {"startFree": "Empieza gratis", "startNow": "Empieza ahora"},
         "faq": {
           "title": "Preguntas frecuentes",
-          "changePlan": {"question": "¿Puedo cambiar de plan en cualquier momento?", "answer": "Sí, puedes mejorar o reducir tu plan en cualquier momento. El cambio será inmediato y el coste se prorrateará."},
+          "changePlan": {"question": "¿Puedo cambiar de plan en cualquier momento?", "answer": "Sí. En tu panel abre «Gestionar suscripción» y cancela: el plan sigue activo hasta el final del periodo pagado y luego puedes elegir otro."},
           "cancel": {"question": "¿Qué ocurre si cancelo mi suscripción?", "answer": "Tu perfil seguirá activo hasta el final del periodo pagado y después volverás automáticamente al plan Gratuito, sin visibilidad pública."},
           "demo": {"question": "¿Cuánto dura la visibilidad en la demo?", "answer": "Solo los proveedores con el plan Premium Plus aparecen en la versión de demostración del sitio, con la máxima exposición incluso ante usuarios no registrados."}
         }

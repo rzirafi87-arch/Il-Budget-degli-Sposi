@@ -34,6 +34,11 @@ on:
       - 'supabase/migrations/20261230200000_catalog_showcase_photos.sql'
       - 'database/tests/catalog_showcase.sql'
       - 'scripts/rollback/catalog-showcase-rollback.sql'
+      - 'supabase/migrations/20270101090000_supplier_subscription_billing.sql'
+      - 'database/tests/supplier_subscription_billing.sql'
+      - 'scripts/rollback/supplier-subscription-billing-rollback.sql'
+      - 'src/lib/supplierBilling.ts'
+      - 'src/app/api/stripe/**'
       - 'src/lib/catalogShowcase.ts'
       - 'src/app/api/catalog/showcase/**'
       - 'src/app/api/my/showcase-photos/**'
@@ -248,6 +253,17 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-showcase.txt"
           diff -u "$RUNNER_TEMP/schema-before-showcase.txt" "$RUNNER_TEMP/schema-after-showcase.txt"
           echo "Showcase rollback returns exactly to the previous schema."
+      - name: Verify supplier subscription billing columns (payments off), then roll back to the exact previous schema
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-billing.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101090000_supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/supplier_subscription_billing.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/supplier-subscription-billing-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-billing.txt"
+          diff -u "$RUNNER_TEMP/schema-before-billing.txt" "$RUNNER_TEMP/schema-after-billing.txt"
+          echo "Supplier billing rollback returns exactly to the previous schema."
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

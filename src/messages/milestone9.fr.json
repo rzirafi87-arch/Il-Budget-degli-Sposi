@@ -99,7 +99,7 @@
       "freeAvailable": "L’offre gratuite est toujours disponible !", "loginRequired": "Vous devez vous connecter pour acheter un abonnement.",
       "profileRequired": "Vous devez d’abord créer un profil prestataire. Accédez à Prestataires et proposez votre activité.", "purchaseError": "Impossible de lancer l’achat. Réessayez.",
       "monthly": "Mensuel", "yearly": "Annuel", "loading": "Chargement…", "comingSoon": "Prochainement", "processing": "Traitement…", "purchase": "Acheter",
-      "maintenance": "Les paiements Stripe sont temporairement en maintenance. Les offres restent visibles mais ne peuvent pas être achetées.", "learnMore": "Découvrir le fonctionnement"
+      "maintenance": "Les paiements Stripe sont temporairement en maintenance. Les offres restent visibles mais ne peuvent pas être achetées.", "alreadySubscribed": "Cette fiche a déjà un abonnement actif. Pour le modifier ou le résilier, utilisez « Gérer l’abonnement » dans votre tableau de bord.", "manageSubscription": "Gérer l’abonnement", "manageSubscriptionDescription": "Résiliez, changez de carte ou téléchargez vos factures", "portalError": "Impossible d’ouvrir la gestion de l’abonnement. Réessayez.", "learnMore": "Découvrir le fonctionnement"
     },
     "runtime": {
       "contacts": {
@@ -227,7 +227,7 @@
         "actions": {"startFree": "Commencer gratuitement", "startNow": "Commencer maintenant"},
         "faq": {
           "title": "Questions fréquentes",
-          "changePlan": {"question": "Puis-je changer de formule à tout moment ?", "answer": "Oui, vous pouvez passer à une formule supérieure ou inférieure à tout moment. Le changement sera immédiat et le coût calculé au prorata."},
+          "changePlan": {"question": "Puis-je changer de formule à tout moment ?", "answer": "Oui. Ouvrez « Gérer l’abonnement » dans votre tableau de bord et résiliez : le forfait reste actif jusqu’à la fin de la période payée, puis vous pouvez en choisir un autre."},
           "cancel": {"question": "Que se passe-t-il si j’annule mon abonnement ?", "answer": "Votre profil restera actif jusqu’à la fin de la période payée, puis reviendra automatiquement à la formule Gratuite, sans visibilité publique."},
           "demo": {"question": "Combien de temps dure la visibilité dans la démo ?", "answer": "Seuls les prestataires ayant souscrit à la formule Premium Plus apparaissent dans la version de démonstration du site, avec une visibilité maximale même auprès des utilisateurs non inscrits."}
         }
