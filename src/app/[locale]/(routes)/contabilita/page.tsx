@@ -3,16 +3,23 @@
 import React, { useState } from "react";
 import SpesePage from "../spese/page";
 import EntratePage from "../entrate/page";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import BudgetHighlights from "@/components/budget/BudgetHighlights";
+import { getUserCountrySafe } from "@/constants/geo";
 
 export default function ContabilitaPage() {
   const t = useTranslations();
+  const locale = useLocale();
   const [activeTab, setActiveTab] = useState<"spese" | "entrate">("spese");
+  const [eventType] = useState(() => (typeof window !== "undefined" ? localStorage.getItem("eventType") || "wedding" : "wedding"));
 
   return (
     <section className="pt-6">
       <h2 className="font-serif text-3xl mb-2 text-gray-800">{t("accounting")}</h2>
       <p className="text-gray-600 mb-6 text-sm sm:text-base leading-relaxed">{t("milestone9.accounting.description")}</p>
+
+      {/* Come sta andando il budget, con la foto dell'evento: come la Dashboard delle feste */}
+      <BudgetHighlights key={activeTab} locale={locale} eventType={eventType} country={getUserCountrySafe()} />
 
       {/* Tabs */}
       <div className="mb-6 flex flex-wrap gap-2 border-b pb-1" style={{ borderColor: "var(--border-soft)" }}>

@@ -5,6 +5,7 @@ import PageInfoNote from "@/components/PageInfoNote";
 import { getUserCountrySafe } from "@/constants/geo";
 import { formatCurrency, formatDate } from "@/lib/locale";
 import { getPageImages } from "@/lib/pageImages";
+import { usePathname } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -26,6 +27,8 @@ export default function EntratePage() {
   const t = useTranslations();
   const locale = useLocale() || "it";
   const country = getUserCountrySafe();
+  // Inside Contabilità the budget overview with the event photo is already at the top.
+  const embedded = usePathname()?.includes("/contabilita") ?? false;
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const isBaptism = userEventType === "baptism";
   const isCommunion = userEventType === "communion";
@@ -243,7 +246,7 @@ export default function EntratePage() {
       />
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("entrate", country)} height="280px" />
+      {!embedded && <ImageCarousel images={getPageImages("entrate", country)} height="280px" />}
 
       {message && (
         <div className="mb-4 p-4 rounded-lg bg-blue-50 border border-blue-200 text-sm">
