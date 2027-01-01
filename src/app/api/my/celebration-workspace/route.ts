@@ -18,9 +18,12 @@ export async function GET(req: NextRequest) {
     if (kind !== null) {
       const search = (req.nextUrl.searchParams.get('search') || '').trim();
       if (!['supplier', 'location'].includes(kind) || search.length < 2 || search.length > 100) return json({ error: 'INVALID_SEARCH' }, 400);
-      const { data, error } = await db.from(kind === 'supplier' ? 'suppliers' : 'locations').select('id,name,address_line,phone,email')
-        .eq('country_code', (currentEvent.country || 'it').toLowerCase()).ilike('name', `%${search.replace(/[%_\\]/g, '')}%`).order('name').limit(20);
-      return error ? json({ error: 'CATALOG_READ_FAILED' }, 503) : json({ eventId: currentEvent.eventId, results: data });
+      const { data, error } = await db.from(kind === 'supplier' ? 'suppliers' : 'locations').select('id,name,city,address_line,phone,email')
+        .eq('country_code', (currentEvent.country || 'it').toLowerCase()).ilike('name', `%${search.replace(/[%_\\]/g, '')}%`).order('name').order('id').limit(60);
+      // The old catalog holds some rows loaded more than once (same name, town and phone): show each place once.
+      const seen = new Set<string>();
+      const results = (data || []).filter(r => { const key = [r.name, r.city, r.phone].map(v => String(v ?? '').trim().toLocaleLowerCase()).join('|'); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 20);
+      return error ? json({ error: 'CATALOG_READ_FAILED' }, 503) : json({ eventId: currentEvent.eventId, results });
     }
     const { data, error } = await db.rpc('read_celebration_workspace', { p_event: currentEvent.eventId, p_actor: userId });
     return error || data?.eventId !== currentEvent.eventId ? json({ error: 'WORKSPACE_READ_FAILED' }, 503) : json({ ...data, country: currentEvent.country });
