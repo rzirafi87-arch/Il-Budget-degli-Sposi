@@ -1,8 +1,8 @@
 /** @jest-environment node */
 jest.mock('next/server', () => ({ NextResponse: { json: (body: unknown, init?: { status?: number; headers?: unknown }) => ({ status: init?.status ?? 200, json: async () => body, headers: new Headers(init?.headers as HeadersInit) }) } }));
-const mockAccess = jest.fn(), mockRpc = jest.fn();
+const mockAccess = jest.fn(), mockRpc = jest.fn(), mockFrom = jest.fn();
 jest.mock('@/lib/financialAuthorization', () => ({ requireFinancialAccess: (...args: unknown[]) => mockAccess(...args), financialErrorResponse: () => ({ status: 401 }) }));
-jest.mock('@/lib/supabaseServer', () => ({ getServiceClient: () => ({ rpc: mockRpc }) }));
+jest.mock('@/lib/supabaseServer', () => ({ getServiceClient: () => ({ rpc: mockRpc, from: (...args: unknown[]) => mockFrom(...args) }) }));
 import { GET, POST } from './route';
 import type { NextRequest } from 'next/server';
 const id = '99160000-0000-4000-8000-000000000001', other = '99160000-0000-4000-8000-000000000002';
@@ -30,4 +30,21 @@ it.each(['wedding', 'baptism', 'eighteenth'])('does not route %s into the celebr
 it.each([{ actorId: 'spoof' }, { revision: -1 }, { requestId: 'invalid' }])('rejects invalid envelope %s', async patch => { expect((await POST(req({ ...body, ...patch }))).status).toBe(400); expect(mockRpc).not.toHaveBeenCalled(); });
 it.each(['40001', '42501', 'secret'])('sanitizes backend failure %s without fallback writes', async code => {
   mockRpc.mockResolvedValue({ data: null, error: { code, message: 'PRIVATE_SENTINEL' } }); const result = await POST(req()); expect(result.status).toBe(code === '40001' ? 409 : code === '42501' ? 403 : 503); expect(JSON.stringify(await result.json())).not.toContain('PRIVATE_SENTINEL'); expect(mockRpc).toHaveBeenCalledTimes(1);
+});
+
+it('shows each catalog place once even when the old catalog holds copies', async () => {
+  const rows = [
+    { id: 'a', name: 'Tenuta di Fiorano', city: 'Roma', phone: '+39 06 7969343' },
+    { id: 'b', name: 'Tenuta di Fiorano', city: 'Roma', phone: '+39 06 7969343' },
+    { id: 'c', name: 'Tenuta di Fiorano ', city: 'roma', phone: '+39 06 7969343' },
+    { id: 'd', name: 'Tenuta di Fiorano', city: 'Frascati', phone: null },
+  ];
+  const chain: Record<string, jest.Mock> = {};
+  for (const k of ['select', 'eq', 'ilike', 'order']) chain[k] = jest.fn(() => chain);
+  chain.limit = jest.fn(async () => ({ data: rows, error: null }));
+  mockFrom.mockReturnValue(chain);
+  const search = { nextUrl: new URL(`http://localhost/api/my/celebration-workspace?eventId=${id}&kind=location&search=Tenuta`) } as NextRequest;
+  const result = await GET(search);
+  expect(result.status).toBe(200);
+  expect((await result.json()).results.map((r: { id: string }) => r.id)).toEqual(['a', 'd']);
 });

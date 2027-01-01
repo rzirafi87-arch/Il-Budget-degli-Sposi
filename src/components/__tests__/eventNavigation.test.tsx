@@ -23,7 +23,7 @@ it('offers every event of the account from the baptism page, without "soon" labe
   render(<PrivateEventPreviewProvider enabled><EventNavigation /></PrivateEventPreviewProvider>);
   const select = await screen.findByRole('combobox');
   expect(screen.getAllByRole('option').map(o => o.textContent)).toEqual(['choose', 'Battesimo di Leo', 'Matrimonio', 'Pensione di Anna']);
-  expect(screen.getByRole('link', { name: 'I tuoi eventi' })).toHaveAttribute('href', '/it/anteprima/feste');
+  expect(screen.getByRole('link', { name: 'Eventi già creati' })).toHaveAttribute('href', '/it/anteprima/feste');
   fireEvent.change(select, { target: { value: 'retirement-1' } });
   fireEvent.click(await screen.findByRole('button', { name: 'confirm' }));
   await waitFor(() => expect(mockFetch).toHaveBeenCalledWith('/api/my/current-event', expect.objectContaining({ method: 'POST', body: JSON.stringify({ eventId: 'retirement-1' }) })));
