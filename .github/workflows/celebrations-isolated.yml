@@ -76,6 +76,9 @@ on:
       - 'supabase/migrations/20270101090000_event_currency_from_country.sql'
       - 'supabase/migrations/20270101141500_event_currency_trigger_definer.sql'
       - 'database/tests/event_currency_insert_roles.sql'
+      - 'supabase/migrations/20270101180000_eighteenth_celebration_support.sql'
+      - 'database/tests/eighteenth_celebration.sql'
+      - 'scripts/rollback/eighteenth-celebration-rollback.sql'
       - 'scripts/rollback/event-rsvp-waitlist-rollback.sql'
       - 'src/app/api/my/guest-updates/**'
       - 'src/lib/eventGuestUpdates.ts'
@@ -329,6 +332,18 @@ jobs:
           psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-gallery.txt"
           diff -u "$RUNNER_TEMP/schema-before-gallery.txt" "$RUNNER_TEMP/schema-after-gallery.txt"
           echo "Gallery rollback returns exactly to the previous schema."
+      - name: Verify the Diciottesimo on the celebration page, then roll back to the exact previous schema
+        run: |
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-before-eighteenth.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101180000_eighteenth_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101180000_eighteenth_celebration_support.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/eighteenth_celebration.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f database/tests/new_event_types_celebrations.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/eighteenth-celebration-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/rollback/eighteenth-celebration-rollback.sql
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -At -f scripts/rollback/schema-fingerprint.sql > "$RUNNER_TEMP/schema-after-eighteenth.txt"
+          diff -u "$RUNNER_TEMP/schema-before-eighteenth.txt" "$RUNNER_TEMP/schema-after-eighteenth.txt"
+          psql "$LOCAL_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20270101180000_eighteenth_celebration_support.sql
       - name: Verify actual concurrent payment and revision races on isolated database
         run: node scripts/tests/celebration-workspace-concurrency.mjs
       - name: Reload isolated REST schema and probe real Auth before the browser

@@ -208,6 +208,7 @@ type WarningId = keyof typeof warnings;
 const publicEvent: ReminderId[] = ['licence', 'scia', 'safety', 'siaeEvent'];
 const byType: Partial<Record<CelebrationType, { reminders: ReminderId[]; warnings: WarningId[] }>> = {
   birthday: { reminders: ['siaeParty', 'allergies'], warnings: ['alcohol', 'weather'] },
+  eighteenth: { reminders: ['siaeParty', 'allergies'], warnings: ['alcohol', 'weather'] },
   fifty: { reminders: ['siaeParty', 'allergies'], warnings: ['weather'] },
   'bachelor-party': { reminders: ['transport'], warnings: [] },
   'bachelorette-party': { reminders: ['transport'], warnings: [] },

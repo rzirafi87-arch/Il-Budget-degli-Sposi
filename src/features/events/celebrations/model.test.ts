@@ -8,6 +8,9 @@ describe('celebration model', () => {
     expect(two.programme).toEqual([]); expect(two.completed).toEqual({});
     expect(two.age).toBeNull(); expect(two.eventDate).toBeNull();
     expect(emptyCelebrationPlan('fifty').age).toBe(50);
+    expect(emptyCelebrationPlan('eighteenth').age).toBe(18);
+    expect(parseCelebrationPlan(emptyCelebrationPlan('eighteenth')).ok).toBe(true);
+    expect(parseCelebrationPlan({ ...emptyCelebrationPlan('eighteenth'), age: 19 }).ok).toBe(false);
     expect(celebrationEditorialStatus).toBe('proposal_pending_review');
     expect(parseCelebrationPlan(two).ok).toBe(true);
   });

@@ -24,7 +24,7 @@ it('derives actor and event from authentication and sends exactly one atomic com
   expect((await POST(req())).status).toBe(200);
   expect(mockRpc).toHaveBeenCalledTimes(1); expect(mockRpc).toHaveBeenCalledWith('mutate_celebration_workspace', { p_event: id, p_actor: 'server-actor', p_request: other, p_revision: 1, p_command: body.command });
 });
-it.each(['wedding', 'baptism', 'eighteenth'])('does not route %s into the celebration transaction', async eventType => {
+it.each(['wedding', 'baptism'])('does not route %s into the celebration transaction', async eventType => {
   mockAccess.mockResolvedValue({ userId: 'server-actor', currentEvent: { eventId: id, eventType } }); expect((await POST(req())).status).toBe(409); expect(mockRpc).not.toHaveBeenCalled();
 });
 it.each([{ actorId: 'spoof' }, { revision: -1 }, { requestId: 'invalid' }])('rejects invalid envelope %s', async patch => { expect((await POST(req({ ...body, ...patch }))).status).toBe(400); expect(mockRpc).not.toHaveBeenCalled(); });

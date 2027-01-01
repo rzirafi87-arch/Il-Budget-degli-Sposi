@@ -75,7 +75,7 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
         if (isCelebrationType(next)) { setType(next); setScenarios(scenarioFields(chosenScenarios(scenarios).filter(item => celebrationScenarios(next).includes(item)))); if (next === 'communion') setRole('organizer'); return; }
         const destination = privateCreationDestination(lang, next);
         if (privatePreview && destination) window.location.assign(destination);
-      }}>{celebrationTypeGroups.map(group => <optgroup key={group.id} label={s.groups[group.id]}>{group.types.map(value => <option key={value} value={value}>{c[value]}</option>)}</optgroup>)}{privatePreview && ['wedding', 'baptism', 'eighteenth'].map(value => <option key={value} value={value}>{eventLabel(lang, value)}</option>)}</select></label>
+      }}>{celebrationTypeGroups.map(group => <optgroup key={group.id} label={s.groups[group.id]}>{group.types.map(value => <option key={value} value={value}>{c[value]}</option>)}</optgroup>)}{privatePreview && ['wedding', 'baptism'].map(value => <option key={value} value={value}>{eventLabel(lang, value)}</option>)}</select></label>
       <label className="grid gap-1">{c.role}<select className="min-h-11 rounded-lg border p-3" value={role} onChange={e => setRole(e.target.value as typeof role)}><option value="celebrant">{c.celebrant}</option><option value="organizer">{c.organizer}</option></select></label>
       <label className="grid gap-1">{c.name}<input className="min-h-11 rounded-lg border p-3" maxLength={120} value={name} onChange={e => setName(e.target.value)} /></label>
       <ScenarioPicker type={type} value={scenarios} onChange={setScenarios} label={c.scenario} labels={c as unknown as Record<string, string>} locale={lang} />

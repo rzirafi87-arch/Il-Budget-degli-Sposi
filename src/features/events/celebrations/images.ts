@@ -802,6 +802,8 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
   }
  ]
 } as unknown as Partial<Record<CelebrationType, readonly CelebrationImage[]>>;
+// Until its own photos arrive, the Diciottesimo shows the birthday ones (same places: home, restaurant, hall).
+celebrationImages.eighteenth = celebrationImages.birthday;
 
 /** Photos of an event, starting from the one of the chosen format when there is one. */
 export function imagesFor(type: CelebrationType, scenario?: string): readonly CelebrationImage[] {
