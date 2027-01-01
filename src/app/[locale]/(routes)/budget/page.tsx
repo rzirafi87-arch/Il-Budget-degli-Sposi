@@ -2,10 +2,9 @@
 
 import { compareBudgetItems, type PlannedBudgetItem } from "@/lib/budgetComparison";
 import ExportPDFButton from "@/components/ExportPDFButton";
-import ImageCarousel from "@/components/ImageCarousel";
+import BudgetHighlights from "@/components/budget/BudgetHighlights";
 import { getUserCountrySafe } from "@/constants/geo";
 import { formatCurrency, getUserLanguage } from "@/lib/locale";
-import { getPageImages } from "@/lib/pageImages";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -41,6 +40,8 @@ export default function BudgetPage() {
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const isSingleEvent = userEventType === "baptism" || userEventType === "graduation";
   const [rows, setRows] = useState<Row[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [totals, setTotals] = useState<Totals>({ total: 0, common: 0, bride: 0, groom: 0 });
   const [loading, setLoading] = useState(true);
   const [plannedItems, setPlannedItems] = useState<PlannedBudgetItem[]>([]);
@@ -68,6 +69,7 @@ export default function BudgetPage() {
         if (!expensesRes.ok || !plannedRes.ok) throw new Error("BUDGET_READ_FAILED");
 
         const expensesData = await expensesRes.json();
+        if (typeof expensesData.currency === "string") setCurrency(expensesData.currency);
         type ExpenseData = { status?: string; category?: string; subcategory?: string; supplier?: string; savedSupplierId?: string | null; spendType?: string; amount?: number; committed?: number; paid?: number; fromDashboard?: boolean };
         const includedExpenses = (expensesData.expenses || []).filter((exp: ExpenseData) => exp.status === "approved");
 
@@ -138,8 +140,8 @@ export default function BudgetPage() {
 
       {showExpenseForm && <div className="mb-6 rounded-2xl border bg-white/80 p-4 sm:p-6"><ExpenseForm compact eventType={userEventType} onCreated={() => { setShowExpenseForm(false); setExpenseRefresh((value) => value + 1); }} /></div>}
 
-      {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("budget", country)} height="280px" />
+      {/* Come sta andando il budget, con la foto dell'evento: come la Dashboard delle feste */}
+      <BudgetHighlights locale={locale} eventType={userEventType} country={country} refreshKey={expenseRefresh} />
 
       <div className="flex items-center justify-end mb-4 gap-2">
         <ExportPDFButton
@@ -348,6 +350,7 @@ export default function BudgetPage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }

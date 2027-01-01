@@ -12,6 +12,7 @@ import {
   requireSameEventSavedSupplier,
 } from "@/lib/financialAuthorization";
 import { logger } from "@/lib/logger";
+import { readEventCurrency } from "@/lib/eventCurrencyServer";
 import { getServiceClient } from "@/lib/supabaseServer";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -137,7 +138,7 @@ export async function GET(req: NextRequest) {
       fromDashboard: expense.from_dashboard || false,
     }));
 
-    return NextResponse.json({ expenses });
+    return NextResponse.json({ expenses, currency: await readEventCurrency(db, currentEvent.eventId) });
   } catch (error) {
     return financialErrorResponse(error);
   }

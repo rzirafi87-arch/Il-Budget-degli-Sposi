@@ -5,6 +5,7 @@ import PageInfoNote from "@/components/PageInfoNote";
 import { getUserCountrySafe } from "@/constants/geo";
 import { formatCurrency, formatDate } from "@/lib/locale";
 import { getPageImages } from "@/lib/pageImages";
+import { usePathname } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -26,6 +27,8 @@ export default function EntratePage() {
   const t = useTranslations();
   const locale = useLocale() || "it";
   const country = getUserCountrySafe();
+  // Inside Contabilità the budget overview with the event photo is already at the top.
+  const embedded = usePathname()?.includes("/contabilita") ?? false;
   const userEventType = typeof window !== "undefined" ? (localStorage.getItem("eventType") || "wedding") : "wedding";
   const isBaptism = userEventType === "baptism";
   const isCommunion = userEventType === "communion";
@@ -44,6 +47,8 @@ export default function EntratePage() {
   const isSingleBudgetEvent = isBaptism || isCommunion || isConfirmation || isBirthday || isEighteenth || isGraduation || isFifty || isRetirement || isBabyShower || isProposal || isCorporate || isBarMitzvah || isQuinceanera || isCharityGala;
   const isWedding = userEventType === "wedding";
   const [incomes, setIncomes] = useState<Income[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -77,6 +82,7 @@ export default function EntratePage() {
 
       const r = await fetch("/api/my/incomes", { headers });
       const j = await r.json();
+      if (typeof j.currency === "string") setCurrency(j.currency);
 
       type IncomeRow = {
         id: string;
@@ -243,7 +249,7 @@ export default function EntratePage() {
       />
 
       {/* Carosello immagini */}
-      <ImageCarousel images={getPageImages("entrate", country)} height="280px" />
+      {!embedded && <ImageCarousel images={getPageImages("entrate", country)} height="280px" />}
 
       {message && (
         <div className="mb-4 p-4 rounded-lg bg-blue-50 border border-blue-200 text-sm">
@@ -437,6 +443,7 @@ export default function EntratePage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }

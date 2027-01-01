@@ -348,7 +348,8 @@ test.describe("[M8] isolated authenticated lifecycle", () => {
       const firstId = await finishFirstEvent(page, identity, firstName);
       await openIdeaBudget(page);
       await expect(page.locator('input[type="checkbox"]:checked')).toHaveCount(0);
-      const categories = page.locator("article");
+      // Budget categories only: the budget overview above the list also uses <article> cards.
+      const categories = page.locator("article:has(> button[aria-expanded])");
       await categories.nth(0).locator("button[aria-expanded]").click();
       await categories.nth(1).locator("button[aria-expanded]").click();
       for (const [articleIndex, amount] of [[0, "811"], [1, "822"]] as const) {

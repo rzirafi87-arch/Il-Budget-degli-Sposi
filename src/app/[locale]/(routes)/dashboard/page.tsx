@@ -1,5 +1,6 @@
 "use client";
 
+import { currencyForCountry } from "@/lib/currency";
 import PartyDashboard from "@/components/dashboard/PartyDashboard";
 import ExampleBudget from "@/features/events/celebrations/ExampleBudget";
 import BudgetIdeas from "@/features/events/celebrations/BudgetIdeas";
@@ -415,7 +416,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <BudgetItemsSection budgetItems={budgetItems} />
+      <BudgetItemsSection budgetItems={budgetItems} currency={currencyForCountry(countryState)} />
 
       {/* Idea di Budget quick access card */}
       <AppCard className="mb-4" padding="md">

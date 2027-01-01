@@ -1,5 +1,6 @@
 import { authErrorResponse, getBearer, requireUser } from "@/lib/apiAuth";
 import { logger } from "@/lib/logger";
+import { readEventCurrency } from "@/lib/eventCurrencyServer";
 import { getServiceClient } from "@/lib/supabaseServer";
 import { requireServerCurrentEvent } from "@/lib/currentEvent";
 import { NextRequest, NextResponse } from "next/server";
@@ -77,7 +78,7 @@ export async function GET(req: NextRequest) {
       date: i.date,
     }));
 
-    return NextResponse.json({ incomes: formattedIncomes });
+    return NextResponse.json({ incomes: formattedIncomes, currency: await readEventCurrency(db, eventId) });
   } catch (e: unknown) {
     const authResponse = authErrorResponse(e);
     if (authResponse) return authResponse;
