@@ -61,7 +61,21 @@
         "Fiorai": "Fiorai",
         "Musica Ricevimento": "Musica per il ricevimento",
         "Fotografi": "Fotografi",
-        "fiori": "Fiori"
+        "fiori": "Fiori",
+        "catering": "Catering",
+        "pastry": "Pasticcerie e torte",
+        "bakery": "Pasticcerie e torte",
+        "florist": "Fioristi",
+        "photographer": "Fotografi",
+        "decor": "Addobbi e articoli per feste",
+        "atelier": "Atelier e abiti",
+        "bus_ncc": "Bus, navette e NCC",
+        "audio_lights": "Service audio e luci",
+        "security": "Sicurezza e steward",
+        "stage": "Palchi e strutture",
+        "portable_toilets": "Bagni chimici",
+        "entertainers": "Animatori",
+        "kosher_catering": "Catering kasher"
       }
     },
     "supplierProfile": {
