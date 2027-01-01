@@ -1,6 +1,9 @@
 {
   "milestone9": {
     "giftList": {
+      "titleOther": "Gift list and collection",
+      "otherParties": "For the other parties the gift list and the collection are on the party page, under “Details of this event”.",
+      "collection": {"title": "Collection", "people": "{count, plural, one {# person} other {# people}}", "hint": "Who joins in the gift and with what share. A reminder only: the app does not collect or send money.", "collected": "Shares given", "promised": "Shares promised", "missing": "Still missing", "noTarget": "Add the gift's estimated price to see what is still missing.", "paid": "Share given", "remove": "Remove", "name": "Who joins in", "amount": "Share (€)", "add": "Add share"},
       "title": "Wedding Gift List",
       "income": "Go to Income",
       "dashboard": "Back to Dashboard",
@@ -15,9 +18,11 @@
         "network": "Network error"
       },
       "info": {
+        "titleOther": "Gift list and collection",
         "title": "Create your modern wedding gift list",
         "description": "Plan wishes, experiences, and gifts. This list is informational only and does not collect money or manage purchases.",
         "tips": {
+          "collection": "For a big gift open “Collection”: note who joins in, with what share and who has already given it",
           "honeymoon": "Record ideas and indicative amounts for your honeymoon",
           "cash": "Use a shared budget only as an informational reminder",
           "links": "Add links to show exactly what to buy",
@@ -25,6 +30,7 @@
           "priority": "Priorities show what you want most"
         },
         "events": {
+          "eighteenth": "For an 18th birthday a collection among friends and family is the most common choice: one big gift, many shares.",
           "wedding": "Include honeymoon travel, experiences, furniture and technology.",
           "baptism": "Include savings, books, toys and contributions for the future.",
           "birthday": "Personalize the list according to age and interests.",
@@ -87,7 +93,7 @@
     "setup": {"title": "Welcome! Set up your event", "language": "Language", "country": "Country", "event": "Event", "confirm": "Confirm", "comingSoon": "Coming soon", "selectEvent": "Select your event", "checkingConfiguration": "Checking event configuration"},
     "availability": {"badge":"Coming soon","title":"Event type not available yet","description":"The dedicated {event} flow is not available yet.","legacyTitle":"Previous event preserved","legacyBody":"This event’s data has been preserved. Until its dedicated workflow is complete, the app limits modules that do not apply.","noDataLoss":"No event data is deleted or automatically converted."},
     "consent": {"label": "Cookie preferences", "description": "We use necessary technical cookies. Optional analytics start only after consent, and you can change your choice at any time.", "accept": "Accept analytics", "necessary": "Necessary only", "close": "Close"},
-    "breadcrumbs": {"detail":"Details","home":"Home","dashboard":"Dashboard","timeline":"Timeline","budget":"Budget","guests":"Guests","tables":"Tables","expenses":"Expenses","income":"Income","vendors":"Vendors","reception":"Reception","receptionVenue":"Reception venue","ceremony":"Ceremony","ceremonyVenue":"Ceremony venue","favorites":"Favorites","documents":"Documents","giftList":"Gift list","weddingPlanner":"Event planner","ceremonyMusic":"Ceremony music","receptionMusic":"Reception music","weddingIdeas":"Wedding ideas","saveTheDate":"Save the Date","signIn":"Sign in","contacts":"Contacts","ariaLabel":"Breadcrumb"},
+    "breadcrumbs": {"detail":"Details","home":"Home","dashboard":"Dashboard","timeline":"Timeline","budget":"Budget","guests":"Guests","tables":"Tables","expenses":"Expenses","income":"Income","vendors":"Vendors","reception":"Reception","receptionVenue":"Reception venue","ceremony":"Ceremony","ceremonyVenue":"Ceremony venue","favorites":"Favorites","documents":"Documents","giftList":"Gift list","giftListOther":"Gift list and collection","weddingPlanner":"Event planner","ceremonyMusic":"Ceremony music","receptionMusic":"Reception music","weddingIdeas":"Wedding ideas","saveTheDate":"Save the Date","signIn":"Sign in","contacts":"Contacts","ariaLabel":"Breadcrumb"},
     "chat": {"signIn":"Sign in to use the AI assistant.","requestError":"An error occurred while processing the request.","connectionError":"Connection unavailable.","checking":"Checking assistant availability…","unavailable":"AI assistant unavailable","configurationRequired":"The assistant is not configured in this environment.","title":"Chat with your AI assistant","empty":"Start the conversation…","placeholder":"Write a message…","sending":"Sending…","send":"Send"},
     "aiChat": {"invalidAmount":"Enter a valid amount","saveError":"Save error ({status})","saved":"Budget saved","unexpectedError":"Unexpected error","title":"Chat with AI Assistant","enterBudget":"Enter budget","setBudget":"Set total budget","budgetPlaceholder":"E.g. 25000","cancel":"Cancel","saving":"Saving…","save":"Save"},
     "accounting": {"description":"Manage all your wedding transactions in one place: expenses paid and income received. Track quotes, confirmed payments and contributions."},

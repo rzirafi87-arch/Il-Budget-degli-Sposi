@@ -75,7 +75,7 @@ export default function PartyDashboard({ token, country = null }: { token: strin
       {<PartyDetails locale={locale} eventId={party.id} day={party.event_date.slice(0,10)} name={party.name} onDirty={setDetailsDirty}/>}
       {detailsDirty&&<p role="status">{tx("Salva i dettagli della festa prima di registrare una spesa.")}</p>}
       <p>{t("first")}</p>
-      <nav className="grid gap-2">{["invitati", "location", "fornitori", "timeline"].map(path =>
+      <nav className="grid gap-2">{["invitati", "location", "fornitori", "timeline", "lista-regali"].map(path =>
         <Link key={path} onClick={e=>{if((detailsDirty||paymentDirty||amount)&&!window.confirm(tx("Hai modifiche non salvate. Vuoi lasciarle?")))e.preventDefault();}} className="underline" href={`/${locale}/${path}`}>{t("links." + path)}</Link>)}</nav>
       <ExampleBudget eventType="eighteenth" country={country} locale={locale} className="" />
       <BudgetIdeas eventType="eighteenth" country={country} locale={locale} />

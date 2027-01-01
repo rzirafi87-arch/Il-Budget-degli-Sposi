@@ -22,7 +22,7 @@ export default function Breadcrumbs() {
     "": t("home"), dashboard: t("dashboard"), timeline: t("timeline"), budget: t("budget"), invitati: t("guests"),
     "formazione-tavoli": t("tables"), spese: t("expenses"), entrate: t("income"), fornitori: t("vendors"), ricevimento: t("reception"),
     location: t("receptionVenue"), cerimonia: t("ceremony"), chiesa: t("ceremonyVenue"), chiese: t("ceremonyVenue"),
-    preferiti: t("favorites"), documenti: t("documents"), "lista-nozze": t("giftList"), "wedding-planner": t("weddingPlanner"),
+    preferiti: t("favorites"), documenti: t("documents"), "lista-nozze": t("giftList"), "lista-regali": t("giftListOther"), "wedding-planner": t("weddingPlanner"),
     "musica-cerimonia": t("ceremonyMusic"), "musica-ricevimento": t("receptionMusic"), "cose-matrimonio": t("weddingIdeas"),
     "save-the-date": t("saveTheDate"),
     auth: t("signIn"), contatti: t("contacts"),
