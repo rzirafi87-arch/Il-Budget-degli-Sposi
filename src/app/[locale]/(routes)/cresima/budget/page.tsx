@@ -20,6 +20,8 @@ type Totals = { total: number };
 export default function CresimaBudgetPage() {
   const t = useTranslations("confirmationBudget");
   const [rows, setRows] = useState<Row[]>([]);
+  const [currency, setCurrency] = useState("EUR");
+  const formatEuro = (n: number) => formatMoney(n, currency);
   const [totals, setTotals] = useState<Totals>({ total: 0 });
   const [plannedItems, setPlannedItems] = useState<{ name: string; amount: number }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,6 +46,7 @@ export default function CresimaBudgetPage() {
         ]);
 
         const expensesData = await expensesRes.json();
+        if (typeof expensesData.currency === "string") setCurrency(expensesData.currency);
         type ExpenseRow = { category?: string; subcategory?: string; amount?: number; status?: string; from_dashboard?: boolean };
         const rawExpenses: ExpenseRow[] = expensesData.expenses || [];
         const approvedExpenses = rawExpenses.filter((exp) => exp.status === "approved");
@@ -212,6 +215,7 @@ export default function CresimaBudgetPage() {
   );
 }
 
-function formatEuro(n: number) {
-  return formatCurrency(n, "EUR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+/** Whole amounts in the event currency (euro until the saved expenses say otherwise). */
+function formatMoney(n: number, currency: string) {
+  return formatCurrency(n, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
