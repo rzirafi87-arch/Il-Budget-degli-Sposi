@@ -11,7 +11,7 @@ beforeEach(() => jest.clearAllMocks());
 it.each(['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'])('returns the authenticated %s to its own private planner', async eventType => {
   mockStatus.mockResolvedValue({ kind: 'complete', event: { id: 'server-selected', event_type: eventType } });
   render(<PrivateEventPreviewProvider enabled><EventModuleGuard><p>Shared dashboard</p></EventModuleGuard></PrivateEventPreviewProvider>);
-  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(`/it/anteprima/feste?eventId=server-selected&type=${eventType}`));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/it/festa/dashboard"));
   expect(screen.queryByText('Shared dashboard')).not.toBeInTheDocument();
 });
 it.each(['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'])('retains the public coming-soon guard for %s outside the private experience', async eventType => {

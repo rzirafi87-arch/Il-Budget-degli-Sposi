@@ -9,18 +9,21 @@ import SplitExpenses from './SplitExpenses';
 import SplitLinkShare from './SplitLinkShare';
 import { emptySplit } from './split';
 
-type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void };
+type Props = { plan: CelebrationPlan; eventId: string; eventType: CelebrationType; locale: string; disabled: boolean; refreshKey?: number; onChange: (details: CelebrationDetails) => void; part?: DetailsPart };
+/** Which fields to show: the festa menu spreads them over Checklist, Contabilità and Lista regali. */
+export type DetailsPart = 'all' | 'accounting' | 'gifts' | 'other';
 const newId = () => crypto.randomUUID();
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Event-specific fields saved with the plan, plus read-only summaries computed from the saved workspace. */
-export default function EventDetails({ plan, eventId, eventType, locale, disabled, refreshKey = 0, onChange }: Props) {
+export default function EventDetails({ plan, eventId, eventType, locale, disabled, refreshKey = 0, onChange, part = 'all' }: Props) {
+  const show = (p: Exclude<DetailsPart, 'all'>) => part === 'all' || part === p;
   const keys = detailKeys[eventType];
   const t = detailsCopy(locale), d = plan.details ?? {};
-  const split = showsSplit(plan), gifts = showsGifts(plan);
+  const split = showsSplit(plan) && show('accounting'), gifts = showsGifts(plan) && show('gifts');
   // Split expenses only need the event currency, once someone has been added.
-  const hasIncome = !!keys?.includes('income');
-  const needsWorkspace = hasIncome || eventType === 'communion' || eventType === 'corporate' || eventType === 'charity-gala' || (split && !!d.split?.people.length);
+  const hasIncome = !!keys?.includes('income') && show('accounting');
+  const needsWorkspace = hasIncome || (eventType === 'communion' && show('accounting')) || (eventType === 'corporate' && show('other')) || (eventType === 'charity-gala' && show('accounting')) || (split && !!d.split?.people.length);
   const [workspace, setWorkspace] = useState<Workspace | null>(null), [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!needsWorkspace) return;
@@ -34,7 +37,9 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [eventId, needsWorkspace, refreshKey]);
-  if (!keys && !split && !gifts) return null;
+  const other = show('other') && !!keys?.some(k => ['proclamation', 'sponsor', 'team', 'approval', 'games', 'days', 'volunteers', 'booking'].includes(k));
+  const accounting = hasIncome || split || (show('accounting') && (eventType === 'communion' || eventType === 'charity-gala'));
+  if (!other && !accounting && !gifts) return null;
   const set = (patch: CelebrationDetails) => onChange({ ...d, ...patch });
   const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: workspace?.currency ?? 'EUR' }).format(value);
   const input = 'app-input min-h-11 w-full min-w-0';
@@ -44,7 +49,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
   return <section className="grid min-w-0 gap-4 rounded-2xl border bg-sage-50 p-4" aria-labelledby="event-details">
     <div><h2 id="event-details" className="text-xl font-semibold">{t.title}</h2><p className="text-sm">{t.saveHint}</p></div>
 
-    {eventType === 'graduation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.proclamation}</legend><p className="text-sm">{t.proclamationHint}</p>
+    {show('other') && eventType === 'graduation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.proclamation}</legend><p className="text-sm">{t.proclamationHint}</p>
       {(() => { const p = d.proclamation ?? { date: null, time: '', place: '' }; return <>
         <label className="grid gap-1">{t.procDate}<input className={input} type="date" value={p.date ?? ''} onChange={e => set({ proclamation: { ...p, date: e.target.value || null } })} /></label>
         <label className="grid gap-1">{t.procTime}<input className={input} type="time" value={p.time} onChange={e => set({ proclamation: { ...p, time: e.target.value } })} /></label>
@@ -52,14 +57,14 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </>; })()}
     </fieldset>}
 
-    {(eventType === 'confirmation' || eventType === 'baptism') && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.sponsor}</legend><p className="text-sm">{t.sponsorHint}</p>
+    {show('other') && (eventType === 'confirmation' || eventType === 'baptism') && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.sponsor}</legend><p className="text-sm">{t.sponsorHint}</p>
       {(() => { const s = d.sponsor ?? { name: '', role: 'godmother' as const }; return <>
         <label className="grid gap-1">{t.sponsorName}<input className={input} maxLength={120} value={s.name} onChange={e => set({ sponsor: { ...s, name: e.target.value } })} /></label>
         <label className="grid gap-1">{t.role}<select className={input} value={s.role} onChange={e => set({ sponsor: { ...s, role: e.target.value as 'godfather' | 'godmother' } })}><option value="godmother">{t.godmother}</option><option value="godfather">{t.godfather}</option></select></label>
       </>; })()}
     </fieldset>}
 
-    {eventType === 'communion' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.families}</legend>
+    {show('accounting') && eventType === 'communion' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.families}</legend>
       <label className="grid gap-1">{t.advancedBy}<select className={input} value={d.advancedBy ?? 'family_a'} onChange={e => set({ advancedBy: e.target.value as Family })}><option value="family_a">{t.familyA}</option><option value="family_b">{t.familyB}</option></select></label>
       {workspace && (() => { const b = familyBalance(workspace.expenses, d); return <dl className="grid grid-cols-2 gap-2">
         <div className={row}><dt className="text-sm">{t.paidShare} · {t.familyA}</dt><dd className="font-semibold">{money(b.paidShareA)}</dd></div>
@@ -77,7 +82,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.reimbursements?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ reimbursements: [...(d.reimbursements ?? []), { id: newId(), from: (d.advancedBy ?? 'family_a') === 'family_a' ? 'family_b' : 'family_a', amount: 0, date: today(), note: '' }] })}>{t.addReimbursement}</button>
     </fieldset>}
 
-    {eventType === 'corporate' && <>
+    {show('other') && eventType === 'corporate' && <>
       <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.team}</legend>
         {(d.team ?? []).map((m, i) => { const update = (patch: Partial<TeamMember>) => set({ team: d.team!.map(x => x.id === m.id ? { ...x, ...patch } : x) }); return <div key={m.id} className={row}>
           <label className="grid gap-1">{t.member} {i + 1}<input className={input} required maxLength={120} value={m.name} onChange={e => update({ name: e.target.value })} /></label>
@@ -97,7 +102,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </fieldset>
     </>}
 
-    {eventType === 'charity-gala' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.funds}</legend><p className="text-sm">{t.fundHint}</p>
+    {show('accounting') && eventType === 'charity-gala' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.funds}</legend><p className="text-sm">{t.fundHint}</p>
       {workspace && (() => { const f = fundTotals(d.funds ?? [], workspaceTotals(workspace).paid); return <dl className="grid grid-cols-2 gap-2">
         <div className={row}><dt className="text-sm">{t.kinds.sponsorship}</dt><dd className="font-semibold">{money(f.sponsorship)}</dd></div>
         <div className={row}><dt className="text-sm">{t.kinds.received}</dt><dd className="font-semibold">{money(f.received)}</dd></div>
@@ -114,7 +119,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </div>; })}
       <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.funds?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ funds: [...(d.funds ?? []), { id: newId(), kind: 'sponsorship', source: '', amount: 0, date: null, note: '' }] })}>{t.addFund}</button>
     </fieldset>}
-    {eventType === 'baby-shower' && <>
+    {show('other') && eventType === 'baby-shower' && <>
       <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.games}</legend><p className="text-sm">{t.gameHint}</p>
         {(d.games ?? []).map((g, i) => { const update = (patch: Partial<Game>) => set({ games: d.games!.map(x => x.id === g.id ? { ...x, ...patch } : x) }); return <div key={g.id} className={row}>
           <label className="grid gap-1">{t.game} {i + 1}<input className={input} required maxLength={120} value={g.name} onChange={e => update({ name: e.target.value })} /></label>
@@ -125,7 +130,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </fieldset>
     </>}
 
-    {keys?.includes('days') && (() => {
+    {show('other') && keys?.includes('days') && (() => {
       const days = d.days ?? [], volunteers = d.volunteers ?? [];
       const dayLabel = (date: string | null) => date ? new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`)) : t.wholeEvent;
       const setDays = (next: EventDay[]) => onChange(withDays(d, next));
@@ -184,7 +189,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </div>; })}
       <button type="button" className="app-button app-button--outline min-h-11" disabled={disabled || (d.income?.length ?? 0) >= LIST_LIMIT} onClick={() => set({ income: [...(d.income ?? []), { id: newId(), kind: 'tickets', source: '', amount: 0, date: null, note: '', received: false }] })}>{t.addIncome}</button>
     </fieldset>}
-    {eventType === 'club-night' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.bookings}</legend><p className="text-sm">{t.bookingHint}</p>
+    {show('other') && eventType === 'club-night' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.bookings}</legend><p className="text-sm">{t.bookingHint}</p>
       {(() => { const b = d.booking ?? { url: '', note: '' }, valid = validBookingUrl(b.url.trim()); return <>
         <label className="grid gap-1">{t.bookingUrl}<input className={input} type="url" inputMode="url" maxLength={500} placeholder="https://" aria-invalid={!valid} value={b.url} onChange={e => set({ booking: { ...b, url: e.target.value.trim() } })} /></label>
         {!valid && <p role="alert" className="text-sm">{t.bookingInvalid}</p>}

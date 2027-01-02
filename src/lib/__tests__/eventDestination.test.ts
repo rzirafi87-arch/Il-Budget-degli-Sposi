@@ -7,7 +7,7 @@ it('keeps wedding on the shared dashboard',()=>{
 });
 it.each(['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'])('opens %s by its selected identity only in the private experience', eventType => {
  const event = { eventType, eventId: 'selected & other=value' };
- expect(eventDestination('de', event, { celebrationPreview: true })).toBe(`/de/anteprima/feste?eventId=selected%20%26%20other%3Dvalue&type=${eventType}`);
+ expect(eventDestination('de', event, { celebrationPreview: true })).toBe("/de/festa/dashboard");
  expect(eventDestination('de', event)).toBe('/de/dashboard');
 });
 it.each(['wedding'])('preserves the reviewed %s destination in private mode', eventType => {

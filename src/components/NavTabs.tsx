@@ -8,6 +8,7 @@ import {
   ListChecks,
   CircleDollarSign,
   FileText,
+  Gift,
   Heart,
   HeartHandshake,
   Home,
@@ -21,9 +22,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { isCelebrationType } from "@/features/events/celebrations/model";
+import { festaLabel, festaSectionsFor, type FestaSection } from "@/features/events/celebrations/festaMenu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
+
+const FESTA_ICONS: Record<FestaSection, LucideIcon> = {
+  dashboard: Home, budget: PiggyBank, idee: ReceiptText, contabilita: CircleDollarSign, checklist: ListChecks,
+  invitati: Users, "pagina-evento": Heart, fornitori: HeartHandshake, location: MapPin, regali: Gift,
+};
 
 type TabDefinition = {
   module: EventModule;
@@ -90,9 +98,12 @@ export default function NavTabs() {
   ];
 
   const capability = getEventTypeCapability(eventType);
-  const tabs = definitions
-    .filter((item) => (eventType === "baptism" ? capability.legacyAccessModules : capability.enabledModules).includes(item.module))
-    .map((item) => ({ ...item, href: withLocale(item.path), resolvedLabel: item.label() }));
+  // Every festa has the wedding menu, with its own pages under /festa.
+  const tabs: { path: string; href: string; resolvedLabel: string; icon: LucideIcon }[] = isCelebrationType(eventType)
+    ? festaSectionsFor(eventType).map((section) => ({ path: `/festa/${section}`, href: withLocale(`/festa/${section}`), resolvedLabel: festaLabel(locale, section), icon: FESTA_ICONS[section] }))
+    : definitions
+      .filter((item) => (eventType === "baptism" ? capability.legacyAccessModules : capability.enabledModules).includes(item.module))
+      .map((item) => ({ path: item.path, icon: item.icon, href: withLocale(item.path), resolvedLabel: item.label() }));
   const currentTab = tabs.find((tab) => normalizedPath.startsWith(tab.path));
   const CurrentIcon = currentTab?.icon ?? Menu;
 
@@ -106,7 +117,7 @@ export default function NavTabs() {
           const Icon = tab.icon;
           return (
             <Link
-              key={`${tab.module}-${tab.path}`}
+              key={tab.path}
               href={tab.href}
               aria-label={tab.resolvedLabel}
               aria-current={active ? "page" : undefined}
@@ -155,7 +166,7 @@ export default function NavTabs() {
                 const Icon = tab.icon;
                 return (
                   <Link
-                    key={`${tab.module}-${tab.path}`}
+                    key={tab.path}
                     href={tab.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={clsx(

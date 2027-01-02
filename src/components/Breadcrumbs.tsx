@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { locales } from "@/i18n/config";
 import { isRecordIdSegment, useBreadcrumbTitles } from "@/lib/breadcrumbTitle";
+import { festaLabel, isFestaSection } from "@/features/events/celebrations/festaMenu";
 
 type BreadcrumbItem = {
   label: string;
@@ -43,7 +44,10 @@ export default function Breadcrumbs() {
   const breadcrumbs: BreadcrumbItem[] = [{ label: t("home"), href: `/${locale}` }];
 
   let currentPath = "";
-  pathSegments.forEach((segment, index) => {
+  // Festa pages: Home › the menu item (there is no page at /festa itself).
+  if (pathSegments[0] === "festa" && isFestaSection(pathSegments[1])) {
+    breadcrumbs.push({ label: festaLabel(locale, pathSegments[1]) });
+  } else pathSegments.forEach((segment, index) => {
     currentPath += `/${segment}`;
     const isLast = index === pathSegments.length - 1;
 

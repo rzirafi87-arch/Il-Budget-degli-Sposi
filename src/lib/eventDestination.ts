@@ -22,7 +22,8 @@ export function isPlannerCreationPath(next: string) {
 export function eventDestination(locale: string, event: { eventType: string; eventId: string }, options: EventDestinationOptions = {}) {
   const prefix = locale ? `/${locale}` : '';
   if (options.celebrationPreview && isCelebrationType(event.eventType)) {
-    return `${prefix}/anteprima/feste?eventId=${encodeURIComponent(event.eventId)}&type=${event.eventType}`;
+    // Every festa opens on its Dashboard, inside the wedding menu.
+    return `${prefix}/festa/dashboard`;
   }
   return event.eventType === 'baptism'
     ? `${prefix}/battesimo?eventId=${encodeURIComponent(event.eventId)}`

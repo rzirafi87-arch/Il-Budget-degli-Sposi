@@ -59,6 +59,7 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
     eventType === "confirmation" ||
     eventType === "communion" ||
     normalizedPath.startsWith("/dashboard") ||
+    normalizedPath.startsWith("/festa/") ||
     normalizedPath.startsWith("/laurea")
   );
 

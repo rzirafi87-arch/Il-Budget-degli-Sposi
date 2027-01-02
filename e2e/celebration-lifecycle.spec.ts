@@ -11,6 +11,7 @@ import { isNewEventType, newEventTypes } from '../src/features/events/celebratio
 import { isCeremonyType } from '../src/features/events/celebrations/ceremonyCopy';
 import { ceremonyWorkspaceCopy } from '../src/features/events/celebrations/ceremonyWorkspaceCopy';
 import { blankPlan } from '../src/features/events/baptism/model';
+import { festaLabel, festaSectionsFor } from '../src/features/events/celebrations/festaMenu';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, service = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 function admin() { expect(['127.0.0.1', 'localhost']).toContain(new URL(url).hostname); return createClient(url, service, { auth: { persistSession: false }, global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(20000) }) } }); }
@@ -208,4 +209,27 @@ test('authenticated API isolation, catalogue selections, uncertain retry and rev
     expect((await db.from('suppliers').delete().eq('id', supplier)).error).toBeNull(); expect((await db.from('locations').delete().eq('id', venue)).error).toBeNull();
     console.info('PASS_CELEBRATION_SECURITY_CLEANUP');
   }
+});
+test('festa pages inside the wedding menu: every section opens and the budget saved on one shows on the others', async ({ page }) => {
+  test.setTimeout(300000);
+  const who = await identity(), c = workspaceCopy('it'), errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  try {
+    await page.goto('/it/anteprima/feste'); await login(page, who, 'it');
+    await createParty(page, 'it', 'communion', 'Synthetic festa menu');
+    const menu = page.getByRole('navigation', { name: 'Navigazione principale' });
+    await page.goto('/it/festa/budget');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(`${festaLabel('it', 'budget')} · Synthetic festa menu`);
+    await page.getByRole('button', { name: `${c.edit} · ${c.budget}`, exact: true }).click();
+    await editor(page, 'it').getByLabel(c.budget, { exact: true }).fill('2000'); await saveEditor(page, 'it');
+    for (const section of festaSectionsFor('communion')) {
+      console.info(`CELEBRATION_STEP festa page ${section}`);
+      await page.goto(`/it/festa/${section}`);
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(festaLabel('it', section));
+      await expect(menu.first()).toBeVisible();
+    }
+    await page.goto('/it/festa/dashboard'); await expect(page.locator('.celebration-overview')).toContainText(/2\.000/);
+    expect(errors).toEqual([]);
+    console.info('PASS_FESTA_MENU communion it; ten pages, budget shared across pages');
+  } finally { await cleanup(who.id); }
 });

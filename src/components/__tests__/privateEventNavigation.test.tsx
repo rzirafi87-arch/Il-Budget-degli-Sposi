@@ -27,7 +27,7 @@ afterEach(() => jest.restoreAllMocks());
 it.each(events)('opens the server-selected $eventType in the private experience', async event => {
   render(<PrivateEventPreviewProvider enabled><SelectEventPage /></PrivateEventPreviewProvider>);
   fireEvent.click(await screen.findByRole('button', { name: event.name }));
-  const expected = ['baptism', 'birthday', 'fifty', 'eighteenth', 'bachelor-party', 'bachelorette-party'].includes(event.eventType) ? `/fr/anteprima/feste?eventId=${event.id}&type=${event.eventType}` : '/fr/dashboard';
+  const expected = ['baptism', 'birthday', 'fifty', 'eighteenth', 'bachelor-party', 'bachelorette-party'].includes(event.eventType) ? "/fr/festa/dashboard" : '/fr/dashboard';
   await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(expected));
   expect(JSON.parse(mockFetch.mock.calls[1][1].body)).toEqual({ eventId: event.id });
 });
@@ -42,7 +42,7 @@ it('still navigates after a confirmed server selection when browser storage is u
   jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage disabled'); });
   render(<PrivateEventPreviewProvider enabled><SelectEventPage /></PrivateEventPreviewProvider>);
   fireEvent.click(await screen.findByRole('button', { name: 'Saved fifty' }));
-  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/fr/anteprima/feste?eventId=selected-4&type=fifty'));
+  await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/fr/festa/dashboard'));
 });
 it('retains the public destination when the private provider is absent', async () => {
   render(<SelectEventPage />);
