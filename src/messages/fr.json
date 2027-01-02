@@ -784,6 +784,7 @@
       "start": "Commencez gratuitement",
       "discover": "Voyez comment ça marche"
     },
+    "gallery": {"eyebrow": "Chaque fête a son espace", "title": "Du mariage à la fête de village", "description": "Choisissez votre événement : l'app adapte ses couleurs, ses postes de dépense et ses conseils pour vous accompagner jusqu'au grand jour.", "cta": "Organisez votre fête"},
     "preview": {
       "label": "Aperçu du tableau de bord illustratif",
       "app": "Tableau de bord de votre événement",

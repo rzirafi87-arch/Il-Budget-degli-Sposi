@@ -17,6 +17,8 @@ import { eventLabel } from "@/features/events/celebrations/navigationCopy";
 
 /** A sample of the events, each in its own colours (src/lib/eventThemes.ts). */
 const SHOWCASE_EVENTS = ["wedding", "baptism", "birthday", "graduation", "anniversary", "friends-trip", "bachelorette-party", "corporate"] as const;
+/** One photo per event for the gallery under the hero (560x700 crops in public/images/landing). */
+const GALLERY_EVENTS = ["wedding", "baptism", "eighteenth", "graduation", "anniversary", "friends-trip", "club-night", "historical-reenactment"] as const;
 const featureIcons = [PiggyBank, Users, Store, MapPin, Landmark, CalendarCheck, ClipboardCheck, FileText];
 type Translator = Awaited<ReturnType<typeof getTranslations>>;
 
@@ -76,6 +78,33 @@ export default async function PublicLanding({ locale }: { locale: Locale }) {
               </div>
             </div>
             <DashboardPreview t={t} />
+          </div>
+        </section>
+
+        <section aria-labelledby="feste-titolo" className="px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold uppercase tracking-[.2em] text-primary">{t("gallery.eyebrow")}</p>
+              <h2 id="feste-titolo" className="mt-4 text-balance font-serif text-3xl font-bold text-fg sm:text-5xl">{t("gallery.title")}</h2>
+              <p className="mt-5 text-lg leading-8 text-muted-fg">{t("gallery.description")}</p>
+            </div>
+            <ul className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 md:grid-cols-4">
+              {GALLERY_EVENTS.map((slug) => (
+                <li key={slug} className="w-[68%] shrink-0 snap-start sm:w-auto">
+                  <Link href={startHref} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-soft-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    {/* Pre-sized 560x700 crops: no image optimisation needed. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/landing/${slug}.webp`} alt="" width={560} height={700} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                    <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-4 text-base font-semibold text-white">
+                      <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-white/80" style={{ background: EVENT_THEMES[slug].primary }} />
+                      {eventLabel(locale, slug)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={startHref} className="app-button app-button--primary app-button--lg mt-8">{t("gallery.cta")} <ArrowRight size={19} aria-hidden /></Link>
           </div>
         </section>
 
