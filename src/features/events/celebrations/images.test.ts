@@ -31,8 +31,8 @@ it('shows the new photographs of the organised events from the chosen format', (
   expect(imagesFor('historical-reenactment').map(i => i.scenario)).toEqual(['day-out', 'weekend', 'dinner']);
   expect(imagesFor('fair', 'weekend').map(i => i.scenario)).toEqual(['weekend', 'hall', 'day-out']);
   expect(imagesFor('club-night', 'aperitif').map(i => i.scenario)).toEqual(['aperitif', 'day-out', 'hall']);
-  expect(imagesFor('concert').map(i => i.scenario)).toEqual(['aperitif']);
-  expect(imagesFor('food-festival')).toEqual([]);
+  expect(imagesFor('concert', 'hall').map(i => i.scenario)).toEqual(['hall', 'aperitif', 'day-out']);
+  expect(imagesFor('food-festival', 'dinner').map(i => i.scenario)).toEqual(['dinner', 'day-out', 'weekend']);
 });
 it('gives the Diciottesimo and the wedding their own three photos', () => {
   expect(celebrationImages.eighteenth).not.toBe(celebrationImages.birthday);
