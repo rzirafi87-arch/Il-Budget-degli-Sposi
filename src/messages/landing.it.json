@@ -13,6 +13,7 @@
       "description": "Matrimonio, battesimo, compleanno, laurea o viaggio con gli amici: budget, invitati, fornitori e scadenze in un unico spazio, con i colori della tua festa.",
       "proofs": ["Utilizzabile da smartphone", "Dati modificabili in ogni momento", "Nessuna installazione richiesta"]
     },
+    "gallery": {"eyebrow": "Ogni festa ha il suo spazio", "title": "Dal matrimonio alla festa di paese", "description": "Scegli il tuo evento: l'app cambia colori, voci di spesa e consigli per accompagnarti fino al grande giorno.", "cta": "Organizza la tua festa"},
     "preview": { "label": "Anteprima illustrativa della Dashboard", "app": "Dashboard del tuo evento", "eyebrow": "Il tuo spazio", "title": "La tua festa, in ordine", "budget": "Budget pianificato", "guests": "Invitati confermati", "tasks": "Attività completate" },
     "features": {
       "eyebrow": "Tutto in un unico posto", "title": "Gli strumenti essenziali, senza confusione", "description": "Ogni area risponde a un bisogno concreto dell'organizzazione e resta collegata al vostro progetto.",

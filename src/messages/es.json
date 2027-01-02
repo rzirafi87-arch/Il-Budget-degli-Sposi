@@ -2428,6 +2428,7 @@
         "Nessuna installazione richiesta"
       ]
     },
+    "gallery": {"eyebrow": "Cada fiesta tiene su espacio", "title": "De la boda a la fiesta del pueblo", "description": "Elige tu evento: la app adapta colores, partidas de gasto y consejos para acompañarte hasta el gran día.", "cta": "Organiza tu fiesta"},
     "preview": {
       "label": "Vista previa ilustrativa del panel",
       "app": "Panel de tu evento",
