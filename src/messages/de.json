@@ -2428,6 +2428,7 @@
         "Nessuna installazione richiesta"
       ]
     },
+    "gallery": {"eyebrow": "Jedes Fest hat seinen Platz", "title": "Von der Hochzeit bis zum Dorffest", "description": "Wähle dein Event: Die App passt Farben, Ausgabenposten und Tipps an und begleitet dich bis zum großen Tag.", "cta": "Plane dein Fest"},
     "preview": {
       "label": "Illustrative Dashboard-Vorschau",
       "app": "Dashboard Ihres Events",

@@ -1,3 +1,5 @@
+import { eventPhotos, type CelebrationImage } from "@/features/events/celebrations/images";
+
 type PageImageConfig = {
   default: string[];
 };
@@ -148,7 +150,39 @@ export const DEFAULT_IMAGES = [
   "/carousels/default/03.svg",
 ];
 
-export function getPageImages(pageKey: string, country?: string): string[] {
+/** Scenes shown first on each page when the event has real photos (the rest follow in their order). */
+const PAGE_SCENES: Record<string, string[]> = {
+  location: ["hall", "dinner", "restaurant", "weekend"],
+  chiese: ["ceremony"],
+  catering: ["dinner", "restaurant", "aperitif"],
+  invitati: ["dinner", "hall", "restaurant", "home"],
+  "save-the-date": ["home"],
+  "musica-ricevimento": ["hall", "aperitif", "dinner"],
+  "musica-cerimonia": ["ceremony"],
+  fiorai: ["ceremony", "dinner"],
+  fotografi: ["ceremony", "toast", "day-out"],
+};
+
+/** The event's photos for a page, or [] when the event has none yet. */
+export function pagePhotos(pageKey: string, eventType?: string | null): readonly CelebrationImage[] {
+  const photos = eventType ? eventPhotos(eventType) : [];
+  const scenes = PAGE_SCENES[pageKey] ?? [];
+  const rank = (image: CelebrationImage) => { const at = scenes.indexOf(image.scenario); return at < 0 ? scenes.length : at; };
+  return [...photos].sort((a, b) => rank(a) - rank(b));
+}
+
+/** Carousel images of a page: the event's photos when it has them, otherwise the page's drawings. */
+export function getPageImages(pageKey: string, country?: string, eventType?: string | null): string[] {
   void country;
+  const photos = pagePhotos(pageKey, eventType);
+  if (photos.length) return photos.map((photo) => photo.wide);
   return PAGE_IMAGE_CONFIG[pageKey]?.default ?? DEFAULT_IMAGES;
+}
+
+/** Descriptions of getPageImages' photos in the reader's language; undefined for the drawings. */
+export function getPageImageAlts(pageKey: string, locale: string, eventType?: string | null): string[] | undefined {
+  const photos = pagePhotos(pageKey, eventType);
+  if (!photos.length) return undefined;
+  const language = locale === "mx" ? "es" : (["it", "en", "fr", "es", "de"] as const).find((code) => code === locale) ?? "it";
+  return photos.map((photo) => photo.alt[language]);
 }
