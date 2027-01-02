@@ -24,7 +24,7 @@ it('creates an undecided-date fiftieth celebration before selecting it locally',
   await waitFor(() => expect(mockReplace).toHaveBeenCalled());
   const body = JSON.parse(mockFetch.mock.calls[0][1].body);
   expect(body).toMatchObject({ country: 'IT', locale: 'it', plan: { eventType: 'fifty', age: 50, eventDate: null, role: 'organizer', celebrantName: 'Persona' } });
-  expect(mockReplace).toHaveBeenCalledWith(`/it/anteprima/feste?eventId=${body.eventId}&type=fifty`);
+  expect(mockReplace).toHaveBeenCalledWith('/it/festa/dashboard');
   expect(localStorage.getItem('eventType')).toBe('fifty');
 });
 it('asks for login without creating or changing the current event', async () => {

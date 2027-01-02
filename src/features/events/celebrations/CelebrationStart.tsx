@@ -55,7 +55,8 @@ export default function CelebrationStart({ locale, initialType = 'birthday', onD
       setUnconfirmed(false); onDirty?.(false);
       // The server cookie has committed. Navigate even when browser storage is disabled.
       try { localStorage.setItem('eventType', type); localStorage.setItem('currentEventChangedAt', String(Date.now())); } catch { /* Optional cache. */ }
-      router.replace(`/${lang}/anteprima/feste?eventId=${encodeURIComponent(id)}&type=${type}`);
+      // The new festa opens on its Dashboard, inside the wedding menu.
+      router.replace(`/${lang}/festa/dashboard`);
       router.refresh();
     } catch { setError('error'); }
     finally { locked.current = false; setBusy(false); }

@@ -8,7 +8,7 @@ import CelebrationPlanner from './CelebrationPlanner';
 import CelebrationWorkspace, { celebrationHeaders } from './CelebrationWorkspace';
 import { getCelebrationCopy } from './copy';
 import { workspaceCopy } from './workspaceCopy';
-import { isCelebrationType, type CelebrationType } from './model';
+import type { CelebrationType } from './model';
 import CelebrationSectionNavigation from './CelebrationSectionNavigation';
 import GuestPhotos from '@/features/photos/GuestPhotos';
 import EventRsvp from '@/features/rsvp/EventRsvp';
@@ -39,8 +39,7 @@ export default function CelebrationHub({ locale, eventId, eventType, initialType
   const creationDirty = useCallback((value: boolean) => { dirty.current.create = value; }, []);
   const planSaved = useCallback(() => setRefreshKey(n => n + 1), []);
   const canLeave = () => !(dirty.current.plan || dirty.current.workspace || dirty.current.create) || window.confirm(c.discard);
-  // Inside this page the chosen festa stays on this page (the menu pages are under /festa).
-  const destination = (e?: { eventId: string; eventType: string }, lang = locale) => e && isCelebrationType(e.eventType) ? `/${lang}/anteprima/feste?eventId=${encodeURIComponent(e.eventId)}&type=${e.eventType}` : e ? eventDestination(lang, e, { celebrationPreview: true }) : `/${lang}/anteprima/feste`;
+  const destination = (e?: { eventId: string; eventType: string }, lang = locale) => e ? eventDestination(lang, e, { celebrationPreview: true }) : `/${lang}/anteprima/feste`;
   useEffect(() => {
     let active = true; setReady(false); setError('');
     void (async () => {

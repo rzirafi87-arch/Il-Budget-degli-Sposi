@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openCreatedFesta } from './festaHelpers';
 import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { getCelebrationCopy } from '../src/features/events/celebrations/copy';
@@ -39,7 +40,7 @@ async function createParty(page: Page, locale: CelebrationLocale, type: Celebrat
   await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption(isPreweddingType(type) && locale === 'it' ? 'celebrant' : 'organizer'); await page.getByRole('group', { name: p.scenario, exact: true }).getByRole('checkbox', { name: (p as unknown as Record<string, string>)[isPreweddingType(type) ? 'weekend' : ({ birthday: 'home', graduation: 'dinner', communion: 'restaurant', confirmation: 'lunch', anniversary: 'family' } as Record<string, string>)[type] ?? (isNewEventType(type) ? celebrationScenarios(type)[1] : 'restaurant')], exact: true }).check(); await page.getByLabel(p.name, { exact: true }).fill(name); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
   console.info('CELEBRATION_STEP create celebration through browser');
   const creation = page.waitForResponse(r => r.url().endsWith('/api/my/celebration-create') && r.request().method() === 'POST');
-  await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await page.waitForURL(/eventId=/);
+  await page.getByRole('button', { name: s.create, exact: true }).click(); expect((await creation).status(), 'Atomic celebration-create API').toBe(200); await openCreatedFesta(page);
   await expect(page.getByRole('region', { name: workspaceCopy(locale).dashboard, exact: true })).toBeVisible();
   return new URL(page.url()).searchParams.get('eventId')!;
 }
@@ -94,7 +95,7 @@ for (const [locale, type] of lifecycleCases) {
       await page.getByRole('button', { name: c.logout, exact: true }).click(); await login(page, who, locale); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
       await page.getByRole('button', { name: c.newEvent, exact: true }).click(); await page.waitForURL(/anteprima\/feste$/);
       const second = await createParty(page, locale, type === 'birthday' ? 'fifty' : 'birthday', 'Synthetic second'); expect(second).not.toBe(eventId); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toHaveCount(0); await expect(page.getByRole('heading', { name: 'Synthetic guest', exact: true })).toHaveCount(0);
-      await page.getByRole('navigation', { name: c.events, exact: true }).getByRole('combobox', { name: c.events, exact: true }).selectOption(eventId); await page.waitForURL(partyUrl); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
+      await page.getByRole('navigation', { name: c.events, exact: true }).getByRole('combobox', { name: c.events, exact: true }).selectOption(eventId); await page.waitForURL(/\/festa\/dashboard$/); await page.goto(partyUrl); await expect(page.getByRole('heading', { name: 'Synthetic menu', exact: true })).toBeVisible();
       costs = await db.from('expenses').select('id,paid_amount,payment_installments').eq('event_id', eventId); expect(costs.data).toHaveLength(1); expect(Number(costs.data![0].paid_amount)).toBe(1000); expect(costs.data![0].payment_installments).toHaveLength(2); expect(errors).toEqual([]);
       console.info(`PASS_AUTHENTICATED_CELEBRATION ${type} ${locale}; creation/save/reload/logout/login/switch/isolation; Chromium viewport only`);
     } finally { await cleanup(who.id); }
@@ -133,7 +134,7 @@ test('private ten-event selection, entry and return in all five languages', asyn
       for (const event of saved.data!) {
         await page.goto(`/${locale}/anteprima/feste`);
         await page.getByRole('button', { name: new RegExp(event.name!) }).click();
-        const path = isCelebrationType(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
+        const path = isCelebrationType(event.event_type) ? `/${locale}/festa/dashboard` : `/${locale}/dashboard`;
         const expected = new URL(path, 'http://127.0.0.1:3000').href;
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);
@@ -146,8 +147,8 @@ test('private ten-event selection, entry and return in all five languages', asyn
         await page.goto(`/${locale}/wizard`);
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);
-        if (isCelebrationType(event.event_type)) await page.getByRole('button', { name: c.events, exact: true }).click();
-        else await page.getByRole('link', { name: c.events, exact: true }).click();
+        // Feste and wedding share the same frame: the same link goes back to the list of events.
+        await page.getByRole('link', { name: c.events, exact: true }).click();
         await page.waitForURL(`**/${locale}/anteprima/feste`);
         await expect(page.getByRole('button', { name: new RegExp(event.name!) })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

@@ -1,3 +1,4 @@
+import { openCreatedFesta } from './festaHelpers';
 import { test, expect } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
@@ -26,7 +27,7 @@ for (const type of ['birthday', 'communion'] as CelebrationType[]) {
       await page.getByRole('combobox', { name: s.type, exact: true }).selectOption(type); await page.getByRole('combobox', { name: p.role, exact: true }).selectOption('organizer');
       await page.getByRole('group', { name: p.scenario, exact: true }).getByRole('checkbox', { name: (p as unknown as Record<string, string>)[celebrationScenarios(type)[1]], exact: true }).check(); await page.getByLabel(p.name, { exact: true }).fill('Ada'); await page.getByRole('combobox', { name: s.country, exact: true }).selectOption('IT');
       const creation = page.waitForResponse(res => res.url().endsWith('/api/my/celebration-create') && res.request().method() === 'POST');
-      await page.getByRole('button', { name: s.create, exact: true }).click(); const res = await creation; expect(res.status(), `celebration-create: ${await res.text()}`).toBe(200); await page.waitForURL(/eventId=/);
+      await page.getByRole('button', { name: s.create, exact: true }).click(); const res = await creation; expect(res.status(), `celebration-create: ${await res.text()}`).toBe(200); await openCreatedFesta(page);
       const eventId = new URL(page.url()).searchParams.get('eventId')!;
 
       const section = page.getByRole('region', { name: r.sectionTitle, exact: true });
