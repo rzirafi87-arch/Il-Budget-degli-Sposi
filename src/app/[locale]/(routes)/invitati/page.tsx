@@ -383,7 +383,7 @@ export default function InvitatiPage() {
     return (
       <>
         {/* Carosello immagini */}
-        <ImageCarousel images={getPageImages("invitati", country)} height="280px" />
+        <ImageCarousel page="invitati" images={getPageImages("invitati", country)} height="280px" />
 
       {message && (
         <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-100" role="status">{message}</div>

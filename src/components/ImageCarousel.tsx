@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useEventPageImages } from "@/lib/useEventPageImages";
 
 /** Optional details for a slide: paid showcase photos carry the listing name and the "In evidenza" label. */
 export type CarouselSlideInfo = { sponsored: true; name: string; city?: string | null; caption?: string | null; href?: string | null } | null;
-type ImageCarouselProps = { images: string[]; slideInfo?: CarouselSlideInfo[]; height?: string; mobileHeight?: string; autoPlayInterval?: number };
+type ImageCarouselProps = { images: string[]; alts?: string[]; /** Page key: the event's photos replace `images` when it has them. */ page?: string; slideInfo?: CarouselSlideInfo[]; height?: string; mobileHeight?: string; autoPlayInterval?: number };
 
 const COPY = {
   it: { sponsored: "In evidenza", visit: "Apri il sito di", previous: "Immagine precedente", next: "Immagine successiva", goTo: "Vai all'immagine", fallback: "Immagine temporaneamente non disponibile", descriptions: { invitati: ["Ricevimento di matrimonio con gli invitati", "Organizzazione dei tavoli e della lista invitati", "Festeggiamenti degli sposi con gli invitati"], budget: ["Panoramica del budget del matrimonio", "Pianificazione delle spese del matrimonio", "Riepilogo delle categorie di budget"], default: ["Dettaglio della pianificazione del matrimonio", "Ispirazione per l'organizzazione del matrimonio", "Preparativi per il giorno del matrimonio"] } },
@@ -22,7 +23,10 @@ export function resolveCarouselLanguage(locale: string): keyof typeof COPY {
   return "it";
 }
 
-export default function ImageCarousel({ images, slideInfo, height = "300px", mobileHeight = "200px", autoPlayInterval = 5000 }: ImageCarouselProps) {
+export default function ImageCarousel({ images: givenImages, alts: givenAlts, page, slideInfo, height = "300px", mobileHeight = "200px", autoPlayInterval = 5000 }: ImageCarouselProps) {
+  const eventImages = useEventPageImages(page ?? "", givenImages);
+  const images = page && !slideInfo ? eventImages.images : givenImages;
+  const alts = page && !slideInfo ? eventImages.alts ?? givenAlts : givenAlts;
   const locale = useLocale();
   const copy = COPY[resolveCarouselLanguage(locale)];
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -66,7 +70,7 @@ export default function ImageCarousel({ images, slideInfo, height = "300px", mob
     >
       {images.map((src, index) => {
         const info = slideInfo?.[index] ?? null;
-        const alt = info ? [info.name, info.caption].filter(Boolean).join(" – ") : descriptions[index] ?? `${descriptions[0]} ${index + 1}`;
+        const alt = info ? [info.name, info.caption].filter(Boolean).join(" – ") : alts?.[index] ?? descriptions[index] ?? `${descriptions[0]} ${index + 1}`;
         return (
           <div key={src} className={`absolute inset-0 transition-opacity duration-500 ${index === currentIndex ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={index !== currentIndex}>
             {failedImages.has(src) ? (
