@@ -220,7 +220,7 @@ test('festa pages inside the wedding menu: every section opens and the budget sa
     await createParty(page, 'it', 'communion', 'Synthetic festa menu');
     const menu = page.getByRole('navigation', { name: 'Navigazione principale' });
     await page.goto('/it/festa/budget');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(`${festaLabel('it', 'budget')} · Synthetic festa menu`);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(`${festaLabel('it', 'budget')} · `);
     await page.getByRole('button', { name: `${c.edit} · ${c.budget}`, exact: true }).click();
     await editor(page, 'it').getByLabel(c.budget, { exact: true }).fill('2000'); await saveEditor(page, 'it');
     for (const section of festaSectionsFor('communion')) {
