@@ -132,8 +132,7 @@ test('private ten-event selection, entry and return in all five languages', asyn
       for (const event of saved.data!) {
         await page.goto(`/${locale}/anteprima/feste`);
         await page.getByRole('button', { name: new RegExp(event.name!) }).click();
-        const path = event.event_type === 'baptism' ? `/${locale}/battesimo?eventId=${event.id}`
-          : isCelebrationType(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
+        const path = isCelebrationType(event.event_type) ? `/${locale}/anteprima/feste?eventId=${event.id}&type=${event.event_type}` : `/${locale}/dashboard`;
         const expected = new URL(path, 'http://127.0.0.1:3000').href;
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page).toHaveURL(expected);

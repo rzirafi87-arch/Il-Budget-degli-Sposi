@@ -128,7 +128,7 @@ test("[18] party setup, expense, RSVP, sign-in and event isolation", async ({ pa
     async function selectEvent(id:string){await page.evaluate(async({headers,id})=>{const r=await fetch("/api/my/current-event",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({eventId:id})});if(!r.ok)throw new Error("Selection failed "+r.status);},{headers,id});}
     await selectEvent(baptismId);
     await page.goto("/it/battesimo?eventId="+baptismId);
-    await expect(page.getByRole("heading",{name:"Il battesimo di QA-M8-BATTESIMO-ISOLATO",exact:true})).toBeVisible();
+    await page.waitForURL("**/it/anteprima/feste?eventId="+baptismId+"&type=baptism",{waitUntil:"commit"});
     expect(await page.evaluate(async headers=>(await fetch("/api/my/eighteenth-dashboard",{headers})).status,headers)).toBe(409);
     const baptismSnapshot=await auth.rpc("read_family_baptism",{p_id:baptismId});
     expect(baptismSnapshot.data.plan.guests).toHaveLength(0);
