@@ -36,7 +36,7 @@ describe("Branch 47 partner collaboration contract", () => {
     const footer = read("src/components/Footer.tsx");
     expect(budget).toContain("<ExpenseForm");
     expect(expenses).toContain("<ExpenseForm");
-    expect(footer).toContain("/${locale}/contabilita");
-    expect(footer).not.toContain("/${locale}/spese");
+    expect(footer).toContain('page("/contabilita", "contabilita")');
+    expect(footer).not.toContain("/spese");
   });
 });

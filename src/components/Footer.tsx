@@ -2,9 +2,11 @@
 
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { BRAND_NAME } from "@/config/brand";
+import { isCelebrationType } from "@/features/events/celebrations/model";
+import { normalizeEventType } from "@/lib/eventTypeCapabilities";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -18,19 +20,37 @@ export default function Footer() {
   };
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  // A festa has its own pages: the footer links go there instead of the wedding pages.
+  const [isFesta, setIsFesta] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      const cookieValue = document.cookie.match(/(?:^|; )eventType=([^;]+)/)?.[1];
+      setIsFesta(isCelebrationType(normalizeEventType(cookieValue || localStorage.getItem("eventType") || "wedding")));
+    };
+    read();
+    window.addEventListener("event-type-resolved", read);
+    window.addEventListener("event-type-changed", read);
+    window.addEventListener("storage", read);
+    return () => {
+      window.removeEventListener("event-type-resolved", read);
+      window.removeEventListener("event-type-changed", read);
+      window.removeEventListener("storage", read);
+    };
+  }, []);
+  const page = (wedding: string, festa: string) => `/${locale}${isFesta ? `/festa/${festa}` : wedding}`;
 
   const loveByLocale: Record<string, string> = {
-    it: "Fatto con ❤️ per le coppie italiane",
-    en: "Made with ❤️ for Italian couples",
-    es: "Hecho con ❤️ para parejas italianas",
-    fr: "Fait avec ❤️ pour les couples italiens",
-    de: "Mit ❤️ für italienische Paare",
-    ru: "Сделано с ❤️ для итальянских пар",
-    zh: "用 ❤️ 为意大利情侣打造",
-    ja: "イタリアのカップルのために❤️を込めて",
-    ar: "صُنع بحب ❤️ للأزواج الإيطاليين",
+    it: "Fatto con ❤️ in Italia per chi organizza una festa",
+    en: "Made with ❤️ in Italy for anyone planning a celebration",
+    es: "Hecho con ❤️ en Italia para quien organiza una fiesta",
+    fr: "Fait avec ❤️ en Italie pour tous ceux qui organisent une fête",
+    de: "Mit ❤️ in Italien gemacht für alle, die ein Fest planen",
+    ru: "Сделано с ❤️ в Италии для всех, кто организует праздник",
+    zh: "在意大利用 ❤️ 为每一位筹办庆典的人打造",
+    ja: "お祝いを計画するすべての人へ、イタリアから❤️を込めて",
+    ar: "صُنع بحب ❤️ في إيطاليا لكل من ينظم احتفالًا",
   };
-  const madeWithLove = loveByLocale[locale] || t("madeWithLove", { default: "Made with ❤️ for Italian couples" });
+  const madeWithLove = loveByLocale[locale] || t("madeWithLove", { default: "Made with ❤️ in Italy for anyone planning a celebration" });
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +70,7 @@ export default function Footer() {
                 {t("newsletterTitle", { default: "Rimani aggiornato" })}
               </h3>
               <p className="text-sm sm:text-base text-white/90">
-                {t("newsletterDesc", { default: "Ricevi consigli, checklist e offerte esclusive per il tuo matrimonio perfetto!" })}
+                {t("newsletterDesc", { default: "Ricevi consigli, checklist e offerte esclusive per organizzare la tua festa!" })}
               </p>
             </div>
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2" aria-label={t("newsletterFormLabel", { default: "Iscrizione newsletter" })}>
@@ -85,7 +105,7 @@ export default function Footer() {
               {t("aboutTitle", { default: BRAND_NAME })}
             </h4>
             <p className="text-white/80 text-xs sm:text-sm mb-4">
-              {t("aboutDesc", { default: "La piattaforma italiana per pianificare il budget del tuo matrimonio. Semplice, completa e gratuita." })}
+              {t("aboutDesc", { default: "La piattaforma italiana per pianificare il budget di ogni evento: matrimoni, battesimi, compleanni e tante altre feste. Semplice, completa e gratuita." })}
             </p>
             <div className="flex gap-3">
               <a href="https://wa.me/393001234567" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors" aria-label="WhatsApp">
@@ -110,9 +130,9 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg sm:text-xl font-bold mb-3 sm:mb-4">{t("toolsTitle", { default: "Strumenti" })}</h4>
             <ul className="space-y-2 text-sm text-white/90">
-              <li><Link href={`/${locale}/contabilita`} className="hover:text-white transition-colors">{t("expenses", { default: "Gestione Spese" })}</Link></li>
-              <li><Link href={`/${locale}/entrate`} className="hover:text-white transition-colors">{t("incomes", { default: "Entrate e Regali" })}</Link></li>
-              <li><Link href={`/${locale}/invitati`} className="hover:text-white transition-colors">{t("guestsList", { default: "Lista Invitati" })}</Link></li>
+              <li><Link href={page("/contabilita", "contabilita")} className="hover:text-white transition-colors">{t("expenses", { default: "Gestione Spese" })}</Link></li>
+              <li><Link href={page("/entrate", "contabilita")} className="hover:text-white transition-colors">{t("incomes", { default: "Entrate e Regali" })}</Link></li>
+              <li><Link href={page("/invitati", "invitati")} className="hover:text-white transition-colors">{t("guestsList", { default: "Lista Invitati" })}</Link></li>
             </ul>
           </div>
 
@@ -120,9 +140,9 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg sm:text-xl font-bold mb-3 sm:mb-4">{t("suppliersTitle", { default: "Trova Fornitori" })}</h4>
             <ul className="space-y-2 text-sm text-white/90">
-              <li><Link href={`/${locale}/location`} className="hover:text-white transition-colors">{t("locations", { default: "Location Ricevimento" })}</Link></li>
-              <li><Link href={`/${locale}/chiese`} className="hover:text-white transition-colors">{t("churches", { default: "Location Cerimonia" })}</Link></li>
-              <li><Link href={`/${locale}/fornitori`} className="hover:text-white transition-colors">{t("allSuppliers", { default: "Tutti i Fornitori" })}</Link></li>
+              <li><Link href={page("/location", "location")} className="hover:text-white transition-colors">{t("locations", { default: "Location per eventi" })}</Link></li>
+              <li><Link href={`/${locale}/chiese`} className="hover:text-white transition-colors">{t("churches", { default: "Luoghi della cerimonia" })}</Link></li>
+              <li><Link href={page("/fornitori", "fornitori")} className="hover:text-white transition-colors">{t("allSuppliers", { default: "Tutti i Fornitori" })}</Link></li>
             </ul>
           </div>
 
