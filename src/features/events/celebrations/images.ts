@@ -800,14 +800,299 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
     "de": "Freunde springen von einem Boot in eine türkisfarbene Bucht."
    }
   }
+ ],
+ "municipal-event": [
+  {
+   "scenario": "ceremony",
+   "wide": "/images/events/municipal-event/municipal-event-1-wide.webp",
+   "mobile": "/images/events/municipal-event/municipal-event-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "La sindaca con la fascia tricolore taglia il nastro davanti al municipio tra gli applausi.",
+    "en": "The mayor, wearing the tricolour sash, cuts the ribbon outside the town hall to applause.",
+    "fr": "La maire, avec l’écharpe tricolore, coupe le ruban devant la mairie sous les applaudissements.",
+    "es": "La alcaldesa, con la banda tricolor, corta la cinta frente al ayuntamiento entre aplausos.",
+    "de": "Die Bürgermeisterin mit Trikolore-Schärpe durchschneidet vor dem Rathaus unter Applaus das Band."
+   }
+  },
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/municipal-event/municipal-event-2-wide.webp",
+   "mobile": "/images/events/municipal-event/municipal-event-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Famiglie e bambini con i palloncini alla festa in piazza, tra i gazebo delle associazioni.",
+    "en": "Families and children with balloons at a festival in the square, among the associations’ stands.",
+    "fr": "Familles et enfants avec des ballons à la fête sur la place, parmi les stands des associations.",
+    "es": "Familias y niños con globos en la fiesta de la plaza, entre las carpas de las asociaciones.",
+    "de": "Familien und Kinder mit Luftballons beim Fest auf dem Platz zwischen den Ständen der Vereine."
+   }
+  },
+  {
+   "scenario": "hall",
+   "wide": "/images/events/municipal-event/municipal-event-3-wide.webp",
+   "mobile": "/images/events/municipal-event/municipal-event-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Incontro pubblico in una sala consiliare storica, con i relatori al tavolo.",
+    "en": "A public meeting in a historic council chamber, with speakers at the table.",
+    "fr": "Réunion publique dans une salle du conseil historique, les intervenants à la table.",
+    "es": "Encuentro público en un salón de plenos histórico, con los ponentes en la mesa.",
+    "de": "Öffentliche Versammlung in einem historischen Ratssaal, die Redner am Tisch."
+   }
+  }
+ ],
+ "historical-reenactment": [
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/historical-reenactment/historical-reenactment-1-wide.webp",
+   "mobile": "/images/events/historical-reenactment/historical-reenactment-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Corteo storico in piazza con tamburini e sbandieratori in costume.",
+    "en": "A historical parade in the square with drummers and flag-wavers in costume.",
+    "fr": "Cortège historique sur la place avec tambours et lanceurs de drapeaux en costume.",
+    "es": "Desfile histórico en la plaza con tamborileros y abanderados con trajes de época.",
+    "de": "Historischer Umzug auf dem Platz mit Trommlern und Fahnenschwingern in Kostümen."
+   }
+  },
+  {
+   "scenario": "weekend",
+   "wide": "/images/events/historical-reenactment/historical-reenactment-2-wide.webp",
+   "mobile": "/images/events/historical-reenactment/historical-reenactment-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Bambini guardano un artigiano in costume intrecciare cesti nell’accampamento storico.",
+    "en": "Children watch a costumed craftsman weave baskets in the historical camp.",
+    "fr": "Des enfants regardent un artisan en costume tresser des paniers dans le campement historique.",
+    "es": "Niños miran a un artesano con traje de época tejer cestas en el campamento histórico.",
+    "de": "Kinder sehen einem Handwerker in Kostüm im historischen Lager beim Korbflechten zu."
+   }
+  },
+  {
+   "scenario": "dinner",
+   "wide": "/images/events/historical-reenactment/historical-reenactment-3-wide.webp",
+   "mobile": "/images/events/historical-reenactment/historical-reenactment-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Banchetto storico a lume di candela con commensali in costume a una lunga tavola.",
+    "en": "A candlelit historical banquet with guests in costume at a long table.",
+    "fr": "Banquet historique aux chandelles, convives en costume autour d’une longue table.",
+    "es": "Banquete histórico a la luz de las velas con comensales con trajes de época en una mesa larga.",
+    "de": "Historisches Bankett bei Kerzenlicht mit Gästen in Kostümen an einer langen Tafel."
+   }
+  }
+ ],
+ "fair": [
+  {
+   "scenario": "hall",
+   "wide": "/images/events/fair/fair-1-wide.webp",
+   "mobile": "/images/events/fair/fair-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Un’espositrice mostra le sue ceramiche ai visitatori in un padiglione luminoso.",
+    "en": "An exhibitor shows her ceramics to visitors in a bright pavilion.",
+    "fr": "Une exposante présente ses céramiques aux visiteurs dans un pavillon lumineux.",
+    "es": "Una expositora enseña su cerámica a los visitantes en un pabellón luminoso.",
+    "de": "Eine Ausstellerin zeigt Besuchern ihre Keramik in einer hellen Halle."
+   }
+  },
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/fair/fair-2-wide.webp",
+   "mobile": "/images/events/fair/fair-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Bancarelle di artigiani con tende bianche in una piazza, tra famiglie che curiosano.",
+    "en": "Craft stalls with white awnings in a square, with families browsing.",
+    "fr": "Étals d’artisans sous des toiles blanches sur une place, des familles flânent.",
+    "es": "Puestos de artesanos con toldos blancos en una plaza, con familias curioseando.",
+    "de": "Handwerkerstände mit weißen Markisen auf einem Platz, Familien schauen sich um."
+   }
+  },
+  {
+   "scenario": "weekend",
+   "wide": "/images/events/fair/fair-3-wide.webp",
+   "mobile": "/images/events/fair/fair-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Espositori allestiscono gli stand con casse e piante prima dell’apertura della fiera.",
+    "en": "Exhibitors set up their stands with crates and plants before the fair opens.",
+    "fr": "Des exposants installent leurs stands avec caisses et plantes avant l’ouverture de la foire.",
+    "es": "Expositores montan sus puestos con cajas y plantas antes de que abra la feria.",
+    "de": "Aussteller richten vor der Messeeröffnung ihre Stände mit Kisten und Pflanzen ein."
+   }
+  }
+ ],
+ "club-night": [
+  {
+   "scenario": "hall",
+   "wide": "/images/events/club-night/club-night-1-wide.webp",
+   "mobile": "/images/events/club-night/club-night-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici ballano e ridono sotto luci magenta e ambra, con il DJ sullo sfondo.",
+    "en": "Friends dance and laugh under magenta and amber lights, with the DJ behind them.",
+    "fr": "Des amis dansent et rient sous des lumières magenta et ambre, le DJ en arrière-plan.",
+    "es": "Amigos bailan y ríen bajo luces magenta y ámbar, con el DJ al fondo.",
+    "de": "Freunde tanzen und lachen unter Magenta- und Bernsteinlicht, hinten der DJ."
+   }
+  },
+  {
+   "scenario": "aperitif",
+   "wide": "/images/events/club-night/club-night-2-wide.webp",
+   "mobile": "/images/events/club-night/club-night-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Aperitivo con lo spritz su una terrazza in città al tramonto, con un DJ alla consolle.",
+    "en": "Spritz aperitivo on a city terrace at sunset, with a DJ at the decks.",
+    "fr": "Apéritif au spritz sur une terrasse en ville au coucher du soleil, avec un DJ aux platines.",
+    "es": "Aperitivo con spritz en una terraza de la ciudad al atardecer, con un DJ en la cabina.",
+    "de": "Aperitivo mit Spritz auf einer Stadtterrasse bei Sonnenuntergang, ein DJ am Pult."
+   }
+  },
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/club-night/club-night-3-wide.webp",
+   "mobile": "/images/events/club-night/club-night-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici ballano a piedi nudi sulla sabbia al tramonto vicino a un chiosco con DJ.",
+    "en": "Friends dance barefoot on the sand at sunset near a beach bar with a DJ.",
+    "fr": "Des amis dansent pieds nus sur le sable au coucher du soleil près d’une paillote avec DJ.",
+    "es": "Amigos bailan descalzos en la arena al atardecer junto a un chiringuito con DJ.",
+    "de": "Freunde tanzen barfuß im Sand bei Sonnenuntergang neben einer Strandbar mit DJ."
+   }
+  }
+ ],
+ "concert": [
+  {
+   "scenario": "aperitif",
+   "wide": "/images/events/concert/concert-3-wide.webp",
+   "mobile": "/images/events/concert/concert-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Una cantante con la chitarra e un batterista suonano dal vivo in un piccolo locale.",
+    "en": "A singer with a guitar and a drummer play live in a small venue.",
+    "fr": "Une chanteuse à la guitare et un batteur jouent en live dans une petite salle.",
+    "es": "Una cantante con guitarra y un batería tocan en directo en un pequeño local.",
+    "de": "Eine Sängerin mit Gitarre und ein Schlagzeuger spielen live in einem kleinen Lokal."
+   }
+  }
+ ],
+ "eighteenth": [
+  {
+   "scenario": "hall",
+   "wide": "/images/events/eighteenth/eighteenth-1-wide.webp",
+   "mobile": "/images/events/eighteenth/eighteenth-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Ragazzi e ragazze di 18 anni ballano e ridono in una sala con palloncini dorati.",
+    "en": "Eighteen-year-olds dance and laugh in a hall with gold balloons.",
+    "fr": "Des jeunes de 18 ans dansent et rient dans une salle décorée de ballons dorés.",
+    "es": "Chicos y chicas de 18 años bailan y ríen en un salón con globos dorados.",
+    "de": "Achtzehnjährige tanzen und lachen in einem Saal mit goldenen Luftballons."
+   }
+  },
+  {
+   "scenario": "home",
+   "wide": "/images/events/eighteenth/eighteenth-2-wide.webp",
+   "mobile": "/images/events/eighteenth/eighteenth-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Amici brindano in terrazza al tramonto attorno alla festeggiata.",
+    "en": "Friends raise a toast on a terrace at sunset around the birthday girl.",
+    "fr": "Des amis trinquent sur une terrasse au coucher du soleil autour de la jeune fille fêtée.",
+    "es": "Amigos brindan en una terraza al atardecer alrededor de la cumpleañera.",
+    "de": "Freunde stoßen bei Sonnenuntergang auf einer Terrasse mit dem Geburtstagskind an."
+   }
+  },
+  {
+   "scenario": "restaurant",
+   "wide": "/images/events/eighteenth/eighteenth-3-wide.webp",
+   "mobile": "/images/events/eighteenth/eighteenth-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "La festeggiata soffia le candeline della torta tra amici e genitori che applaudono.",
+    "en": "The birthday girl blows out the candles as friends and parents applaud.",
+    "fr": "La jeune fille souffle ses bougies sous les applaudissements des amis et des parents.",
+    "es": "La cumpleañera sopla las velas mientras amigos y padres aplauden.",
+    "de": "Das Geburtstagskind pustet die Kerzen aus, Freunde und Eltern klatschen."
+   }
+  }
  ]
 } as unknown as Partial<Record<CelebrationType, readonly CelebrationImage[]>>;
-// Until its own photos arrive, the Diciottesimo shows the birthday ones (same places: home, restaurant, hall).
-celebrationImages.eighteenth = celebrationImages.birthday;
+/** Wedding photos (ceremony, reception, planning at home): the wedding is not a celebration type, so they live apart. */
+export const weddingImages = [
+ {
+  "scenario": "ceremony",
+  "wide": "/images/events/wedding/wedding-1-wide.webp",
+  "mobile": "/images/events/wedding/wedding-1-mobile.webp",
+  "width": 1672,
+  "height": 941,
+  "alt": {
+   "it": "Gli sposi escono dalla chiesa tra lanci di riso e petali e invitati sorridenti.",
+   "en": "The couple leave the church amid rice, petals and smiling guests.",
+   "fr": "Les mariés sortent de l’église sous le riz, les pétales et les sourires des invités.",
+   "es": "Los novios salen de la iglesia entre arroz, pétalos e invitados sonrientes.",
+   "de": "Das Brautpaar verlässt die Kirche unter Reis, Blütenblättern und lächelnden Gästen."
+  }
+ },
+ {
+  "scenario": "dinner",
+  "wide": "/images/events/wedding/wedding-2-wide.webp",
+  "mobile": "/images/events/wedding/wedding-2-mobile.webp",
+  "width": 1672,
+  "height": 941,
+  "alt": {
+   "it": "Lunga tavola apparecchiata nel giardino di una villa al tramonto, con fiori bianchi.",
+   "en": "A long table laid in a villa garden at sunset, with white flowers.",
+   "fr": "Une longue table dressée dans le jardin d’une villa au coucher du soleil, avec des fleurs blanches.",
+   "es": "Una larga mesa puesta en el jardín de una villa al atardecer, con flores blancas.",
+   "de": "Eine lange gedeckte Tafel im Garten einer Villa bei Sonnenuntergang, mit weißen Blumen."
+  }
+ },
+ {
+  "scenario": "home",
+  "wide": "/images/events/wedding/wedding-3-wide.webp",
+  "mobile": "/images/events/wedding/wedding-3-mobile.webp",
+  "width": 1672,
+  "height": 941,
+  "alt": {
+   "it": "Una coppia sfoglia campioni di carta e inviti al tavolo di casa.",
+   "en": "A couple look through paper samples and invitations at the kitchen table.",
+   "fr": "Un couple feuillette des échantillons de papier et des faire-part à la table de la maison.",
+   "es": "Una pareja mira muestras de papel e invitaciones en la mesa de casa.",
+   "de": "Ein Paar blättert am Küchentisch durch Papiermuster und Einladungen."
+  }
+ }
+] as unknown as readonly CelebrationImage[];
+
+/** Photos for any event slug: the wedding, or a celebration type. Empty when the event has none yet. */
+export function eventPhotos(slug: string): readonly CelebrationImage[] {
+  if (slug === 'wedding') return weddingImages;
+  return celebrationImages[slug as CelebrationType] ?? [];
+}
 
 /** Photos of an event, starting from the one of the chosen format when there is one. */
-export function imagesFor(type: CelebrationType, scenario?: string): readonly CelebrationImage[] {
-  const images = celebrationImages[type] ?? [];
+export function imagesFor(type: CelebrationType | 'wedding', scenario?: string): readonly CelebrationImage[] {
+  const images = eventPhotos(type);
   const first = images.findIndex(image => image.scenario === scenario);
   return first > 0 ? [...images.slice(first), ...images.slice(0, first)] : images;
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import BudgetOverview, { type BudgetOverviewData } from "@/features/events/celebrations/BudgetOverview";
 import CelebrationGallery from "@/features/events/celebrations/CelebrationGallery";
-import { celebrationImages } from "@/features/events/celebrations/images";
+import { eventPhotos } from "@/features/events/celebrations/images";
 import type { CelebrationType } from "@/features/events/celebrations/model";
 import { currencyForCountry } from "@/lib/currency";
 import { getBrowserClient } from "@/lib/supabaseBrowser";
@@ -65,7 +65,7 @@ export function daysUntil(date: string | null | undefined, now = new Date()): nu
   return Math.round((event - today) / 86_400_000);
 }
 
-const hasPhotos = (type: string): type is CelebrationType => Boolean(celebrationImages[type as CelebrationType]?.length);
+const hasPhotos = (type: string): type is CelebrationType | "wedding" => eventPhotos(type).length > 0;
 
 export default function BudgetHighlights({ locale, eventType, country, currency, refreshKey = 0, compact = false, className = "mb-6" }: { locale: string; eventType: string; country?: string | null; currency?: string; refreshKey?: number; compact?: boolean; className?: string }) {
   const t = budgetHighlightsCopy(locale);

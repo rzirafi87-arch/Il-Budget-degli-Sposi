@@ -31,6 +31,7 @@
     },
     "table": {
       "category": "Categoría",
+      "supplier": "Proveedor",
       "subcategory": "Subcategoría",
       "spendType": "Tipo de gasto",
       "paymentMethod": "Método de pago",

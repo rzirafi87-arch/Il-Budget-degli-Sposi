@@ -31,6 +31,7 @@
     },
     "table": {
       "category": "الفئة",
+      "supplier": "المورد",
       "subcategory": "الفئة الفرعية",
       "spendType": "نوع الإنفاق",
       "paymentMethod": "طريقة الدفع",

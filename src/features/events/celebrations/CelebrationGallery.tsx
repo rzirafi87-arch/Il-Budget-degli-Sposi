@@ -12,7 +12,7 @@ const copy: Record<CelebrationLocale, { previous: string; next: string; goTo: st
 };
 
 /** Event photos: one image, or a carousel without autoplay that starts from the chosen format. */
-export default function CelebrationGallery({ type, scenario, locale }: { type: CelebrationType; scenario?: string; locale: string }) {
+export default function CelebrationGallery({ type, scenario, locale }: { type: CelebrationType | 'wedding'; scenario?: string; locale: string }) {
   const lang = (Object.hasOwn(copy, locale) ? locale : 'it') as CelebrationLocale, c = copy[lang];
   const images = imagesFor(type, scenario);
   const [index, setIndex] = useState(0);

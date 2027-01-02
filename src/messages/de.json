@@ -454,6 +454,7 @@
     },
     "table": {
       "category": "Kategorie",
+      "supplier": "Dienstleister",
       "subcategory": "Unterkategorie",
       "spendType": "Ausgabentyp",
       "paymentMethod": "Zahlungsart",

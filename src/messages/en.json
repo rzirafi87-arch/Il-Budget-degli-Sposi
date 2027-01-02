@@ -65,6 +65,7 @@
     },
     "table": {
       "category": "Category",
+      "supplier": "Supplier",
       "subcategory": "Subcategory",
       "spendType": "Spend type",
       "paymentMethod": "Payment method",
