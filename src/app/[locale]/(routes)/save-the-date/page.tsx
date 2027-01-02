@@ -157,7 +157,7 @@ export default function PartecipazionePage() {
       <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
         <h1 className="text-3xl font-bold mb-6 text-[#A3B59D]">📣 {t("title")}</h1>
 
-        <ImageCarousel images={getPageImages("save-the-date", country)} height="280px" />
+        <ImageCarousel page="save-the-date" images={getPageImages("save-the-date", country)} height="280px" />
 
         <div className="space-y-6">
           {/* Informazioni Sposi */}
