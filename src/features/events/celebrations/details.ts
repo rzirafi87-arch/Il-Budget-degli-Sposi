@@ -61,7 +61,7 @@ export type CelebrationDetails = {
   days?: EventDay[]; volunteers?: Volunteer[];
 };
 export const detailKeys: Partial<Record<CelebrationType, readonly (keyof CelebrationDetails)[]>> = {
-  graduation: ['proclamation'], confirmation: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
+  graduation: ['proclamation'], confirmation: ['sponsor'], baptism: ['sponsor'], communion: ['advancedBy', 'reimbursements'],
   corporate: ['team', 'approval'], 'charity-gala': ['funds'],
   'baby-shower': ['games', 'gifts'], retirement: ['groupGift', 'contributions'],
   'club-night': ['booking', 'income'], concert: ['income', 'days', 'volunteers'], fair: ['income', 'days', 'volunteers'],

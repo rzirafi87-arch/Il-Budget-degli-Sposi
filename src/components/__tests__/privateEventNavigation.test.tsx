@@ -27,8 +27,7 @@ afterEach(() => jest.restoreAllMocks());
 it.each(events)('opens the server-selected $eventType in the private experience', async event => {
   render(<PrivateEventPreviewProvider enabled><SelectEventPage /></PrivateEventPreviewProvider>);
   fireEvent.click(await screen.findByRole('button', { name: event.name }));
-  const expected = event.eventType === 'baptism' ? `/fr/battesimo?eventId=${event.id}`
-    : ['birthday', 'fifty', 'eighteenth', 'bachelor-party', 'bachelorette-party'].includes(event.eventType) ? `/fr/anteprima/feste?eventId=${event.id}&type=${event.eventType}` : '/fr/dashboard';
+  const expected = ['baptism', 'birthday', 'fifty', 'eighteenth', 'bachelor-party', 'bachelorette-party'].includes(event.eventType) ? `/fr/anteprima/feste?eventId=${event.id}&type=${event.eventType}` : '/fr/dashboard';
   await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(expected));
   expect(JSON.parse(mockFetch.mock.calls[1][1].body)).toEqual({ eventId: event.id });
 });

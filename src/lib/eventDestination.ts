@@ -4,14 +4,12 @@ import { isCelebrationType } from '@/features/events/celebrations/model';
 // opt-in; callers outside the isolated Preview retain the public destinations.
 export type EventDestinationOptions = { celebrationPreview?: boolean };
 export function privateCreationDestination(locale: string, type: string) {
-  if (type === 'baptism') return `/${locale}/battesimo`;
   if (type === 'wedding') return `/${locale}/select-event-type?new=1&event=${type}`;
   return null;
 }
 // Where a published event type is created: its own planner. Null for types
 // that use the standard setup (wedding) or are not built yet.
 export function plannerCreationRoute(locale: string, type: string) {
-  if (type === 'baptism') return `/${locale}/battesimo`;
   return isCelebrationType(type) ? `/${locale}/anteprima/feste?type=${type}` : null;
 }
 // True when `next` is the creation page of a published planner (or the baptism

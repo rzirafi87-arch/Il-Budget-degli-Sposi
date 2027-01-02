@@ -1038,6 +1038,8 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
   }
  ]
 } as unknown as Partial<Record<CelebrationType, readonly CelebrationImage[]>>;
+// Until its own photos arrive, the Baptism shows the First Communion ones (church and family lunch).
+celebrationImages.baptism = celebrationImages.communion;
 /** Wedding photos (ceremony, reception, planning at home): the wedding is not a celebration type, so they live apart. */
 export const weddingImages = [
  {

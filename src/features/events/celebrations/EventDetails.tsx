@@ -52,7 +52,7 @@ export default function EventDetails({ plan, eventId, eventType, locale, disable
       </>; })()}
     </fieldset>}
 
-    {eventType === 'confirmation' && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.sponsor}</legend><p className="text-sm">{t.sponsorHint}</p>
+    {(eventType === 'confirmation' || eventType === 'baptism') && <fieldset className="grid min-w-0 gap-3"><legend className="font-semibold">{t.sponsor}</legend><p className="text-sm">{t.sponsorHint}</p>
       {(() => { const s = d.sponsor ?? { name: '', role: 'godmother' as const }; return <>
         <label className="grid gap-1">{t.sponsorName}<input className={input} maxLength={120} value={s.name} onChange={e => set({ sponsor: { ...s, name: e.target.value } })} /></label>
         <label className="grid gap-1">{t.role}<select className={input} value={s.role} onChange={e => set({ sponsor: { ...s, role: e.target.value as 'godfather' | 'godmother' } })}><option value="godmother">{t.godmother}</option><option value="godfather">{t.godfather}</option></select></label>

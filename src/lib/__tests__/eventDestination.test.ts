@@ -10,13 +10,13 @@ it.each(['birthday', 'fifty', 'bachelor-party', 'bachelorette-party'])('opens %s
  expect(eventDestination('de', event, { celebrationPreview: true })).toBe(`/de/anteprima/feste?eventId=selected%20%26%20other%3Dvalue&type=${eventType}`);
  expect(eventDestination('de', event)).toBe('/de/dashboard');
 });
-it.each(['wedding', 'baptism'])('preserves the reviewed %s destination in private mode', eventType => {
+it.each(['wedding'])('preserves the reviewed %s destination in private mode', eventType => {
  const event = { eventType, eventId: 'selected' };
  expect(eventDestination('es', event, { celebrationPreview: true })).toBe(eventDestination('es', event));
 });
 it('reuses the existing creation flows without activating another event type', () => {
  expect(privateCreationDestination('fr', 'wedding')).toBe('/fr/select-event-type?new=1&event=wedding');
  expect(privateCreationDestination('fr', 'eighteenth')).toBeNull();
- expect(privateCreationDestination('fr', 'baptism')).toBe('/fr/battesimo');
+ expect(privateCreationDestination('fr', 'baptism')).toBeNull();
  expect(privateCreationDestination('fr', 'graduation')).toBeNull();
 });

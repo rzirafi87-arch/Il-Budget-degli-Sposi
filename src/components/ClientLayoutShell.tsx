@@ -56,7 +56,6 @@ export default function ClientLayoutShell({ children }: { children: ReactNode })
 
   const showHeader = mounted && !isOnboarding && (
     eventType === "wedding" ||
-    eventType === "baptism" ||
     eventType === "confirmation" ||
     eventType === "communion" ||
     normalizedPath.startsWith("/dashboard") ||

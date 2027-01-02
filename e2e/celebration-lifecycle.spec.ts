@@ -44,7 +44,8 @@ async function createParty(page: Page, locale: CelebrationLocale, type: Celebrat
 }
 // The nine newer event types share the anniversary code path: one locale each keeps the browser run proportionate.
 const lifecycleCases = [...(['it', 'en', 'fr', 'es', 'de'] as const).flatMap(locale => (['birthday', 'fifty', 'bachelor-party', 'bachelorette-party', 'graduation', 'communion', 'confirmation', 'anniversary'] as const).map(type => [locale, type] as const)),
-  ...newEventTypes.map((type, index) => [(['it', 'en', 'fr', 'es', 'de'] as const)[index % 5], type] as const)];
+  ...newEventTypes.map((type, index) => [(['it', 'en', 'fr', 'es', 'de'] as const)[index % 5], type] as const),
+  ['it', 'baptism'] as const];
 for (const [locale, type] of lifecycleCases) {
   test(`${type} authenticated lifecycle ${locale}`, async ({ page }) => {
     const who = await identity(), c = workspaceCopy(locale), p = getCelebrationCopy(locale, type);

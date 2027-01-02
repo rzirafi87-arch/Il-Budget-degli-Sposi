@@ -1,13 +1,13 @@
 import type { CelebrationLocale } from './model';
 
 /**
- * Graduation, First Communion and Confirmation copy for the private planner.
+ * Graduation, First Communion, Confirmation and Baptism copy for the private planner.
  * Sources: docs/eventi/materiali_20261223/eventi/{graduation,communion,confirmation}
  * (titles, name labels, subtitles, scenarios, tasks and invitation openings) and the
  * reviewed choices in src/features/events/editorial/approved-content.ts. Role and
  * field labels without a source text are new proposals pending editorial review.
  */
-export const ceremonyTypes = ['graduation', 'communion', 'confirmation'] as const;
+export const ceremonyTypes = ['graduation', 'communion', 'confirmation', 'baptism'] as const;
 export type CeremonyType = typeof ceremonyTypes[number];
 export function isCeremonyType(value: unknown): value is CeremonyType {
   return typeof value === 'string' && (ceremonyTypes as readonly string[]).includes(value);
@@ -39,6 +39,10 @@ const copy: Record<CelebrationLocale, Copy> = {
       scenarios: { home: 'Pranzo a casa', restaurant: 'Pranzo al ristorante' },
       tasks: { prepare: 'Conferma data e ritrovo con la comunità.', invite: 'Prepara gli inviti per celebrazione e pranzo.', replies: shared.it.replies, final: 'Conferma pasti e posti con chi ospita il pranzo.', party: shared.it.party, close: shared.it.close },
       invite: ['Con gioia vi invitiamo alla Prima Comunione di {name}.', 'Con gioia vi invitiamo alla Prima Comunione di {name}.'] },
+    baptism: { title: 'Battesimo', scenario: 'Dopo la celebrazione, dove festeggiate?', intro: 'Organizza celebrazione e festa. Nel programma inserisci chiesa, padrini e ritrovo.', celebrant: 'Organizzo come genitore', organizer: 'Organizzo come familiare', name: 'Nome del bambino o della bambina', date: 'Data del battesimo', dateHint: 'Lascia vuoto se è ancora da confermare con la parrocchia.', venue: 'Chiesa o parrocchia',
+      scenarios: { home: 'Rinfresco a casa', restaurant: 'Pranzo al ristorante', hall: 'Festa in sala' },
+      tasks: { prepare: 'Concorda data, documenti e incontro con la parrocchia.', invite: 'Scegli padrino e madrina e prepara gli inviti.', replies: shared.it.replies, final: 'Conferma pasti, torta e bomboniere.', party: shared.it.party, close: shared.it.close },
+      invite: ['Con gioia vi invitiamo al Battesimo di {name}.', 'Con gioia vi invitiamo al Battesimo di {name}.'] },
     confirmation: { title: 'Cresima', scenario: 'Come vuoi organizzare la giornata?', intro: 'Organizza la cerimonia e il ritrovo secondo gli accordi con la comunità.', celebrant: 'Ricevo io la Cresima', organizer: 'Organizzo per un’altra persona', name: 'Nome di chi riceve la Cresima', date: 'Data della cerimonia', dateHint: 'Lascia vuoto finché non è concordata con la comunità.', venue: 'Chiesa o luogo della cerimonia',
       scenarios: { ceremony: 'Sola cerimonia', lunch: 'Cerimonia con pranzo', aperitif: 'Cerimonia con aperitivo' },
       tasks: { prepare: 'Concorda con la comunità data e dettagli della cerimonia.', invite: 'Annota gli incontri e i ruoli concordati, come Padrino o Madrina.', replies: shared.it.replies, final: 'Ricontrolla orari, ritrovo e accessi.', party: shared.it.party, close: shared.it.close },
@@ -53,6 +57,10 @@ const copy: Record<CelebrationLocale, Copy> = {
       scenarios: { home: 'Lunch at home', restaurant: 'Restaurant lunch' },
       tasks: { prepare: 'Confirm the date and meeting point with the community.', invite: 'Prepare invitations for the ceremony and lunch.', replies: shared.en.replies, final: 'Confirm meals and seating with the lunch host.', party: shared.en.party, close: shared.en.close },
       invite: ['We warmly invite you to celebrate the First Communion of {name}.', 'We warmly invite you to celebrate the First Communion of {name}.'] },
+    baptism: { title: 'Baptism', scenario: 'Where will you celebrate after the ceremony?', intro: 'Plan the ceremony and the party. Add the church, godparents and meeting point to the programme.', celebrant: 'I am organizing as a parent', organizer: 'I am organizing as a relative', name: 'Name of the baby', date: 'Baptism date', dateHint: 'Leave blank if it still needs confirming with the parish.', venue: 'Church or parish',
+      scenarios: { home: 'Reception at home', restaurant: 'Restaurant lunch', hall: 'Party at a venue' },
+      tasks: { prepare: 'Agree the date, documents and meeting with the parish.', invite: 'Choose the godparents and prepare the invitations.', replies: shared.en.replies, final: 'Confirm meals, cake and favours.', party: shared.en.party, close: shared.en.close },
+      invite: ['We warmly invite you to the Baptism of {name}.', 'We warmly invite you to the Baptism of {name}.'] },
     confirmation: { title: 'Confirmation', scenario: 'How would you like to plan the day?', intro: 'Plan the ceremony and gathering with your community.', celebrant: 'I am being confirmed', organizer: 'I am organizing for someone else', name: 'Name of the person being confirmed', date: 'Ceremony date', dateHint: 'Leave blank until it is agreed with the community.', venue: 'Church or ceremony venue',
       scenarios: { ceremony: 'Ceremony only', lunch: 'Ceremony and lunch', aperitif: 'Ceremony and refreshments' },
       tasks: { prepare: 'Agree on the ceremony date and details with the community.', invite: 'Record agreed meetings and roles, such as the sponsor.', replies: shared.en.replies, final: 'Recheck times, meeting point and access.', party: shared.en.party, close: shared.en.close },
@@ -67,6 +75,10 @@ const copy: Record<CelebrationLocale, Copy> = {
       scenarios: { home: 'Repas à la maison', restaurant: 'Repas au restaurant' },
       tasks: { prepare: 'Confirmez la date et le rendez-vous avec la communauté.', invite: 'Préparez les invitations à la cérémonie et au repas.', replies: shared.fr.replies, final: 'Confirmez les repas et les places avec le lieu d’accueil.', party: shared.fr.party, close: shared.fr.close },
       invite: ['Nous avons la joie de vous inviter à la première communion de {name}.', 'Nous avons la joie de vous inviter à la première communion de {name}.'] },
+    baptism: { title: 'Baptême', scenario: 'Où fêtez-vous après la célébration ?', intro: 'Organisez la célébration et la fête. Ajoutez l’église, le parrain, la marraine et le rendez-vous au programme.', celebrant: 'J’organise comme parent', organizer: 'J’organise comme proche', name: 'Prénom du bébé', date: 'Date du baptême', dateHint: 'Laissez vide si elle reste à confirmer avec la paroisse.', venue: 'Église ou paroisse',
+      scenarios: { home: 'Réception à la maison', restaurant: 'Repas au restaurant', hall: 'Fête en salle' },
+      tasks: { prepare: 'Convenez de la date, des documents et de la rencontre avec la paroisse.', invite: 'Choisissez parrain et marraine et préparez les invitations.', replies: shared.fr.replies, final: 'Confirmez les repas, le gâteau et les dragées.', party: shared.fr.party, close: shared.fr.close },
+      invite: ['Nous avons la joie de vous inviter au baptême de {name}.', 'Nous avons la joie de vous inviter au baptême de {name}.'] },
     confirmation: { title: 'Confirmation', scenario: 'Comment souhaitez-vous organiser la journée ?', intro: 'Organisez la cérémonie et la rencontre avec votre communauté.', celebrant: 'Je reçois la confirmation', organizer: 'J’organise pour une autre personne', name: 'Nom de la personne qui reçoit la confirmation', date: 'Date de la cérémonie', dateHint: 'Laissez vide tant qu’elle n’est pas convenue avec la communauté.', venue: 'Église ou lieu de la cérémonie',
       scenarios: { ceremony: 'Cérémonie seule', lunch: 'Cérémonie et déjeuner', aperitif: 'Cérémonie et apéritif' },
       tasks: { prepare: 'Convenez de la date et des détails avec la communauté.', invite: 'Notez les rencontres et les rôles convenus, comme parrain ou marraine.', replies: shared.fr.replies, final: 'Revérifiez les horaires, le rendez-vous et les accès.', party: shared.fr.party, close: shared.fr.close },
@@ -81,6 +93,10 @@ const copy: Record<CelebrationLocale, Copy> = {
       scenarios: { home: 'Comida en casa', restaurant: 'Comida en restaurante' },
       tasks: { prepare: 'Confirma la fecha y el punto de encuentro con la comunidad.', invite: 'Prepara las invitaciones para la ceremonia y la comida.', replies: shared.es.replies, final: 'Confirma los menús y las plazas con el anfitrión.', party: shared.es.party, close: shared.es.close },
       invite: ['Con alegría os invitamos a la Primera Comunión de {name}.', 'Con alegría os invitamos a la Primera Comunión de {name}.'] },
+    baptism: { title: 'Bautizo', scenario: '¿Dónde lo celebráis después de la ceremonia?', intro: 'Organiza la ceremonia y la fiesta. Añade la iglesia, los padrinos y el punto de encuentro al programa.', celebrant: 'Organizo como madre o padre', organizer: 'Organizo como familiar', name: 'Nombre del bebé', date: 'Fecha del bautizo', dateHint: 'Déjala vacía si aún debe confirmarse con la parroquia.', venue: 'Iglesia o parroquia',
+      scenarios: { home: 'Aperitivo en casa', restaurant: 'Comida en restaurante', hall: 'Fiesta en salón' },
+      tasks: { prepare: 'Acuerda la fecha, los documentos y la reunión con la parroquia.', invite: 'Elige a los padrinos y prepara las invitaciones.', replies: shared.es.replies, final: 'Confirma menús, tarta y recuerdos.', party: shared.es.party, close: shared.es.close },
+      invite: ['Con alegría os invitamos al bautizo de {name}.', 'Con alegría os invitamos al bautizo de {name}.'] },
     confirmation: { title: 'Confirmación', scenario: '¿Cómo quieres organizar el día?', intro: 'Organiza la ceremonia y el encuentro con tu comunidad.', celebrant: 'Recibo yo la Confirmación', organizer: 'Organizo para otra persona', name: 'Nombre de quien recibe la Confirmación', date: 'Fecha de la ceremonia', dateHint: 'Déjala vacía hasta acordarla con la comunidad.', venue: 'Iglesia o lugar de la ceremonia',
       scenarios: { ceremony: 'Solo ceremonia', lunch: 'Ceremonia y comida', aperitif: 'Ceremonia y aperitivo' },
       tasks: { prepare: 'Acuerda la fecha y los detalles con la comunidad.', invite: 'Anota los encuentros y los roles acordados, como padrino o madrina.', replies: shared.es.replies, final: 'Revisa horarios, punto de encuentro y accesos.', party: shared.es.party, close: shared.es.close },
@@ -95,6 +111,10 @@ const copy: Record<CelebrationLocale, Copy> = {
       scenarios: { home: 'Essen zu Hause', restaurant: 'Essen im Restaurant' },
       tasks: { prepare: 'Bestätige Datum und Treffpunkt mit der Gemeinde.', invite: 'Bereite Einladungen für Zeremonie und Essen vor.', replies: shared.de.replies, final: 'Bestätige Mahlzeiten und Plätze mit dem Gastgeber.', party: shared.de.party, close: shared.de.close },
       invite: ['Wir laden euch herzlich zur Erstkommunion von {name} ein.', 'Wir laden euch herzlich zur Erstkommunion von {name} ein.'] },
+    baptism: { title: 'Taufe', scenario: 'Wo feiert ihr nach der Taufe?', intro: 'Plane Taufe und Feier. Trage Kirche, Paten und Treffpunkt ins Programm ein.', celebrant: 'Ich organisiere als Elternteil', organizer: 'Ich organisiere als Angehörige', name: 'Name des Kindes', date: 'Datum der Taufe', dateHint: 'Leer lassen, wenn es noch mit der Pfarrei abzustimmen ist.', venue: 'Kirche oder Pfarrei',
+      scenarios: { home: 'Empfang zu Hause', restaurant: 'Essen im Restaurant', hall: 'Feier im Saal' },
+      tasks: { prepare: 'Vereinbare Datum, Unterlagen und Gespräch mit der Pfarrei.', invite: 'Wähle die Paten und bereite die Einladungen vor.', replies: shared.de.replies, final: 'Bestätige Essen, Torte und Gastgeschenke.', party: shared.de.party, close: shared.de.close },
+      invite: ['Wir laden euch herzlich zur Taufe von {name} ein.', 'Wir laden euch herzlich zur Taufe von {name} ein.'] },
     confirmation: { title: 'Firmung', scenario: 'Wie möchtest du den Tag gestalten?', intro: 'Plane Zeremonie und Beisammensein mit deiner Gemeinde.', celebrant: 'Ich werde gefirmt', organizer: 'Ich organisiere für eine andere Person', name: 'Name der Person, die gefirmt wird', date: 'Datum der Zeremonie', dateHint: 'Leer lassen, bis es mit der Gemeinde vereinbart ist.', venue: 'Kirche oder Ort der Zeremonie',
       scenarios: { ceremony: 'Nur Zeremonie', lunch: 'Zeremonie mit Essen', aperitif: 'Zeremonie mit kleinem Empfang' },
       tasks: { prepare: 'Vereinbare Datum und Einzelheiten mit der Gemeinde.', invite: 'Notiere vereinbarte Treffen und Rollen, etwa Firmpate oder Firmpatin.', replies: shared.de.replies, final: 'Prüfe Uhrzeiten, Treffpunkt und Zugänge erneut.', party: shared.de.party, close: shared.de.close },

@@ -44,7 +44,7 @@ it.each([
   ["bar-mitzvah", "/it/anteprima/feste?type=bar-mitzvah"],
   ["quinceanera", "/it/anteprima/feste?type=quinceanera"],
   ["charity-gala", "/it/anteprima/feste?type=charity-gala"],
-  ["baptism", "/it/battesimo"],
+  ["baptism", "/it/anteprima/feste?type=baptism"],
 ])("opens the %s planner when the celebrations are published", async (slug, route) => {
   renderPage(true);
   const button = (await screen.findByText(`events.${slug}`)).closest("button")!;

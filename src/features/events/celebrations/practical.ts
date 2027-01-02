@@ -214,6 +214,7 @@ const byType: Partial<Record<CelebrationType, { reminders: ReminderId[]; warning
   'bachelorette-party': { reminders: ['transport'], warnings: [] },
   graduation: { reminders: ['siaeParty', 'allergies'], warnings: [] },
   communion: { reminders: ['churchPhoto', 'siaeParty', 'allergies'], warnings: ['alcohol'] },
+  baptism: { reminders: ['sponsor', 'churchPhoto', 'allergies'], warnings: [] },
   confirmation: { reminders: ['sponsor', 'churchPhoto', 'siaeParty', 'allergies'], warnings: ['alcohol'] },
   anniversary: { reminders: ['vows', 'siaeParty', 'allergies'], warnings: [] },
   'gender-reveal': { reminders: ['allergies'], warnings: ['smoke', 'weather'] },

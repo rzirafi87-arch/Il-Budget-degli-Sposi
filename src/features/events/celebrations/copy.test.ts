@@ -5,8 +5,8 @@ it('provides complete nonempty copy in five locales with no crossed event wordin
  for(const copy of Object.values(celebrationCopy)){
   expect(Object.keys(copy).sort()).toEqual(keys);
   for(const value of Object.values(copy))expect(typeof value==='string'&&value.trim().length>0).toBe(true);
-  // The wedding anniversary, engagement party and proposal titles name the marriage on purpose.
-  const others=Object.entries(copy).filter(([key])=>!['anniversary','engagement-party','proposal'].includes(key));
+  // The wedding anniversary, engagement party and proposal titles name the marriage on purpose; the baptism names itself.
+  const others=Object.entries(copy).filter(([key])=>!['anniversary','engagement-party','proposal','baptism'].includes(key));
   expect(JSON.stringify(others)).not.toMatch(/18 anni|wedding|matrimonio|battesimo/i);
  }
  expect(getCelebrationCopy('unknown')).toBe(celebrationCopy.it);

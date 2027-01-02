@@ -105,7 +105,7 @@ const labels: Record<CategoryKey | 'honeymoon', Record<CelebrationLocale, string
 export function expenseCategories(type: CelebrationType): readonly CategoryKey[] {
   if (type === 'graduation') return graduationCategories;
   if (type === 'communion') return communionCategories;
-  if (type === 'confirmation') return confirmationCategories;
+  if (type === 'confirmation' || type === 'baptism') return confirmationCategories;
   if (type === 'anniversary') return anniversaryCategories;
   if (Object.hasOwn(newEventCategories, type)) return newEventCategories[type as keyof typeof newEventCategories];
   return isPreweddingType(type) ? preweddingCategories : partyCategories;

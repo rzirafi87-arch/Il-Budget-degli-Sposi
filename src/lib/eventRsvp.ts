@@ -77,7 +77,7 @@ export async function openRsvpLink(token: string): Promise<OpenRsvpLink> {
       replyContact: plan?.replyContact || "",
       theme: plan?.theme || "",
       programme: (plan?.programme || []).map((item) => ({ title: item.title, at: item.at })),
-      ceremony: ["graduation", "communion", "confirmation"].includes(type),
+      ceremony: ["graduation", "communion", "confirmation", "baptism"].includes(type),
       waitlistOpen,
     },
   };
