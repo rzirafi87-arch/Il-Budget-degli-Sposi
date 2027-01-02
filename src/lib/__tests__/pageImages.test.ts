@@ -31,7 +31,7 @@ describe("page carousel assets", () => {
 
   it("keeps the drawings without an event or for an event without photos", () => {
     expect(getPageImages("invitati", "it", null)).toEqual(PAGE_IMAGES.invitati);
-    expect(getPageImages("invitati", "it", "food-festival")).toEqual(PAGE_IMAGES.invitati);
-    expect(getPageImageAlts("invitati", "it", "food-festival")).toBeUndefined();
+    expect(getPageImages("invitati", "it", "unknown-event")).toEqual(PAGE_IMAGES.invitati);
+    expect(getPageImageAlts("invitati", "it", "unknown-event")).toBeUndefined();
   });
 });

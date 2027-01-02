@@ -979,6 +979,34 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
  ],
  "concert": [
   {
+   "scenario": "day-out",
+   "wide": "/images/events/concert/concert-1-wide.webp",
+   "mobile": "/images/events/concert/concert-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Famiglie sedute sul prato ascoltano un concerto al tramonto tra le colline.",
+    "en": "Families sitting on the grass listen to a concert at sunset among the hills.",
+    "fr": "Des familles assises sur l’herbe écoutent un concert au coucher du soleil parmi les collines.",
+    "es": "Familias sentadas en el césped escuchan un concierto al atardecer entre colinas.",
+    "de": "Familien sitzen auf der Wiese und hören bei Sonnenuntergang ein Konzert zwischen den Hügeln."
+   }
+  },
+  {
+   "scenario": "hall",
+   "wide": "/images/events/concert/concert-2-wide.webp",
+   "mobile": "/images/events/concert/concert-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Il pubblico guarda dagli spalti un concerto in un palazzetto pieno, con luci rosse e ambra sul palco.",
+    "en": "The audience watches a concert from the stands of a packed arena, with red and amber stage lights.",
+    "fr": "Le public regarde depuis les gradins un concert dans une salle comble, sous des lumières rouges et ambrées.",
+    "es": "El público mira desde las gradas un concierto en un pabellón lleno, con luces rojas y ámbar.",
+    "de": "Das Publikum verfolgt von der Tribüne ein Konzert in einer vollen Halle mit roten und bernsteinfarbenen Lichtern."
+   }
+  },
+  {
    "scenario": "aperitif",
    "wide": "/images/events/concert/concert-3-wide.webp",
    "mobile": "/images/events/concert/concert-3-mobile.webp",
@@ -990,6 +1018,50 @@ export const celebrationImages: Partial<Record<CelebrationType, readonly Celebra
     "fr": "Une chanteuse à la guitare et un batteur jouent en live dans une petite salle.",
     "es": "Una cantante con guitarra y un batería tocan en directo en un pequeño local.",
     "de": "Eine Sängerin mit Gitarre und ein Schlagzeuger spielen live in einem kleinen Lokal."
+   }
+  }
+ ],
+ "food-festival": [
+  {
+   "scenario": "day-out",
+   "wide": "/images/events/food-festival/food-festival-1-wide.webp",
+   "mobile": "/images/events/food-festival/food-festival-1-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Volontari con il grembiule servono un piatto di pasta a una famiglia in una piazza di paese.",
+    "en": "Volunteers in aprons serve a plate of pasta to a family in a village square.",
+    "fr": "Des bénévoles en tablier servent une assiette de pâtes à une famille sur une place de village.",
+    "es": "Voluntarios con delantal sirven un plato de pasta a una familia en una plaza de pueblo.",
+    "de": "Freiwillige in Schürzen reichen einer Familie auf einem Dorfplatz einen Teller Pasta."
+   }
+  },
+  {
+   "scenario": "weekend",
+   "wide": "/images/events/food-festival/food-festival-2-wide.webp",
+   "mobile": "/images/events/food-festival/food-festival-2-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Coppie ballano in piazza la sera, sotto le luci a festone, mentre suona la banda.",
+    "en": "Couples dance in the square at night under string lights while the band plays.",
+    "fr": "Des couples dansent sur la place le soir sous les guirlandes lumineuses, au son de la fanfare.",
+    "es": "Parejas bailan en la plaza por la noche bajo las guirnaldas de luces mientras toca la banda.",
+    "de": "Paare tanzen abends auf dem Platz unter Lichterketten, während die Kapelle spielt."
+   }
+  },
+  {
+   "scenario": "dinner",
+   "wide": "/images/events/food-festival/food-festival-3-wide.webp",
+   "mobile": "/images/events/food-festival/food-festival-3-mobile.webp",
+   "width": 1672,
+   "height": 941,
+   "alt": {
+    "it": "Una signora serve la pasta a una famiglia seduta alle tavolate in piazza al crepuscolo.",
+    "en": "A woman serves pasta to a family seated at long tables in the square at dusk.",
+    "fr": "Une dame sert des pâtes à une famille attablée sur la place au crépuscule.",
+    "es": "Una señora sirve pasta a una familia sentada en las mesas largas de la plaza al anochecer.",
+    "de": "Eine Frau serviert einer Familie an langen Tischen auf dem Platz in der Abenddämmerung Pasta."
    }
   }
  ],
